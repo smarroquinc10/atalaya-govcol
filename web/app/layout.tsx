@@ -57,8 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <BarraGovco />
         <p className="border-b border-filete bg-hundido">
-          <span className="mx-auto block max-w-pagina px-4 py-2.5 font-mono text-micro text-texto-2 sm:px-6 lg:px-8">
-            Propuesta para el reto de la Rama Judicial. Prototipo con datos ficticios.
+          <span className="mx-auto block max-w-pagina px-4 py-2.5 font-mono text-micro uppercase text-texto-2 sm:px-6 lg:px-8">
+            Propuesta para el reto de la Rama Judicial · Prototipo con datos ficticios
           </span>
         </p>
         <Navegacion />

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { MarcaCompacta } from "./marca/Marca";
+import { MarcaCompacta, MarcaGovcol } from "./marca/Marca";
 
 /*
   Cabecera de la aplicación.
@@ -17,11 +17,12 @@ const ENLACES = [
   { href: "/agenda", texto: "Agenda" },
   { href: "/fuentes", texto: "Fuentes" },
   { href: "/registrar", texto: "Registrar" },
+  { href: "/como-funciona", texto: "Cómo funciona" },
 ];
 
 export function Navegacion() {
   const ruta = usePathname();
-  const tapa = ruta === "/";
+  const tapa = ruta === "/" || ruta === "/como-funciona";
   const [abierto, setAbierto] = useState(false);
   const boton = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -46,15 +47,17 @@ export function Navegacion() {
     };
   }, [abierto]);
 
-  const fondo = tapa ? "bg-noche border-noche-filete" : "bg-hoja border-filete";
+  const fondo = tapa ? "sobre-noche bg-noche border-noche-filete" : "bg-hoja border-filete";
   const tintaEnlace = tapa ? "text-noche-texto-2 hover:text-noche-texto" : "text-texto-2 hover:text-texto";
   const tintaActivo = tapa ? "text-noche-texto border-noche-texto" : "text-texto-titular border-filete-fuerte";
 
   return (
     <header className={`border-b ${fondo}`}>
       <div className="mx-auto flex h-14 max-w-pagina items-center justify-between gap-6 px-4 sm:px-6 lg:h-18 lg:px-8">
-        <Link href="/" className="inline-flex min-h-11 items-center no-underline" aria-label="Atalaya, ir a la portada">
-          <MarcaCompacta tono={tapa ? "negativo" : "claro"} decorativa className="block h-6 w-auto lg:h-7" />
+        <Link href="/" className="inline-flex min-h-11 items-center no-underline" aria-label="Atalaya GovCol, ir a la portada">
+          {/* Celular: compacta (DESIGN.md 11.2). Escritorio: marca completa con el descriptor GOVCOL de la lámina. */}
+          <MarcaCompacta tono={tapa ? "negativo" : "claro"} decorativa className="block h-6 w-auto lg:hidden" />
+          <MarcaGovcol tono={tapa ? "negativo" : "claro"} decorativa className="hidden h-12 w-auto lg:block" />
         </Link>
 
         <nav aria-label="Principal" className="hidden md:block">
@@ -102,7 +105,7 @@ export function Navegacion() {
           role="dialog"
           aria-modal="true"
           aria-label="Menú principal"
-          className="fixed inset-0 z-50 flex flex-col bg-noche text-noche-texto md:hidden"
+          className="sobre-noche fixed inset-0 z-50 flex flex-col bg-noche text-noche-texto md:hidden"
         >
           <div className="flex h-14 items-center justify-between border-b border-noche-filete px-4">
             <MarcaCompacta tono="negativo" decorativa className="block h-6 w-auto" />

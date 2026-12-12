@@ -1,131 +1,276 @@
 import Link from "next/link";
-import { FUENTES, resumenDelDia } from "@/data/demo";
-import { IconoCheck, IconoFallo, IconoInfo } from "@/components/Iconos";
+import { Convergencia } from "@/components/portada/Convergencia";
+import { SelloRevisar } from "@/components/portada/SelloRevisar";
+import { SIGLA } from "@/components/portada/siglas";
+import { MarcaGovcol } from "@/components/marca/Marca";
+import { PROCESOS, fuente } from "@/data/demo";
+import { fechaHora24 } from "@/lib/formato";
 
-const PASOS = [
+/*
+  Portada. Modo: persuadir. Plan en docs/diseno/sistema/plan-impacto.md, 4.1.
+  S1 tapa nocturna con el producto vivo · S2 cifras del reto con su fuente · S3 anatomía de la
+  procedencia · S4 lo que Atalaya no hace · S5 cierre con la marca completa.
+  Cifras: SOLO las cuatro del planteamiento oficial del reto. No agregar otras.
+*/
+
+const CIFRAS = [
+  { prefijo: null, cifra: "6.234", unidad: null, texto: "despachos judiciales hay en el país." },
   {
-    titulo: "Registras tus radicados una vez",
-    texto: "Pegas la lista o subes la hoja de cálculo que ya usas. Nada más.",
+    prefijo: "Más de",
+    cifra: "4.800",
+    unidad: null,
+    texto: "despachos tienen implementado el Sistema de Gestión de Documentos Electrónicos (SGDE).",
   },
+  { prefijo: "Más de", cifra: "700", unidad: null, texto: "despachos pertenecen a la jurisdicción de lo contencioso administrativo." },
   {
-    titulo: "Atalaya consulta cada mañana",
-    texto: "Revisa el correo y las cinco plataformas de la Rama Judicial por ti, sin evadir controles de acceso.",
-  },
-  {
-    titulo: "Lees solo lo que cambió",
-    texto: "Un informe por proceso, con el texto original, la fuente y el enlace para abrir el documento.",
+    prefijo: "Más de",
+    cifra: "4,9",
+    unidad: "millones",
+    texto: "de procesos se gestionan en SAMAI, el sistema de lo contencioso administrativo.",
   },
 ];
 
-const PROMESAS = [
+const NO_HACE = [
   {
-    Icono: IconoCheck,
-    titulo: "Cada dato dice de dónde salió",
-    texto: "Fuente, fecha y hora de consulta, y un enlace al original. Si no hay enlace, lo decimos.",
+    dice: "No cuenta términos.",
+    hace: "Muestra los plazos tal como los publica el despacho. El cómputo sigue siendo suyo.",
   },
   {
-    Icono: IconoFallo,
-    titulo: "Si una fuente falla, lo ves",
-    texto: "«Sin novedades» nunca significa «no se pudo consultar». Te decimos qué revisar directamente.",
+    dice: "No reemplaza la notificación del despacho.",
+    hace: "Sus avisos son informativos. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley.",
   },
   {
-    Icono: IconoInfo,
-    titulo: "Atalaya no cuenta términos",
-    texto: "Muestra los plazos tal como los publica el despacho. El cómputo sigue siendo tuyo.",
+    dice: "No confunde «sin novedades» con «no se pudo consultar».",
+    hace: "«Sin novedades» significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte.",
+  },
+  {
+    dice: "No guarda copia del expediente.",
+    hace: "El enlace lo lleva a la plataforma oficial donde reposa.",
   },
 ];
+
+const LEYENDA = [
+  { n: "1", texto: "Lo que publicó el despacho, sin tocar." },
+  { n: "2", texto: "La explicación en lenguaje claro, aparte y rotulada." },
+  { n: "3", texto: "De qué fuente salió y a qué hora se consultó." },
+  { n: "4", texto: "El enlace al original, en la plataforma oficial." },
+];
+
+function Numero({ n }: { n: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-grid size-6 shrink-0 place-items-center rounded-sello border border-filete-fuerte font-mono text-meta font-medium text-texto-titular"
+    >
+      {n}
+    </span>
+  );
+}
+
+function BotonBandeja({ sobreNoche = false }: { sobreNoche?: boolean }) {
+  return (
+    <Link
+      href="/bandeja"
+      className={`inline-flex min-h-12 items-center rounded-sello px-6 text-cuerpo font-semibold no-underline ${
+        sobreNoche ? "bg-hoja text-texto-titular hover:bg-hoja-2" : "bg-noche-2 text-noche-texto hover:bg-noche"
+      }`}
+    >
+      Ver la bandeja de demostración
+    </Link>
+  );
+}
 
 export default function Portada() {
-  const r = resumenDelDia();
-  return (
-    <>
-      <section className="mx-auto grid max-w-5xl gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-16">
-        <div className="aparece">
-          <h1 className="font-serif text-[2.6rem] leading-[1.05] tracking-tight text-tinta sm:text-[3.6rem]">
-            Un solo lugar para saber qué pasó hoy en tus procesos.
-          </h1>
-          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-pizarra">
-            Hoy seguir un proceso exige revisar el correo y cinco plataformas, una por una. Atalaya las consulta por ti cada mañana y te muestra solo lo que cambió.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              href="/bandeja"
-              className="inline-flex min-h-12 items-center rounded-md bg-notarial px-6 text-base font-semibold text-white no-underline shadow-[0_1px_0_rgba(0,0,0,0.12)] hover:bg-notarial-hondo"
-            >
-              Ver demostración
-            </Link>
-            <Link href="/registrar" className="inline-flex min-h-12 items-center font-medium text-notarial underline hover:text-notarial-hondo">
-              Cómo se cargan los procesos
-            </Link>
-          </div>
-          <p className="mt-8 flex max-w-[34rem] items-start gap-2 rounded-md border border-ambar/30 bg-ambar-claro px-4 py-3 text-sm text-ambar">
-            <IconoInfo className="mt-0.5 shrink-0 text-base" />
-            <span>
-              <strong className="font-semibold">Prototipo con datos ficticios.</strong> No es un servicio oficial de la Rama Judicial.
-            </span>
-          </p>
-        </div>
+  // Ítem real de la demostración para la anatomía del sello.
+  const proc = PROCESOS.find((p) => p.actuaciones.some((a) => a.novedad && a.procedencias.length > 1 && a.paraRevisar)) ?? PROCESOS[0];
+  const act = proc.actuaciones.find((a) => a.novedad && a.procedencias.length > 1 && a.paraRevisar) ?? proc.actuaciones[0];
+  const proc0 = act.procedencias[0];
+  const fuente0 = fuente(proc0.fuente);
 
-        <figure className="aparece-2 rounded-xl border border-linea bg-papel p-5 sm:p-6" aria-labelledby="seis-lugares">
-          <figcaption id="seis-lugares" className="font-serif text-xl text-tinta">
-            Los seis lugares que revisas hoy
-          </figcaption>
-          <ul className="mt-4 divide-y divide-linea-suave">
-            {FUENTES.map((f) => (
-              <li key={f.id} className="grid grid-cols-[7.5rem_1fr] gap-3 py-2.5 text-sm sm:grid-cols-[9.5rem_1fr]">
-                <span className="font-semibold text-tinta">{f.nombre}</span>
-                <span className="text-pizarra">{f.limite}</span>
+  return (
+    <div className="portada">
+      {/* S1 · Tapa */}
+      <section aria-labelledby="titulo-tapa" className="sobre-noche overflow-hidden bg-noche text-noche-texto">
+        <div className="mx-auto grid max-w-pagina gap-10 px-4 pt-12 sm:px-6 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pt-16">
+          <div className="lg:col-span-6 lg:self-start lg:pb-16 lg:pt-14">
+            <h1 id="titulo-tapa" className="text-tapa font-semibold text-noche-texto">
+              <span className="block">Seis plataformas judiciales.</span> <span className="block">Una sola bandeja.</span>
+            </h1>
+            <p className="mt-6 max-w-[34rem] text-titulo-3 text-noche-texto-2">
+              Atalaya consulta cada mañana el correo y las plataformas de la Rama Judicial, y le muestra solo lo que cambió en sus
+              procesos, con la fuente y el enlace al original de cada dato.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <BotonBandeja sobreNoche />
+              <a href="#procedencia" className="inline-flex min-h-11 items-center text-cuerpo text-noche-texto">
+                Cómo se cita cada dato
+              </a>
+            </div>
+            <p className="mt-6 max-w-[34rem] text-ui text-noche-texto-2">
+              Demostración con datos ficticios. Atalaya no es un canal de notificación ni cuenta términos.
+            </p>
+          </div>
+          <div className="-mx-4 sm:mx-0 lg:col-span-6 lg:self-end">
+            <div className="mx-auto max-w-[30rem] px-4 sm:px-0 lg:mr-0">
+              <Convergencia />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* S2 · Escala del problema, con las cuatro cifras reales del reto */}
+      <section aria-labelledby="titulo-escala" className="bg-lienzo">
+        <div className="mx-auto grid max-w-pagina gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-24">
+          <div className="lg:col-span-4">
+            <h2 id="titulo-escala" className="titular text-titulo-1">
+              Lo que hoy cuesta seguir un proceso
+            </h2>
+            <p className="mt-5 max-w-[26rem] text-cuerpo text-texto-2">
+              Hoy un abogado revisa estas plataformas una por una, proceso por proceso. Atalaya hace esa ronda por usted cada mañana.
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <dl className="border-t-2 border-filete-fuerte">
+              {CIFRAS.map((c) => (
+                <div
+                  key={c.cifra}
+                  className="grid gap-x-8 gap-y-2 border-b border-filete py-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-end"
+                >
+                  <dt className="cifras text-texto-titular">
+                    {c.prefijo ? <span className="block text-ui text-texto-2">{c.prefijo}</span> : null}
+                    <span className="text-cifra font-semibold">
+                      {c.cifra}
+                      {c.unidad ? null : <span className="llamada llamada-cifra">1</span>}
+                    </span>
+                    {c.unidad ? (
+                      <span className="ml-2 text-titulo-3 font-semibold">
+                        {c.unidad}
+                        <span className="llamada llamada-cifra">1</span>
+                      </span>
+                    ) : null}
+                  </dt>
+                  <dd className="max-w-[30rem] text-cuerpo text-texto sm:pb-1.5">{c.texto}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 flex gap-2 text-meta text-texto-2">
+              <span className="font-display font-semibold text-texto-titular">1</span>
+              <span>Planteamiento oficial del reto de la Rama Judicial, GovCol 2026. El reto no publica la fecha de corte de estas cifras.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* S3 · Anatomía de la procedencia */}
+      <section id="procedencia" aria-labelledby="titulo-procedencia" className="scroll-mt-4 border-y border-filete bg-hoja">
+        <div className="anatomia mx-auto grid max-w-pagina gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-24">
+          <div className="lg:col-span-12">
+            <h2 id="titulo-procedencia" className="titular max-w-[22ch] text-titulo-1">
+              Cada dato dice de dónde salió
+            </h2>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="border-t-2 border-filete-fuerte pt-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-titulo-3 font-semibold text-texto">{act.tipo}</p>
+                {act.paraRevisar ? <SelloRevisar /> : null}
+              </div>
+              <p className="mt-1 text-meta text-texto-2">
+                {proc.despacho}, {proc.ciudad}
+              </p>
+
+              <div data-parte="1" className="parte mt-6 grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4">
+                <Numero n="1" />
+                <div>
+                  <p className="rotulo-voz">Texto del despacho</p>
+                  <blockquote className="mt-1 font-display text-titulo-2 font-normal text-texto">
+                    «{act.original}»<span className="llamada text-texto-titular">1</span>
+                  </blockquote>
+                </div>
+              </div>
+
+              <div data-parte="2" className="parte mt-6 grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4">
+                <Numero n="2" />
+                <div>
+                  <p className="rotulo-voz">Explicación de Atalaya</p>
+                  <p className="mt-1 text-cuerpo text-texto">{act.claro}</p>
+                </div>
+              </div>
+
+              <div className="mt-6 border-t border-dashed border-filete pt-4">
+                <div data-parte="3" className="parte grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4">
+                  <Numero n="3" />
+                  <p className="cifras text-ui text-texto-2">
+                    <span className="font-display font-semibold text-texto-titular">1</span> <span className="sigla text-texto">{SIGLA[proc0.fuente]}</span>{" "}
+                    {fuente0.nombreCompleto}. Consultado el {fechaHora24(proc0.consultado)}, hora de Colombia.
+                    {act.procedencias.length > 1 ? ` La misma actuación aparece en ${act.procedencias.length} fuentes y se muestra una sola vez.` : ""}
+                  </p>
+                </div>
+                <div data-parte="4" className="parte mt-3 grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4">
+                  <Numero n="4" />
+                  {proc0.url ? (
+                    <a href={proc0.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-ui font-medium">
+                      Ver actuación original en {fuente0.nombre} (fuente externa)
+                    </a>
+                  ) : (
+                    <p className="text-ui text-texto-2">El original está en su buzón de correo.</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 lg:col-start-9">
+            <h3 className="versalitas text-texto-2">Cómo leerlo</h3>
+            <ol className="mt-3 border-t border-filete-fuerte">
+              {LEYENDA.map((l) => (
+                <li key={l.n} data-ley={l.n} className="flex gap-4 border-b border-filete py-4">
+                  <Numero n={l.n} />
+                  <span className="text-cuerpo text-texto">{l.texto}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 text-ui text-texto-2">
+              En Atalaya no es opcional: un dato sin fuente, hora de consulta y enlace no llega a la pantalla.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* S4 · Lo que Atalaya no hace */}
+      <section aria-labelledby="titulo-no-hace" className="bg-lienzo">
+        <div className="mx-auto max-w-pagina px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <h2 id="titulo-no-hace" className="titular text-titulo-1">
+            Lo que Atalaya no hace
+          </h2>
+          <ul className="mt-10 border-t-2 border-filete-fuerte">
+            {NO_HACE.map((n) => (
+              <li key={n.dice} className="grid gap-x-8 gap-y-2 border-b border-filete py-7 lg:grid-cols-12">
+                <p className="text-titulo-2 font-medium text-texto-titular text-balance lg:col-span-7 lg:text-titulo-1">{n.dice}</p>
+                <p className="max-w-[34rem] text-ui text-texto-2 lg:col-span-5 lg:pt-1.5">{n.hace}</p>
               </li>
             ))}
           </ul>
-          <div className="mt-4 rounded-lg bg-notarial px-4 py-4 text-white">
-            <p className="text-sm text-white/80">Con Atalaya, un informe cada mañana:</p>
-            <p className="mt-1 font-serif text-[1.35rem] leading-snug">
-              {r.conNovedad} de tus {r.procesos} procesos tuvieron novedades hoy.
-            </p>
+        </div>
+      </section>
+
+      {/* S5 · Cierre */}
+      <section aria-labelledby="titulo-cierre" className="sobre-noche bg-noche-2 text-noche-texto">
+        <div className="mx-auto grid max-w-pagina gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-end lg:gap-8 lg:px-8 lg:py-24">
+          <div className="lg:col-span-6">
+            <MarcaGovcol tono="negativo" className="block h-auto w-full max-w-120" />
           </div>
-        </figure>
-      </section>
-
-      <section className="border-y border-linea bg-papel">
-        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-          <h2 className="font-serif text-3xl tracking-tight text-tinta">Cómo funciona</h2>
-          <ol className="mt-8 grid gap-8 sm:grid-cols-3">
-            {PASOS.map((p, i) => (
-              <li key={p.titulo}>
-                <span className="cifras grid size-9 place-items-center rounded-full border border-notarial text-sm font-semibold text-notarial">
-                  {i + 1}
-                </span>
-                <h3 className="mt-3 text-lg font-semibold text-tinta">{p.titulo}</h3>
-                <p className="mt-1.5 leading-relaxed text-pizarra">{p.texto}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="lg:col-span-6">
+            <h2 id="titulo-cierre" className="text-titulo-1 font-medium text-noche-texto text-balance">
+              Que la ciudadanía y los abogados vean una Rama Judicial tecnológica, organizada y transparente.
+            </h2>
+            <div className="mt-8">
+              <BotonBandeja sobreNoche />
+            </div>
+          </div>
         </div>
       </section>
-
-      <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-        <h2 className="font-serif text-3xl tracking-tight text-tinta">Lo que puedes esperar</h2>
-        <ul className="mt-8 grid gap-8 sm:grid-cols-3">
-          {PROMESAS.map((p) => (
-            <li key={p.titulo} className="border-t-2 border-tinta pt-4">
-              <p className="flex items-center gap-2 text-lg font-semibold text-tinta">
-                <p.Icono className="shrink-0 text-notarial" />
-                {p.titulo}
-              </p>
-              <p className="mt-1.5 leading-relaxed text-pizarra">{p.texto}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-12">
-          <Link
-            href="/bandeja"
-            className="inline-flex min-h-12 items-center rounded-md bg-notarial px-6 text-base font-semibold text-white no-underline hover:bg-notarial-hondo"
-          >
-            Ver demostración
-          </Link>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

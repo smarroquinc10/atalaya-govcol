@@ -59,7 +59,20 @@ export function construirIcs(eventos: EventoIcs[]): string {
   return lineas.join("\r\n") + "\r\n";
 }
 
-export function BotonIcs({ eventos, texto = "Descargar agenda (.ics)", nombre = "atalaya-agenda.ics" }: { eventos: EventoIcs[]; texto?: string; nombre?: string }) {
+export function BotonIcs({
+  eventos,
+  texto = "Descargar la agenda (.ics)",
+  nombre = "atalaya-agenda.ics",
+  variante = "primario",
+  descripcion,
+}: {
+  eventos: EventoIcs[];
+  texto?: string;
+  nombre?: string;
+  variante?: "primario" | "secundario";
+  /** Texto adicional para lector de pantalla (por ejemplo, qué audiencia se agrega). */
+  descripcion?: string;
+}) {
   function descargar() {
     const blob = new Blob([construirIcs(eventos)], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -72,14 +85,16 @@ export function BotonIcs({ eventos, texto = "Descargar agenda (.ics)", nombre = 
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  const estilo =
+    variante === "primario"
+      ? "bg-noche-2 text-noche-texto hover:bg-noche"
+      : "border border-control bg-hoja text-texto hover:bg-hoja-2";
+
   return (
-    <button
-      type="button"
-      onClick={descargar}
-      className="inline-flex min-h-11 items-center gap-2 rounded-md bg-notarial px-4 text-[0.95rem] font-semibold text-white hover:bg-notarial-hondo"
-    >
-      <IconoDescargar className="text-[18px]" />
+    <button type="button" onClick={descargar} className={`inline-flex min-h-fila items-center gap-2 rounded-sello px-4 text-ui font-medium ${estilo}`}>
+      <IconoDescargar className="size-4 shrink-0" />
       {texto}
+      {descripcion ? <span className="sr-only">: {descripcion}</span> : null}
     </button>
   );
 }

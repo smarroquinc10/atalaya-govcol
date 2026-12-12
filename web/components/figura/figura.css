@@ -1,0 +1,162 @@
+/*
+  Estilos de la figura «Cómo funciona» (solo .figura-atalaya).
+  Base: ISO_CSS de la habilidad «anatomy», con su paleta reemplazada por la de la marca sobre noche:
+  líneas en la escala de tinta, papel = noche 950, un único acento ámbar (el arco del reloj)
+  y el rosa de falla sobre noche (#FF9C91) solo para el banderín de SAMAI, que además cambia de forma.
+*/
+.figura-atalaya {
+  --anatomy-paper: #0e192e;
+  --anatomy-face: #15223d;
+  --anatomy-top: #1b2a49;
+  --anatomy-shade-0: #09111f;
+  --anatomy-shade-1: #0c1527;
+  --anatomy-shade-2: #101b31;
+  --anatomy-shade-3: #14203a;
+  --anatomy-lit-top: #283757;
+  --anatomy-lit-shade: #1e2c4a;
+  --anatomy-hi: #e7ebf3;
+  --anatomy-mid: #aab6cc;
+  --anatomy-lo: #6f80a0;
+  --anatomy-faint: #3a4b6e;
+  --anatomy-lit: #ffffff;
+  --anatomy-halo: #03070f;
+  --anatomy-halo-opacity: 0.85;
+  --anatomy-dot: #e7ebf3;
+  --anatomy-red: #ff9c91;
+  --anatomy-weight: 0.6px;
+  --anatomy-mono: var(--font-plex-mono), "IBM Plex Mono", Consolas, ui-monospace, monospace;
+  margin: 0;
+}
+
+.figura-atalaya .fig-placa {
+  position: relative;
+  padding: 2.75rem 0.5rem 2.75rem;
+  background: var(--anatomy-paper);
+  box-shadow: 0 0 0 1px #374767;
+}
+@media (min-width: 640px) {
+  .figura-atalaya .fig-placa {
+    padding: 3rem 1.5rem;
+  }
+}
+.figura-atalaya .fig-esquinas {
+  position: absolute;
+  inset: 0.875rem 1rem;
+  pointer-events: none;
+  font-family: var(--anatomy-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: #b4bac7;
+}
+.figura-atalaya [data-esquina] {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+}
+.figura-atalaya [data-esquina="fig"] {
+  top: 0;
+  left: 0;
+  color: #f4f6fa;
+}
+.figura-atalaya [data-esquina="titulo"] {
+  top: 0;
+  right: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.figura-atalaya [data-esquina="lectura"] {
+  right: 0;
+  bottom: 0;
+  color: #f4f6fa;
+  font-variant-numeric: tabular-nums;
+}
+
+.figura-atalaya .iso-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.figura-atalaya .iso-svg path,
+.figura-atalaya .iso-svg circle {
+  vector-effect: non-scaling-stroke;
+}
+.figura-atalaya .iso-fill { fill: var(--anatomy-paper); stroke: none; }
+.figura-atalaya .iso-solid[data-lit] > .iso-fill { fill: var(--anatomy-face); }
+.figura-atalaya .iso-shade,
+.figura-atalaya .iso-top { stroke: none; }
+.figura-atalaya .iso-shade[data-shade="0"] { fill: var(--anatomy-shade-0); }
+.figura-atalaya .iso-shade[data-shade="1"] { fill: var(--anatomy-shade-1); }
+.figura-atalaya .iso-shade[data-shade="2"] { fill: var(--anatomy-shade-2); }
+.figura-atalaya .iso-shade[data-shade="3"] { fill: var(--anatomy-shade-3); }
+.figura-atalaya .iso-top { fill: var(--anatomy-top); }
+.figura-atalaya .iso-solid[data-lit] > .iso-top { fill: var(--anatomy-lit-top); }
+.figura-atalaya .iso-solid[data-lit] > .iso-shade { fill: var(--anatomy-lit-shade); }
+.figura-atalaya .iso-solid[data-lit] > .iso-edge { stroke: var(--anatomy-lit); }
+.figura-atalaya .iso-halo {
+  fill: var(--anatomy-halo);
+  stroke: none;
+  filter: blur(9px);
+  opacity: var(--anatomy-halo-opacity);
+  transform: translateY(3px);
+}
+.figura-atalaya .iso-line {
+  fill: none;
+  stroke: var(--anatomy-lo);
+  stroke-width: var(--anatomy-weight);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.figura-atalaya .iso-line[data-tone="hi"] { stroke: var(--anatomy-hi); }
+.figura-atalaya .iso-line[data-tone="mid"] { stroke: var(--anatomy-mid); }
+.figura-atalaya .iso-line[data-tone="lo"] { stroke: var(--anatomy-lo); }
+.figura-atalaya .iso-line[data-tone="faint"] { stroke: var(--anatomy-faint); }
+.figura-atalaya .iso-line[data-tone="lit"] { stroke: var(--anatomy-lit); }
+.figura-atalaya .iso-line[data-tone="red"] { stroke: var(--anatomy-red); }
+/* El único ámbar de la figura: el arco del símbolo, sobre la esfera. */
+.figura-atalaya .iso-line[data-tone="ambar"] { stroke: #f2b704; stroke-width: 1.6px; }
+.figura-atalaya .fig-aguja { stroke-width: 1.1px; }
+.figura-atalaya .iso-dots circle { fill: var(--anatomy-dot); stroke: none; opacity: 0.32; }
+.figura-atalaya .iso-dots[data-tone="hi"] circle { opacity: 0.85; }
+.figura-atalaya .iso-dots[data-tone="mid"] circle { opacity: 0.45; }
+.figura-atalaya .iso-dots[data-tone="lo"] circle { opacity: 0.22; }
+.figura-atalaya .iso-face-text {
+  fill: var(--anatomy-mid);
+  font-family: var(--anatomy-mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.figura-atalaya .iso-face-text[data-tone="hi"] { fill: var(--anatomy-hi); }
+
+/* Banderín de falla: relleno rosa además del borde, para que se lea a 1×. */
+.figura-atalaya .fig-falla > .iso-fill,
+.figura-atalaya .fig-falla > .iso-top,
+.figura-atalaya .fig-falla > .iso-shade { fill: #5a2a33; }
+
+/* Piloto encendido = la fuente respondió. */
+.figura-atalaya [data-piloto][data-on] .iso-solid:last-child > .iso-top { fill: #f4f6fa; }
+.figura-atalaya [data-piloto][data-on] .iso-solid:last-child > .iso-edge { stroke: var(--anatomy-lit); }
+.figura-atalaya [data-piloto] .iso-top { transition: fill 160ms cubic-bezier(0.2, 0, 0, 1); }
+
+/* Fuente elegida: su canal y la pestaña de su ficha toman el acento claro. */
+.figura-atalaya [data-cajetin],
+.figura-atalaya [data-canal] { cursor: pointer; }
+.figura-atalaya[data-sel="correo"] :is([data-canal="correo"], [data-pestana="correo"]) .iso-edge,
+.figura-atalaya[data-sel="sgde"] :is([data-canal="sgde"], [data-pestana="sgde"]) .iso-edge,
+.figura-atalaya[data-sel="samai"] :is([data-canal="samai"], [data-pestana="samai"]) .iso-edge,
+.figura-atalaya[data-sel="cpnu"] :is([data-canal="cpnu"], [data-pestana="cpnu"]) .iso-edge,
+.figura-atalaya[data-sel="publicaciones"] :is([data-canal="publicaciones"], [data-pestana="publicaciones"]) .iso-edge,
+.figura-atalaya[data-sel="siugj"] :is([data-canal="siugj"], [data-pestana="siugj"]) .iso-edge {
+  stroke: var(--anatomy-lit);
+}
+.figura-atalaya[data-sel="correo"] [data-pestana="correo"] .iso-top,
+.figura-atalaya[data-sel="sgde"] [data-pestana="sgde"] .iso-top,
+.figura-atalaya[data-sel="cpnu"] [data-pestana="cpnu"] .iso-top,
+.figura-atalaya[data-sel="publicaciones"] [data-pestana="publicaciones"] .iso-top,
+.figura-atalaya[data-sel="siugj"] [data-pestana="siugj"] .iso-top {
+  fill: #f4f6fa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figura-atalaya [data-piloto] .iso-top { transition: none; }
+}

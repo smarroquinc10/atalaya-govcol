@@ -1,16 +1,190 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
+import { PROCESOS, type FuenteId } from "@/data/demo";
 import { esRadicadoValido, fecha, fechaHora, formatoRadicado, soloDigitos } from "@/lib/formato";
-import { IconoBuscar, IconoCheck, IconoExterno, IconoFallo, IconoInfo, IconoSubir } from "./Iconos";
+import { IconoBuscar, IconoExterno, IconoSubir } from "./Iconos";
+import { BLOQUES, partirRadicado } from "./Radicado";
+import { TiraFuentes } from "./TiraFuentes";
+import { SIGLA } from "./portada/siglas";
 
-const EJEMPLO = "11001-31-03-012-2025-90456-00\n05001310500420249011200\n7600133330072025907";
+/*
+  Registro de procesos. Modo: operar; es el único formulario y debe sentirse como instrumento
+  (plan-impacto 4.6). Textos de docs/diseno/lenguaje.md 3.2.
+*/
+
+// Nombres de referencia de los siete bloques. Pendiente: confirmarlos con el acuerdo del Consejo
+// Superior de la Judicatura antes de publicar (plan-impacto 4.6, R2).
+const NOMBRES = ["Departamento y municipio", "Entidad", "Especialidad", "Despacho", "Año", "Consecutivo", "Recurso"];
+
+/** Reglas de ESTA demostración para deducir las fuentes que aplican a un radicado. */
+function fuentesQueAplican(d: string): FuenteId[] {
+  const entidad = d.slice(5, 7);
+  const especialidad = d.slice(7, 9);
+  const administrativo = entidad === "33" || especialidad === "33";
+  const laboral = especialidad === "05";
+  const lista: FuenteId[] = ["correo"];
+  if (!administrativo) lista.push("sgde", "cpnu");
+  if (administrativo) lista.push("samai");
+  lista.push("publicaciones");
+  if (laboral) lista.push("siugj");
+  return lista;
+}
+
+function enumerar(xs: string[]) {
+  return xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}`;
+}
+
+/** Arco del reloj de la marca: solo indica una consulta real en curso. Sin giro ni pulso. */
+function ArcoConsulta() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5 shrink-0" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9" fill="none" className="stroke-filete" strokeWidth="2" />
+      <path d="M12 3a9 9 0 0 1 9 9" fill="none" className="stroke-marca-ambar" strokeWidth="3" strokeLinecap="butt" />
+    </svg>
+  );
+}
+
+export function RegistrarProceso() {
+  const id = useId();
+  const [valor, setValor] = useState("");
+  const [alias, setAlias] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [registrado, setRegistrado] = useState<string | null>(null);
+
+  const d = soloDigitos(valor).slice(0, 23);
+  const letras = /[^\d\s.\-]/.test(valor);
+  const bloques = partirRadicado(d.padEnd(23, " "));
+  const completo = d.length === 23;
+  const aplican = completo ? fuentesQueAplican(d) : [];
+  const noAplican = (["correo", "sgde", "samai", "cpnu", "publicaciones", "siugj"] as FuenteId[]).filter((f) => !aplican.includes(f));
+
+  function validar(): string | null {
+    if (letras) return "El radicado solo lleva números.";
+    if (d.length !== 23) return `El radicado debe tener 23 dígitos. Usted escribió ${d.length}.`;
+    const ya = PROCESOS.find((p) => p.radicado === d);
+    if (ya) return `Este radicado ya está en su lista como «${ya.alias}».`;
+    return null;
+  }
+
+  function enviar(e: React.FormEvent) {
+    e.preventDefault();
+    const m = validar();
+    setError(m);
+    if (!m) setRegistrado(d);
+  }
+
+  const finales = BLOQUES.map((_, i) => BLOQUES.slice(0, i + 1).reduce((a, b) => a + b, 0));
+  return (
+    <form onSubmit={enviar} noValidate className="grid gap-8">
+      <div>
+        <label htmlFor={id} className="block text-cuerpo font-semibold text-texto">
+          Radicado
+        </label>
+        <p id={`${id}-ayuda`} className="mt-1 max-w-lectura text-ui text-texto-2">
+          Escriba los 23 dígitos, sin espacios ni guiones. Lo encuentra en el acta de reparto o en cualquier providencia del proceso.
+          Ejemplo: <span className="cifras font-mono text-texto">11001310301220259045600</span>.
+        </p>
+        <input
+          id={id}
+          inputMode="numeric"
+          autoComplete="off"
+          spellCheck={false}
+          value={valor}
+          onChange={(e) => {
+            setValor(e.target.value);
+            setRegistrado(null);
+            if (error) setError(null);
+          }}
+          onBlur={() => valor && setError(validar())}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={`${id}-ayuda ${id}-contador${error ? ` ${id}-error` : ""}`}
+          className="campo-radicado mt-3 block min-h-16 w-full rounded-sello border border-control bg-hoja px-4 font-mono text-titulo-3 font-medium text-texto placeholder:text-texto-2 aria-invalid:border-falla-grafico sm:text-titulo-1"
+        />
+
+        {/* Regla de siete segmentos: cada bloque se llena en tinta al completarse. */}
+        <div aria-hidden="true" className="mt-3 flex gap-1">
+          {BLOQUES.map((n, i) => {
+            const fin = finales[i];
+            const desde = fin - n;
+            const lleno = d.length >= fin;
+            const parcial = !lleno && d.length > desde;
+            return (
+              <div key={i} className="min-w-0" style={{ flexGrow: n, flexBasis: 0 }}>
+                <div className={`segmento-regla h-1 ${lleno ? "bg-filete-fuerte" : parcial ? "bg-control" : "bg-filete"}`} />
+                <p className={`cifras mt-1.5 font-mono text-meta ${lleno ? "text-texto-titular" : "text-texto-2"}`}>{bloques[i].trim() || "·".repeat(n)}</p>
+              </div>
+            );
+          })}
+        </div>
+        <p id={`${id}-contador`} aria-live="polite" className="cifras mt-3 text-meta text-texto-2">
+          {d.length} de 23 dígitos
+        </p>
+        {error ? (
+          <p id={`${id}-error`} className="mt-2 text-ui font-medium text-falla-texto">
+            {error}
+          </p>
+        ) : null}
+        <p className="mt-2 text-meta text-texto-2">
+          <span>Bloques, en orden: {NOMBRES.join(", ").toLowerCase()}. </span>
+          Los nombres de los bloques son de orientación; la estructura del radicado la fija la Rama Judicial.
+        </p>
+      </div>
+
+      <div>
+        <label htmlFor={`${id}-alias`} className="block text-ui font-semibold text-texto">
+          Alias (opcional)
+        </label>
+        <p id={`${id}-alias-ayuda`} className="mt-1 max-w-lectura text-meta text-texto-2">
+          Un nombre corto para reconocer el proceso. Evite nombres de personas: el alias aparece en los avisos por correo.
+        </p>
+        <input
+          id={`${id}-alias`}
+          value={alias}
+          onChange={(e) => setAlias(e.target.value)}
+          aria-describedby={`${id}-alias-ayuda`}
+          className="mt-2 block min-h-fila w-full rounded-sello border border-control bg-hoja px-3 text-cuerpo text-texto"
+        />
+      </div>
+
+      {completo && !letras ? (
+        <div className="aparece">
+          <p className="text-ui font-medium text-texto">Fuentes que Atalaya consultará para este proceso</p>
+          <div className="mt-2">
+            <TiraFuentes modo="registro" aplican={aplican} etiqueta="Fuentes que aplican a este radicado" />
+          </div>
+          <p className="mt-2 max-w-lectura text-meta text-texto-2">
+            Fuentes que no cubren este proceso: {enumerar(noAplican.map((f) => SIGLA[f]))}. Deducido con las reglas de esta demostración a partir de la
+            entidad y la especialidad del radicado.
+          </p>
+        </div>
+      ) : null}
+
+      <div>
+        <button type="submit" className="inline-flex min-h-12 w-full items-center justify-center rounded-sello bg-noche-2 px-6 text-cuerpo font-semibold text-noche-texto hover:bg-noche sm:w-auto">
+          Registrar proceso
+        </button>
+        {registrado ? (
+          <div role="status" className="mt-4 max-w-lectura border-y border-filete-fuerte py-3">
+            <p className="text-ui font-semibold text-texto">
+              Proceso registrado: <span className="font-mono">{formatoRadicado(registrado)}</span>
+              {alias ? ` («${alias}»)` : ""}.
+            </p>
+            <p className="mt-1 text-ui text-texto-2">
+              Atalaya hará la primera consulta. Esa consulta es el punto de partida y no genera avisos. En esta demostración no se guarda nada.
+            </p>
+          </div>
+        ) : null}
+      </div>
+    </form>
+  );
+}
+
+const EJEMPLO = "11001-31-03-012-2025-90456-00\n05001310500420249011200";
 
 export function PegarRadicados() {
   const id = useId();
   const [texto, setTexto] = useState("");
-  const [enviado, setEnviado] = useState(false);
-
   const lineas = useMemo(
     () =>
       texto
@@ -25,70 +199,38 @@ export function PegarRadicados() {
 
   return (
     <div>
-      <label htmlFor={id} className="block font-semibold text-tinta">
-        Pega tus radicados
+      <label htmlFor={id} className="block text-ui font-semibold text-texto">
+        Pegue varios radicados
       </label>
-      <p id={`${id}-ayuda`} className="mt-1 text-[0.95rem] text-pizarra">
-        Uno por línea. Puedes copiarlos con o sin guiones; cada uno debe tener 23 dígitos.
+      <p id={`${id}-ayuda`} className="mt-1 text-meta text-texto-2">
+        Uno por línea, con o sin guiones. Atalaya revisa que cada uno tenga 23 dígitos.
       </p>
       <textarea
         id={id}
         aria-describedby={`${id}-ayuda`}
-        rows={6}
+        rows={4}
         value={texto}
-        onChange={(e) => {
-          setTexto(e.target.value);
-          setEnviado(false);
-        }}
+        onChange={(e) => setTexto(e.target.value)}
         placeholder={EJEMPLO}
-        className="cifras mt-3 w-full rounded-lg border border-linea bg-papel px-3 py-2.5 text-base text-tinta placeholder:text-pizarra/70 focus:border-notarial"
+        className="mt-2 block w-full rounded-sello border border-control bg-hoja px-3 py-2.5 font-mono text-ui text-texto placeholder:text-texto-2"
       />
-
       {lineas.length ? (
-        <div className="mt-4 space-y-3" aria-live="polite">
-          <p className="flex items-center gap-2 font-medium text-tinta">
-            <IconoCheck className="shrink-0 text-notarial" />
-            {unicos.length} {unicos.length === 1 ? "radicado listo" : "radicados listos"} para seguir
-            {validos.length > unicos.length ? <span className="font-normal text-pizarra">(quitamos {validos.length - unicos.length} repetidos)</span> : null}
+        <div aria-live="polite" className="mt-3 text-ui">
+          <p className="cifras font-medium text-texto">
+            {unicos.length} {unicos.length === 1 ? "radicado válido" : "radicados válidos"}
+            {validos.length > unicos.length ? `, ${validos.length - unicos.length} repetidos` : ""}
+            {invalidos.length ? `, ${invalidos.length} ${invalidos.length === 1 ? "línea no es" : "líneas no son"} un radicado` : ""}.
           </p>
-          {unicos.length ? (
-            <ul className="cifras grid gap-1 text-[0.95rem] text-tinta sm:grid-cols-2">
-              {unicos.map((r) => (
-                <li key={r}>{formatoRadicado(r)}</li>
+          {invalidos.length ? (
+            <ul className="cifras mt-1 font-mono text-meta text-falla-texto">
+              {invalidos.map((l, i) => (
+                <li key={`${l}-${i}`}>
+                  {l} ({soloDigitos(l).length} dígitos)
+                </li>
               ))}
             </ul>
           ) : null}
-          {invalidos.length ? (
-            <div className="rounded-lg border border-lacre/25 bg-lacre-claro px-3 py-2.5">
-              <p className="flex items-center gap-2 font-medium text-lacre">
-                <IconoFallo className="shrink-0" />
-                {invalidos.length} {invalidos.length === 1 ? "línea no es un radicado válido" : "líneas no son radicados válidos"}
-              </p>
-              <ul className="cifras mt-1 space-y-0.5 pl-7 text-[0.95rem] text-tinta">
-                {invalidos.map((l, i) => (
-                  <li key={`${l}-${i}`}>
-                    {l} <span className="text-pizarra">({soloDigitos(l).length} dígitos)</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
         </div>
-      ) : null}
-
-      <button
-        type="button"
-        disabled={!unicos.length}
-        onClick={() => setEnviado(true)}
-        className="mt-5 inline-flex min-h-12 items-center rounded-md bg-notarial px-5 font-semibold text-white hover:bg-notarial-hondo disabled:cursor-not-allowed disabled:bg-linea disabled:text-pizarra"
-      >
-        {unicos.length ? `Seguir ${unicos.length} ${unicos.length === 1 ? "proceso" : "procesos"}` : "Seguir procesos"}
-      </button>
-      {enviado ? (
-        <p role="status" className="mt-3 flex items-start gap-2 rounded-lg bg-notarial-claro px-3 py-2.5 text-[0.95rem] text-notarial-hondo">
-          <IconoInfo className="mt-0.5 shrink-0" />
-          En esta demostración no se guardan radicados. En el servicio, aparecerían en tu bandeja desde la próxima consulta.
-        </p>
       ) : null}
     </div>
   );
@@ -99,29 +241,19 @@ export function SubirHoja() {
   const [archivo, setArchivo] = useState<string | null>(null);
   return (
     <div>
-      <p className="font-semibold text-tinta">O sube la hoja de cálculo que ya usas</p>
-      <p className="mt-1 text-[0.95rem] text-pizarra">Excel o CSV con una columna de radicados. Las demás columnas se ignoran.</p>
+      <p className="text-ui font-semibold text-texto">O elija la hoja de cálculo que ya usa</p>
+      <p className="mt-1 text-meta text-texto-2">Excel o CSV con una columna de radicados.</p>
       <label
         htmlFor={id}
-        className="mt-3 flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-pizarra/50 bg-papel px-4 py-5 text-center hover:border-notarial focus-within:border-notarial"
+        className="mt-2 flex min-h-fila cursor-pointer items-center gap-2 rounded-sello border border-dashed border-control bg-hoja px-4 py-3 text-ui font-medium text-texto hover:bg-hoja-2 focus-within:anillo-foco"
       >
-        <IconoSubir className="text-[22px] text-notarial" />
-        <span className="font-medium text-tinta">Elegir archivo</span>
-        <span className="text-sm text-pizarra">.xlsx o .csv</span>
-        <input
-          id={id}
-          type="file"
-          accept=".xlsx,.xls,.csv"
-          className="sr-only"
-          onChange={(e) => setArchivo(e.target.files?.[0]?.name ?? null)}
-        />
+        <IconoSubir className="size-4 shrink-0" />
+        Elegir archivo (.xlsx o .csv)
+        <input id={id} type="file" accept=".xlsx,.xls,.csv" className="sr-only" onChange={(e) => setArchivo(e.target.files?.[0]?.name ?? null)} />
       </label>
       {archivo ? (
-        <p role="status" className="mt-3 flex items-start gap-2 rounded-lg bg-ambar-claro px-3 py-2.5 text-[0.95rem] text-ambar">
-          <IconoInfo className="mt-0.5 shrink-0" />
-          <span>
-            Recibimos <strong className="font-semibold">{archivo}</strong>. En este prototipo la lectura de hojas de cálculo aún no está activa y el archivo no sale de tu equipo. Por ahora, pega los radicados arriba.
-          </span>
+        <p role="status" className="mt-2 text-meta text-texto">
+          Eligió <span className="font-medium">{archivo}</span>. En este prototipo la lectura de hojas de cálculo no está activa y el archivo no sale de su equipo.
         </p>
       ) : null}
     </div>
@@ -157,9 +289,11 @@ interface Resultado {
 
 function f(v?: string | null) {
   if (!v) return "Sin dato";
-  const d = new Date(v);
-  return Number.isNaN(d.getTime()) ? v : fecha(v.length >= 10 ? v.slice(0, 10) : v);
+  const dd = new Date(v);
+  return Number.isNaN(dd.getTime()) ? v : fecha(v.length >= 10 ? v.slice(0, 10) : v);
 }
+
+const CPNU = "https://consultaprocesos.ramajudicial.gov.co/Procesos/NumeroRadicacion";
 
 export function ConsultaEnVivo() {
   const id = useId();
@@ -170,9 +304,9 @@ export function ConsultaEnVivo() {
 
   async function consultar(e: React.FormEvent) {
     e.preventDefault();
-    const d = soloDigitos(radicado);
-    if (d.length !== 23) {
-      setErrorCampo(`El radicado debe tener 23 dígitos. Escribiste ${d.length}.`);
+    const dd = soloDigitos(radicado);
+    if (dd.length !== 23) {
+      setErrorCampo(`El radicado debe tener 23 dígitos. Usted escribió ${dd.length}.`);
       return;
     }
     setErrorCampo(null);
@@ -182,11 +316,11 @@ export function ConsultaEnVivo() {
       const r = await fetch("/api/consulta", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ radicado: d }),
+        body: JSON.stringify({ radicado: dd }),
       });
       setRes((await r.json()) as Resultado);
     } catch {
-      setRes({ ok: false, mensaje: "No hubo conexión con el servidor de la demostración. Revisa tu conexión e intenta de nuevo." });
+      setRes({ ok: false, mensaje: "No hay conexión con el servidor de la demostración. Revise su conexión e intente de nuevo." });
     }
     setEstado("listo");
   }
@@ -194,7 +328,7 @@ export function ConsultaEnVivo() {
   return (
     <div>
       <form onSubmit={consultar} noValidate>
-        <label htmlFor={id} className="block font-semibold text-tinta">
+        <label htmlFor={id} className="block text-ui font-semibold text-texto">
           Radicado de 23 dígitos
         </label>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
@@ -206,106 +340,108 @@ export function ConsultaEnVivo() {
             onChange={(e) => setRadicado(e.target.value)}
             aria-invalid={errorCampo ? true : undefined}
             aria-describedby={errorCampo ? `${id}-error` : `${id}-ayuda`}
-            placeholder="11001-31-03-012-2025-90456-00"
-            className="cifras min-h-12 flex-1 rounded-lg border border-linea bg-papel px-3 text-base text-tinta placeholder:text-pizarra/70 focus:border-notarial aria-invalid:border-lacre"
+            placeholder="11001310301220259045600"
+            className="min-h-12 flex-1 rounded-sello border border-control bg-hoja px-3 font-mono text-cuerpo text-texto placeholder:text-texto-2 aria-invalid:border-falla-grafico"
           />
           <button
             type="submit"
             disabled={estado === "cargando"}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-notarial px-5 font-semibold text-white hover:bg-notarial-hondo disabled:opacity-70"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sello border border-control bg-hoja px-5 text-ui font-medium text-texto hover:bg-hoja-2 disabled:text-texto-2"
           >
-            <IconoBuscar className="text-[18px]" />
-            {estado === "cargando" ? "Consultando…" : "Consultar"}
+            <IconoBuscar className="size-4" />
+            Consultar en CPNU
           </button>
         </div>
         {errorCampo ? (
-          <p id={`${id}-error`} className="mt-2 flex items-center gap-2 text-[0.95rem] font-medium text-lacre">
-            <IconoFallo className="shrink-0" />
+          <p id={`${id}-error`} className="mt-2 text-ui font-medium text-falla-texto">
             {errorCampo}
           </p>
         ) : (
-          <p id={`${id}-ayuda`} className="mt-2 text-sm text-pizarra">
+          <p id={`${id}-ayuda`} className="mt-2 text-meta text-texto-2">
             Consulta pública. No se guarda el radicado ni la respuesta, y no se muestran las partes.
           </p>
         )}
       </form>
 
       <div aria-live="polite" className="mt-5">
+        {estado === "cargando" ? (
+          <p role="status" className="flex items-center gap-2.5 text-ui text-texto">
+            <ArcoConsulta />
+            Consultando CPNU, la consulta de procesos de la Rama Judicial…
+          </p>
+        ) : null}
+
         {res && !res.ok ? (
-          <div className="rounded-lg border border-ambar/30 bg-ambar-claro px-4 py-3 text-ambar">
-            <p className="flex items-start gap-2 font-semibold">
-              <IconoInfo className="mt-0.5 shrink-0" />
-              {res.mensaje}
-            </p>
-            <p className="mt-1 pl-7 text-[0.95rem]">
-              Puedes consultarlo directamente en la{" "}
-              <a href="https://consultaprocesos.ramajudicial.gov.co/Procesos/NumeroRadicacion" target="_blank" rel="noreferrer" className="font-semibold underline">
-                Consulta de Procesos de la Rama Judicial
-              </a>
-              .
+          <div className="banda-falla text-ui">
+            <p className="font-semibold">{res.mensaje}</p>
+            <p className="mt-1 text-texto">
+              Puede consultarlo directamente en la{" "}
+              <a href={CPNU} target="_blank" rel="noreferrer">
+                Consulta de Procesos de la Rama Judicial<span className="sr-only">, se abre en otra pestaña</span>
+              </a>{" "}
+              <span className="text-texto-2">(fuente externa)</span>.
             </p>
           </div>
         ) : null}
 
         {res?.ok && res.encontrado === false ? (
-          <p className="flex items-start gap-2 rounded-lg border border-linea bg-papel px-4 py-3 text-tinta">
-            <IconoInfo className="mt-0.5 shrink-0 text-pizarra" />
-            La fuente no tiene registrado el radicado {formatoRadicado(res.radicado ?? "")}. Revisa los dígitos o consulta en SAMAI si es de lo contencioso administrativo.
+          <p className="border-y border-filete py-3 text-ui text-texto">
+            Ninguna fuente devolvió información para el radicado {formatoRadicado(res.radicado ?? "")}. Verifique el número. Si es de lo contencioso
+            administrativo, consulte en SAMAI.
           </p>
         ) : null}
 
         {res?.ok && res.encontrado ? (
-          <article className="rounded-xl border border-linea bg-papel p-4 sm:p-5">
-            <p className="cifras font-semibold tracking-wide text-tinta">{formatoRadicado(res.radicado ?? "")}</p>
-            <p className="mt-0.5 text-lg font-semibold text-tinta">{res.despacho ?? "Despacho sin dato"}</p>
-            <p className="text-[0.95rem] text-pizarra">{[res.tipo, res.clase, res.departamento].filter(Boolean).join(". ")}</p>
-            <dl className="cifras mt-3 grid grid-cols-2 gap-3 text-[0.95rem]">
+          <article className="border-t-2 border-filete-fuerte bg-hoja px-4 py-5 sm:px-6">
+            <p className="font-mono text-ui font-medium text-texto-titular">{formatoRadicado(res.radicado ?? "")}</p>
+            <p className="titular mt-1 text-titulo-3">{res.despacho ?? "Despacho sin dato"}</p>
+            <p className="text-ui text-texto-2">{[res.tipo, res.clase, res.departamento].filter(Boolean).join(". ")}</p>
+            <dl className="cifras mt-4 grid grid-cols-2 gap-3 border-t border-filete pt-3">
               <div>
-                <dt className="text-sm text-pizarra">Radicación</dt>
-                <dd className="text-tinta">{f(res.fechaRadicacion)}</dd>
+                <dt className="text-meta text-texto-2">Radicación</dt>
+                <dd className="text-ui text-texto">{f(res.fechaRadicacion)}</dd>
               </div>
               <div>
-                <dt className="text-sm text-pizarra">Última actuación</dt>
-                <dd className="text-tinta">{f(res.ultimaActuacion)}</dd>
+                <dt className="text-meta text-texto-2">Última actuación</dt>
+                <dd className="text-ui text-texto">{f(res.ultimaActuacion)}</dd>
               </div>
             </dl>
-            {res.reservado ? (
-              <p className="mt-3 text-[0.95rem] text-ambar">Este proceso es reservado: la fuente no publica sus actuaciones.</p>
-            ) : null}
+            {res.reservado ? <p className="mt-3 text-ui text-texto">Este proceso es reservado: la fuente no publica sus actuaciones.</p> : null}
             {res.actuaciones?.length ? (
               <>
-                <h3 className="mt-5 font-semibold text-tinta">
-                  Actuaciones{res.totalActuaciones && res.totalActuaciones > res.actuaciones.length ? ` (primeras ${res.actuaciones.length} de ${res.totalActuaciones})` : ""}
+                <h3 className="mt-6 text-ui font-semibold text-texto">
+                  Actuaciones
+                  {res.totalActuaciones && res.totalActuaciones > res.actuaciones.length ? ` (primeras ${res.actuaciones.length} de ${res.totalActuaciones})` : ""}
                 </h3>
-                <ol className="mt-2 divide-y divide-linea-suave">
+                <ol className="mt-2 border-t border-filete">
                   {res.actuaciones.map((a, i) => (
-                    <li key={`${a.orden ?? i}-${i}`} className="py-2.5">
-                      <p className="font-medium text-tinta">
-                        <span className="cifras text-pizarra">{f(a.fecha)}. </span>
-                        {a.tipo ?? "Actuación"}
-                      </p>
-                      {a.anotacion ? <p className="mt-0.5 font-serif text-tinta/90">{a.anotacion}</p> : null}
-                      {a.inicioTermino || a.finTermino ? (
-                        <p className="cifras mt-0.5 text-sm text-pizarra">
-                          Término según la fuente: {f(a.inicioTermino)} a {f(a.finTermino)}
-                        </p>
-                      ) : null}
+                    <li key={`${a.orden ?? i}-${i}`} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 border-b border-filete py-2.5">
+                      <span className="cifras text-meta text-texto-2">{f(a.fecha)}</span>
+                      <div className="min-w-0">
+                        <p className="text-ui font-medium text-texto">{a.tipo ?? "Actuación"}</p>
+                        {a.anotacion ? <p className="mt-0.5 font-display text-ui text-texto">{a.anotacion}</p> : null}
+                        {a.inicioTermino || a.finTermino ? (
+                          <p className="cifras mt-0.5 text-meta text-texto-2">
+                            Término publicado por la fuente: del {f(a.inicioTermino)} al {f(a.finTermino)}. Atalaya lo transcribe; no lo calcula.
+                          </p>
+                        ) : null}
+                      </div>
                     </li>
                   ))}
                 </ol>
               </>
             ) : null}
-            <div className="mt-4 rounded-md border border-linea-suave bg-piedra/60 px-3 py-2 text-[0.8125rem] text-pizarra">
-              Fuente: <span className="font-semibold text-tinta">{res.fuente}</span>, consultada el{" "}
-              <span className="cifras">{res.consultado ? fechaHora(res.consultado) : ""}</span>.{" "}
+            <p className="mt-4 border-t border-dashed border-filete pt-3 text-meta text-texto-2">
+              <span className="sigla text-texto-titular">CPNU</span> · Consultado {res.consultado ? fechaHora(res.consultado) : ""} ·{" "}
               {res.enlace ? (
-                <a href={res.enlace} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-notarial underline">
-                  Ver original
-                  <IconoExterno className="text-[13px]" />
-                  <span className="sr-only">(se abre en otra pestaña)</span>
+                <a href={res.enlace} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1">
+                  Ver actuación original
+                  <IconoExterno className="size-3" />
+                  <span className="sr-only">, se abre en otra pestaña</span>
                 </a>
-              ) : null}
-            </div>
+              ) : null}{" "}
+              (fuente externa)
+            </p>
           </article>
         ) : null}
       </div>

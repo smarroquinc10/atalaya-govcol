@@ -2,10 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROCESOS, fuente, proceso } from "@/data/demo";
-import { fechaHora, formatoRadicado } from "@/lib/formato";
-import { ActuacionDetalle } from "@/components/Actuacion";
-import { BotonCopiar } from "@/components/BotonCopiar";
-import { IconoExterno, IconoFallo } from "@/components/Iconos";
+import { fechaCorta, fechaHora24, formatoRadicado } from "@/lib/formato";
+import { Discrepancia, EnlaceDocumento } from "@/components/Actuacion";
+import { RadicadoCopiable } from "@/components/BotonCopiar";
+import { FormaEstado } from "@/components/Estado";
+import { IconoExterno } from "@/components/Iconos";
+import { Llamadas, Sello, SelloAbreviado } from "@/components/Sello";
+import { SelloRevisar } from "@/components/portada/SelloRevisar";
+import { TiraFuentes } from "@/components/TiraFuentes";
+
+/*
+  Ficha de proceso. Modo: operar. Plan en docs/diseno/sistema/plan-impacto.md, 4.3, y DESIGN.md 8.3.
+  F1 carátula: el radicado es el objeto tipográfico de la página · F2 expediente numerado como un índice
+  de expediente bien llevado · F3 nota de términos, fija en el margen.
+*/
 
 export function generateStaticParams() {
   return PROCESOS.map((p) => ({ id: p.id }));
@@ -14,7 +24,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/proceso/[id]">): Promise<Metadata> {
   const { id } = await params;
   const p = proceso(id);
-  return { title: p ? `Expediente ${formatoRadicado(p.radicado)}` : "Proceso no encontrado" };
+  return { title: p ? `${p.alias}, radicado ${formatoRadicado(p.radicado)}` : "Proceso no encontrado" };
+}
+
+function numero(n: number) {
+  return String(n).padStart(3, "0");
 }
 
 export default async function Ficha({ params }: PageProps<"/proceso/[id]">) {
@@ -22,100 +36,186 @@ export default async function Ficha({ params }: PageProps<"/proceso/[id]">) {
   const p = proceso(id);
   if (!p) notFound();
 
-  const actuaciones = [...p.actuaciones].sort((a, b) => a.fecha.localeCompare(b.fecha));
+  // Orden cronológico para numerar (la primera actuación es 001); se muestra de la más reciente a la más antigua.
+  const cronologico = [...p.actuaciones].sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const numeradas = cronologico.map((a, i) => ({ a, n: i + 1 })).reverse();
   const caida = p.sinConsultar ? fuente(p.sinConsultar) : null;
+  const datos: [string, string][] = [
+    ["Alias", p.alias],
+    ["Despacho", `${p.despacho} de ${p.ciudad}`],
+    ["Clase de proceso", p.clase],
+    ["Especialidad", p.especialidad],
+    ["Plataforma del expediente", p.plataforma.nombre],
+  ];
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6 sm:pt-10">
-      <Link href="/bandeja" className="inline-flex min-h-11 items-center text-[0.95rem] font-medium text-notarial underline">
-        Volver a la bandeja
-      </Link>
+    <div>
+      {/* F1 · Carátula */}
+      <header className="border-b-2 border-filete-fuerte bg-hoja">
+        <div className="mx-auto max-w-pagina px-4 pb-10 pt-4 sm:px-6 lg:px-8 lg:pb-12">
+          <Link href="/bandeja" className="inline-flex min-h-fila items-center text-ui">
+            Volver a la bandeja
+          </Link>
 
-      <header className="mt-4">
-        <p className="text-[0.95rem] text-pizarra">Radicado</p>
-        <div className="mt-1 flex flex-wrap items-center gap-3">
-          <p className="cifras font-serif text-[1.55rem] leading-tight tracking-wide text-tinta sm:text-[1.85rem]">{formatoRadicado(p.radicado)}</p>
-          <BotonCopiar valor={p.radicado} etiqueta="Copiar radicado" />
+          <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="min-w-0 lg:col-span-8">
+              <p className="text-ui font-medium text-texto-2">Radicado</p>
+              <div className="mt-2">
+                <RadicadoCopiable valor={p.radicado} />
+              </div>
+              <h1 className="titular mt-10 text-titulo-2 sm:text-titulo-1">
+                {p.demandante} <em className="font-normal text-texto-2">contra</em> {p.demandado}
+              </h1>
+              <p className="mt-2 text-meta text-texto-2">Partes ficticias de demostración.</p>
+            </div>
+
+            <dl className="self-end border-t border-filete-fuerte lg:col-span-4">
+              {datos.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 border-b border-filete py-2.5 lg:grid-cols-1">
+                  <dt className="text-meta text-texto-2">{k}</dt>
+                  <dd className="text-ui text-texto">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="mt-10">
+            <h2 className="mb-2 text-ui font-medium text-texto">Fuentes de este proceso</h2>
+            <TiraFuentes modo="proceso" aplican={p.fuentes} caida={p.sinConsultar} etiqueta="Fuentes que cubren este proceso y su estado en la corrida de esta mañana" />
+          </div>
+
+          {caida ? (
+            <div role="note" className="banda-falla mt-6 grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-2">
+              <FormaEstado forma="fallo" className="mt-1.5" />
+              <div className="text-ui">
+                <p className="font-semibold">No pudimos consultar {caida.nombre}. No sabemos si hubo cambios en este proceso.</p>
+                <p className="cifras mt-1 text-texto">
+                  Lo que ve abajo es lo último conocido, consultado el {fechaHora24(caida.ultimoExito)}. Atalaya lo intentará de nuevo; mientras tanto, consulte directamente en {caida.nombre}.
+                </p>
+              </div>
+            </div>
+          ) : null}
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <a
+              href={p.plataforma.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sello bg-noche-2 px-6 text-cuerpo font-semibold text-noche-texto no-underline hover:bg-noche"
+            >
+              Abrir el expediente en {p.plataforma.nombre}
+              <IconoExterno className="size-4" />
+              <span className="sr-only">, fuente externa, se abre en otra pestaña</span>
+            </a>
+            <p className="max-w-lectura text-meta text-texto-2">
+              Atalaya no guarda copia del expediente. El enlace lo lleva a la plataforma oficial donde reposa.
+            </p>
+          </div>
         </div>
-        <h1 className="mt-4 font-serif text-[1.9rem] leading-tight tracking-tight text-tinta sm:text-[2.3rem]">
-          {p.demandante} <span className="italic text-pizarra">contra</span> {p.demandado}
-        </h1>
-        <p className="mt-2 text-sm text-pizarra">Partes ficticias de demostración.</p>
-
-        <dl className="mt-6 grid gap-x-8 gap-y-4 rounded-xl border border-linea bg-papel p-4 sm:grid-cols-2 sm:p-5">
-          <div>
-            <dt className="text-sm text-pizarra">Despacho</dt>
-            <dd className="font-medium text-tinta">
-              {p.despacho} de {p.ciudad}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-pizarra">Clase de proceso</dt>
-            <dd className="font-medium text-tinta">{p.clase}</dd>
-          </div>
-          <div>
-            <dt className="text-sm text-pizarra">Especialidad</dt>
-            <dd className="font-medium text-tinta">{p.especialidad}</dd>
-          </div>
-          <div>
-            <dt className="text-sm text-pizarra">Fuentes que lo cubren</dt>
-            <dd className="font-medium text-tinta">{p.fuentes.map((f) => fuente(f).nombre).join(", ")}</dd>
-          </div>
-        </dl>
-
-        <a
-          href={p.plataforma.url}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-md bg-notarial px-5 font-semibold text-white no-underline hover:bg-notarial-hondo"
-        >
-          Abrir expediente en {p.plataforma.nombre}
-          <IconoExterno className="text-[17px]" />
-          <span className="sr-only">(se abre en otra pestaña)</span>
-        </a>
-        <p className="mt-2 text-sm text-pizarra">Algunas plataformas piden iniciar sesión o solicitar acceso. Atalaya no lo hace por ti.</p>
       </header>
 
-      {caida ? (
-        <div role="note" className="mt-8 rounded-lg border border-lacre/25 bg-lacre-claro px-4 py-3">
-          <p className="flex items-start gap-2 font-semibold text-tinta">
-            <IconoFallo className="mt-0.5 shrink-0 text-lacre" />
-            {caida.nombre} no respondió en la consulta de hoy
+      <div className="mx-auto grid max-w-pagina gap-12 px-4 pt-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14 lg:px-8">
+        {/* F2 · Expediente numerado */}
+        <section aria-labelledby="expediente" className="min-w-0">
+          <h2 id="expediente" className="titular text-titulo-2">
+            Actuaciones
+          </h2>
+          <p className="mt-1 text-ui text-texto-2">
+            De la más reciente a la más antigua. El número es el orden de la actuación en el expediente.
           </p>
-          <p className="mt-1 pl-7 text-[0.95rem] text-tinta">
-            Puede haber actuaciones nuevas. Lo que ves abajo es lo último conocido, consultado el <span className="cifras">{fechaHora(caida.ultimoExito)}</span>
-          </p>
-        </div>
-      ) : null}
 
-      <section aria-labelledby="expediente" className="mt-12">
-        <h2 id="expediente" className="font-serif text-2xl tracking-tight text-tinta">
-          Expediente
-        </h2>
-        <p className="mt-1 text-pizarra">Actuaciones en orden, de la primera a la más reciente. Cada una con su documento y su fuente.</p>
-        <ol className="mt-6">
-          {actuaciones.map((a, i) => (
-            <li key={a.id} className="relative grid grid-cols-[2.25rem_1fr] gap-3 pb-8 sm:grid-cols-[2.75rem_1fr] sm:gap-4">
-              {i < actuaciones.length - 1 ? (
-                <span aria-hidden className="absolute bottom-0 left-[1.125rem] top-10 w-px bg-linea sm:left-[1.375rem]" />
-              ) : null}
-              <span
-                aria-hidden
-                className={`cifras relative grid size-9 place-items-center rounded-full border text-sm font-semibold sm:size-11 sm:text-base ${
-                  a.novedad ? "border-notarial bg-notarial text-white" : "border-linea bg-papel text-tinta"
-                }`}
-              >
-                {i + 1}
-              </span>
-              <div className={`min-w-0 rounded-xl border bg-papel p-4 sm:p-5 ${a.novedad ? "border-notarial/40" : "border-linea"}`}>
-                <p className="sr-only">Actuación número {i + 1}.</p>
-                {a.novedad ? <p className="mb-1.5 text-sm font-semibold text-notarial">Nueva en el informe de hoy</p> : null}
-                <ActuacionDetalle a={a} nivel={3} />
+          <div className="mt-6 border border-filete bg-hoja">
+            <div aria-hidden="true" className="hidden grid-cols-[3.5rem_8rem_minmax(0,1fr)] border-b border-filete-fuerte sm:grid">
+              <span className="versalitas border-r border-filete px-3 py-2.5 text-texto-2">N.º</span>
+              <span className="versalitas px-4 py-2.5 text-texto-2">Fecha</span>
+              <span className="versalitas py-2.5 pr-4 text-texto-2">Actuación</span>
+            </div>
+
+            {caida ? (
+              <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] sm:grid-cols-[3.5rem_8rem_minmax(0,1fr)]">
+                <span aria-hidden="true" className="border-r border-dashed border-falla-grafico" />
+                <p className="cifras col-span-1 px-4 py-4 text-ui text-falla-texto sm:col-span-2">
+                  <span className="sigla">{caida.nombre}</span>: sin datos desde el {fechaHora24(caida.ultimoExito)}. Puede haber actuaciones posteriores que aún no vemos.
+                </p>
               </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+            ) : null}
+
+            <ol reversed className="expediente">
+              {numeradas.map(({ a, n }) => (
+                <li
+                  key={a.id}
+                  id={`a-${a.id}`}
+                  className="grid scroll-mt-6 grid-cols-[3.5rem_minmax(0,1fr)] border-t border-filete first:border-t-0 sm:grid-cols-[3.5rem_8rem_minmax(0,1fr)] target:bg-hoja-2"
+                >
+                  <span aria-hidden="true" className="border-r border-filete px-3 pt-5 font-mono text-ui font-medium text-texto-titular">
+                    {numero(n)}
+                  </span>
+                  <p className="hidden px-4 pt-5 text-ui sm:block">
+                    <time dateTime={a.fecha} className="cifras text-texto">
+                      {fechaCorta(a.fecha)}
+                    </time>
+                  </p>
+                  <div className="min-w-0 px-4 pb-6 pt-5 sm:pl-0">
+                    <p className="sr-only">Actuación número {n}.</p>
+                    <p className="text-meta text-texto-2 sm:hidden">
+                      <time dateTime={a.fecha} className="cifras">
+                        {fechaCorta(a.fecha)}
+                      </time>
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                      <h3 className="text-cuerpo font-semibold text-texto">{a.tipo}</h3>
+                      {a.novedad && a.paraRevisar ? <SelloRevisar /> : null}
+                      {a.novedad ? (
+                        <span className="inline-flex items-center gap-1.5 text-meta font-medium text-texto">
+                          <span aria-hidden="true" className="size-2 rounded-full bg-novedad" /> {/* plantilla-ok: punto de estado */}
+                          Nueva en el resumen de hoy
+                        </span>
+                      ) : null}
+                    </div>
+                    <blockquote aria-label="Texto del despacho" className="texto-original mt-3 text-cuerpo text-texto">
+                      «{a.original}»
+                      <Llamadas n={a.procedencias.length} />
+                    </blockquote>
+                    <p className="mt-2 max-w-lectura text-ui text-texto-2">
+                      <span className="rotulo-voz">Explicación de Atalaya: </span>
+                      {a.claro}
+                    </p>
+                    <Discrepancia a={a} />
+                    <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+                      <SelloAbreviado procedencias={a.procedencias} />
+                      <EnlaceDocumento a={a} />
+                    </div>
+                    <details className="procedencia mt-3">
+                      <summary className="inline-flex min-h-6 cursor-pointer items-center text-meta text-enlace underline decoration-1 underline-offset-4">
+                        Ver la procedencia completa
+                      </summary>
+                      <Sello procedencias={a.procedencias} />
+                    </details>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <p className="mt-3 text-meta text-texto-2">Explicaciones generadas automáticamente; el texto válido es el original del despacho.</p>
+        </section>
+
+        {/* F3 · Nota de términos, fija en el margen */}
+        <aside aria-label="Notas sobre esta ficha">
+          <div className="grid gap-6 lg:sticky lg:top-6">
+            <div className="border-t border-filete-fuerte pt-3">
+              <p className="versalitas text-texto-2">Nota</p>
+              <p className="mt-2 text-ui text-texto">
+                Atalaya no cuenta términos. Las fechas de esta ficha son las de las actuaciones y las de nuestras consultas; el cómputo de términos se hace sobre el expediente oficial.
+              </p>
+            </div>
+            <div className="border-t border-filete pt-3">
+              <p className="text-ui text-texto-2">
+                Atalaya no sirve para radicar memoriales. Preséntelos por el canal que indique el despacho.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

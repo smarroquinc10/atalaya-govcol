@@ -43,10 +43,6 @@
   }
 }
 
-/* Filtro de la bandeja: solo procesos con algo para revisar. */
-[data-solo-revisar="si"] [data-revisar="no"] {
-  display: none;
-}
 
 /* ---------------------------------------------------------------
    2. Portada: «seis líneas que se vuelven una».
@@ -100,15 +96,154 @@
   }
 }
 
-/* Cotas de la anatomía del sello: al enfocar o señalar un número de la leyenda,
-   su cota pasa de tinta 300 a tinta 900 (respuesta a una acción, no animación automática). */
-.anatomia [data-cota] {
-  stroke: #afbbd1;
-  transition: stroke 120ms var(--ease-sobrio);
+/* Anatomía del sello: al señalar un número de la leyenda se resalta su parte
+   (respuesta a una acción, no animación automática). Sin JavaScript. */
+.anatomia .parte {
+  transition: background-color 120ms var(--ease-sobrio), box-shadow 120ms var(--ease-sobrio);
 }
-.anatomia[data-activa="1"] [data-cota="1"],
-.anatomia[data-activa="2"] [data-cota="2"],
-.anatomia[data-activa="3"] [data-cota="3"],
-.anatomia[data-activa="4"] [data-cota="4"] {
-  stroke: #1b2a49;
+.anatomia:has([data-ley="1"]:hover) [data-parte="1"],
+.anatomia:has([data-ley="2"]:hover) [data-parte="2"],
+.anatomia:has([data-ley="3"]:hover) [data-parte="3"],
+.anatomia:has([data-ley="4"]:hover) [data-parte="4"] {
+  background-color: var(--hoja-2);
+  box-shadow: 0 0 0 0.5rem var(--hoja-2);
+}
+
+/* ---------------------------------------------------------------
+   3. Foco sobre noche: el anillo azul noche desaparecería; pasa a claro con halo noche.
+   --------------------------------------------------------------- */
+.sobre-noche :focus-visible {
+  outline-color: #f4f6fa;
+  box-shadow: 0 0 0 2px #0e192e;
+}
+/* Barra GOV.CO: contorno blanco, como la guía de MinTIC. */
+.barra-govco-enlace:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #3366cc;
+}
+
+/* Las pantallas aún no migradas terminaban con un margen antes del pie. */
+main:not(:has(.portada)) {
+  padding-bottom: 5rem;
+}
+
+/* ---------------------------------------------------------------
+   3. Pantallas de trabajo (bandeja, ficha, agenda, fuentes, registrar).
+   Mismo principio que la portada: el estado por omisión es el final; la coreografía corre una
+   sola vez y solo sin movimiento reducido. Nada pulsa ni se repite.
+   --------------------------------------------------------------- */
+
+/* Novedad vista: el título baja de peso y el punto se vacía (DESIGN.md 8.2). No solo color: hay texto «Vista». */
+.novedad[data-vista="si"] .titulo-novedad {
+  font-weight: 400;
+  color: var(--color-texto-2);
+}
+.novedad[data-vista="si"] .punto-novedad {
+  background-color: transparent;
+}
+
+/* Procedencia desplegable del expediente: sin el triángulo del navegador, el texto basta. */
+.procedencia > summary {
+  list-style: none;
+}
+.procedencia > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Ancla destacada al llegar desde la agenda o la tira de fuentes. */
+:target {
+  scroll-margin-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .punto-novedad {
+    transition: background-color 160ms var(--ease-sobrio);
+  }
+
+  /* Tira de fuentes: las seis celdas se asientan en el orden real de la corrida, 80 ms cada una. */
+  .tira-animada .tira-celda {
+    animation: asienta 220ms var(--ease-sobrio) both;
+    animation-delay: calc(var(--orden, 0) * 80ms);
+  }
+
+  /* Pista de la corrida: los seis trazos se dibujan en 800 ms, sincronizados con el eje (06:00 a 06:40). */
+  .pista-animada .trazo-pista {
+    transform-origin: left center;
+    animation: dibuja calc(800ms * var(--frac, 1)) linear both;
+  }
+  .pista-animada .marca-pista {
+    animation: aparece 160ms var(--ease-sobrio) both;
+    animation-delay: calc(800ms * var(--frac, 1));
+  }
+
+  /* Radicado copiado: los siete bloques se iluminan uno tras otro, 40 ms cada uno. */
+  [data-copiado="si"] .bloque-radicado {
+    animation: ilumina 420ms var(--ease-sobrio) both;
+    animation-delay: calc(var(--orden, 0) * 40ms);
+  }
+
+  .segmento-regla {
+    transition: background-color 120ms var(--ease-sobrio);
+  }
+}
+
+@keyframes asienta {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dibuja {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ilumina {
+  0% {
+    background-color: transparent;
+  }
+  30% {
+    background-color: var(--color-seleccion);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* ---------------------------------------------------------------
+   4. Pulido tipográfico y de composición (revisión del 12 dic. 2026).
+   --------------------------------------------------------------- */
+/* Párrafos sin palabra huérfana; titulares con renglones parejos. */
+p,
+dd,
+li,
+figcaption,
+blockquote {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+/* Llamada de las cifras grandes: nota al pie, no compite con el dato. */
+.llamada-cifra {
+  font-size: 0.4em;
+  vertical-align: 1.2em;
+  margin-inline-start: 0.12em;
+}
+/* La portada cierra con la marca completa: el pie no la repite. */
+body:has(.portada) .pie-marca {
+  display: none;
 }

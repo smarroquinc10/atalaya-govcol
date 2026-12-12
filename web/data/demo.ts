@@ -25,6 +25,8 @@ export interface Fuente {
   ultimoIntento: string;
   ultimoExito: string;
   detalle: string;
+  /** Intentos de la corrida cuando la fuente falló (pista de la corrida en /fuentes). */
+  intentos?: string[];
 }
 
 export interface Procedencia {
@@ -57,10 +59,14 @@ export interface Actuacion {
   procedencias: Procedencia[];
   novedad?: boolean;
   paraRevisar?: boolean;
+  /** Las fuentes no coinciden en un dato: Atalaya muestra ambas versiones y no decide (AL-09). */
+  discrepancia?: { campo: string; versiones: { fuente: FuenteId; valor: string }[] };
 }
 
 export interface Proceso {
   id: string;
+  /** Nombre corto para reconocer el proceso. Sin nombres de personas (lenguaje.md 3.2). */
+  alias: string;
   radicado: string;
   despacho: string;
   ciudad: string;
@@ -86,8 +92,11 @@ export interface Evento {
   lugar?: string;
   /** Texto del término tal como lo publica la fuente. */
   textoFuente: string;
-  /** Solo si la fuente publica la fecha; Atalaya no la calcula. */
+  /** Solo si la fuente publica las fechas del término; Atalaya no las calcula. */
+  desdeSegunFuente?: string;
   venceSegunFuente?: string;
+  /** Actuación de la que se tomó la fecha (enlace «Abrir la actuación»). */
+  actuacionId?: string;
   procedencia: Procedencia;
 }
 
@@ -140,6 +149,7 @@ export const FUENTES: Fuente[] = [
     ultimoIntento: "2026-12-11T06:12:00-05:00",
     ultimoExito: "2026-12-10T18:05:00-05:00",
     detalle: "La plataforma no respondió en tres intentos. Se reintentará en la siguiente corrida.",
+    intentos: ["2026-12-11T06:10:00-05:00", "2026-12-11T06:11:00-05:00", "2026-12-11T06:12:00-05:00"],
   },
   {
     id: "cpnu",
@@ -163,7 +173,7 @@ export const FUENTES: Fuente[] = [
     estado: "consultada",
     ultimoIntento: "2026-12-11T06:24:00-05:00",
     ultimoExito: "2026-12-11T06:24:00-05:00",
-    detalle: "Se revisaron los estados del día de los despachos de tus procesos.",
+    detalle: "Se revisaron los estados del día de los despachos de sus procesos.",
   },
   {
     id: "siugj",
@@ -175,7 +185,7 @@ export const FUENTES: Fuente[] = [
     estado: "consultada",
     ultimoIntento: "2026-12-11T06:31:00-05:00",
     ultimoExito: "2026-12-11T06:31:00-05:00",
-    detalle: "Aplica a 2 de tus procesos (especialidad laboral).",
+    detalle: "Aplica a 2 de sus procesos (especialidad laboral).",
   },
 ];
 
@@ -189,6 +199,7 @@ const p = (fuente: FuenteId, hora: string, url?: string): Procedencia => ({
 export const PROCESOS: Proceso[] = [
   {
     id: "verbal-bogota-012",
+    alias: "Responsabilidad contractual, Bogotá",
     radicado: "11001310301220259045600",
     despacho: "Juzgado 12 Civil del Circuito",
     ciudad: "Bogotá",
@@ -218,6 +229,13 @@ export const PROCESOS: Proceso[] = [
         categoria: "reparto",
         documento: { nombre: "02ActaReparto.pdf", url: URL.rama },
         procedencias: [p("sgde", "06:08", URL.rama), p("cpnu", "06:15", URL.cpnu)],
+        discrepancia: {
+          campo: "fecha del reparto",
+          versiones: [
+            { fuente: "sgde", valor: "5 mar. 2025" },
+            { fuente: "cpnu", valor: "6 mar. 2025" },
+          ],
+        },
       },
       {
         id: "a3",
@@ -275,6 +293,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "laboral-medellin-004",
+    alias: "Ordinario laboral, Medellín",
     radicado: "05001310500420249011200",
     despacho: "Juzgado 4 Laboral del Circuito",
     ciudad: "Medellín",
@@ -320,6 +339,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "nulidad-cali-007",
+    alias: "Nulidad y restablecimiento, Cali",
     radicado: "76001333300720259007800",
     despacho: "Juzgado 7 Administrativo del Circuito",
     ciudad: "Cali",
@@ -353,6 +373,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "ejecutivo-barranquilla-015",
+    alias: "Ejecutivo cooperativa, Barranquilla",
     radicado: "08001400301520259023300",
     despacho: "Juzgado 15 Civil Municipal",
     ciudad: "Barranquilla",
@@ -399,6 +420,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "pequenas-causas-bogota-020",
+    alias: "Mínima cuantía, Bogotá",
     radicado: "11001418902020259056700",
     despacho: "Juzgado 20 de Pequeñas Causas y Competencia Múltiple",
     ciudad: "Bogotá",
@@ -433,6 +455,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "tutela-cartagena-003",
+    alias: "Tutela en salud, Cartagena",
     radicado: "13001310900320269002100",
     despacho: "Juzgado 3 Penal del Circuito con Funciones de Conocimiento",
     ciudad: "Cartagena",
@@ -470,6 +493,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "apelacion-medellin-tribunal",
+    alias: "Apelación en el Tribunal, Medellín",
     radicado: "05001220300020259089001",
     despacho: "Tribunal Superior, Sala Civil",
     ciudad: "Medellín",
@@ -504,6 +528,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "familia-bucaramanga-002",
+    alias: "Sociedad conyugal, Bucaramanga",
     radicado: "68001311000220259004400",
     despacho: "Juzgado 2 de Familia del Circuito",
     ciudad: "Bucaramanga",
@@ -536,6 +561,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "civil-manizales-001",
+    alias: "Pertenencia, Manizales",
     radicado: "17001310300120239015000",
     despacho: "Juzgado 1 Civil del Circuito",
     ciudad: "Manizales",
@@ -559,6 +585,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "laboral-cucuta-002",
+    alias: "Laboral de única instancia, Cúcuta",
     radicado: "54001310500220259001100",
     despacho: "Juzgado 2 Laboral del Circuito",
     ciudad: "Cúcuta",
@@ -588,6 +615,7 @@ export const EVENTOS: Evento[] = [
     procesoId: "pequenas-causas-bogota-020",
     tipo: "audiencia",
     titulo: "Audiencia única (art. 392 C.G.P.)",
+    actuacionId: "e2",
     inicio: "2026-12-16T10:00:00-05:00",
     fin: "2026-12-16T12:00:00-05:00",
     lugar: "Virtual. El enlace está en el correo del despacho.",
@@ -598,7 +626,8 @@ export const EVENTOS: Evento[] = [
     id: "ev2",
     procesoId: "tutela-cartagena-003",
     tipo: "termino",
-    titulo: "Plazo para impugnar el fallo de tutela",
+    titulo: "Término para impugnar el fallo de tutela",
+    actuacionId: "f2",
     textoFuente: "Esta decisión puede impugnarse dentro de los tres (3) días siguientes a su notificación.",
     procedencia: p("cpnu", "06:15", URL.cpnu),
   },
@@ -606,7 +635,8 @@ export const EVENTOS: Evento[] = [
     id: "ev3",
     procesoId: "ejecutivo-barranquilla-015",
     tipo: "termino",
-    titulo: "Plazo para pagar y para proponer excepciones",
+    titulo: "Términos para pagar y para proponer excepciones",
+    actuacionId: "d2",
     textoFuente: "El demandado cuenta con cinco (5) días para pagar y diez (10) días para proponer excepciones, contados desde la notificación.",
     procedencia: p("publicaciones", "06:24", URL.publicaciones),
   },
@@ -614,8 +644,10 @@ export const EVENTOS: Evento[] = [
     id: "ev4",
     procesoId: "apelacion-medellin-tribunal",
     tipo: "termino",
-    titulo: "Plazo para sustentar la apelación",
+    titulo: "Término para sustentar la apelación",
+    actuacionId: "g2",
     textoFuente: "Traslado para sustentar el recurso de apelación. Fecha inicial: 16 de diciembre de 2026. Fecha final: 22 de diciembre de 2026.",
+    desdeSegunFuente: "2026-12-16",
     venceSegunFuente: "2026-12-22",
     procedencia: p("publicaciones", "06:24", URL.publicaciones),
   },
@@ -624,6 +656,7 @@ export const EVENTOS: Evento[] = [
     procesoId: "laboral-medellin-004",
     tipo: "audiencia",
     titulo: "Audiencia de trámite y juzgamiento",
+    actuacionId: "b3",
     inicio: "2027-01-14T14:00:00-05:00",
     fin: "2027-01-14T17:00:00-05:00",
     lugar: "Sala virtual del despacho.",
@@ -635,6 +668,7 @@ export const EVENTOS: Evento[] = [
     procesoId: "verbal-bogota-012",
     tipo: "audiencia",
     titulo: "Audiencia inicial (art. 372 C.G.P.)",
+    actuacionId: "a7",
     inicio: "2027-02-03T09:00:00-05:00",
     fin: "2027-02-03T12:00:00-05:00",
     lugar: "Virtual.",
@@ -669,3 +703,30 @@ export function resumenDelDia() {
     fuentesTotal: FUENTES.length,
   };
 }
+
+/**
+ * Historial FICTICIO de las últimas mañanas, solo para la demostración de /fuentes.
+ * «con» = la fuente respondió con actuaciones; «sin» = respondió sin actuaciones;
+ * «fallo» = no se pudo consultar. No proviene de ninguna medición real.
+ */
+export type ResultadoManana = "con" | "sin" | "fallo";
+
+const MANANAS = ["2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"];
+const PATRON: Record<FuenteId, string> = {
+  correo: "csccccsc",
+  sgde: "scsccscs",
+  samai: "csscfscf",
+  cpnu: "cccsccsc",
+  publicaciones: "ccsccccc",
+  siugj: "ssfssscs",
+};
+
+export const HISTORIAL: Record<FuenteId, { fecha: string; resultado: ResultadoManana }[]> = Object.fromEntries(
+  (Object.keys(PATRON) as FuenteId[]).map((id) => [
+    id,
+    MANANAS.map((fecha, i) => {
+      const c = PATRON[id][i] ?? "s";
+      return { fecha, resultado: c === "c" ? "con" : c === "f" ? "fallo" : "sin" } as const;
+    }),
+  ]),
+) as Record<FuenteId, { fecha: string; resultado: ResultadoManana }[]>;
