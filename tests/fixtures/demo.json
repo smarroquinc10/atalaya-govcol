@@ -1,0 +1,426 @@
+{
+  "procesos": [
+    {
+      "radicado": "05001220300020259089001",
+      "alias": "Expediente FICTICIO 1",
+      "despacho": "Despacho FICTICIO Nube 1",
+      "jurisdiccion": "Civil FICTICIO",
+      "especialidad": "Demostración FICTICIO",
+      "ficticio": true,
+      "partes": [
+        "Persona Inventada Nubelina 1",
+        "Compañía FICTICIA Planeta de Papel 1"
+      ],
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ],
+      "actuaciones": [
+        {
+          "radicado": "05001220300020259089001",
+          "fecha": "2026-12-01",
+          "detectado_en": "2026-12-12T08:00:00-05:00",
+          "texto": "Actuación FICTICIA de Persona Inventada Nubelina 1",
+          "tipo": "Auto FICTICIO",
+          "procedencia": [
+            {
+              "fuente": "CPNU FICTICIO",
+              "estado": "con_datos",
+              "consultado_en": "2026-12-12T08:00:00-05:00",
+              "url_origen": "https://example.com/demo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "radicado": "05001310500420249011200",
+      "alias": "Expediente FICTICIO 2",
+      "despacho": "Despacho FICTICIO Nube 2",
+      "jurisdiccion": "Civil FICTICIO",
+      "especialidad": "Demostración FICTICIO",
+      "ficticio": true,
+      "partes": [
+        "Persona Inventada Nubelina 2",
+        "Compañía FICTICIA Planeta de Papel 2"
+      ],
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ],
+      "actuaciones": [
+        {
+          "radicado": "05001310500420249011200",
+          "fecha": "2026-12-01",
+          "detectado_en": "2026-12-12T08:00:00-05:00",
+          "texto": "Actuación FICTICIA de Persona Inventada Nubelina 2",
+          "tipo": "Auto FICTICIO",
+          "procedencia": [
+            {
+              "fuente": "CPNU FICTICIO",
+              "estado": "con_datos",
+              "consultado_en": "2026-12-12T08:00:00-05:00",
+              "url_origen": "https://example.com/demo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "radicado": "08001400301520259023300",
+      "alias": "Expediente FICTICIO 3",
+      "despacho": "Despacho FICTICIO Nube 3",
+      "jurisdiccion": "Civil FICTICIO",
+      "especialidad": "Demostración FICTICIO",
+      "ficticio": true,
+      "partes": [
+        "Persona Inventada Nubelina 3",
+        "Compañía FICTICIA Planeta de Papel 3"
+      ],
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ],
+      "actuaciones": [
+        {
+          "radicado": "08001400301520259023300",
+          "fecha": "2026-12-01",
+          "detectado_en": "2026-12-12T08:00:00-05:00",
+          "texto": "Actuación FICTICIA de Persona Inventada Nubelina 3",
+          "tipo": "Auto FICTICIO",
+          "procedencia": [
+            {
+              "fuente": "CPNU FICTICIO",
+              "estado": "con_datos",
+              "consultado_en": "2026-12-12T08:00:00-05:00",
+              "url_origen": "https://example.com/demo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "radicado": "11001310301220259045600",
+      "alias": "Expediente FICTICIO 4",
+      "despacho": "Despacho FICTICIO Nube 4",
+      "jurisdiccion": "Civil FICTICIO",
+      "especialidad": "Demostración FICTICIO",
+      "ficticio": true,
+      "partes": [
+        "Persona Inventada Nubelina 4",
+        "Compañía FICTICIA Planeta de Papel 4"
+      ],
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ],
+      "actuaciones": [
+        {
+          "radicado": "11001310301220259045600",
+          "fecha": "2026-12-01",
+          "detectado_en": "2026-12-12T08:00:00-05:00",
+          "texto": "Actuación FICTICIA de Persona Inventada Nubelina 4",
+          "tipo": "Auto FICTICIO",
+          "procedencia": [
+            {
+              "fuente": "CPNU FICTICIO",
+              "estado": "con_datos",
+              "consultado_en": "2026-12-12T08:00:00-05:00",
+              "url_origen": "https://example.com/demo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "radicado": "11001418902020259056700",
+      "alias": "Expediente FICTICIO 5",
+      "despacho": "Despacho FICTICIO Nube 5",
+      "jurisdiccion": "Civil FICTICIO",
+      "especialidad": "Demostración FICTICIO",
+      "ficticio": true,
+      "partes": [
+        "Persona Inventada Nubelina 5",
+        "Compañía FICTICIA Planeta de Papel 5"
+      ],
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ],
+      "actuaciones": [
+        {
+          "radicado": "11001418902020259056700",
+          "fecha": "2026-12-01",
+          "detectado_en": "2026-12-12T08:00:00-05:00",
+          "texto": "Actuación FICTICIA de Persona Inventada Nubelina 5",
+          "tipo": "Auto FICTICIO",
+          "procedencia": [
+            {
+              "fuente": "CPNU FICTICIO",
+              "estado": "con_datos",
+              "consultado_en": "2026-12-12T08:00:00-05:00",
+              "url_origen": "https://example.com/demo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "radicado": "13001310900320269002100",
+      "alias": "Expediente FICTICIO 6",
+      "despacho": "Despacho FICTICIO Nube 6",
+      "jurisdiccion": "Civil FICTICIO",
+      "especialidad": "Demostración FICTICIO",
+      "ficticio": true,
+      "partes": [
+        "Persona Inventada Nubelina 6",
+        "Compañía FICTICIA Planeta de Papel 6"
+      ],
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ],
+      "actuaciones": [
+        {
+          "radicado": "13001310900320269002100",
+          "fecha": "2026-12-01",
+          "detectado_en": "2026-12-12T08:00:00-05:00",
+          "texto": "Actuación FICTICIA de Persona Inventada Nubelina 6",
+          "tipo": "Auto FICTICIO",
+          "procedencia": [
+            {
+              "fuente": "CPNU FICTICIO",
+              "estado": "con_datos",
+              "consultado_en": "2026-12-12T08:00:00-05:00",
+              "url_origen": "https://example.com/demo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "radicado": "17001310300120239015000",
+      "alias": "Expediente FICTICIO 7",
+      "despacho": "Despacho FICTICIO Nube 7",
+      "jurisdiccion": "Civil FICTICIO",
+      "especialidad": "Demostración FICTICIO",
+      "ficticio": true,
+      "partes": [
+        "Persona Inventada Nubelina 7",
+        "Compañía FICTICIA Planeta de Papel 7"
+      ],
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ],
+      "actuaciones": [
+        {
+          "radicado": "17001310300120239015000",
+          "fecha": "2026-12-01",
+          "detectado_en": "2026-12-12T08:00:00-05:00",
+          "texto": "Actuación FICTICIA de Persona Inventada Nubelina 7",
+          "tipo": "Auto FICTICIO",
+          "procedencia": [
+            {
+              "fuente": "CPNU FICTICIO",
+              "estado": "con_datos",
+              "consultado_en": "2026-12-12T08:00:00-05:00",
+              "url_origen": "https://example.com/demo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "radicado": "54001310500220259001100",
+      "alias": "Expediente FICTICIO 8",
+      "despacho": "Despacho FICTICIO Nube 8",
+      "jurisdiccion": "Civil FICTICIO",
+      "especialidad": "Demostración FICTICIO",
+      "ficticio": true,
+      "partes": [
+        "Persona Inventada Nubelina 8",
+        "Compañía FICTICIA Planeta de Papel 8"
+      ],
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ],
+      "actuaciones": [
+        {
+          "radicado": "54001310500220259001100",
+          "fecha": "2026-12-01",
+          "detectado_en": "2026-12-12T08:00:00-05:00",
+          "texto": "Actuación FICTICIA de Persona Inventada Nubelina 8",
+          "tipo": "Auto FICTICIO",
+          "procedencia": [
+            {
+              "fuente": "CPNU FICTICIO",
+              "estado": "con_datos",
+              "consultado_en": "2026-12-12T08:00:00-05:00",
+              "url_origen": "https://example.com/demo"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "fuente": "CPNU FICTICIO",
+      "estado": "con_datos",
+      "consultado_en": "2026-12-12T08:00:00-05:00",
+      "url_origen": "https://example.com/demo"
+    },
+    {
+      "fuente": "SAMAI FICTICIO",
+      "estado": "fallo",
+      "consultado_en": "2026-12-12T08:00:00-05:00",
+      "url_origen": "https://example.com/demo"
+    },
+    {
+      "fuente": "SIUGJ FICTICIO",
+      "estado": "no_cubierta",
+      "consultado_en": "2026-12-12T08:00:00-05:00",
+      "url_origen": "https://example.com/demo"
+    }
+  ],
+  "eventos": [
+    {
+      "radicado": "05001220300020259089001",
+      "fecha": "2026-12-18",
+      "descripcion": "Audiencia FICTICIA de demostración",
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ]
+    },
+    {
+      "radicado": "05001310500420249011200",
+      "fecha": "2026-12-18",
+      "descripcion": "Audiencia FICTICIA de demostración",
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ]
+    },
+    {
+      "radicado": "08001400301520259023300",
+      "fecha": "2026-12-18",
+      "descripcion": "Audiencia FICTICIA de demostración",
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ]
+    },
+    {
+      "radicado": "11001310301220259045600",
+      "fecha": "2026-12-18",
+      "descripcion": "Audiencia FICTICIA de demostración",
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ]
+    },
+    {
+      "radicado": "11001418902020259056700",
+      "fecha": "2026-12-18",
+      "descripcion": "Audiencia FICTICIA de demostración",
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ]
+    },
+    {
+      "radicado": "13001310900320269002100",
+      "fecha": "2026-12-18",
+      "descripcion": "Audiencia FICTICIA de demostración",
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ]
+    },
+    {
+      "radicado": "17001310300120239015000",
+      "fecha": "2026-12-18",
+      "descripcion": "Audiencia FICTICIA de demostración",
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ]
+    },
+    {
+      "radicado": "54001310500220259001100",
+      "fecha": "2026-12-18",
+      "descripcion": "Audiencia FICTICIA de demostración",
+      "procedencia": [
+        {
+          "fuente": "CPNU FICTICIO",
+          "estado": "con_datos",
+          "consultado_en": "2026-12-12T08:00:00-05:00",
+          "url_origen": "https://example.com/demo"
+        }
+      ]
+    }
+  ]
+}

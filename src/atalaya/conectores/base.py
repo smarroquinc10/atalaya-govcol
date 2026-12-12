@@ -43,6 +43,16 @@ def validar_radicado(valor: str) -> str:
     return limpio
 
 
+def fuente_por_radicado(valor: str) -> str:
+    """Supuesto de ruteo por entidad de origen (posiciones 6–7, base uno).
+
+    23: tribunales administrativos; 33: juzgados administrativos; 03: Consejo
+    de Estado. No acredita cobertura ni identifica la corporación actual;
+    Croma resuelve la instancia. Las demás entidades se consultan en CPNU.
+    """
+    return "samai" if validar_radicado(valor)[5:7] in {"23", "33", "03"} else "cpnu"
+
+
 def _normalizar_texto(texto: str) -> str:
     """Quita tildes, mayúsculas y espacios repetidos para comparar textos."""
     descompuesto = unicodedata.normalize("NFKD", texto)

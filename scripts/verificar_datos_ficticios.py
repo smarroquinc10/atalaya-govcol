@@ -27,6 +27,8 @@ from pathlib import Path
 RADICADOS_FICTICIOS: frozenset[str] = frozenset(
     {
         "00000000000020990000100",  # FICTICIO: pruebas del conector Croma
+        "00000230000020990000100",  # FICTICIO: tribunal administrativo inexistente
+        "00000030000020990000100",  # FICTICIO: Consejo de Estado en municipio inexistente
         "05001220300020259089001",
         "05001310500420249011200",
         "08001400301520259023300",
@@ -89,7 +91,9 @@ def revisar_linea(linea: str) -> list[str]:
 
 
 def _omitido(ruta: Path) -> bool:
-    return any(parte in DIRECTORIOS_OMITIDOS for parte in ruta.parts)
+    return ruta.name.startswith(".env") or any(
+        parte in DIRECTORIOS_OMITIDOS for parte in ruta.parts
+    )
 
 
 def listar_archivos(raiz: Path) -> list[Path]:

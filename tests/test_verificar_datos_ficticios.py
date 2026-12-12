@@ -1,7 +1,9 @@
 import importlib.util
 from pathlib import Path
 
-_RUTA = Path(__file__).resolve().parent.parent / "scripts" / "verificar_datos_ficticios.py"
+_RUTA = (
+    Path(__file__).resolve().parent.parent / "scripts" / "verificar_datos_ficticios.py"
+)
 _spec = importlib.util.spec_from_file_location("verificar_datos_ficticios", _RUTA)
 vdf = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(vdf)
@@ -46,4 +48,19 @@ def test_repositorio_limpio(tmp_path):
     (tmp_path / "node_modules" / "b.txt").write_text(NO_DECLARADO, encoding="utf-8")
     assert vdf.revisar(tmp_path) == []
     (tmp_path / "c.txt").write_text(f"x\n{NO_DECLARADO}\n", encoding="utf-8")
-    assert vdf.revisar(tmp_path) == [f"c.txt:2: radicado no declarado como ficticio: {NO_DECLARADO}"]
+    assert vdf.revisar(tmp_path) == [
+        f"c.txt:2: radicado no declarado como ficticio: {NO_DECLARADO}"
+    ]
+
+
+def test_excluye_archivos_de_entorno_sin_leerlos(monkeypatch, tmp_path):
+    monkeypatch.setattr(
+        vdf.subprocess,
+        "run",
+        lambda *a, **k: type(
+            "Salida",
+            (),
+            {"stdout": b".env\0web/.env.local\0.env.example\0normal.txt\0"},
+        )(),
+    )
+    assert vdf.listar_archivos(tmp_path) == [Path("normal.txt")]

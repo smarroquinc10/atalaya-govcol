@@ -6,12 +6,25 @@
   - La clave vive en CROMA_API_KEY (variable de entorno) y nunca se envía al navegador.
 */
 
+export const maxDuration = 60;
+
 const CROMA_URL = "https://api.croma.run/co/rama-judicial/cases-by-radicado/v1";
+
+const SAMAI_URL = "https://api.croma.run/co/samai/actions/v1";
 
 type Json = Record<string, unknown>;
 
 function texto(v: unknown): string | null {
   return typeof v === "string" && v.trim() ? v.trim() : null;
+}
+
+function objeto(v: unknown): v is Json {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+function enlaceSeguro(v: unknown): string | null {
+  const url = texto(v);
+  return url && /^https?:\/\//.test(url) ? url : null;
 }
 
 function error(status: number, mensaje: string) {
@@ -67,7 +80,8 @@ export async function POST(request: Request) {
     return error(400, "La solicitud no es válida. Envía el radicado en el campo «radicado».");
   }
 
-  const radicado = String(cuerpo.radicado ?? cuerpo.registration_number ?? "").replace(/\D/g, "");
+  if (!objeto(cuerpo)) return error(400, "La solicitud debe ser un objeto JSON.");
+  const radicado = String(cuerpo.radicado ?? cuerpo.registration_number ?? "").replace(/[\s-]/g, "");
   if (!/^\d{23}$/.test(radicado)) {
     return error(422, `El radicado debe tener 23 dígitos. Recibimos ${radicado.length}.`);
   }
@@ -82,23 +96,36 @@ export async function POST(request: Request) {
     return error(429, "Se alcanzó el cupo de consultas en vivo de esta demostración. Explore los procesos de ejemplo o intente mañana.");
   }
 
-  let r: Response;
-  try {
-    r = await fetch(CROMA_URL, {
+  // Supuesto: entidad de origen en posiciones 6–7 (base uno).
+  // Croma resuelve la corporación actual; esto no acredita cobertura del caso.
+  const samai = ["23", "33", "03"].includes(radicado.slice(5, 7));
+  const fuente = samai ? "SAMAI vía Croma" : "Rama Judicial vía Croma";
+  const inicio = Date.now();
+  const consultar = (ms: number) =>
+    fetch(samai ? SAMAI_URL : CROMA_URL, {
       method: "POST",
       headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json" },
       body: JSON.stringify({ registration_number: radicado }),
       cache: "no-store",
-      signal: AbortSignal.timeout(25_000),
+      signal: AbortSignal.timeout(ms),
     });
+
+  let r: Response;
+  try {
+    r = await consultar(52_000);
+    // La fuente a veces falla de forma pasajera: un reintento si queda tiempo.
+    if (!samai && r.status >= 500 && Date.now() - inicio < 25_000) {
+      console.error(`[api/consulta] la fuente respondió ${r.status}; se reintenta una vez`);
+      r = await consultar(Math.max(10_000, 52_000 - (Date.now() - inicio)));
+    }
   } catch (e) {
     const nombre = e instanceof Error ? e.name : "Error";
     const causa = e instanceof Error && e.cause && typeof e.cause === "object" && "code" in e.cause ? String((e.cause as { code: unknown }).code) : "";
     console.error(`[api/consulta] fallo de red: ${nombre} ${causa}`.trim());
     if (nombre === "TimeoutError" || nombre === "AbortError") {
-      return error(504, "La fuente no respondió a tiempo. Intenta de nuevo o consulta directamente en la Consulta de Procesos de la Rama Judicial.");
+      return error(504, "La Consulta de Procesos de la Rama Judicial está tardando más de lo normal. Intente de nuevo en unos minutos o consulte directamente en el portal oficial.");
     }
-    return error(502, "No fue posible conectar con el servicio de consulta. Intenta de nuevo o consulta directamente en la Consulta de Procesos de la Rama Judicial.");
+    return error(502, "No fue posible conectar con el servicio de consulta. Intente de nuevo o consulte directamente en la Consulta de Procesos de la Rama Judicial.");
   }
 
   if (!r.ok) console.error(`[api/consulta] la fuente respondió ${r.status}`);
@@ -106,38 +133,43 @@ export async function POST(request: Request) {
   if (r.status === 401 || r.status === 403) return error(502, "El servicio de consulta rechazó la credencial configurada.");
   if (!r.ok) return error(502, "La fuente devolvió un error. Consulta directamente en la Consulta de Procesos de la Rama Judicial.");
 
-  const json = (await r.json().catch(() => null)) as { data?: Json } | null;
-  const data = json?.data;
-  if (!data) return error(502, "La respuesta de la fuente llegó vacía o en un formato inesperado.");
+  const json: unknown = await r.json().catch(() => null);
+  const data = objeto(json) && "data" in json ? json.data : json;
+  if (!objeto(data) || typeof data.found !== "boolean") return error(502, "La respuesta de la fuente llegó vacía o en un formato inesperado.");
 
   const consultado = new Date().toISOString();
 
   if (data.found === false) {
     return Response.json(
-      { ok: true, encontrado: false, radicado, consultado, fuente: "Consulta de Procesos Nacional Unificada, vía Croma" },
+      { ok: true, encontrado: false, radicado, consultado, fuente },
       { headers: { "Cache-Control": "no-store" } },
     );
   }
 
-  const casos = Array.isArray(data.cases) ? (data.cases as Json[]) : [];
-  const principal = (data.primary_case as Json | undefined) ?? casos[0] ?? {};
-  const acciones = Array.isArray(data.actions) ? (data.actions as Json[]) : [];
+  if (!Array.isArray(data.actions) || !data.actions.every((a) => objeto(a) && texto(a.action_type))) {
+    return error(502, "La fuente no entregó actuaciones con un formato válido.");
+  }
+  const casos = Array.isArray(data.cases) ? data.cases.filter(objeto) : [];
+  const detalles = objeto(data.details) ? data.details : {};
+  const proceso = objeto(data.process) ? data.process : {};
+  const principal = samai ? detalles : (objeto(data.primary_case) ? data.primary_case : casos[0] ?? {});
+  const acciones = data.actions as Json[];
 
   const resultado = {
     ok: true,
     encontrado: true,
     radicado,
     consultado,
-    fuente: "Consulta de Procesos Nacional Unificada, vía Croma",
-    enlace: "https://consultaprocesos.ramajudicial.gov.co/Procesos/NumeroRadicacion",
-    reservado: principal.is_private === true,
+    fuente,
+    enlace: samai ? enlaceSeguro(detalles.documents_url) : "https://consultaprocesos.ramajudicial.gov.co/Procesos/NumeroRadicacion",
+    reservado: (samai ? proceso : principal).is_private === true,
     despacho: texto(principal.court),
     departamento: texto(principal.department),
-    tipo: texto(casos[0]?.proceeding_type),
-    clase: texto(casos[0]?.proceeding_class),
-    fechaRadicacion: texto(principal.start_date),
-    ultimaActuacion: texto(principal.last_action_date),
-    totalActuaciones: typeof (data.pagination as Json | undefined)?.total === "number" ? (data.pagination as Json).total : acciones.length,
+    tipo: texto(samai ? detalles.process_type : casos[0]?.proceeding_type),
+    clase: texto(samai ? proceso.clase : casos[0]?.proceeding_class),
+    fechaRadicacion: texto(samai ? detalles.filing_date : principal.start_date),
+    ultimaActuacion: texto(samai ? data.last_action_date : principal.last_action_date),
+    totalActuaciones: samai && typeof data.total === "number" ? data.total : typeof (data.pagination as Json | undefined)?.total === "number" ? (data.pagination as Json).total : acciones.length,
     actuaciones: acciones.slice(0, 40).map((a) => ({
       orden: typeof a.sequence === "number" ? a.sequence : null,
       fecha: texto(a.action_date),
@@ -145,8 +177,8 @@ export async function POST(request: Request) {
       anotacion: texto(a.note),
       inicioTermino: texto(a.start_date),
       finTermino: texto(a.end_date),
-      registrada: texto(a.registered_date),
-      conDocumentos: a.has_documents === true,
+      registrada: texto(samai ? a.registered_at : a.registered_date),
+      conDocumentos: samai ? typeof a.attachments === "number" && a.attachments > 0 : a.has_documents === true,
     })),
   };
 
