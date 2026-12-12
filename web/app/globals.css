@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/*
+  Atalaya: paleta sobria de expediente.
+  Fondo gris piedra frío, tinta verde-negra, un solo acento verde notarial.
+  Los estados siempre van con ícono y texto; el color solo refuerza.
+*/
+:root {
+  --piedra: #f3f4f1;
+  --papel: #ffffff;
+  --tinta: #17201d;
+  --pizarra: #4b5753;
+  --linea: #d9ddd8;
+  --linea-suave: #e8ebe7;
+  --notarial: #1e5a48;
+  --notarial-hondo: #153f33;
+  --notarial-claro: #e5efeb;
+  --ambar: #7a4f00;
+  --ambar-claro: #fbf0d9;
+  --lacre: #9a2b25;
+  --lacre-claro: #f9e6e3;
+}
+
+@theme inline {
+  --color-piedra: var(--piedra);
+  --color-papel: var(--papel);
+  --color-tinta: var(--tinta);
+  --color-pizarra: var(--pizarra);
+  --color-linea: var(--linea);
+  --color-linea-suave: var(--linea-suave);
+  --color-notarial: var(--notarial);
+  --color-notarial-hondo: var(--notarial-hondo);
+  --color-notarial-claro: var(--notarial-claro);
+  --color-ambar: var(--ambar);
+  --color-ambar-claro: var(--ambar-claro);
+  --color-lacre: var(--lacre);
+  --color-lacre-claro: var(--lacre-claro);
+  --font-sans: var(--font-public-sans);
+  --font-serif: var(--font-newsreader);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--piedra);
+  color: var(--tinta);
+  font-family: var(--font-public-sans), system-ui, sans-serif;
+  font-feature-settings: "kern", "liga";
+}
+
+/* Cifras de radicados y horas: alineadas, sin recurrir a monoespaciada. */
+.cifras {
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.01em;
+}
+
+/* Foco visible y consistente (WCAG 2.4.7 / 2.4.11). */
+:focus-visible {
+  outline: 3px solid var(--notarial);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--notarial-claro);
+  color: var(--tinta);
+}
+
+a {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aparece {
+    animation: aparece 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .aparece-2 {
+    animation: aparece 520ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .aparece-3 {
+    animation: aparece 520ms 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Filtro de la bandeja: solo procesos con algo para revisar. */
+[data-solo-revisar="si"] [data-revisar="no"] {
+  display: none;
+}

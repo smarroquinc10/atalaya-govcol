@@ -1,0 +1,671 @@
+/*
+  Datos de DEMOSTRACIÓN. Todo es ficticio: radicados, partes, despachos y textos.
+  Ningún dato corresponde a un proceso real. No agregar datos reales aquí.
+  Los enlaces llevan a la página pública de cada plataforma, no a un expediente.
+*/
+
+export type FuenteId =
+  | "correo"
+  | "sgde"
+  | "samai"
+  | "cpnu"
+  | "publicaciones"
+  | "siugj";
+
+export type EstadoFuente = "consultada" | "fallo" | "parcial";
+
+export interface Fuente {
+  id: FuenteId;
+  nombre: string;
+  nombreCompleto: string;
+  aporta: string;
+  limite: string;
+  url?: string;
+  estado: EstadoFuente;
+  ultimoIntento: string;
+  ultimoExito: string;
+  detalle: string;
+}
+
+export interface Procedencia {
+  fuente: FuenteId;
+  consultado: string;
+  url?: string;
+}
+
+export type Categoria =
+  | "auto"
+  | "audiencia"
+  | "termino"
+  | "notificacion"
+  | "memorial"
+  | "reparto"
+  | "sentencia"
+  | "demanda";
+
+export interface Actuacion {
+  id: string;
+  /** Nombre de la actuación tal como lo registra la fuente. */
+  tipo: string;
+  /** Explicación breve en lenguaje claro. */
+  claro: string;
+  /** Texto original publicado por la fuente. */
+  original: string;
+  fecha: string;
+  categoria: Categoria;
+  documento?: { nombre: string; url: string };
+  procedencias: Procedencia[];
+  novedad?: boolean;
+  paraRevisar?: boolean;
+}
+
+export interface Proceso {
+  id: string;
+  radicado: string;
+  despacho: string;
+  ciudad: string;
+  especialidad: string;
+  clase: string;
+  demandante: string;
+  demandado: string;
+  plataforma: { nombre: string; url: string };
+  fuentes: FuenteId[];
+  nuevo?: boolean;
+  /** Fuente aplicable que no se pudo consultar en la corrida de hoy. */
+  sinConsultar?: FuenteId;
+  actuaciones: Actuacion[];
+}
+
+export interface Evento {
+  id: string;
+  procesoId: string;
+  tipo: "audiencia" | "termino";
+  titulo: string;
+  inicio?: string;
+  fin?: string;
+  lugar?: string;
+  /** Texto del término tal como lo publica la fuente. */
+  textoFuente: string;
+  /** Solo si la fuente publica la fecha; Atalaya no la calcula. */
+  venceSegunFuente?: string;
+  procedencia: Procedencia;
+}
+
+/** Corrida de la demostración: viernes 11 de diciembre de 2026, hora de Bogotá. */
+export const CORRIDA = {
+  fecha: "2026-12-11T06:40:00-05:00",
+  inicio: "2026-12-11T06:00:00-05:00",
+  fin: "2026-12-11T06:40:00-05:00",
+};
+
+const URL = {
+  cpnu: "https://consultaprocesos.ramajudicial.gov.co/Procesos/NumeroRadicacion",
+  samai: "https://samai.consejodeestado.gov.co/",
+  publicaciones: "https://publicacionesprocesales.ramajudicial.gov.co/",
+  rama: "https://www.ramajudicial.gov.co/",
+};
+
+export const FUENTES: Fuente[] = [
+  {
+    id: "correo",
+    nombre: "Correo",
+    nombreCompleto: "Correo electrónico del abogado",
+    aporta: "Citaciones, enlaces a audiencias virtuales y oficios que los despachos envían al buzón.",
+    limite: "Los enlaces llegan dispersos y algunos vencen.",
+    estado: "consultada",
+    ultimoIntento: "2026-12-11T06:02:00-05:00",
+    ultimoExito: "2026-12-11T06:02:00-05:00",
+    detalle: "Se leyeron solo los mensajes de dominios oficiales de la Rama Judicial.",
+  },
+  {
+    id: "sgde",
+    nombre: "SGDE",
+    nombreCompleto: "Sistema de Gestión de Documentos Electrónicos",
+    aporta: "El expediente electrónico: demanda, autos, memoriales y actas.",
+    limite: "No se actualiza en tiempo real.",
+    url: URL.rama,
+    estado: "consultada",
+    ultimoIntento: "2026-12-11T06:08:00-05:00",
+    ultimoExito: "2026-12-11T06:08:00-05:00",
+    detalle: "Disponible en más de 4.800 despachos.",
+  },
+  {
+    id: "samai",
+    nombre: "SAMAI",
+    nombreCompleto: "Sistema de gestión judicial de lo contencioso administrativo",
+    aporta: "Actuaciones y expediente de la jurisdicción de lo contencioso administrativo.",
+    limite: "El acceso al expediente se pide proceso por proceso.",
+    url: URL.samai,
+    estado: "fallo",
+    ultimoIntento: "2026-12-11T06:12:00-05:00",
+    ultimoExito: "2026-12-10T18:05:00-05:00",
+    detalle: "La plataforma no respondió en tres intentos. Se reintentará en la siguiente corrida.",
+  },
+  {
+    id: "cpnu",
+    nombre: "CPNU",
+    nombreCompleto: "Consulta de Procesos Nacional Unificada",
+    aporta: "Datos del proceso y registro de actuaciones.",
+    limite: "No todos los procesos registran sus actuaciones aquí.",
+    url: URL.cpnu,
+    estado: "consultada",
+    ultimoIntento: "2026-12-11T06:15:00-05:00",
+    ultimoExito: "2026-12-11T06:15:00-05:00",
+    detalle: "Consultada mediante la API de Croma.",
+  },
+  {
+    id: "publicaciones",
+    nombre: "Publicaciones Procesales",
+    nombreCompleto: "Portal de Publicaciones Procesales",
+    aporta: "Estados electrónicos, autos y traslados publicados por cada despacho.",
+    limite: "Se filtra por despacho y fecha, no por radicado. Cubre desde el 14 de mayo de 2024.",
+    url: URL.publicaciones,
+    estado: "consultada",
+    ultimoIntento: "2026-12-11T06:24:00-05:00",
+    ultimoExito: "2026-12-11T06:24:00-05:00",
+    detalle: "Se revisaron los estados del día de los despachos de tus procesos.",
+  },
+  {
+    id: "siugj",
+    nombre: "SIUGJ",
+    nombreCompleto: "Gestor del Sistema Integrado Único de Gestión Judicial",
+    aporta: "Actuaciones y audiencias de los procesos que ya migraron.",
+    limite: "Por ahora solo cubre la especialidad laboral.",
+    url: URL.rama,
+    estado: "consultada",
+    ultimoIntento: "2026-12-11T06:31:00-05:00",
+    ultimoExito: "2026-12-11T06:31:00-05:00",
+    detalle: "Aplica a 2 de tus procesos (especialidad laboral).",
+  },
+];
+
+const H = (h: string) => `2026-12-11T${h}:00-05:00`;
+const p = (fuente: FuenteId, hora: string, url?: string): Procedencia => ({
+  fuente,
+  consultado: H(hora),
+  url,
+});
+
+export const PROCESOS: Proceso[] = [
+  {
+    id: "verbal-bogota-012",
+    radicado: "11001310301220259045600",
+    despacho: "Juzgado 12 Civil del Circuito",
+    ciudad: "Bogotá",
+    especialidad: "Civil",
+    clase: "Verbal de responsabilidad civil contractual",
+    demandante: "Inversiones Ejemplo S.A.S.",
+    demandado: "Constructora Ficticia del Norte S.A.S.",
+    plataforma: { nombre: "SGDE", url: URL.rama },
+    fuentes: ["sgde", "cpnu", "publicaciones"],
+    actuaciones: [
+      {
+        id: "a1",
+        tipo: "Radicación de demanda",
+        claro: "Se presentó la demanda.",
+        original: "Demanda verbal de mayor cuantía con 14 anexos.",
+        fecha: "2025-03-04",
+        categoria: "demanda",
+        documento: { nombre: "01Demanda.pdf", url: URL.rama },
+        procedencias: [p("sgde", "06:08", URL.rama)],
+      },
+      {
+        id: "a2",
+        tipo: "Acta de reparto",
+        claro: "El caso se asignó a este juzgado.",
+        original: "Reparto efectuado por la Oficina Judicial. Secuencia 90456.",
+        fecha: "2025-03-05",
+        categoria: "reparto",
+        documento: { nombre: "02ActaReparto.pdf", url: URL.rama },
+        procedencias: [p("sgde", "06:08", URL.rama), p("cpnu", "06:15", URL.cpnu)],
+      },
+      {
+        id: "a3",
+        tipo: "Auto admite demanda",
+        claro: "El juez aceptó estudiar la demanda.",
+        original: "Admítase la demanda verbal de mayor cuantía. Notifíquese a la parte demandada y córrase traslado por el término de veinte (20) días.",
+        fecha: "2025-04-02",
+        categoria: "auto",
+        documento: { nombre: "03AutoAdmisorio.pdf", url: URL.rama },
+        procedencias: [p("sgde", "06:08", URL.rama), p("cpnu", "06:15", URL.cpnu)],
+      },
+      {
+        id: "a4",
+        tipo: "Traslado de la demanda",
+        claro: "Se entregó la demanda a la otra parte para que responda.",
+        original: "Traslado de la demanda y sus anexos a la parte demandada.",
+        fecha: "2025-04-21",
+        categoria: "termino",
+        documento: { nombre: "04Traslado.pdf", url: URL.rama },
+        procedencias: [p("sgde", "06:08", URL.rama)],
+      },
+      {
+        id: "a5",
+        tipo: "Notificación personal",
+        claro: "La parte demandada quedó notificada.",
+        original: "Notificación personal a la demandada mediante mensaje de datos (art. 8, Ley 2213 de 2022).",
+        fecha: "2025-04-28",
+        categoria: "notificacion",
+        documento: { nombre: "05ConstanciaNotificacion.pdf", url: URL.rama },
+        procedencias: [p("sgde", "06:08", URL.rama), p("cpnu", "06:15", URL.cpnu)],
+      },
+      {
+        id: "a6",
+        tipo: "Contestación de la demanda",
+        claro: "La parte demandada respondió y propuso excepciones.",
+        original: "Memorial de contestación con excepciones de mérito.",
+        fecha: "2025-05-26",
+        categoria: "memorial",
+        documento: { nombre: "06Contestacion.pdf", url: URL.rama },
+        procedencias: [p("sgde", "06:08", URL.rama)],
+      },
+      {
+        id: "a7",
+        tipo: "Auto fija fecha de audiencia",
+        claro: "El juez programó la audiencia inicial.",
+        original: "Se fija el día tres (3) de febrero de 2027 a las 9:00 a. m. para llevar a cabo la audiencia inicial de que trata el artículo 372 del C.G.P., de manera virtual.",
+        fecha: "2026-12-10",
+        categoria: "audiencia",
+        documento: { nombre: "07AutoFijaFecha.pdf", url: URL.rama },
+        procedencias: [p("cpnu", "06:15", URL.cpnu), p("publicaciones", "06:24", URL.publicaciones)],
+        novedad: true,
+        paraRevisar: true,
+      },
+    ],
+  },
+  {
+    id: "laboral-medellin-004",
+    radicado: "05001310500420249011200",
+    despacho: "Juzgado 4 Laboral del Circuito",
+    ciudad: "Medellín",
+    especialidad: "Laboral",
+    clase: "Ordinario laboral de primera instancia",
+    demandante: "Ana Prueba Gómez",
+    demandado: "Comercializadora Modelo S.A.S.",
+    plataforma: { nombre: "SIUGJ", url: URL.rama },
+    fuentes: ["siugj", "cpnu", "correo"],
+    actuaciones: [
+      {
+        id: "b1",
+        tipo: "Auto admite demanda",
+        claro: "El juez aceptó estudiar la demanda.",
+        original: "Admítase la demanda ordinaria laboral de primera instancia.",
+        fecha: "2024-08-12",
+        categoria: "auto",
+        documento: { nombre: "AutoAdmisorio.pdf", url: URL.rama },
+        procedencias: [p("siugj", "06:31", URL.rama)],
+      },
+      {
+        id: "b2",
+        tipo: "Audiencia de conciliación",
+        claro: "Se intentó un acuerdo entre las partes, sin éxito.",
+        original: "Audiencia del art. 77 del C.P.T.S.S. Se declara fracasada la conciliación.",
+        fecha: "2025-02-18",
+        categoria: "audiencia",
+        procedencias: [p("siugj", "06:31", URL.rama)],
+      },
+      {
+        id: "b3",
+        tipo: "Auto reprograma audiencia",
+        claro: "Cambió la fecha de la audiencia de juicio.",
+        original: "Por necesidad del servicio se reprograma la audiencia de trámite y juzgamiento para el catorce (14) de enero de 2027 a las 2:00 p. m.",
+        fecha: "2026-12-10",
+        categoria: "audiencia",
+        documento: { nombre: "AutoReprograma.pdf", url: URL.rama },
+        procedencias: [p("siugj", "06:31", URL.rama), p("correo", "06:02")],
+        novedad: true,
+        paraRevisar: true,
+      },
+    ],
+  },
+  {
+    id: "nulidad-cali-007",
+    radicado: "76001333300720259007800",
+    despacho: "Juzgado 7 Administrativo del Circuito",
+    ciudad: "Cali",
+    especialidad: "Contencioso administrativo",
+    clase: "Nulidad y restablecimiento del derecho",
+    demandante: "Carlos Ejemplo Ruiz",
+    demandado: "Entidad Territorial Demo",
+    plataforma: { nombre: "SAMAI", url: URL.samai },
+    fuentes: ["samai"],
+    sinConsultar: "samai",
+    actuaciones: [
+      {
+        id: "c1",
+        tipo: "Auto admite demanda",
+        claro: "El juez aceptó estudiar la demanda.",
+        original: "Admítase la demanda de nulidad y restablecimiento del derecho.",
+        fecha: "2025-06-09",
+        categoria: "auto",
+        procedencias: [{ fuente: "samai", consultado: "2026-12-10T18:05:00-05:00", url: URL.samai }],
+      },
+      {
+        id: "c2",
+        tipo: "Contestación de la demanda",
+        claro: "La entidad demandada respondió.",
+        original: "Memorial de contestación de la entidad demandada.",
+        fecha: "2025-09-15",
+        categoria: "memorial",
+        procedencias: [{ fuente: "samai", consultado: "2026-12-10T18:05:00-05:00", url: URL.samai }],
+      },
+    ],
+  },
+  {
+    id: "ejecutivo-barranquilla-015",
+    radicado: "08001400301520259023300",
+    despacho: "Juzgado 15 Civil Municipal",
+    ciudad: "Barranquilla",
+    especialidad: "Civil",
+    clase: "Ejecutivo singular de menor cuantía",
+    demandante: "Cooperativa Ejemplar de Ahorro",
+    demandado: "Luis Ficticio Pérez",
+    plataforma: { nombre: "Publicaciones Procesales", url: URL.publicaciones },
+    fuentes: ["publicaciones", "cpnu"],
+    actuaciones: [
+      {
+        id: "d1",
+        tipo: "Radicación de demanda",
+        claro: "Se presentó la demanda ejecutiva.",
+        original: "Demanda ejecutiva con pagaré como título.",
+        fecha: "2025-10-20",
+        categoria: "demanda",
+        procedencias: [p("cpnu", "06:15", URL.cpnu)],
+      },
+      {
+        id: "d2",
+        tipo: "Auto libra mandamiento de pago",
+        claro: "El juez ordenó al demandado pagar la deuda.",
+        original: "Líbrese mandamiento de pago a favor de la demandante. El demandado cuenta con cinco (5) días para pagar y diez (10) días para proponer excepciones, contados desde la notificación.",
+        fecha: "2026-12-10",
+        categoria: "auto",
+        documento: { nombre: "Estado-2026-12-10.pdf", url: URL.publicaciones },
+        procedencias: [p("publicaciones", "06:24", URL.publicaciones), p("cpnu", "06:15", URL.cpnu)],
+        novedad: true,
+        paraRevisar: true,
+      },
+      {
+        id: "d3",
+        tipo: "Auto decreta medidas cautelares",
+        claro: "El juez ordenó embargos para asegurar el pago.",
+        original: "Decrétese el embargo y retención de los dineros depositados en cuentas del demandado, limitado a la suma indicada.",
+        fecha: "2026-12-10",
+        categoria: "auto",
+        documento: { nombre: "Estado-2026-12-10.pdf", url: URL.publicaciones },
+        procedencias: [p("publicaciones", "06:24", URL.publicaciones)],
+        novedad: true,
+      },
+    ],
+  },
+  {
+    id: "pequenas-causas-bogota-020",
+    radicado: "11001418902020259056700",
+    despacho: "Juzgado 20 de Pequeñas Causas y Competencia Múltiple",
+    ciudad: "Bogotá",
+    especialidad: "Civil",
+    clase: "Ejecutivo de mínima cuantía",
+    demandante: "Distribuidora Ficticia Ltda.",
+    demandado: "Pedro Muestra Díaz",
+    plataforma: { nombre: "SGDE", url: URL.rama },
+    fuentes: ["correo", "sgde", "cpnu"],
+    actuaciones: [
+      {
+        id: "e1",
+        tipo: "Auto libra mandamiento de pago",
+        claro: "El juez ordenó al demandado pagar la deuda.",
+        original: "Líbrese mandamiento de pago por la suma indicada en la demanda.",
+        fecha: "2025-11-03",
+        categoria: "auto",
+        procedencias: [p("sgde", "06:08", URL.rama)],
+      },
+      {
+        id: "e2",
+        tipo: "Citación a audiencia virtual",
+        claro: "Lo citan a audiencia por videollamada; el enlace llegó por correo.",
+        original: "Se cita a las partes a la audiencia única del art. 392 del C.G.P. el miércoles 16 de diciembre de 2026 a las 10:00 a. m. Enlace de conexión adjunto.",
+        fecha: "2026-12-10",
+        categoria: "audiencia",
+        procedencias: [p("correo", "06:02")],
+        novedad: true,
+        paraRevisar: true,
+      },
+    ],
+  },
+  {
+    id: "tutela-cartagena-003",
+    radicado: "13001310900320269002100",
+    despacho: "Juzgado 3 Penal del Circuito con Funciones de Conocimiento",
+    ciudad: "Cartagena",
+    especialidad: "Constitucional (tutela)",
+    clase: "Acción de tutela",
+    demandante: "Marta Demo Salas",
+    demandado: "EPS Ficticia del Caribe",
+    plataforma: { nombre: "CPNU", url: URL.cpnu },
+    fuentes: ["cpnu", "correo"],
+    nuevo: true,
+    actuaciones: [
+      {
+        id: "f1",
+        tipo: "Auto admite tutela",
+        claro: "El juez aceptó tramitar la tutela.",
+        original: "Admítase la acción de tutela y requiérase a la accionada para que rinda informe en cuarenta y ocho (48) horas.",
+        fecha: "2026-11-30",
+        categoria: "auto",
+        procedencias: [p("cpnu", "06:15", URL.cpnu)],
+        novedad: true,
+      },
+      {
+        id: "f2",
+        tipo: "Fallo de tutela de primera instancia",
+        claro: "El juez decidió la tutela a favor de la accionante.",
+        original: "Tutelar el derecho fundamental a la salud. Ordenar a la accionada autorizar el servicio en un término de cuarenta y ocho (48) horas. Esta decisión puede impugnarse dentro de los tres (3) días siguientes a su notificación.",
+        fecha: "2026-12-10",
+        categoria: "sentencia",
+        documento: { nombre: "Fallo.pdf", url: URL.cpnu },
+        procedencias: [p("cpnu", "06:15", URL.cpnu), p("correo", "06:02")],
+        novedad: true,
+        paraRevisar: true,
+      },
+    ],
+  },
+  {
+    id: "apelacion-medellin-tribunal",
+    radicado: "05001220300020259089001",
+    despacho: "Tribunal Superior, Sala Civil",
+    ciudad: "Medellín",
+    especialidad: "Civil (segunda instancia)",
+    clase: "Apelación de sentencia",
+    demandante: "Transportes Ejemplo S.A.",
+    demandado: "Aseguradora Ficticia S.A.",
+    plataforma: { nombre: "CPNU", url: URL.cpnu },
+    fuentes: ["cpnu", "publicaciones"],
+    actuaciones: [
+      {
+        id: "g1",
+        tipo: "Reparto en segunda instancia",
+        claro: "El recurso llegó al Tribunal.",
+        original: "Reparto del recurso de apelación a la Sala Civil.",
+        fecha: "2026-11-24",
+        categoria: "reparto",
+        procedencias: [p("cpnu", "06:15", URL.cpnu)],
+      },
+      {
+        id: "g2",
+        tipo: "Auto admite recurso de apelación",
+        claro: "El Tribunal aceptó estudiar la apelación.",
+        original: "Admítase el recurso de apelación. Ejecutoriado este auto, el apelante cuenta con cinco (5) días para sustentar (art. 12, Ley 2213 de 2022).",
+        fecha: "2026-12-10",
+        categoria: "auto",
+        documento: { nombre: "Estado-2026-12-10.pdf", url: URL.publicaciones },
+        procedencias: [p("cpnu", "06:15", URL.cpnu), p("publicaciones", "06:24", URL.publicaciones)],
+        novedad: true,
+      },
+    ],
+  },
+  {
+    id: "familia-bucaramanga-002",
+    radicado: "68001311000220259004400",
+    despacho: "Juzgado 2 de Familia del Circuito",
+    ciudad: "Bucaramanga",
+    especialidad: "Familia",
+    clase: "Liquidación de sociedad conyugal",
+    demandante: "Parte Ficticia Uno",
+    demandado: "Parte Ficticia Dos",
+    plataforma: { nombre: "SGDE", url: URL.rama },
+    fuentes: ["sgde", "cpnu"],
+    actuaciones: [
+      {
+        id: "h1",
+        tipo: "Auto admite demanda",
+        claro: "El juez aceptó estudiar la demanda.",
+        original: "Admítase la demanda de liquidación de sociedad conyugal.",
+        fecha: "2025-07-14",
+        categoria: "auto",
+        procedencias: [p("sgde", "06:08", URL.rama)],
+      },
+      {
+        id: "h2",
+        tipo: "Auto ordena emplazamiento",
+        claro: "Se publicará un aviso para citar a los acreedores.",
+        original: "Ordénase el emplazamiento de los acreedores de la sociedad conyugal.",
+        fecha: "2026-10-29",
+        categoria: "notificacion",
+        procedencias: [p("sgde", "06:08", URL.rama), p("cpnu", "06:15", URL.cpnu)],
+      },
+    ],
+  },
+  {
+    id: "civil-manizales-001",
+    radicado: "17001310300120239015000",
+    despacho: "Juzgado 1 Civil del Circuito",
+    ciudad: "Manizales",
+    especialidad: "Civil",
+    clase: "Verbal de pertenencia",
+    demandante: "Asociación Ejemplo de Vivienda",
+    demandado: "Personas indeterminadas",
+    plataforma: { nombre: "CPNU", url: URL.cpnu },
+    fuentes: ["cpnu", "publicaciones"],
+    actuaciones: [
+      {
+        id: "i1",
+        tipo: "Inspección judicial",
+        claro: "El juez visitó el inmueble.",
+        original: "Diligencia de inspección judicial al predio objeto de la demanda.",
+        fecha: "2026-09-17",
+        categoria: "audiencia",
+        procedencias: [p("cpnu", "06:15", URL.cpnu)],
+      },
+    ],
+  },
+  {
+    id: "laboral-cucuta-002",
+    radicado: "54001310500220259001100",
+    despacho: "Juzgado 2 Laboral del Circuito",
+    ciudad: "Cúcuta",
+    especialidad: "Laboral",
+    clase: "Ordinario laboral de única instancia",
+    demandante: "Jorge Ejemplo Mora",
+    demandado: "Servicios Demo S.A.S.",
+    plataforma: { nombre: "SIUGJ", url: URL.rama },
+    fuentes: ["siugj", "cpnu"],
+    actuaciones: [
+      {
+        id: "j1",
+        tipo: "Auto admite demanda",
+        claro: "El juez aceptó estudiar la demanda.",
+        original: "Admítase la demanda ordinaria laboral de única instancia.",
+        fecha: "2026-11-05",
+        categoria: "auto",
+        procedencias: [p("siugj", "06:31", URL.rama)],
+      },
+    ],
+  },
+];
+
+export const EVENTOS: Evento[] = [
+  {
+    id: "ev1",
+    procesoId: "pequenas-causas-bogota-020",
+    tipo: "audiencia",
+    titulo: "Audiencia única (art. 392 C.G.P.)",
+    inicio: "2026-12-16T10:00:00-05:00",
+    fin: "2026-12-16T12:00:00-05:00",
+    lugar: "Virtual. El enlace está en el correo del despacho.",
+    textoFuente: "Se cita a las partes a la audiencia única del art. 392 del C.G.P. el miércoles 16 de diciembre de 2026 a las 10:00 a. m.",
+    procedencia: p("correo", "06:02"),
+  },
+  {
+    id: "ev2",
+    procesoId: "tutela-cartagena-003",
+    tipo: "termino",
+    titulo: "Plazo para impugnar el fallo de tutela",
+    textoFuente: "Esta decisión puede impugnarse dentro de los tres (3) días siguientes a su notificación.",
+    procedencia: p("cpnu", "06:15", URL.cpnu),
+  },
+  {
+    id: "ev3",
+    procesoId: "ejecutivo-barranquilla-015",
+    tipo: "termino",
+    titulo: "Plazo para pagar y para proponer excepciones",
+    textoFuente: "El demandado cuenta con cinco (5) días para pagar y diez (10) días para proponer excepciones, contados desde la notificación.",
+    procedencia: p("publicaciones", "06:24", URL.publicaciones),
+  },
+  {
+    id: "ev4",
+    procesoId: "apelacion-medellin-tribunal",
+    tipo: "termino",
+    titulo: "Plazo para sustentar la apelación",
+    textoFuente: "Traslado para sustentar el recurso de apelación. Fecha inicial: 16 de diciembre de 2026. Fecha final: 22 de diciembre de 2026.",
+    venceSegunFuente: "2026-12-22",
+    procedencia: p("publicaciones", "06:24", URL.publicaciones),
+  },
+  {
+    id: "ev5",
+    procesoId: "laboral-medellin-004",
+    tipo: "audiencia",
+    titulo: "Audiencia de trámite y juzgamiento",
+    inicio: "2027-01-14T14:00:00-05:00",
+    fin: "2027-01-14T17:00:00-05:00",
+    lugar: "Sala virtual del despacho.",
+    textoFuente: "Se reprograma la audiencia de trámite y juzgamiento para el catorce (14) de enero de 2027 a las 2:00 p. m.",
+    procedencia: p("siugj", "06:31", URL.rama),
+  },
+  {
+    id: "ev6",
+    procesoId: "verbal-bogota-012",
+    tipo: "audiencia",
+    titulo: "Audiencia inicial (art. 372 C.G.P.)",
+    inicio: "2027-02-03T09:00:00-05:00",
+    fin: "2027-02-03T12:00:00-05:00",
+    lugar: "Virtual.",
+    textoFuente: "Se fija el día tres (3) de febrero de 2027 a las 9:00 a. m. para llevar a cabo la audiencia inicial de que trata el artículo 372 del C.G.P.",
+    procedencia: p("cpnu", "06:15", URL.cpnu),
+  },
+];
+
+export function fuente(id: FuenteId): Fuente {
+  const f = FUENTES.find((x) => x.id === id);
+  if (!f) throw new Error(`Fuente desconocida: ${id}`);
+  return f;
+}
+
+export function proceso(id: string): Proceso | undefined {
+  return PROCESOS.find((x) => x.id === id);
+}
+
+export function resumenDelDia() {
+  const conNovedad = PROCESOS.filter((x) => x.actuaciones.some((a) => a.novedad));
+  const novedades = PROCESOS.flatMap((x) => x.actuaciones.filter((a) => a.novedad));
+  return {
+    procesos: PROCESOS.length,
+    conNovedad: conNovedad.length,
+    nuevos: PROCESOS.filter((x) => x.nuevo).length,
+    actuaciones: novedades.length,
+    audiencias: novedades.filter((a) => a.categoria === "audiencia").length,
+    terminos: EVENTOS.filter((e) => e.tipo === "termino").length,
+    paraRevisar: novedades.filter((a) => a.paraRevisar).length,
+    sinConsultar: PROCESOS.filter((x) => x.sinConsultar).length,
+    fuentesOk: FUENTES.filter((f) => f.estado !== "fallo").length,
+    fuentesTotal: FUENTES.length,
+  };
+}
