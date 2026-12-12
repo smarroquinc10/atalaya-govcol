@@ -1,102 +1,114 @@
 @import "tailwindcss";
+@import "./tokens.css";
 
 /*
-  Atalaya: paleta sobria de expediente.
-  Fondo gris piedra frío, tinta verde-negra, un solo acento verde notarial.
-  Los estados siempre van con ícono y texto; el color solo refuerza.
+  Atalaya: hoja de estilos de la aplicación.
+  El sistema vive en ./tokens.css (copia de trabajo de docs/diseno/sistema/tokens.css).
+  Aquí solo van: (1) el puente con la paleta anterior para las pantallas aún no migradas
+  y (2) la coreografía de la portada.
 */
-:root {
-  --piedra: #f3f4f1;
-  --papel: #ffffff;
-  --tinta: #17201d;
-  --pizarra: #4b5753;
-  --linea: #d9ddd8;
-  --linea-suave: #e8ebe7;
-  --notarial: #1e5a48;
-  --notarial-hondo: #153f33;
-  --notarial-claro: #e5efeb;
-  --ambar: #7a4f00;
-  --ambar-claro: #fbf0d9;
-  --lacre: #9a2b25;
-  --lacre-claro: #f9e6e3;
-}
 
+/* ---------------------------------------------------------------
+   1. Puente con la paleta anterior (verde notarial).
+   Bandeja, ficha, agenda, fuentes y registro todavía usan estos nombres.
+   Se apuntan a la marca (azul noche) con valores FIJOS de modo claro, para que esas
+   pantallas no se rompan; se borra este bloque cuando terminen de migrar (DESIGN.md 12.3).
+   --------------------------------------------------------------- */
 @theme inline {
-  --color-piedra: var(--piedra);
-  --color-papel: var(--papel);
-  --color-tinta: var(--tinta);
-  --color-pizarra: var(--pizarra);
-  --color-linea: var(--linea);
-  --color-linea-suave: var(--linea-suave);
-  --color-notarial: var(--notarial);
-  --color-notarial-hondo: var(--notarial-hondo);
-  --color-notarial-claro: var(--notarial-claro);
-  --color-ambar: var(--ambar);
-  --color-ambar-claro: var(--ambar-claro);
-  --color-lacre: var(--lacre);
-  --color-lacre-claro: var(--lacre-claro);
-  --font-sans: var(--font-public-sans);
-  --font-serif: var(--font-newsreader);
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  background: var(--piedra);
-  color: var(--tinta);
-  font-family: var(--font-public-sans), system-ui, sans-serif;
-  font-feature-settings: "kern", "liga";
-}
-
-/* Cifras de radicados y horas: alineadas, sin recurrir a monoespaciada. */
-.cifras {
-  font-variant-numeric: tabular-nums lining-nums;
-  letter-spacing: 0.01em;
-}
-
-/* Foco visible y consistente (WCAG 2.4.7 / 2.4.11). */
-:focus-visible {
-  outline: 3px solid var(--notarial);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-::selection {
-  background: var(--notarial-claro);
-  color: var(--tinta);
-}
-
-a {
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
+  --color-piedra: #f5f6f8;
+  --color-papel: #ffffff;
+  --color-tinta: #0e192e;
+  --color-pizarra: #565e72;
+  --color-linea: #cfd5df;
+  --color-linea-suave: #e1e5ec;
+  --color-notarial: #1b2a49;
+  --color-notarial-hondo: #0e192e;
+  --color-notarial-claro: #e7ebf3;
+  --color-ambar: #7a4f00;
+  --color-ambar-claro: #fbf1d6;
+  --color-lacre: #8e1b33;
+  --color-lacre-claro: #f9ecee;
+  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, serif;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .aparece {
-    animation: aparece 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: aparece 180ms var(--ease-sobrio) both;
   }
   .aparece-2 {
-    animation: aparece 520ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: aparece 180ms 60ms var(--ease-sobrio) both;
   }
   .aparece-3 {
-    animation: aparece 520ms 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-}
-
-@keyframes aparece {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    animation: aparece 180ms 120ms var(--ease-sobrio) both;
   }
 }
 
 /* Filtro de la bandeja: solo procesos con algo para revisar. */
 [data-solo-revisar="si"] [data-revisar="no"] {
   display: none;
+}
+
+/* ---------------------------------------------------------------
+   2. Portada: «seis líneas que se vuelven una».
+   Estado por omisión = estado final (visible). La coreografía corre una sola vez y
+   solo si la persona no pidió movimiento reducido. Nada se repite ni pulsa.
+   --------------------------------------------------------------- */
+@layer components {
+  /* Los trazos usan pathLength="1": la raya de 1 unidad cubre todo el trazo. */
+  .trazo-convergente {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Seis trazos, escalonados 60 ms en el orden real de la corrida (CORREO 06:02 → SIUGJ 06:31). */
+  .convergencia .trazo-convergente {
+    animation: trazar 300ms var(--ease-sobrio) both;
+    animation-delay: calc(var(--orden, 0) * 60ms);
+  }
+  /* La línea única que sale de la convergencia, al final de las seis. */
+  .convergencia .trazo-unico {
+    animation: trazar 160ms var(--ease-sobrio) 460ms both;
+  }
+  /* La hoja sube 24 px a su sitio cuando las líneas llegan. Ya es visible desde el inicio. */
+  .convergencia .hoja-sube {
+    animation: sube 200ms var(--ease-sobrio) 600ms both;
+  }
+  /* Las siglas aparecen con su línea. */
+  .convergencia .sigla-entra {
+    animation: aparece 180ms var(--ease-sobrio) both;
+    animation-delay: calc(var(--orden, 0) * 60ms);
+  }
+}
+
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sube {
+  from {
+    transform: translateY(24px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Cotas de la anatomía del sello: al enfocar o señalar un número de la leyenda,
+   su cota pasa de tinta 300 a tinta 900 (respuesta a una acción, no animación automática). */
+.anatomia [data-cota] {
+  stroke: #afbbd1;
+  transition: stroke 120ms var(--ease-sobrio);
+}
+.anatomia[data-activa="1"] [data-cota="1"],
+.anatomia[data-activa="2"] [data-cota="2"],
+.anatomia[data-activa="3"] [data-cota="3"],
+.anatomia[data-activa="4"] [data-cota="4"] {
+  stroke: #1b2a49;
 }

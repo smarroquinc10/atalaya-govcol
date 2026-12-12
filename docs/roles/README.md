@@ -30,7 +30,7 @@ Toda cifra usada en el análisis lleva fuente en `evidencia.md`. Lo que no la ti
 
 ## Cómo se hizo
 
-Seis lentes analizaron el problema por separado: abogados, firmas, Estado, ciudadanía, evidencia (hechos y normas con fuente oficial) y una lente adversaria que buscó fallas en las demás. Participaron tres fabricantes de modelos de lenguaje: Anthropic en las lentes temáticas y en la síntesis, OpenAI (Codex) en la lente adversaria y Google (Gemini) como juez. El juez evaluó la síntesis a ciegas, sin saber qué fabricante la escribió, y propuso roles faltantes, señaló afirmaciones sin respaldo y sugirió mejoras. Se aplicaron las que tenían sentido: seis roles nuevos (R40 a R45), el piloto partido en dos fases, el control de cadencia de consulta como P0 y el rótulo SUPUESTO en las afirmaciones sin fuente que el juez cuestionó. No se aceptó su observación sobre la fecha de consulta, porque la fecha es correcta.
+Seis lentes analizaron el problema por separado: abogados, firmas, Estado, ciudadanía, evidencia (hechos y normas con fuente oficial) y una lente adversaria que buscó fallas en las demás. Participaron modelos de lenguaje de tres fabricantes distintos: uno en las lentes temáticas y la síntesis, otro en la lente adversaria y un tercero como juez. El juez evaluó la síntesis a ciegas, sin saber qué fabricante la escribió, y propuso roles faltantes, señaló afirmaciones sin respaldo y sugirió mejoras. Se aplicaron las que tenían sentido: seis roles nuevos (R40 a R45), el piloto partido en dos fases, el control de cadencia de consulta como P0 y el rótulo SUPUESTO en las afirmaciones sin fuente que el juez cuestionó. No se aceptó su observación sobre la fecha de consulta, porque la fecha es correcta.
 
 ---
 
