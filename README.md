@@ -26,7 +26,7 @@ Atalaya GovCol es un prototipo de punto de consulta que reúne, para cada usuari
 | | |
 |---|---|
 | Reto | Rama Judicial de Colombia, GovTech Hackathon 2026 |
-| Entidad responsable | [ENTIDAD RESPONSABLE] |
+| Equipo responsable | Equipo Atalaya GovCol |
 | Naturaleza | Prototipo con datos ficticios; ningún radicado, nombre ni correo reales entran al repositorio |
 | Para quién | Abogados litigantes y firmas, entidades públicas, ciudadanos en causa propia y demás intervinientes |
 | Diseño | [@camilaperdomog](https://github.com/camilaperdomog), responsable de `docs/diseno` |
@@ -82,11 +82,12 @@ En la primera versión no hay resúmenes generados por modelos de lenguaje: el t
 | Sistema de diseño y marca | `docs/diseno/` | Verificado | Script `chequeo-plantilla.mjs` |
 | Integración continua | `.github/workflows/ci.yml` | Verificado | No aplica |
 | Documentación | `docs/` | Verificado | No aplica |
-| API REST | `src/atalaya/api/` | En curso | `tests/test_api.py` (en curso) |
-| Servidor MCP | `src/atalaya/mcp/` | En curso | `tests/test_mcp.py` (en curso) |
-| Capa de servicio | `src/atalaya/servicio/` | En curso | Sin archivo propio |
+| API REST | `src/atalaya/api/` | Verificado | `tests/test_api.py` |
+| Servidor MCP | `src/atalaya/mcp/` | Verificado | `tests/test_mcp.py` |
+| Capa de servicio | `src/atalaya/servicio/` | Verificado | Cubierta por `tests/test_api.py` y `tests/test_mcp.py` |
+| Conector SAMAI vía Croma | `src/atalaya/conectores/samai_croma.py` | Verificado | `tests/test_samai_croma.py` |
 
-Los conectores de CPNU, SAMAI, Publicaciones Procesales y SIUGJ no aparecen en el árbol actual. Los comandos `uv run atalaya-api` y `uv run atalaya-mcp` dependen de los componentes en curso.
+La consulta de CPNU y SAMAI se hace a través de Croma. Los conectores de Publicaciones Procesales, Sistema de Audiencias y SIUGJ están en desarrollo. Al clonar el repositorio, `uv run atalaya-api` y `uv run atalaya-mcp` funcionan con los datos ficticios de `tests/fixtures/demo.json`.
 
 ## Estructura del repositorio
 
