@@ -18,28 +18,6 @@ function texto(v: unknown): string | null {
   return typeof v === "string" && v.trim() ? v.trim() : null;
 }
 
-/*
-  La consulta pública no muestra datos personales: las anotaciones de la fuente
-  pueden traer nombres de partes y apoderados, cédulas y correos.
-*/
-const NOMBRE = "[A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜa-záéíóúñü.]*(?:[ \\-]+(?:[A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜa-záéíóúñü.]*|de|del|la|y|S\\.?A\\.?S?|SAS))*";
-const REGLAS: Array<[RegExp, string]> = [
-  [/(enviado a)\s[^.]*?(?=\s*Total |\s*\.|$)/g, "$1 los intervinientes"],
-  [/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, "[correo reservado]"],
-  [/(c[ée]dula(?: de ciudadan[íi]a)?|C\.?C\.?|identificad[oa] con[^0-9]{0,40})\s*(?:No\.?\s*)?\d[\d.]{5,14}/gi, "$1 [número reservado]"],
-  [/\b\d{1,3}(?:\.\d{3}){2,3}\b/g, "[número reservado]"],
-  [new RegExp(`(por parte de|enviado a|usuari@:|El Se[ñn]or\\(a\\):)\\s*${NOMBRE}`, "g"), "$1 un interviniente"],
-  [new RegExp(`(Comu:\\d+)\\s+${NOMBRE}\\s*:`, "g"), "$1 [interviniente]:"],
-  [/\b(Demandantes?|Demandados?|DEMANDANTES?|DEMANDADOS?)\s*:?[^.\n]{0,400}/g, "$1: [partes reservadas]"],
-  [/\b(?=[A-F0-9]*[A-F])[A-F0-9]{16,}\b(?:[ ,]+\b(?=[A-F0-9]*[A-F])[A-F0-9]{16,}\b)*/g, "[certificado]"],
-];
-
-function anotacionPublica(v: unknown): string | null {
-  let t = texto(v);
-  if (!t) return t;
-  for (const [re, rep] of REGLAS) t = t.replace(re, rep);
-  return t.length > 400 ? `${t.slice(0, 397)}...` : t;
-}
 
 function objeto(v: unknown): v is Json {
   return typeof v === "object" && v !== null && !Array.isArray(v);
@@ -128,7 +106,7 @@ export async function POST(request: Request) {
     fetch(samai ? SAMAI_URL : CROMA_URL, {
       method: "POST",
       headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ registration_number: radicado }),
+      body: JSON.stringify(samai ? { registration_number: radicado, per_page: 200 } : { registration_number: radicado }),
       cache: "no-store",
       signal: AbortSignal.timeout(ms),
     });
@@ -186,22 +164,32 @@ export async function POST(request: Request) {
     fuente,
     enlace: samai ? enlaceSeguro(detalles.documents_url) : "https://consultaprocesos.ramajudicial.gov.co/Procesos/NumeroRadicacion",
     reservado: (samai ? proceso : principal).is_private === true,
-    despacho: texto(principal.court),
+    despacho: texto(samai ? detalles.office ?? detalles.court : principal.court),
+    ponente: texto(samai ? detalles.judge : principal.reporting_judge),
+    subclase: texto(samai ? detalles.subclass : casos[0]?.proceeding_subclass),
+    ubicacion: texto(samai ? null : casos[0]?.file_location),
+    contenido: texto(samai ? proceso.subject : casos[0]?.subject),
+    etapa: texto(samai ? detalles.stage : null),
+    enlaceOficial: samai ? enlaceSeguro(proceso.official_url) : null,
+    partes: samai
+      ? (Array.isArray(data.parties) ? data.parties.filter(objeto).map((p) => ({ rol: texto(p.role), nombre: texto(p.name) })) : [])
+      : (texto(casos[0]?.parties_text) ?? "").split("|").map((s) => s.trim()).filter(Boolean).map((s) => { const k = s.indexOf(":"); return { rol: k > 0 ? s.slice(0, k).trim() : null, nombre: (k > 0 ? s.slice(k + 1) : s).trim() }; }),
     departamento: texto(principal.department),
     tipo: texto(samai ? detalles.process_type : casos[0]?.proceeding_type),
     clase: texto(samai ? proceso.clase : casos[0]?.proceeding_class),
     fechaRadicacion: texto(samai ? detalles.filing_date : principal.start_date),
     ultimaActuacion: texto(samai ? data.last_action_date : principal.last_action_date),
     totalActuaciones: samai && typeof data.total === "number" ? data.total : typeof (data.pagination as Json | undefined)?.total === "number" ? (data.pagination as Json).total : acciones.length,
-    actuaciones: acciones.slice(0, 40).map((a) => ({
+    actuaciones: acciones.map((a) => ({
       orden: typeof a.sequence === "number" ? a.sequence : null,
       fecha: texto(a.action_date),
       tipo: texto(a.action_type),
-      anotacion: anotacionPublica(a.note),
+      anotacion: texto(a.note),
       inicioTermino: texto(a.start_date),
       finTermino: texto(a.end_date),
       registrada: texto(samai ? a.registered_at : a.registered_date),
       conDocumentos: samai ? typeof a.attachments === "number" && a.attachments > 0 : a.has_documents === true,
+      documentos: samai && typeof a.attachments === "number" ? a.attachments : null,
     })),
   };
 
