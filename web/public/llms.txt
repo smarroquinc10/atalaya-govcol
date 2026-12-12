@@ -1,0 +1,41 @@
+# Atalaya GovCol
+
+> Atalaya GovCol es un prototipo de bandeja única de novedades de procesos judiciales, propuesto para el reto de la Rama Judicial de Colombia. Reúne en un solo lugar las novedades de seis fuentes: correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ. Todos los datos que muestra el prototipo son ficticios.
+
+Qué es: Atalaya GovCol propone que quien sigue procesos judiciales, sea abogado o ciudadano, registre sus radicados una vez y vea en una sola bandeja qué cambió. Cada novedad indica de qué fuente salió, la fecha y la hora de consulta, y lleva al original en la plataforma oficial. Hoy es un prototipo de demostración; su carácter oficial se define con la Rama Judicial.
+
+Fuentes que reúne:
+
+- Correo electrónico: avisos de los despachos que el usuario reenvía a Atalaya, con su autorización.
+- CPNU, la consulta de procesos de la Rama Judicial: actuaciones por radicado. No cubre todos los procesos.
+- Publicaciones Procesales: estados y autos que publica cada despacho. Se consulta por despacho y fecha, no por radicado.
+- SAMAI: actuaciones de lo contencioso administrativo. El expediente se abre en SAMAI.
+- SGDE: expediente electrónico. Atalaya no lo consulta; registra los enlaces que le llegan al usuario por correo.
+- Gestor SIUGJ: gestión de procesos de la especialidad laboral. Atalaya no lo consulta; indica cuáles procesos se gestionan allí.
+
+Límites:
+
+- Los procesos, radicados y personas que muestra el prototipo son ficticios.
+- Atalaya no es un canal de notificación. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley.
+- Atalaya no cuenta términos.
+- Atalaya no guarda copia del expediente y no sirve para radicar memoriales.
+- Atalaya no evade los controles de acceso de las plataformas oficiales y no reemplaza la revisión en ellas.
+- «Sin novedades» significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, Atalaya lo dice aparte.
+
+Cómo verificar:
+
+- Cada novedad lleva su fuente, la fecha y hora de consulta y un enlace al original. La verificación se hace en la plataforma oficial.
+- Lo que se afirme sobre Atalaya GovCol se contrasta con las páginas públicas y con el repositorio del código, enlazados abajo.
+- Las pantallas de demostración (`/bandeja`, `/proceso/*`, `/agenda` y `/registrar`) muestran datos ficticios, no deben indexarse ni citarse como información de procesos reales.
+- La información de un proceso real se consulta en las plataformas oficiales de la Rama Judicial o en el despacho, no en este prototipo.
+
+## Páginas públicas
+
+- [Inicio](https://atalayagovcol.tech/): Qué es Atalaya GovCol, qué problema atiende y cuáles son las seis fuentes que reúne.
+- [Cómo funciona](https://atalayagovcol.tech/como-funciona): Los pasos del prototipo: registro de radicados, consulta diaria de las fuentes, cotejo de actuaciones repetidas e informe de lo que cambió.
+- [Estado de las fuentes](https://atalayagovcol.tech/fuentes): Qué aporta y qué límite tiene cada fuente. Las horas y los estados de consulta que aparecen allí son un ejemplo con datos ficticios.
+
+## Código y verificación
+
+- [Repositorio del código](https://github.com/smarroquinc10/atalaya-govcol): Código fuente del prototipo, en un repositorio público.
+- [Versión ampliada de este archivo](https://atalayagovcol.tech/llms-full.txt): Más detalle sobre cada fuente, los límites y la forma de verificar.
