@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="Atalaya">
+<!-- Favicon de Atalaya dibujado para 16 px (no es una reducción del logo). Se usa de 16 a 31 px.
+     Claro: almendra de 1,5 px, iris macizo y cuña ámbar.
+     Oscuro (prefers-color-scheme): tinta #E6E9F0; el iris pasa a anillo de 1,25 y la cuña ámbar queda
+     sobre el fondo de la pestaña (antes, ámbar sobre iris claro daba 1,50:1). -->
+  <style>
+    .t{stroke:#1B2A49} .r{fill:#1B2A49} .o{display:none}
+    @media (prefers-color-scheme: dark){ .t{stroke:#E6E9F0} .r{display:none} .o{display:inline;stroke:#E6E9F0} }
+  </style>
+  <path class="t" d="M1.50 8 C2.24 7.17 4.81 3.95 8 3.95 C11.19 3.95 13.76 7.17 14.50 8 C13.76 8.83 11.19 12.05 8 12.05 C4.81 12.05 2.24 8.83 1.50 8 Z" fill="none" stroke="#1B2A49" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle class="r" cx="8" cy="8" r="2.75" fill="#1B2A49"/>
+  <circle class="o" cx="8" cy="8" r="2.125" fill="none" stroke-width="1.25"/>
+  <path d="M8 8 L8 5.25 A2.75 2.75 0 0 1 10.75 8 Z" fill="#F2B704"/>
+</svg>

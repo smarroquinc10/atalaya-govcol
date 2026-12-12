@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Atalaya">
+  <title>Atalaya</title>
+  <rect width="512" height="512" rx="112" fill="#1B2A49"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="110.5" fill="none" stroke="#374767" stroke-width="3"/>
+  <g fill="none">
+    <path d="M81.51 256 C101.24 233.85 170.5 164.32 256 164.32 C341.5 164.32 410.76 233.85 430.49 256 C410.76 278.15 341.5 347.68 256 347.68 C170.5 347.68 101.24 278.15 81.51 256 Z" fill="none" stroke="#FFFFFF" stroke-width="19.66" stroke-linejoin="round"/>
+    <circle cx="256" cy="256" r="56.3" stroke="#FFFFFF" stroke-width="19.66"/>
+    <path d="M256 220.34 A35.66 35.66 0 0 1 289.91 244.98" stroke="#F2B704" stroke-width="13.76" stroke-linecap="butt"/>
+    <path d="M256 233.2 L256 256 L270.64 264.45" stroke="#FFFFFF" stroke-width="13.76" stroke-linecap="butt" stroke-linejoin="round"/>
+  </g>
+</svg>

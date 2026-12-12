@@ -1,0 +1,482 @@
+/*
+  Atalaya: tokens del sistema visual (versión 2, tras la revisión adversarial)
+  ---------------------------------------------------------------------------
+  Para Tailwind CSS v4. Uso: en web/app/globals.css, después de @import "tailwindcss";
+    @import "../../docs/diseno/sistema/tokens.css";
+  (o copiar este archivo a web/app/tokens.css e importarlo con ruta relativa).
+
+  Reglas de uso (ver DESIGN.md):
+  1. Los componentes solo usan tokens SEMÁNTICOS (bg-lienzo, text-texto-2, border-filete...).
+     Los primitivos (--prim-*) no generan utilidades a propósito: no hay bg-tinta-500.
+  2. Se anulan la paleta, la escala de texto, los pesos, el interletrado, la interlínea, los radios,
+     las sombras, los desenfoques, las animaciones y la perspectiva por defecto de Tailwind:
+     bg-blue-500, text-2xl, font-bold, tracking-widest, leading-loose, rounded-xl, shadow-lg,
+     blur-lg, backdrop-blur-md, animate-pulse y perspective-dramatic no compilan a nada.
+  3. Lo que el tema NO puede apagar (degradados bg-linear-*, rounded-full, backdrop-* con valor
+     arbitrario, valores [#...]) lo rechaza docs/diseno/sistema/chequeo-plantilla.mjs en CI.
+  4. Los contrastes declarados al lado de cada token están medidos con la fórmula WCAG 2.2.
+
+  Fuentes (next/font/google en web/app/layout.tsx):
+    Source_Serif_4  -> variable --font-source-serif   (ejes opsz y wght; estilos normal e italic)
+    IBM_Plex_Sans   -> variable --font-plex-sans      (400, 500, 600)
+    IBM_Plex_Mono   -> variable --font-plex-mono      (400, 500) solo radicado, siglas y folios
+  Montserrat NO se carga en la aplicación: solo vive dentro del logotipo, trazado a contornos.
+*/
+
+/* ---------------------------------------------------------------
+   1. Primitivos. No crean utilidades; solo alimentan los semánticos.
+   --------------------------------------------------------------- */
+:root {
+  /* Tinta: azul noche de la marca, tono fijo OKLCH 263.5 */
+  --prim-tinta-50: #f4f6fa;
+  --prim-tinta-100: #e7ebf3;
+  --prim-tinta-200: #d0d8e7;
+  --prim-tinta-300: #afbbd1;
+  --prim-tinta-400: #8796b2;
+  --prim-tinta-500: #657594;
+  --prim-tinta-600: #4a5b7b;
+  --prim-tinta-700: #374767;
+  --prim-tinta-800: #283757;
+  --prim-tinta-900: #1b2a49; /* azul noche de la diseñadora: titulares, marca, filetes fuertes */
+  --prim-tinta-950: #0e192e; /* cuerpo de texto: 17,54 sobre blanco */
+
+  /* Papel: casi blanco, tono fijo OKLCH 85. Las hojas se separan con filetes, no con color. */
+  --prim-papel-0: #ffffff;
+  --prim-papel-50: #fcfbf9; /* lienzo */
+  --prim-papel-100: #f6f4f0;
+  --prim-papel-150: #f0ede9;
+  --prim-papel-200: #e7e4df;
+  --prim-papel-300: #d8d5cf;
+  --prim-papel-400: #c1bdb7;
+
+  /* Gris pizarra de la lámina: texto secundario */
+  --prim-pizarra: #565e72;
+  --prim-pizarra-claro: #b4bac7;
+
+  /* Ámbar: el del reloj. Nunca texto ni borde sobre claro (1,82:1 sobre blanco). */
+  --prim-ambar: #f2b704;
+  --prim-ambar-grafico: #a67800; /* 3,96:1 sobre blanco: mínimo de elemento gráfico */
+  --prim-ambar-tinta: #7a4f00; /* 7,13:1 sobre blanco: texto y borde del relleno ámbar */
+  --prim-ambar-tinte: #fbf1d6;
+
+  /* Estados */
+  --prim-verde-tinta: #1a5e4a;
+  --prim-verde-grafico: #3a9478;
+  --prim-verde-tinte: #e6f2ee;
+  --prim-vino: #8e1b33; /* falla: un solo tono para texto y gráfico; ΔE2000 15,1 del rojo de la bandera */
+  --prim-vino-tinte: #f9ecee;
+
+  /* Oscuro: grafito con un punto de azul (croma 0,025), no el azul de marca */
+  --prim-grafito-950: #0e131d; /* lienzo */
+  --prim-grafito-925: #121722; /* hundido */
+  --prim-grafito-900: #151b27; /* hoja */
+  --prim-grafito-850: #1d2330; /* hoja-2 */
+  --prim-grafito-800: #232936; /* filete suave */
+  --prim-grafito-700: #313947; /* filete */
+  --prim-verde-claro: #7dd3a8;
+  --prim-rosa-claro: #ff9c91;
+  --prim-azul-claro: #afc3f0;
+  --prim-claro: #eceef3;
+}
+
+/* ---------------------------------------------------------------
+   2. Semánticos, modo claro (por defecto).
+   Contraste: [sobre hoja #FFFFFF] / [sobre lienzo #FCFBF9]
+   --------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Superficies */
+  --lienzo: var(--prim-papel-50); /* fondo de la aplicación */
+  --hoja: var(--prim-papel-0); /* documento, lista, ficha: donde se lee */
+  --hoja-2: var(--prim-papel-100); /* fila en foco o al pasar el cursor */
+  --hundido: var(--prim-papel-150); /* cabecera de tabla, zona de sistema */
+
+  /* Texto */
+  --texto: var(--prim-tinta-950); /* 17,54 / 16,96 */
+  --texto-titular: var(--prim-tinta-900); /* 14,25 / 13,78: titulares serif y marca */
+  --texto-2: var(--prim-pizarra); /* 6,48 / 6,27: metadatos, procedencia, vistas */
+  --texto-invertido: var(--prim-papel-0);
+
+  /* Líneas */
+  --filete: var(--prim-papel-300); /* separador; decorativo, sin exigencia de contraste */
+  --filete-suave: var(--prim-papel-200);
+  --filete-fuerte: var(--prim-tinta-900); /* cierre de encabezado, cabecera de tabla */
+  --control: var(--prim-tinta-500); /* borde de campo, casilla, anillo vacío: 4,64 / 4,49 */
+
+  /* Interacción */
+  --enlace: var(--prim-tinta-900); /* siempre subrayado */
+  --seleccion: var(--prim-tinta-100); /* texto sobre selección: 14,68 */
+  --foco: var(--prim-tinta-900); /* anillo de 2 px */
+  --foco-halo: var(--prim-papel-0); /* separación de 2 px entre elemento y anillo */
+  --novedad: var(--prim-tinta-950); /* punto de «no vista» y contador */
+
+  /* Marca: solo logo y la marca «para revisar» (relleno con glifo noche: 7,84) */
+  --marca-noche: var(--prim-tinta-900);
+  --marca-ambar: var(--prim-ambar);
+
+  /* Estado: atención («para revisar», «requiere su autorización») */
+  --atencion-texto: var(--prim-ambar-tinta); /* 7,13 / 6,89; sobre su tinte 6,33 */
+  --atencion-tinte: var(--prim-ambar-tinte);
+  --atencion-grafico: var(--prim-ambar-grafico); /* 3,96 / 3,83 */
+  --atencion-borde: var(--prim-ambar-tinta); /* borde de 1 px del relleno ámbar: sobre su tinte 6,33 */
+
+  /* Estado: conforme («funcionando», «consultada») */
+  --conforme-texto: var(--prim-verde-tinta); /* 7,65 / 7,40; sobre su tinte 6,67 */
+  --conforme-tinte: var(--prim-verde-tinte);
+  --conforme-grafico: var(--prim-verde-grafico); /* 3,69 / 3,57 */
+
+  /* Estado: falla («no respondió», «con fallas»). Un solo tono para texto y gráfico. */
+  --falla-texto: var(--prim-vino); /* 8,92 / 8,62; sobre su tinte 7,75 */
+  --falla-tinte: var(--prim-vino-tinte);
+  --falla-grafico: var(--prim-vino);
+
+  /* Estado: neutro («sin conector», «no aplica») */
+  --neutro-texto: var(--prim-pizarra); /* 6,48 / 6,27; sobre su tinte 5,55 */
+  --neutro-tinte: var(--prim-papel-150);
+  --neutro-grafico: var(--prim-tinta-500); /* anillo hueco: 4,64 / 4,49 */
+}
+
+/* ---------------------------------------------------------------
+   3. Semánticos, modo oscuro. Sigue al sistema salvo que la persona
+   elija tema con data-tema en <html>. Los dos bloques son idénticos
+   (verificado por script); si se cambia uno, se cambia el otro.
+   Contraste: [sobre hoja #151B27] / [sobre lienzo #0E131D]
+   --------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --lienzo: var(--prim-grafito-950);
+    --hoja: var(--prim-grafito-900);
+    --hoja-2: var(--prim-grafito-850);
+    --hundido: var(--prim-grafito-925);
+    --texto: var(--prim-claro); /* 14,85 / 16,02 */
+    --texto-titular: var(--prim-claro);
+    --texto-2: var(--prim-pizarra-claro); /* 8,86 / 9,55 */
+    --texto-invertido: var(--prim-grafito-900);
+    --filete: var(--prim-grafito-700);
+    --filete-suave: var(--prim-grafito-800);
+    --filete-fuerte: var(--prim-tinta-400); /* 5,78 / 6,23 */
+    --control: var(--prim-tinta-400); /* 5,78 / 6,23 */
+    --enlace: var(--prim-azul-claro); /* 9,76 / 10,52 */
+    --seleccion: #2d3b55; /* texto claro encima: 9,68 */
+    --foco: var(--prim-azul-claro); /* 9,76 / 10,52; el ámbar queda solo para «actuar» */
+    --foco-halo: var(--prim-grafito-950);
+    --novedad: var(--prim-claro);
+    --marca-noche: var(--prim-papel-0); /* igual que el SVG negativo */
+    --atencion-texto: var(--prim-ambar); /* 9,48 / 10,23 */
+    --atencion-tinte: #382c11; /* texto encima: 7,52 */
+    --atencion-grafico: var(--prim-ambar);
+    --atencion-borde: var(--prim-ambar);
+    --conforme-texto: var(--prim-verde-claro); /* 9,65 / 10,41 */
+    --conforme-tinte: #153528; /* texto encima: 7,48 */
+    --conforme-grafico: var(--prim-verde-claro);
+    --falla-texto: var(--prim-rosa-claro); /* 8,55 / 9,22 */
+    --falla-tinte: #422522; /* texto encima: 6,86 */
+    --falla-grafico: var(--prim-rosa-claro);
+    --neutro-texto: var(--prim-pizarra-claro);
+    --neutro-tinte: #212734; /* texto encima: 7,68 */
+    --neutro-grafico: var(--prim-tinta-400);
+  }
+}
+[data-tema="oscuro"] {
+  color-scheme: dark;
+  --lienzo: var(--prim-grafito-950);
+  --hoja: var(--prim-grafito-900);
+  --hoja-2: var(--prim-grafito-850);
+  --hundido: var(--prim-grafito-925);
+  --texto: var(--prim-claro);
+  --texto-titular: var(--prim-claro);
+  --texto-2: var(--prim-pizarra-claro);
+  --texto-invertido: var(--prim-grafito-900);
+  --filete: var(--prim-grafito-700);
+  --filete-suave: var(--prim-grafito-800);
+  --filete-fuerte: var(--prim-tinta-400);
+  --control: var(--prim-tinta-400);
+  --enlace: var(--prim-azul-claro);
+  --seleccion: #2d3b55;
+  --foco: var(--prim-azul-claro);
+  --foco-halo: var(--prim-grafito-950);
+  --novedad: var(--prim-claro);
+  --marca-noche: var(--prim-papel-0);
+  --atencion-texto: var(--prim-ambar);
+  --atencion-tinte: #382c11;
+  --atencion-grafico: var(--prim-ambar);
+  --atencion-borde: var(--prim-ambar);
+  --conforme-texto: var(--prim-verde-claro);
+  --conforme-tinte: #153528;
+  --conforme-grafico: var(--prim-verde-claro);
+  --falla-texto: var(--prim-rosa-claro);
+  --falla-tinte: #422522;
+  --falla-grafico: var(--prim-rosa-claro);
+  --neutro-texto: var(--prim-pizarra-claro);
+  --neutro-tinte: #212734;
+  --neutro-grafico: var(--prim-tinta-400);
+}
+
+/* ---------------------------------------------------------------
+   4. Tema de Tailwind: solo lo que el sistema permite.
+   --------------------------------------------------------------- */
+@theme inline {
+  /* Se anulan los valores por defecto de Tailwind */
+  --color-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+  --animate-*: initial;
+  --perspective-*: initial;
+
+  /* Color (utilidades: bg-*, text-*, border-*, outline-*, fill-*, stroke-*) */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-lienzo: var(--lienzo);
+  --color-hoja: var(--hoja);
+  --color-hoja-2: var(--hoja-2);
+  --color-hundido: var(--hundido);
+  --color-texto: var(--texto);
+  --color-texto-titular: var(--texto-titular);
+  --color-texto-2: var(--texto-2);
+  --color-texto-invertido: var(--texto-invertido);
+  --color-filete: var(--filete);
+  --color-filete-suave: var(--filete-suave);
+  --color-filete-fuerte: var(--filete-fuerte);
+  --color-control: var(--control);
+  --color-enlace: var(--enlace);
+  --color-seleccion: var(--seleccion);
+  --color-foco: var(--foco);
+  --color-foco-halo: var(--foco-halo);
+  --color-novedad: var(--novedad);
+  --color-marca-noche: var(--marca-noche);
+  --color-marca-ambar: var(--marca-ambar);
+  --color-atencion-texto: var(--atencion-texto);
+  --color-atencion-tinte: var(--atencion-tinte);
+  --color-atencion-grafico: var(--atencion-grafico);
+  --color-atencion-borde: var(--atencion-borde);
+  --color-conforme-texto: var(--conforme-texto);
+  --color-conforme-tinte: var(--conforme-tinte);
+  --color-conforme-grafico: var(--conforme-grafico);
+  --color-falla-texto: var(--falla-texto);
+  --color-falla-tinte: var(--falla-tinte);
+  --color-falla-grafico: var(--falla-grafico);
+  --color-neutro-texto: var(--neutro-texto);
+  --color-neutro-tinte: var(--neutro-tinte);
+  --color-neutro-grafico: var(--neutro-grafico);
+
+  /* Familias: tres voces con función fija */
+  --font-display: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", Consolas, ui-monospace, monospace;
+
+  /* Pesos permitidos: 400, 500 y 600. font-bold y font-black no existen. */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Escala tipográfica (16 px = 1rem). Siete tamaños; no hay otros.
+     Cada tamaño trae su interlínea; no hay utilidades leading-* ni tracking-* sueltas. */
+  --text-micro: 0.75rem; /* 12: solo cabeceras de tabla y rótulos en versalitas */
+  --text-micro--line-height: 1rem;
+  --text-micro--letter-spacing: 0.06em;
+  --text-meta: 0.8125rem; /* 13: procedencia, fechas, siglas, metadatos (mínimo para datos) */
+  --text-meta--line-height: 1.125rem;
+  --text-ui: 0.875rem; /* 14: tablas, controles, notas */
+  --text-ui--line-height: 1.25rem;
+  --text-cuerpo: 1rem; /* 16: lectura, texto de la actuación */
+  --text-cuerpo--line-height: 1.5rem;
+  --text-titulo-3: 1.25rem; /* 20 serif: título de sección, tipo de actuación en ficha */
+  --text-titulo-3--line-height: 1.625rem;
+  --text-titulo-2: 1.5rem; /* 24 serif: alias del proceso en la bandeja agrupada */
+  --text-titulo-2--line-height: 1.875rem;
+  --text-titulo-2--letter-spacing: -0.005em;
+  --text-titulo-1: 2rem; /* 32 serif: fecha del resumen, partes en la ficha (28 en celular) */
+  --text-titulo-1--line-height: 2.375rem;
+  --text-titulo-1--letter-spacing: -0.01em;
+
+  /* Radios: mínimos */
+  --radius-none: 0;
+  --radius-sello: 2px; /* sellos, etiquetas, campos, botones */
+  --radius-icono-app: 22%; /* solo el ícono de aplicación */
+
+  /* Sombra: una sola, para lo que flota (menú, diálogo, aviso emergente) */
+  --shadow-flotante: 0 0 0 1px rgb(14 25 46 / 0.08), 0 12px 28px -12px rgb(14 25 46 / 0.28);
+
+  /* Movimiento: corto, sin rebote. Única animación permitida. */
+  --ease-sobrio: cubic-bezier(0.2, 0, 0, 1);
+  --animate-aparece: aparece 180ms var(--ease-sobrio) both;
+
+  /* Medidas de composición */
+  --container-lectura: 42.5rem; /* 680 px ≈ 68 caracteres de cuerpo */
+  --container-pagina: 75rem; /* 1200 px */
+  --spacing-riel: 14.5rem; /* 232 px: navegación lateral en escritorio */
+  --spacing-detalle: 30rem; /* 480 px: panel de ficha a la derecha */
+  --spacing-fila: 2.75rem; /* 44 px: alto de fila normal y objetivo táctil */
+  --spacing-fila-compacta: 2.25rem; /* 36 px: por preferencia del usuario, también en táctil */
+  --spacing-objetivo: 1.5rem; /* 24 px: objetivo mínimo WCAG 2.5.8 */
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+   5. Utilidades propias
+   --------------------------------------------------------------- */
+
+/* Cifras alineadas para fechas, horas y contadores en sans o serif */
+@utility cifras {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Radicado de 23 dígitos: monoespaciada, completo, nunca truncado.
+   Siete bloques <span>; puede partirse SOLO entre bloques (WCAG 1.4.10 a 320 px y 200 %).
+   Los bloques se separan con hueco, no con espacios: al copiar salen los 23 dígitos seguidos. */
+@utility radicado {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 0.4ch;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: 0.01em;
+  & > span {
+    white-space: nowrap;
+  }
+}
+
+/* Sigla de fuente (SAMAI, CPNU...): es procedencia, así que nunca baja de 13 px */
+@utility sigla {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Versalitas de cabecera: eco del descriptor de la marca */
+@utility versalitas {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-micro);
+  line-height: var(--text-micro--line-height);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Titulares serif con tamaño óptico de exhibición, en azul noche */
+@utility titular {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-optical-sizing: auto;
+  color: var(--texto-titular);
+  text-wrap: balance;
+}
+
+/* Texto original del despacho: transcripción con sangría, sin barra lateral.
+   Va en <blockquote aria-label="Texto del despacho"> con sus comillas angulares en el contenido. */
+@utility texto-original {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  margin-inline-start: 1.5rem;
+  max-width: var(--container-lectura);
+}
+
+/* Rótulo visible de quién habla: «Texto del despacho», «Explicación de Atalaya» (WCAG 1.3.1) */
+@utility rotulo-voz {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  color: var(--texto-2);
+}
+
+/* Llamada de referencia en voladita serif, como nota al pie de un memorial: «…la demanda¹» */
+@utility llamada {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: 0.5em;
+  font-variant-numeric: lining-nums;
+  margin-inline-start: 0.08em;
+}
+
+/* Nota marginal: rótulo colgado en el margen izquierdo, sin barra */
+@utility nota-margen {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  max-width: calc(var(--container-lectura) + 5.5rem);
+}
+
+/* Banda de falla: filete de 1 px arriba y abajo, sin barra izquierda ni tinte de alerta genérica */
+@utility banda-falla {
+  border-block: 1px solid var(--falla-grafico);
+  color: var(--falla-texto);
+  padding-block: 0.625rem;
+}
+
+/* Anillo de foco doble: visible sobre cualquier superficie (WCAG 2.4.7 y 2.4.13) */
+@utility anillo-foco {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--foco-halo);
+}
+
+/* ---------------------------------------------------------------
+   6. Base mínima
+   --------------------------------------------------------------- */
+@layer base {
+  html {
+    background: var(--lienzo);
+    color: var(--texto);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga";
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 4rem; /* el encabezado fijo no tapa el foco (WCAG 2.4.11) */
+  }
+  :focus-visible {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--foco-halo);
+  }
+  ::selection {
+    background: var(--seleccion);
+    color: var(--texto);
+  }
+  a {
+    color: var(--enlace);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
