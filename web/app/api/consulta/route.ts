@@ -69,6 +69,71 @@ function dentroDelCupo(ip: string): boolean {
   return true;
 }
 
+
+// Respaldo: API pública de la Consulta de Procesos Nacional Unificada (CPNU).
+// Se usa solo si el intermediario no encuentra el proceso o falla. Devuelve la forma de Croma.
+const CPNU_API = "https://consultaprocesos.ramajudicial.gov.co:448/api/v2";
+const CPNU_UA = "AtalayaGovCol/1.0 (prototipo GovTech 2026; consulta publica)";
+async function cpnuJson(ruta: string, ms: number): Promise<Json | null> {
+  try {
+    const r = await fetch(`${CPNU_API}${ruta}`, { headers: { "User-Agent": CPNU_UA, Accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(ms) });
+    if (!r.ok) return null;
+    const j: unknown = await r.json().catch(() => null);
+    return objeto(j) ? j : null;
+  } catch { return null; }
+}
+const fechaIso = (v: unknown) => (typeof v === "string" && v ? v.slice(0, 10) : null);
+async function cpnuDirecto(radicado: string, ms: number): Promise<Json | null> {
+  const lista = await cpnuJson(`/Procesos/Consulta/NumeroRadicacion?numero=${radicado}&SoloActivos=false&pagina=1`, ms);
+  const procesos = lista && Array.isArray(lista.procesos) ? lista.procesos.filter(objeto) : [];
+  if (!procesos.length) return lista ? { found: false } : null;
+  const p = procesos[0];
+  const id = p.idProceso;
+  if (typeof id !== "number") return null;
+  const [det, act, suj] = await Promise.all([
+    cpnuJson(`/Proceso/Detalle/${id}`, ms),
+    cpnuJson(`/Proceso/Actuaciones/${id}?pagina=1`, ms),
+    cpnuJson(`/Proceso/Sujetos/${id}?pagina=1`, ms),
+  ]);
+  const d = det ?? {};
+  const acciones = act && Array.isArray(act.actuaciones) ? act.actuaciones.filter(objeto) : [];
+  const sujetos = suj && Array.isArray(suj.sujetos) ? suj.sujetos.filter(objeto) : [];
+  const partes = sujetos.length
+    ? sujetos.map((x) => `${texto(x.tipoSujeto) ?? "Sujeto"}: ${texto(x.nombreRazonSocial) ?? ""}`).join(" | ")
+    : texto(p.sujetosProcesales);
+  const caso: Json = {
+    court: texto(d.despacho ?? p.despacho)?.trim() ?? null,
+    department: texto(p.departamento),
+    last_action_date: fechaIso(p.fechaUltimaActuacion),
+    start_date: fechaIso(d.fechaProceso ?? p.fechaProceso),
+    reporting_judge: texto(d.ponente),
+    proceeding_type: texto(d.tipoProceso),
+    proceeding_class: texto(d.claseProceso),
+    proceeding_subclass: texto(d.subclaseProceso),
+    file_location: texto(d.ubicacion),
+    subject: texto(d.contenidoRadicacion),
+    parties_text: partes,
+    is_private: d.esPrivado === true || p.esPrivado === true,
+  };
+  return {
+    found: true,
+    cases: [caso],
+    primary_case: caso,
+    actions: acciones.map((a) => ({
+      id: a.idRegActuacion,
+      sequence: a.consActuacion,
+      action_date: fechaIso(a.fechaActuacion),
+      action_type: texto(a.actuacion) ?? "Actuación",
+      note: texto(a.anotacion),
+      start_date: fechaIso(a.fechaInicial),
+      end_date: fechaIso(a.fechaFinal),
+      registered_date: fechaIso(a.fechaRegistro),
+      has_documents: a.conDocumentos === true,
+    })),
+    pagination: { total: acciones.length && typeof acciones[0].cant === "number" ? acciones[0].cant : acciones.length },
+  };
+}
+
 export async function POST(request: Request) {
   if (!mismoOrigen(request)) {
     return error(403, "La consulta en vivo solo está disponible desde la página de Atalaya.");
@@ -99,7 +164,7 @@ export async function POST(request: Request) {
   // Supuesto: entidad de origen en posiciones 6–7 (base uno).
   // Croma resuelve la corporación actual; esto no acredita cobertura del caso.
   const samai = ["23", "33", "03"].includes(radicado.slice(5, 7));
-  const fuente = samai ? "SAMAI vía Croma" : "Rama Judicial vía Croma";
+  let fuente = samai ? "SAMAI vía Croma" : "Rama Judicial vía Croma";
   const inicio = Date.now();
   const consultar = (ms: number) =>
     fetch(samai ? SAMAI_URL : CROMA_URL, {
@@ -110,32 +175,46 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(ms),
     });
 
-  let r: Response;
+  let r: Response | null = null;
+  let fallaRed: string | null = null;
   try {
-    r = await consultar(52_000);
+    r = await consultar(samai ? 52_000 : 30_000);
     // La fuente a veces falla de forma pasajera: un reintento si queda tiempo.
-    if (!samai && r.status >= 500 && Date.now() - inicio < 25_000) {
+    if (!samai && r.status >= 500 && Date.now() - inicio < 15_000) {
       console.error(`[api/consulta] la fuente respondió ${r.status}; se reintenta una vez`);
-      r = await consultar(Math.max(10_000, 52_000 - (Date.now() - inicio)));
+      r = await consultar(Math.max(8_000, 30_000 - (Date.now() - inicio)));
     }
   } catch (e) {
     const nombre = e instanceof Error ? e.name : "Error";
     const causa = e instanceof Error && e.cause && typeof e.cause === "object" && "code" in e.cause ? String((e.cause as { code: unknown }).code) : "";
     console.error(`[api/consulta] fallo de red: ${nombre} ${causa}`.trim());
-    if (nombre === "TimeoutError" || nombre === "AbortError") {
-      return error(504, "La Consulta de Procesos de la Rama Judicial está tardando más de lo normal. Intente de nuevo en unos minutos o consulte directamente en el portal oficial.");
-    }
-    return error(502, "No fue posible conectar con el servicio de consulta. Intente de nuevo o consulte directamente en la Consulta de Procesos de la Rama Judicial.");
+    fallaRed = nombre;
   }
 
-  if (!r.ok) console.error(`[api/consulta] la fuente respondió ${r.status}`);
-  if (r.status === 429) return error(429, "Se alcanzó el límite de consultas por ahora. Intente más tarde.");
-  if (r.status === 401 || r.status === 403) return error(502, "El servicio de consulta rechazó la credencial configurada.");
-  if (!r.ok) return error(502, "La fuente devolvió un error. Consulte directamente en la Consulta de Procesos de la Rama Judicial.");
+  let data: Json | null = null;
+  if (r && r.ok) {
+    const json: unknown = await r.json().catch(() => null);
+    const d = objeto(json) && "data" in json ? json.data : json;
+    if (objeto(d) && typeof d.found === "boolean") data = d;
+  }
 
-  const json: unknown = await r.json().catch(() => null);
-  const data = objeto(json) && "data" in json ? json.data : json;
-  if (!objeto(data) || typeof data.found !== "boolean") return error(502, "La respuesta de la fuente llegó vacía o en un formato inesperado.");
+  // Respaldo directo en la Consulta de Procesos cuando el intermediario no encuentra o falla.
+  if (!samai && (!data || data.found === false)) {
+    const restante = Math.max(6_000, 55_000 - (Date.now() - inicio));
+    const directo = await cpnuDirecto(radicado, Math.min(15_000, restante));
+    if (directo && (directo.found === true || !data)) { data = directo; fuente = "Consulta de Procesos de la Rama Judicial"; }
+  }
+
+  if (!data) {
+    if (r && !r.ok) console.error(`[api/consulta] la fuente respondió ${r.status}`);
+    if (r?.status === 429) return error(429, "Se alcanzó el límite de consultas por ahora. Intente más tarde.");
+    if (r && (r.status === 401 || r.status === 403)) return error(502, "El servicio de consulta rechazó la credencial configurada.");
+    if (fallaRed === "TimeoutError" || fallaRed === "AbortError") {
+      return error(504, "La Consulta de Procesos de la Rama Judicial está tardando más de lo normal. Intente de nuevo en unos minutos o consulte directamente en el portal oficial.");
+    }
+    if (fallaRed) return error(502, "No fue posible conectar con el servicio de consulta. Intente de nuevo o consulte directamente en la Consulta de Procesos de la Rama Judicial.");
+    return error(502, "La fuente devolvió un error. Consulte directamente en la Consulta de Procesos de la Rama Judicial.");
+  }
 
   const consultado = new Date().toISOString();
   const casosReserva = Array.isArray(data.cases) ? data.cases : [];
