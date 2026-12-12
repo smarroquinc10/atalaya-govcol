@@ -2,7 +2,7 @@
 
 import { registrarIntento } from "@/lib/estado-fuentes";
 import { fuenteRadicado } from "@/lib/radicado";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ProcedenciaConsulta } from "./ProcedenciaConsulta";
 import { Campo, CampoRadicado } from "./Campo";
 import { DatosPublicos } from "./DatosPublicos";
@@ -17,6 +17,15 @@ export function ConsultaEnVivo() {
   const bloqueo = useRef(false);
   const [res, setRes] = useState<ResultadoConsulta | null>(null);
   const [mensaje, setMensaje] = useState("");
+  const formulario = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    const valor = new URLSearchParams(window.location.search).get("radicado");
+    if (!valor || !esRadicadoValido(valor)) return;
+    const t1 = setTimeout(() => setRadicado(valor), 0);
+    const t2 = setTimeout(() => formulario.current?.requestSubmit(), 80);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, []);
 
   async function consultar(e: React.FormEvent) {
     e.preventDefault();
@@ -40,7 +49,7 @@ export function ConsultaEnVivo() {
   }
 
   return <div><p className="my-4 text-ui font-semibold">Consulta en fuentes oficiales</p>
-    <form onSubmit={consultar} noValidate className="grid gap-3">
+    <form ref={formulario} onSubmit={consultar} noValidate className="grid gap-3">
       <CampoRadicado value={radicado} disabled={ocupado} onChange={v => { setRadicado(v); setRes(null); }} />
       <Campo etiqueta="Alias (opcional)" value={alias} onChange={e => setAlias(e.target.value)} ayuda="Un nombre corto para reconocer este proceso en su cartera." />
       <button disabled={ocupado || !esRadicadoValido(radicado)} className="min-h-fila border border-control bg-hoja px-4 text-ui hover:bg-hoja-2">{ocupado ? "Consultando…" : "Consultar proceso"}</button>

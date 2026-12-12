@@ -81,7 +81,15 @@ export default function Portada() {
               Atalaya reúne las fuentes judiciales y muestra las actuaciones con su procedencia. Puede consultar procesos en vivo
               y guardar su cartera en este navegador. El resumen de ejemplo usa datos ficticios; no hay acceso a su buzón ni vigilancia automática.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <form action="/consulta" method="get" role="search" aria-label="Consultar un proceso por número de radicación" className="mt-8 max-w-[34rem]">
+              <label htmlFor="radicado-portada" className="block text-ui font-semibold text-noche-texto">Número de radicación (23 dígitos)</label>
+              <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+                <input id="radicado-portada" name="radicado" inputMode="numeric" autoComplete="off" required minLength={23} maxLength={30} placeholder="Ej.: 11001310301220260012300" className="min-h-12 w-full rounded border border-noche-texto-2 bg-white px-3 text-cuerpo text-black" />
+                <button type="submit" className="min-h-12 shrink-0 rounded bg-white px-5 text-cuerpo font-semibold text-black">Consultar</button>
+              </div>
+              <p className="mt-2 text-ui text-noche-texto-2">Consulta en vivo en CPNU o SAMAI, sin registrarse. <a href="/crear-cuenta" className="underline text-noche-texto">Ingresar a mi cuenta</a></p>
+            </form>
+            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
               <BotonBandeja sobreNoche />
               <a href="#procedencia" className="inline-flex min-h-11 items-center text-cuerpo text-noche-texto">
                 Cómo se cita cada dato
