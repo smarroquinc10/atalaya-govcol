@@ -328,7 +328,7 @@ body:has(.portada) .pie-marca {
 .feed-inicio :focus-visible, .cabecera-app :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .feed-inicio summary, .expediente summary { min-height: 44px; }
 @media (max-width: 767px) {
-  .aviso-prototipo { font-size: clamp(10px, 2.75vw, 12px); padding-inline: 8px; }
+  .aviso-prototipo { font-size: 12px; line-height: 16px; padding: 6px 12px; white-space: normal; text-wrap: balance; }
   body:has(.barra-inferior) { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   .barra-inferior { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; box-sizing: content-box; height: 64px; padding-bottom: env(safe-area-inset-bottom); background: var(--color-noche); color: var(--color-noche-texto); border-top: 1px solid var(--color-noche-trazo); }
   .barra-inferior a, .barra-inferior button { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 44px; color: inherit; font-size: 13px; text-decoration: none; border-top: 3px solid transparent; }
@@ -408,3 +408,6 @@ footer .enlace-tactil { color: var(--color-noche-texto, #fff); }
   .cabecera-app > div > a svg { max-width: 100%; }
   .cabecera-app button { flex-shrink: 0; padding-inline: .5rem; }
 }
+
+/* Ningún elemento puede desbordar el ancho del teléfono. */
+html, body { max-width: 100%; overflow-x: clip; }

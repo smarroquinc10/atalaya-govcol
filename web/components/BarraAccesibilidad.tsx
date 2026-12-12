@@ -23,7 +23,7 @@ export function BarraAccesibilidad() {
   const p = interpretar(texto);
   const [abierta, setAbierta] = useState<boolean | null>(null);
   const [aviso, setAviso] = useState("");
-  const movil = useSyncExternalStore(fn => { const m = matchMedia("(max-width: 640px)"); m.addEventListener("change", fn); return () => m.removeEventListener("change", fn); }, () => matchMedia("(max-width: 640px)").matches, () => true);
+  const movil = useSyncExternalStore(fn => { const m = matchMedia("(max-width: 1024px), (pointer: coarse)"); m.addEventListener("change", fn); return () => m.removeEventListener("change", fn); }, () => matchMedia("(max-width: 1024px), (pointer: coarse)").matches, () => true);
   const visible = abierta ?? !movil;
   function cambiar(contraste: boolean, escala: number) {
     const siguiente = { contraste, escala }; aplicarPreferencias(siguiente);
