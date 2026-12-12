@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" role="img" aria-label="Atalaya">
-  <path d="M6 36 Q60 -12 114 36 Q60 84 6 36 Z" fill="none" stroke="#1B2A49" stroke-width="7" stroke-linejoin="round"/>
-  <circle cx="60" cy="36" r="20" fill="#fff" stroke="#1B2A49" stroke-width="6"/>
-  <path d="M60 23 A13 13 0 0 1 71.3 29.5" fill="none" stroke="#F2B704" stroke-width="4" stroke-linecap="round"/>
-  <path d="M60 26 V36 L67 40" fill="none" stroke="#1B2A49" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 187.54 103.28" role="img" aria-label="Atalaya">
+<!-- Símbolo de Atalaya refinado a partir de la lámina de la diseñadora. Iris transparente. Mínimo 32 px de ancho. -->
+  <title>Atalaya</title>
+  <g fill="none">
+    <path d="M5 51.64 C15.04 40.37 50.27 5 93.77 5 C137.27 5 172.5 40.37 182.54 51.64 C172.5 62.91 137.27 98.28 93.77 98.28 C50.27 98.28 15.04 62.91 5 51.64 Z" fill="none" stroke="#1B2A49" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="93.77" cy="51.64" r="28.64" stroke="#1B2A49" stroke-width="10"/>
+    <path d="M93.77 33.5 A18.14 18.14 0 0 1 111.02 46.03" stroke="#F2B704" stroke-width="7" stroke-linecap="butt"/>
+    <path d="M93.77 40.04 L93.77 51.64 L101.22 55.94" stroke="#1B2A49" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/>
+  </g>
 </svg>
