@@ -39,7 +39,7 @@ Atalaya GovCol es un punto de consulta que reúne, para cada usuario, lo que pas
 | X7 | Evadir captchas u otros controles de acceso; usar credenciales o cookies ajenas; rotar identidad o IP | Frontera de cortesía con las fuentes |
 | X8 | Guardar credenciales de plataformas oficiales | Regla común de conectores |
 | X9 | Resúmenes o clasificaciones generados por modelos de lenguaje en la primera versión | Un resumen equivocado destruye la confianza [D] |
-| X10 | Mostrarse como servicio oficial de la Rama Judicial | Atalaya es una herramienta independiente |
+| X10 | Reemplazar las plataformas oficiales o la notificación del despacho | Atalaya remite siempre a la fuente oficial |
 
 ### 2.3 Alcance del piloto
 
@@ -188,7 +188,7 @@ Ley 1581 de 2012. Estos requisitos orientan el diseño; un abogado de protecció
 ### 6.4 Confianza y apariencia
 
 - El aviso «Atalaya no es un canal de notificación judicial ni reemplaza la revisión del expediente» va en el registro, en el pie de cada informe y en cada estado de fallo.
-- Pie: «Herramienta independiente. No es un servicio de la Rama Judicial.»
+- Pie: «Propuesta para el reto de la Rama Judicial. No reemplaza las plataformas oficiales ni la notificación del despacho.»
 - El remitente de los correos es «Atalaya» y el asunto nunca dice «Notificación».
 
 ## 7. Interfaces
@@ -272,7 +272,7 @@ Informe cada día hábil, aun sin novedades, con la fuente, la hora de consulta 
 | CA-19 | El aviso de no notificación aparece en el registro, en cada estado de fallo y en el pie de cada informe; el asunto de los correos nunca dice «Notificación» | Revisión de pantallas y de las plantillas de correo | Prototipo |
 | CA-20 | Ninguna interfaz permite buscar por nombre de persona | Revisión de las rutas web, de la API y de las herramientas MCP | Prototipo |
 | CA-21 | El radicado se acepta con exactamente 23 dígitos después de limpiar guiones, espacios y puntos; un valor en notación científica generado por Excel se explica en lugar de fallar en silencio | Prueba de validación con casos límite | Prototipo |
-| CA-22 | El pie de la web dice que Atalaya es una herramienta independiente y no un servicio de la Rama Judicial | Revisión de `web/components/Pie.tsx` y de las pantallas | Prototipo |
+| CA-22 | El pie de la web dice que Atalaya es una propuesta para el reto de la Rama Judicial y que no reemplaza las plataformas oficiales ni la notificación | Revisión de `web/components/Pie.tsx` y de las pantallas | Prototipo |
 
 ### 8.4 Cortesía con las fuentes
 
