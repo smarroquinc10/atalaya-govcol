@@ -38,8 +38,8 @@ function error(status: number, mensaje: string) {
   Los contadores viven en memoria de la instancia: es una barrera para la demostración,
   no un control definitivo. En el piloto se reemplaza por un limitador persistente.
 */
-const LIMITE_IP = 3;
-const LIMITE_DIA = Number(process.env.ATALAYA_LIMITE_DIA ?? 20);
+const LIMITE_IP = Number(process.env.ATALAYA_LIMITE_IP ?? 20);
+const LIMITE_DIA = Number(process.env.ATALAYA_LIMITE_DIA ?? 150);
 const VENTANA_MS = 24 * 60 * 60 * 1000;
 const porIp = new Map<string, { n: number; desde: number }>();
 let global = { n: 0, desde: Date.now() };
