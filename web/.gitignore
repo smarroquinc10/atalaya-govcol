@@ -44,3 +44,5 @@ next-env.d.ts
 !.env.example
 # data/ aquí solo contiene datos ficticios de demostración
 !/data/
+
+.vercel

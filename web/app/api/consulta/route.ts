@@ -18,7 +18,48 @@ function error(status: number, mensaje: string) {
   return Response.json({ ok: false, mensaje }, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+/*
+  Protección del cupo de Croma (cada consulta en vivo cuesta créditos):
+  - solo se aceptan llamadas desde la propia página (mismo origen);
+  - máximo LIMITE_IP consultas por IP y LIMITE_DIA por instancia cada 24 horas.
+  Los contadores viven en memoria de la instancia: es una barrera para la demostración,
+  no un control definitivo. En el piloto se reemplaza por un limitador persistente.
+*/
+const LIMITE_IP = 3;
+const LIMITE_DIA = Number(process.env.ATALAYA_LIMITE_DIA ?? 20);
+const VENTANA_MS = 24 * 60 * 60 * 1000;
+const porIp = new Map<string, { n: number; desde: number }>();
+let global = { n: 0, desde: Date.now() };
+
+function mismoOrigen(request: Request): boolean {
+  const sitio = request.headers.get("sec-fetch-site");
+  if (sitio && sitio !== "same-origin") return false;
+  const origen = request.headers.get("origin");
+  const host = request.headers.get("host");
+  if (!origen || !host) return false;
+  try {
+    return new URL(origen).host === host;
+  } catch {
+    return false;
+  }
+}
+
+function dentroDelCupo(ip: string): boolean {
+  const ahora = Date.now();
+  if (ahora - global.desde > VENTANA_MS) global = { n: 0, desde: ahora };
+  const reg = porIp.get(ip);
+  const actual = !reg || ahora - reg.desde > VENTANA_MS ? { n: 0, desde: ahora } : reg;
+  if (global.n >= LIMITE_DIA || actual.n >= LIMITE_IP) return false;
+  actual.n += 1;
+  global.n += 1;
+  porIp.set(ip, actual);
+  return true;
+}
+
 export async function POST(request: Request) {
+  if (!mismoOrigen(request)) {
+    return error(403, "La consulta en vivo solo está disponible desde la página de Atalaya.");
+  }
   let cuerpo: Json;
   try {
     cuerpo = (await request.json()) as Json;
@@ -34,6 +75,11 @@ export async function POST(request: Request) {
   const clave = process.env.CROMA_API_KEY;
   if (!clave) {
     return error(503, "La consulta en vivo no está habilitada en esta demostración.");
+  }
+
+  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "desconocida";
+  if (!dentroDelCupo(ip)) {
+    return error(429, "Se alcanzó el cupo de consultas en vivo de esta demostración. Explore los procesos de ejemplo o intente mañana.");
   }
 
   let r: Response;
