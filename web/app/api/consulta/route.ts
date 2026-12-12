@@ -18,6 +18,29 @@ function texto(v: unknown): string | null {
   return typeof v === "string" && v.trim() ? v.trim() : null;
 }
 
+/*
+  La consulta pública no muestra datos personales: las anotaciones de la fuente
+  pueden traer nombres de partes y apoderados, cédulas y correos.
+*/
+const NOMBRE = "[A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜa-záéíóúñü.]*(?:[ \\-]+(?:[A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜa-záéíóúñü.]*|de|del|la|y|S\\.?A\\.?S?|SAS))*";
+const REGLAS: Array<[RegExp, string]> = [
+  [/(enviado a)\s[^.]*?(?=\s*Total |\s*\.|$)/g, "$1 los intervinientes"],
+  [/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, "[correo reservado]"],
+  [/(c[ée]dula(?: de ciudadan[íi]a)?|C\.?C\.?|identificad[oa] con[^0-9]{0,40})\s*(?:No\.?\s*)?\d[\d.]{5,14}/gi, "$1 [número reservado]"],
+  [/\b\d{1,3}(?:\.\d{3}){2,3}\b/g, "[número reservado]"],
+  [new RegExp(`(por parte de|enviado a|usuari@:|El Se[ñn]or\\(a\\):)\\s*${NOMBRE}`, "g"), "$1 un interviniente"],
+  [new RegExp(`(Comu:\\d+)\\s+${NOMBRE}\\s*:`, "g"), "$1 [interviniente]:"],
+  [/\b(Demandantes?|Demandados?|DEMANDANTES?|DEMANDADOS?)\s*:?[^.\n]{0,400}/g, "$1: [partes reservadas]"],
+  [/\b(?=[A-F0-9]*[A-F])[A-F0-9]{16,}\b(?:[ ,]+\b(?=[A-F0-9]*[A-F])[A-F0-9]{16,}\b)*/g, "[certificado]"],
+];
+
+function anotacionPublica(v: unknown): string | null {
+  let t = texto(v);
+  if (!t) return t;
+  for (const [re, rep] of REGLAS) t = t.replace(re, rep);
+  return t.length > 400 ? `${t.slice(0, 397)}...` : t;
+}
+
 function objeto(v: unknown): v is Json {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
@@ -174,7 +197,7 @@ export async function POST(request: Request) {
       orden: typeof a.sequence === "number" ? a.sequence : null,
       fecha: texto(a.action_date),
       tipo: texto(a.action_type),
-      anotacion: texto(a.note),
+      anotacion: anotacionPublica(a.note),
       inicioTermino: texto(a.start_date),
       finTermino: texto(a.end_date),
       registrada: texto(samai ? a.registered_at : a.registered_date),
