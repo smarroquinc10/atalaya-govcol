@@ -1,14 +1,43 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/diseno/marca/atalaya-horizontal-negativo-govcol.svg">
+    <img src="docs/diseno/marca/atalaya-horizontal-govcol.svg" alt="Atalaya GovCol" width="420">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/smarroquinc10/atalaya-govcol/actions/workflows/ci.yml"><img src="https://github.com/smarroquinc10/atalaya-govcol/actions/workflows/ci.yml/badge.svg" alt="Integración continua"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-1f2937.svg" alt="Licencia MIT"></a>
+  <img src="https://img.shields.io/badge/prototipo-datos%20ficticios-1f2937.svg" alt="Prototipo con datos ficticios">
+</p>
+
 # Atalaya GovCol
 
-**Un solo lugar para saber qué pasó hoy en tus procesos judiciales.**
+Atalaya GovCol es un prototipo de punto de consulta que reúne, para cada usuario, lo que cambió en sus procesos judiciales y lo lleva a la plataforma oficial donde reposa el expediente. Es la propuesta oficial presentada al reto de la Rama Judicial en el GovTech Hackathon 2026 y funciona solo con datos ficticios.
 
-Propuesta para el reto de la Rama Judicial de Colombia, planteado desde el usuario externo: abogados litigantes y firmas, entidades públicas, ciudadanos en causa propia y demás intervinientes.
+**Sitio:** [atalayagovcol.tech](https://atalayagovcol.tech) · **Repositorio:** [smarroquinc10/atalaya-govcol](https://github.com/smarroquinc10/atalaya-govcol)
+
+> Atalaya no es un canal de notificación ni cuenta términos: la notificación oficial sigue siendo la que hace cada despacho.
+
+[El problema](#el-problema) · [Principios de confianza](#principios-de-confianza) · [Estado actual](#estado-actual) · [Estructura](#estructura-del-repositorio) · [Cómo correrlo](#cómo-correrlo) · [Documentación](#documentación) · [Contribuir](#cómo-contribuir)
+
+## Ficha
+
+| | |
+|---|---|
+| Reto | Rama Judicial de Colombia, GovTech Hackathon 2026 |
+| Entidad responsable | [ENTIDAD RESPONSABLE] |
+| Naturaleza | Prototipo con datos ficticios; ningún radicado, nombre ni correo reales entran al repositorio |
+| Para quién | Abogados litigantes y firmas, entidades públicas, ciudadanos en causa propia y demás intervinientes |
+| Diseño | [@camilaperdomog](https://github.com/camilaperdomog), responsable de `docs/diseno` |
+| Ingeniería | [@Manusaa0710](https://github.com/Manusaa0710), responsable de la arquitectura, `src` y `alembic` |
+| Licencia | MIT |
 
 ## El problema
 
-Ningún abogado tiene un lugar único para saber qué pasó en sus procesos ni para entrar a sus expedientes. La información existe, pero está repartida entre el correo y cinco plataformas que no se comunican. Hay que buscarla todos los días, proceso por proceso, sin la certeza de haberlo visto todo.
+Quien tiene procesos ante la justicia no cuenta con un lugar único para saber qué pasó en ellos. La información existe, pero está repartida en seis lugares que no se comunican entre sí: el correo y cinco plataformas. Hay que revisarlos a diario, proceso por proceso, sin certeza de haberlo visto todo.
 
-| Fuente | Limitación |
+| Lugar | Limitación |
 |---|---|
 | Correo electrónico | Enlaces y citaciones dispersos |
 | SGDE | Expediente, sin tiempo real |
@@ -17,43 +46,140 @@ Ningún abogado tiene un lugar único para saber qué pasó en sus procesos ni p
 | Publicaciones Procesales | Estados y autos, uno a uno |
 | Gestor SIUGJ | Solo especialidad laboral |
 
-## La propuesta
+### La respuesta
 
-- El usuario registra sus radicados una vez.
-- Atalaya consulta las fuentes y muestra **solo lo que cambió**.
-- Cada dato dice **de dónde salió, cuándo se consultó y lleva al original**.
-- Si una fuente falló, se dice: «sin novedades» nunca significa «no se pudo consultar».
-- No reemplaza las plataformas oficiales, no es canal de notificación y no evade controles de acceso.
+1. El usuario registra sus radicados una sola vez.
+2. Atalaya consulta las fuentes y muestra **solo lo que cambió** desde su última visita.
+3. Cada dato dice **de qué fuente salió, cuándo se consultó y lleva al original**.
+4. Si una fuente falló o no cubre un proceso, se dice de forma expresa.
+5. El expediente se abre con un enlace a la plataforma oficial donde reposa; Atalaya no guarda copia.
 
-## Documentos
+Atalaya es un punto de partida para detectar cambios dentro de una cobertura declarada, proceso por proceso. No reemplaza las plataformas oficiales.
+
+## Principios de confianza
+
+| Principio | Qué significa | Criterios en [SPEC.md](SPEC.md) |
+|---|---|---|
+| Cada dato con fuente, fecha y enlace | Ningún dato llega a la pantalla sin procedencia; si lo entregó un intermediario, se nombra | CA-01, CA-02 |
+| «Sin novedades» no es «no se pudo consultar» | Los estados nunca se mezclan: con novedades, no detectamos cambios, no pudimos consultar y fuera de cobertura. Una fuente caída siempre se muestra | CA-03 a CA-07 |
+| No notifica ni cuenta términos | Aviso permanente de que no reemplaza la notificación del despacho; la agenda solo muestra fechas publicadas por la fuente | CA-18 a CA-22 |
+| Datos mínimos, Ley 1581 de 2012 | No hay búsqueda por nombre de persona ni perfiles; solo se consultan radicados registrados; los avisos llevan alias y radicado, sin nombres de partes | CA-20, CA-29 a CA-35 |
+
+En la primera versión no hay resúmenes generados por modelos de lenguaje: el texto de cada actuación se muestra tal como lo entrega la fuente.
+
+## Estado actual
+
+**Verificado**: el componente está en el árbol versionado del repositorio. **En curso**: aparece como cambio pendiente sin commit. La columna de pruebas indica si el árbol incluye archivos de prueba asociados; la tabla no afirma sus resultados, que se comprueban con `uv run pytest`.
+
+| Componente | Ubicación | Estado | Pruebas en el árbol |
+|---|---|---|---|
+| Modelo de datos común | `src/atalaya/modelo/` | Verificado | `tests/test_modelo.py` |
+| Contrato de conector y conector Croma | `src/atalaya/conectores/` | Verificado | `tests/test_croma.py` |
+| Adaptador del motor de novedades | `src/atalaya/novedades/` | Verificado | `tests/test_novedades.py` |
+| Esquema inicial de base de datos | `alembic/versions/0001_esquema_inicial.py` | Verificado | Sin archivo propio |
+| Control de datos ficticios | `scripts/verificar_datos_ficticios.py` | Verificado | `tests/test_verificar_datos_ficticios.py` |
+| Prototipo web (datos ficticios en `web/data/demo.ts`) | `web/` | Verificado | Sin archivos de prueba |
+| Sistema de diseño y marca | `docs/diseno/` | Verificado | Script `chequeo-plantilla.mjs` |
+| Integración continua | `.github/workflows/ci.yml` | Verificado | No aplica |
+| Documentación | `docs/` | Verificado | No aplica |
+| API REST | `src/atalaya/api/` | En curso | `tests/test_api.py` (en curso) |
+| Servidor MCP | `src/atalaya/mcp/` | En curso | `tests/test_mcp.py` (en curso) |
+| Capa de servicio | `src/atalaya/servicio/` | En curso | Sin archivo propio |
+
+Los conectores de CPNU, SAMAI, Publicaciones Procesales y SIUGJ no aparecen en el árbol actual. Los comandos `uv run atalaya-api` y `uv run atalaya-mcp` dependen de los componentes en curso.
+
+## Estructura del repositorio
+
+```text
+atalaya-govcol/
+├── README.md                  Portada del repositorio
+├── SPEC.md                    Especificación verificable del producto
+├── CONTRIBUTING.md            Cómo trabajar en el repositorio
+├── LICENSE                    Licencia MIT
+├── pyproject.toml, uv.lock    Paquete Python, dependencias y versiones fijadas
+├── .python-version            Versión de Python del proyecto
+├── alembic.ini                Configuración de migraciones
+├── alembic/                   Migraciones de la base de datos (versions/0001_esquema_inicial.py)
+├── src/atalaya/               Paquete Python
+│   ├── modelo/                Modelo de datos común (datos.py, entidades.py)
+│   ├── conectores/            Contrato de conector (base.py) y conector Croma
+│   ├── novedades/             Adaptador del motor de novedades
+│   ├── api/                   API REST (en curso, sin commit)
+│   ├── mcp/                   Servidor MCP (en curso, sin commit)
+│   └── servicio/              Capa de servicio (en curso, sin commit)
+├── tests/                     Pruebas de modelo, Croma, novedades y datos ficticios; api y mcp en curso
+├── scripts/                   Verificación de datos ficticios y capacidad de indexación
+├── web/                       Prototipo web (Next.js, pnpm) con datos ficticios
+│   ├── app/                   Rutas: portada, bandeja, proceso/[id], agenda, fuentes, registrar, como-funciona, api/consulta
+│   ├── components/            Componentes de interfaz; figura/, marca/ y portada/ agrupan los visuales
+│   ├── data/                  Datos de demostración (demo.ts)
+│   ├── lib/                   Utilidades de formato
+│   └── public/govco/          Recurso gráfico GOV.CO
+├── docs/                      Documentación (ver el índice en docs/README.md)
+│   ├── diseno/                Principios, lenguaje, investigación, marca y sistema de diseño
+│   ├── fuentes/               Matriz de fuentes y una ficha técnica por fuente
+│   ├── legal/                 Tratamiento de datos, autorización, términos y evaluación de impacto
+│   └── roles/                 Análisis de roles, conflictos, priorización y backlog
+├── .github/                   CODEOWNERS, plantillas de issues y de PR, flujo de integración continua
+├── .devcontainer/             Entorno de desarrollo reproducible
+└── .editorconfig, .gitignore  Convenciones de edición y exclusiones
+```
+
+## Cómo correrlo
+
+Requiere [pnpm](https://pnpm.io/) para la web y Python 3.12 con [uv](https://docs.astral.sh/uv/) para el paquete Python. El repositorio incluye un entorno reproducible en `.devcontainer/`.
+
+**Web (prototipo con datos ficticios)**
+
+```bash
+cd web
+pnpm install
+pnpm dev
+```
+
+Los demás scripts están en `web/package.json`. Si necesita variables de entorno, parta de `web/.env.example`: las claves van en variables de entorno y nunca en el repositorio.
+
+**Python**
+
+```bash
+uv sync                 # instala dependencias
+uv run pytest           # corre las pruebas
+uv run atalaya-api      # API REST (componente en curso)
+uv run atalaya-mcp      # servidor MCP (componente en curso)
+```
+
+## Documentación
+
+El índice completo, agrupado por tema, está en [docs/README.md](docs/README.md). Los puntos de entrada son estos:
 
 | Documento | Contenido |
 |---|---|
-| [docs/producto.md](docs/producto.md) | Propuesta, arquitectura, riesgos y plan por hitos |
-| [docs/diseno/](docs/diseno/README.md) | Principios de diseño y brief de experiencia, transparencia y amigabilidad |
-| [docs/diseno/investigacion/](docs/diseno/investigacion/hallazgos-iniciales.md) | Hallazgos de las primeras entrevistas |
-| [docs/fuentes/](docs/fuentes/README.md) | Las seis fuentes y la escala del reto |
-| [docs/issues-iniciales.md](docs/issues-iniciales.md) | Tareas iniciales, también publicadas como issues |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Cómo trabajar en el repositorio |
+| [SPEC.md](SPEC.md) | Alcance, actores, fuentes, modelo de novedades, requisitos no funcionales, interfaces y criterios de aceptación |
+| [docs/vision.md](docs/vision.md) | Las cinco cualidades que guían cada decisión |
+| [docs/producto.md](docs/producto.md) | Propuesta, arquitectura mínima viable, riesgos y plan por hitos |
+| [docs/arquitectura.md](docs/arquitectura.md) | Arquitectura, alimentación de datos y diseño de confianza |
+| [docs/fuentes/](docs/fuentes/README.md) | Las seis fuentes, la matriz de acceso y una ficha por fuente |
+| [docs/diseno/](docs/diseno/README.md) | Principios de diseño, lenguaje, marca y sistema de diseño |
+| [docs/roles/](docs/roles/README.md) | Análisis de roles y priorización del piloto |
+| [docs/legal/](docs/legal/politica-tratamiento.md) | Tratamiento de datos personales y términos de uso |
+| [docs/presentacion.md](docs/presentacion.md) | Presentación del proyecto |
 
-## Equipo y roles
+## Cómo contribuir
 
-| Rol | Responsabilidad |
+Cada cambio se propone en una rama y se integra mediante *pull request*. El archivo [.github/CODEOWNERS](.github/CODEOWNERS) asigna la revisión a los responsables de cada área:
+
+| Área | Responsable |
 |---|---|
-| Diseño | Experiencia de usuario, transparencia, lenguaje claro y accesibilidad (etiquetas `diseno`, `experiencia`, `transparencia`, `accesibilidad`) |
-| Programación | Conectores, modelo de datos, motor de novedades, infraestructura |
+| `docs/diseno` | [@camilaperdomog](https://github.com/camilaperdomog) |
+| Arquitectura, `src`, `alembic` | [@Manusaa0710](https://github.com/Manusaa0710) |
 
-## Desarrollo
+Antes de empezar:
 
-Requiere Python 3.12 y [uv](https://docs.astral.sh/uv/).
-
-```bash
-uv sync
-uv run pytest
-```
-
-Los modelos de lenguaje son opcionales y solo explican en lenguaje claro un texto ya público, siempre con el original al lado. La clave de la API va en una variable de entorno, nunca en el repositorio.
+1. Lea [CONTRIBUTING.md](CONTRIBUTING.md).
+2. Use las plantillas de issues (`conector`, `diseno`) y la plantilla de *pull request* de `.github/`.
+3. No incluya datos reales: ningún radicado, nombre ni correo reales, ni secretos.
+4. Verifique que la integración continua (`.github/workflows/ci.yml`) pase antes de pedir revisión.
 
 ## Licencia
 
-MIT.
+[MIT](LICENSE).
