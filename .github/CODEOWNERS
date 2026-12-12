@@ -1,2 +1,8 @@
 # Toda propuesta que toque diseño pide la revisión de la diseñadora.
 /docs/diseno/ @camilaperdomog
+
+# Arquitectura, datos e infraestructura: revisión del ingeniero de sistemas.
+/src/ @Manusaa0710
+/alembic/ @Manusaa0710
+/.github/workflows/ @Manusaa0710
+/docs/arquitectura*.md @Manusaa0710
