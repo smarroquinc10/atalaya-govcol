@@ -193,5 +193,14 @@ export async function POST(request: Request) {
     })),
   };
 
-  return Response.json(resultado, { headers: { "Cache-Control": "no-store" } });
+  // Proceso reservado en la fuente: solo metadatos mínimos, como los muestra la propia fuente.
+  if (resultado.reservado) {
+    const { radicado: rad, consultado: cons, despacho, departamento } = resultado;
+    return Response.json(
+      { ok: true, encontrado: true, reservado: true, radicado: rad, consultado: cons, fuente, enlace: resultado.enlace, despacho, departamento, partes: [], actuaciones: [], totalActuaciones: null },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  return Response.json(resultado, { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
 }
