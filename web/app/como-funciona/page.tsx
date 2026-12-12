@@ -13,7 +13,7 @@ import { FiguraComoFunciona } from "@/components/figura/Figura";
 
 export const metadata: Metadata = {
   title: "Cómo funciona",
-  description: "Seis plataformas judiciales entran; una bandeja ordenada, con la fuente de cada dato, sale. Prototipo con datos ficticios.",
+  description: "Seis fuentes en una bandeja que dice de dónde salió cada dato. Ejemplos ficticios y consultas en vivo a petición del usuario.",
 };
 
 const PASOS = [
@@ -24,16 +24,16 @@ const PASOS = [
     enlace: "Registrar un proceso",
   },
   {
-    titulo: "Atalaya consulta a las 06:00",
-    texto: "Revisa las seis fuentes cada mañana, sin evadir controles de acceso. Si una no responde, lo dice aparte.",
-    href: "/fuentes",
+    titulo: "Usted solicita la consulta",
+    texto: "Atalaya consulta CPNU o SAMAI a petición suya. Las demás fuentes se revisan mediante enlaces a sus portales. Si una consulta falla, se informa por separado.",
+    href: "/estado-fuentes",
     enlace: "Ver el estado de las fuentes",
   },
   {
-    titulo: "Coteja",
-    texto: "La misma actuación vista en dos fuentes se muestra una sola vez. Si las versiones no coinciden, muestra ambas.",
+    titulo: "Atalaya conserva cada novedad",
+    texto: "Todas las novedades se muestran con su fuente y sus anexos. Si las versiones no coinciden, se conservan ambas. Los filtros permiten localizar actuaciones sin eliminar las demás.",
     href: "/bandeja",
-    enlace: "Ver la bandeja de hoy",
+    enlace: "Ver la bandeja y el ejemplo del 11 de diciembre de 2026",
   },
   {
     titulo: "Le informa solo lo que cambió",
@@ -50,11 +50,11 @@ export default function ComoFunciona() {
       <section aria-labelledby="titulo-como" className="sobre-noche bg-noche text-noche-texto">
         <div className="mx-auto max-w-pagina px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pb-24 lg:pt-16">
           <h1 id="titulo-como" className="max-w-[46rem] text-tapa font-semibold text-noche-texto">
-            <span className="block">Seis plataformas entran.</span> <span className="block">Una bandeja sale.</span>
+            Consulte sus procesos y revise cada fuente.
           </h1>
           <p className="mt-6 max-w-[38rem] text-titulo-3 text-noche-texto-2">
-            Cada mañana Atalaya recoge lo que publicaron el correo y las cinco plataformas judiciales, lo coteja y le entrega una sola
-            bandeja ordenada. Cada ficha conserva la marca de la fuente de donde salió.
+            Atalaya reúne en una bandeja las consultas que usted solicita. Cada ficha conserva su fuente. Los ejemplos de avisos por correo son ficticios:
+            esta versión no accede a su buzón ni recibe correos reenviados.
           </p>
           <div className="mt-12">
             <FiguraComoFunciona />
@@ -70,7 +70,7 @@ export default function ComoFunciona() {
               Qué hace cada fuente
             </h2>
             <p className="mt-4 text-cuerpo text-texto-2">
-              Ninguna fuente lo cubre todo. Por eso Atalaya consulta las seis y le dice, para cada una, qué no alcanza a ver.
+              La cobertura varía entre plataformas. Aquí puede revisar qué información ofrece cada una y cuáles permiten consultas desde Atalaya.
             </p>
           </div>
           <dl className="border-t-2 border-filete-fuerte lg:col-span-8">

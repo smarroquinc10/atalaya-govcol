@@ -10,7 +10,7 @@ Este plan dice quién entra a la Fase 1a, cómo se le invita, qué se acuerda co
 - **[Supuesto]:** lo asumimos y falta verificarlo.
 - **[Recomendación]:** propuesta de este plan, pendiente de aprobación del equipo y de [ENTIDAD RESPONSABLE].
 
-Las referencias como [S6] o [H1] remiten a `evidencia.md` y se copian tal como figuran en los documentos base. Esta versión no cotejó ese archivo ni el texto de las normas. Por eso las normas se citan con número y año, y todo alcance normativo lleva «por verificar».
+Las referencias como [S6] o [H1] remiten a `evidencia.md` y se copian tal como figuran en los documentos base. Esta versión no cotejó ese archivo ni el texto de las normas. Por eso las normas se citan con número y año, y todo alcance normativo lleva “por verificar”.
 
 Este plan no propone cifras, porcentajes, umbrales ni duraciones: donde hace falta un número, dice quién lo fija y cuándo. Sí propone dos cosas que no vienen de los documentos base: un ritmo de trabajo semanal (sección 5) y una composición mínima de las cohortes (sección 3). Ambas son [Recomendación] y esperan aprobación (decisión abierta 9).
 
@@ -109,7 +109,7 @@ Todo es [Recomendación], salvo lo marcado.
 
 | Acuerdo | Quién lo acepta | Contenido mínimo |
 |---|---|---|
-| Participación | Todo participante | Alcance y carácter de prototipo no oficial. Vigilancia paralela obligatoria. Atalaya no notifica ni cuenta términos. «La detección no acredita notificación ni inicio de término»: es el texto fijo de la historia 8 [H1] y una regla del producto; su relación con el art. 8 de la Ley 2213 de 2022 está por verificar [N3]. No se promete tiempo de entrega de avisos (historia 20). Habrá ejercicios, incluida la suspensión controlada de una fuente. Retiro con exporte y borrado según la política de retención |
+| Participación | Todo participante | Alcance y carácter de prototipo no oficial. Vigilancia paralela obligatoria. Atalaya no notifica ni cuenta términos. “La detección no acredita notificación ni inicio de término”: es el texto fijo de la historia 8 [H1] y una regla del producto; su relación con el art. 8 de la Ley 2213 de 2022 está por verificar [N3]. No se promete tiempo de entrega de avisos (historia 20). Habrá ejercicios, incluida la suspensión controlada de una fuente. Retiro con exporte y borrado según la política de retención |
 | Tratamiento de datos | Todo participante | Responsable: [ENTIDAD RESPONSABLE]. Finalidad limitada al piloto. Datos tratados: cuenta, radicados, alias sin datos personales, bitácora y registro de accesos. Retención publicada (historia 14), con lo que se borra al retiro y lo que se conserva. Derechos del titular (Ley 1581 de 2012 [H4]; alcance por verificar) |
 | Reserva del equipo | Cada integrante con acceso al ambiente del piloto | Mínimo privilegio y registro de accesos. Prohibición de usar o divulgar carteras. Los radicados reales no salen del ambiente ni entran al repositorio |
 | Autorización del dependiente | El abogado y cada R2 | Procesos asignados. Revocación inmediata. Termina con la autorización del abogado (historia 10) |
@@ -144,7 +144,7 @@ Todo es [Recomendación]: los documentos base no fijan ritmo ni etapas. Las sema
 |---|---|---|---|
 | Alistamiento (sin duración fijada: depende del operador y de la asesoría jurídica) | Criterios 2.1, reclutamiento y acuerdos | Contacto con consultorios y acuerdos | Criterios 2.1 cumplidos y acuerdos de la cohorte principal firmados |
 | 0. Ensayo | El equipo recorre alta, bandeja, exporte, un incidente simulado y el procedimiento de la cartera de control, con radicados de la lista ficticia de `scripts/verificar_datos_ficticios.py` | No participa | Recorrido, protocolo de incidentes y procedimiento de control completos; decisión de abrir |
-| 1. Alta | Carga de radicados (historia 4), cobertura por proceso a la vista (1), asignación de dependientes (10), avisos configurados (11) | No participa | Cada proceso muestra su cobertura por fuente y ninguno figura «al día» sin confirmación (5) |
+| 1. Alta | Carga de radicados (historia 4), cobertura por proceso a la vista (1), asignación de dependientes (10), avisos configurados (11) | No participa | Cada proceso muestra su cobertura por fuente y ninguno figura “al día” sin confirmación (5) |
 | 2. Línea base | Los participantes confirman la revisión inicial. La primera consulta no genera avisos (`producto.md`). El equipo aplica la regla de selección y hace la primera revisión manual de la cartera de control. Primer contraste | No participa | Revisión inicial confirmada, cartera de control operando y primer contraste recibido de cada participante |
 | 3 a N. Observación | Ciclo semanal y ejercicios (abajo) | Entra cuando la principal cierre la semana 2 y la historia 21 esté cerrada: alta, línea base y ciclo semanal a cargo del supervisor docente | Reunión semanal: continuar, pausar o detener |
 | N+1. Cierre de medición | Se congelan las métricas. Entrevistas de cierre. Evaluación de la sección 8 | Entrevistas con supervisor docente y estudiantes | Cada criterio de salida queda como cumplido o no cumplido, con evidencia |
@@ -153,7 +153,7 @@ Todo es [Recomendación]: los documentos base no fijan ritmo ni etapas. Las sema
 **Ciclo semanal de la observación**
 
 1. El participante usa la bandeja en su revisión habitual, sin dejar la vigilancia paralela. Marca cada novedad como vista, revisada en la fuente oficial o gestionada (historia 9).
-2. El participante entrega el contraste semanal. Si no lo entrega, la semana queda «sin dato».
+2. El participante entrega el contraste semanal. Si no lo entrega, la semana queda “sin dato”.
 3. El equipo revisa a mano la cartera de control en la fuente oficial y actualiza el tablero interno (historia 13).
 4. El equipo se reúne y revisa omisiones, incidentes y estado de fuentes.
 5. Los participantes reciben una nota con los incidentes de la semana, los cambios de cobertura y lo que deben seguir revisando a mano.
@@ -179,12 +179,12 @@ Todo es [Recomendación]: los documentos base no fijan ritmo ni etapas. Las sema
 | Omisiones dentro del alcance | Actuación posterior a la línea base, de un proceso registrado, en una fuente que la matriz declara consultada para ese proceso, que Atalaya no mostró aunque hubo una consulta exitosa cuando ya estaba publicada. Se clasifica por causa: conector o extracción del documento | Cartera de control y contraste semanal | Por fijar |
 | Huecos declarados | Actuación que la vigilancia paralela o la revisión manual hallaron en una fuente declarada solo enlace o no cubierta para ese proceso. No es omisión | Contraste semanal y cartera de control | Descriptiva |
 | Errores de declaración de cobertura | Cruce de fuente y despacho que la matriz declaraba consultado y verificado y que la fuente en realidad no cubría, o al revés | Cartera de control y reportes | Cualquier caso es incidente: se corrige la matriz y se avisa a los afectados |
-| Falsa calma | Proceso que mostró «sin novedades» cuando la última consulta había fallado o estaba atrasada | Registro de consultas contra lo mostrado | Invariante (la historia 2 dice «nunca»): cualquier caso es incidente crítico |
-| Retraso de detección | Diferencia entre la fecha de publicación en la fuente y la de detección (historia 8) | Registro de consultas, si la fuente expone la fecha de publicación. Si no la expone, la revisión manual solo dice cuándo se observó la actuación. El retraso se reporta entonces como intervalo entre observaciones o como «no calculable», nunca como medida exacta | Por fijar |
+| Falsa calma | Proceso que mostró “sin novedades” cuando la última consulta había fallado o estaba atrasada | Registro de consultas contra lo mostrado | Invariante (la historia 2 dice “nunca”): cualquier caso es incidente crítico |
+| Retraso de detección | Diferencia entre la fecha de publicación en la fuente y la de detección (historia 8) | Registro de consultas, si la fuente expone la fecha de publicación. Si no la expone, la revisión manual solo dice cuándo se observó la actuación. El retraso se reporta entonces como intervalo entre observaciones o como “no calculable”, nunca como medida exacta | Por fijar |
 | Duplicados y fusiones erróneas | Una actuación mostrada más de una vez, o dos distintas mostradas como una (historia 6) | Cartera de control y reportes | Por fijar |
 | Novedades sin responsable | Novedad de un proceso que, al detectarse, no tenía persona asignada (historia 10). En carteras de una sola persona, el titular es el responsable | Bitácora y asignaciones | Por fijar |
-| Pendientes sin gestionar | Novedad que se queda en «vista» sin pasar a revisada en la fuente oficial o gestionada (historia 9: «visto» no cierra el pendiente) | Bitácora | Por fijar: desde cuándo un pendiente pide atención |
-| Comportamiento ante una caída | Por cada caída, real o simulada: (1) ¿el proceso mostró «no se pudo consultar» con la última consulta exitosa?, (2) ¿el estado público la reflejó?, (3) ¿el aviso listó la fuente caída?, (4) ¿el participante fue a la fuente oficial? | Lista de verificación por caída | Un «no» en las tres primeras es incidente (historias 2 y 13, `producto.md`). La cuarta, por fijar |
+| Pendientes sin gestionar | Novedad que se queda en “vista” sin pasar a revisada en la fuente oficial o gestionada (historia 9: “visto” no cierra el pendiente) | Bitácora | Por fijar: desde cuándo un pendiente pide atención |
+| Comportamiento ante una caída | Por cada caída, real o simulada: (1) ¿el proceso mostró “no se pudo consultar” con la última consulta exitosa?, (2) ¿el estado público la reflejó?, (3) ¿el aviso listó la fuente caída?, (4) ¿el participante fue a la fuente oficial? | Lista de verificación por caída | Un “no” en las tres primeras es incidente (historias 2 y 13, `producto.md`). La cuarta, por fijar |
 | Cobertura declarada | Procesos por estado (consultada, solo enlace, no cubierta) y cruces de la matriz que pasaron o no la verificación [S6] | Página pública de cobertura (historia 1) | Descriptiva |
 | Consulta moderada | Consultas por fuente, retrocesos, controles de acceso encontrados y suspensiones pedidas por una fuente (historia 3) | Registro de consultas | Límite por fuente: por fijar |
 | Aislamiento y dato mínimo | Resultado de la prueba automática de aislamiento (historia 10). Avisos que identificaron el caso con algo más que alias y radicado: partes, enlaces de audiencia, enlaces de inicio de sesión u otros datos personales, también dentro del alias (historia 11). La fuente, la hora de consulta, las fuentes que fallaron, los textos fijos y la forma de verificar el aviso son obligatorios y no cuentan como exposición (`producto.md`) | Pruebas, reportes y registro de accesos | Invariante: cualquier exposición es incidente crítico |
@@ -195,8 +195,8 @@ Todo es [Recomendación]: los documentos base no fijan ritmo ni etapas. Las sema
 **Reglas de cómputo** [Recomendación]
 
 - **Antes del alta.** Las actuaciones anteriores al alta pertenecen a la revisión inicial (historia 5) y no cuentan como omisión. Si la revisión inicial no trajo una actuación ya publicada en una fuente consultada, se registra aparte como defecto de línea base.
-- **Durante una caída o una suspensión.** Mientras el proceso muestre «no se pudo consultar», la falla está a la vista y no hay omisión. Si después de la primera consulta exitosa Atalaya no muestra lo publicado en ese intervalo, cuenta como omisión. El tiempo sin consulta se reporta en el retraso, con su causa.
-- **Sin contraste.** Una semana sin contraste es «sin dato». Nunca se lee como «sin omisiones».
+- **Durante una caída o una suspensión.** Mientras el proceso muestre “no se pudo consultar”, la falla está a la vista y no hay omisión. Si después de la primera consulta exitosa Atalaya no muestra lo publicado en ese intervalo, cuenta como omisión. El tiempo sin consulta se reporta en el retraso, con su causa.
+- **Sin contraste.** Una semana sin contraste es “sin dato”. Nunca se lee como “sin omisiones”.
 - **Medición independiente.** La cartera de control no depende del participante. La regla de selección toma procesos de cada participante, para poder comparar antes y después de retirar una tarea.
 - **Responsabilidad.** La aceptación del responsable, la suplencia y el escalamiento son de la historia 16 (P1, 1b) y no se miden en esta fase.
 - **Alias.** El alias no lleva nombres de partes ni otros datos personales. Lo dice el acuerdo y conviene que el formulario de alta lo recuerde. Un alias con datos personales que llegue a un aviso se trata como incidente y se corrige con el participante.
@@ -213,7 +213,7 @@ Se recogen en sesiones de observación y en las entrevistas de cierre.
 - Ante un incidente: ¿la evidencia recibida le permitió decidir cuánto confiar?
 - Para la cohorte asistida: ¿la persona identifica el siguiente paso? ¿El supervisor docente da por completo el traspaso?
 
-[Hecho] El «uso habitual» no cuenta como prueba de valor. [Recomendación] Tampoco cuentan la frecuencia de ingreso ni la satisfacción declarada.
+[Hecho] El “uso habitual” no cuenta como prueba de valor. [Recomendación] Tampoco cuentan la frecuencia de ingreso ni la satisfacción declarada.
 
 Los datos por proceso se quedan en el ambiente del piloto. Al repositorio solo llegan agregados, sin radicados ni partes. [Recomendación] Esos agregados siguen el criterio de la historia 26 y el cuidado de R37:
 
@@ -239,7 +239,7 @@ Los plazos de respuesta por nivel los fija el operador y se publican en la pági
 **Pasos**
 
 1. **Registrar.** El incidente entra por el canal publicado (historia 14) o por el tablero interno (historia 13). Se anota quién lo reporta, cuándo, qué fuente y qué nivel.
-2. **Contener.** Según el caso, se marca la fuente o el proceso como «no se pudo consultar», se suspende el conector sin desplegar código (historia 3) o se revoca el acceso (historia 10).
+2. **Contener.** Según el caso, se marca la fuente o el proceso como “no se pudo consultar”, se suspende el conector sin desplegar código (historia 3) o se revoca el acceso (historia 10).
 3. **Avisar.** Los afectados reciben un aviso que identifica el caso solo con alias y radicado, con la instrucción de revisar la fuente oficial. Si la causa puede tocar otros procesos del mismo despacho o fuente, se avisa a todos los que los tengan.
 4. **Entregar evidencia.** Qué publicó la fuente, qué captó Atalaya y qué mostró (historia 14), con los límites de la sección 4.
 5. **Corregir y verificar** contra la cartera de control antes de reactivar.
@@ -249,14 +249,14 @@ Los plazos de respuesta por nivel los fija el operador y se publican en la pági
 
 - **Una fuente pide parar, o aparece un captcha.** El conector de esa fuente se detiene y lo reporta; las demás siguen. No se evade ningún control (historia 3). Se reanuda solo con el visto bueno del responsable de la fuente: la corrección técnica no basta.
 - **Exposición de datos.** Además de contener y avisar, [ENTIDAD RESPONSABLE] evalúa los deberes de reporte de la Ley 1581 de 2012 (alcance por verificar con asesoría jurídica).
-- **Suplantación.** Se avisa a todos los participantes por el canal verificable, con la regla «Atalaya nunca pide dinero ni credenciales» (historia 11).
+- **Suplantación.** Se avisa a todos los participantes por el canal verificable, con la regla “Atalaya nunca pide dinero ni credenciales” (historia 11).
 - **Un participante atribuye a Atalaya la pérdida de una actuación.** Se le entrega la evidencia y el caso sube a [ENTIDAD RESPONSABLE]. El equipo no da concepto jurídico sobre términos.
 
 **Pausa.** Cada hecho tiene su alcance y su condición para reanudar:
 
 | Hecho | Qué se pausa | Qué permite reanudar |
 |---|---|---|
-| Falsa calma confirmada | Altas nuevas. La fuente o los procesos afectados pasan a «no se pudo consultar»; todas las fuentes si no se puede acotar | Causa corregida y verificada contra la cartera de control |
+| Falsa calma confirmada | Altas nuevas. La fuente o los procesos afectados pasan a “no se pudo consultar”; todas las fuentes si no se puede acotar | Causa corregida y verificada contra la cartera de control |
 | Omisión silenciosa sin causa identificada | Altas nuevas. La fuente implicada se muestra con incidente abierto en el estado de fuentes | Causa identificada, corregida y verificada contra la cartera de control |
 | Exposición de datos | Altas nuevas y los accesos afectados; todo el ambiente si no se puede acotar | Causa corregida, prueba de aislamiento aprobada (historia 10) y afectados avisados |
 | Petición de una fuente o control de acceso | Solo las consultas a esa fuente | Visto bueno del responsable de la fuente |
@@ -311,11 +311,11 @@ Antes de la semana 1, el equipo anota junto con los umbrales qué incidentes obl
 | Datos de terceros y secreto profesional: las partes no autorizaron a Atalaya | Hecho: `producto.md` | Solo radicados registrados. Sin búsqueda por nombre. Alias sin partes. No se guardan documentos. Prueba de aislamiento. Asesoría jurídica antes de abrir |
 | Apariencia de oficialidad | Hecho: `producto.md` | Definirlo con la Rama. Mientras tanto, la interfaz, la invitación y los avisos dicen que es una propuesta al reto y no un servicio oficial |
 | Hay actuaciones que las fuentes cubiertas no publican, como las providencias sobre cautelares [H2] | Hecho: `fichas.md` (R45); alcance normativo por verificar | Declararlo en la página de cobertura y en el acuerdo |
-| El contraste depende de la disciplina del participante | Supuesto | La cartera de control no depende de ellos. Formato de contraste mínimo. La semana sin contraste es «sin dato» |
+| El contraste depende de la disciplina del participante | Supuesto | La cartera de control no depende de ellos. Formato de contraste mínimo. La semana sin contraste es “sin dato” |
 | Pocos candidatos aceptan, por el doble trabajo y el recelo sobre su cartera | Supuesto | Invitación franca. Alias. El exporte que reemplaza la hoja manual (historia 15) como beneficio concreto |
 | La rotación y las vacaciones del consultorio dejan la cartera sin vigilancia | Hecho: `fichas.md` (R25) | Supervisor docente. Traspaso con revocación. El acuerdo dice quién vigila en vacaciones |
 | Buena parte de la cartera de familia de un consultorio involucra menores y queda excluida | Supuesto | Confirmarlo con cada consultorio en la conversación de elegibilidad |
-| Una explicación en lenguaje claro equivocada lleva a una persona a no actuar | Supuesto | Marca de generada automáticamente y no oficial. Texto original al lado. Aviso «esto puede exigir que usted actúe». Remisión al consultorio. Se puede desactivar |
+| Una explicación en lenguaje claro equivocada lleva a una persona a no actuar | Supuesto | Marca de generada automáticamente y no oficial. Texto original al lado. Aviso “esto puede exigir que usted actúe”. Remisión al consultorio. Se puede desactivar |
 | Las historias 18 y 21 no están a tiempo | Hecho: son P1 | La cohorte asistida entra después y no frena a la principal ni el paso a la 1b |
 | Un proceso cambia de instancia o de despacho antes de cerrar la historia 17 | Supuesto: `producto.md` | El participante lo reporta y se trata como hueco de cobertura |
 | Datos reales llegan al repositorio público | Hecho: `producto.md` | Ambiente separado. Informes agregados. Verificación con `scripts/verificar_datos_ficticios.py` |
@@ -352,24 +352,24 @@ La revisión del borrador anterior traía 22 puntos. Se aceptaron los que señal
 | # | Punto de la revisión | Decisión | Qué se hizo o por qué no |
 |---|---|---|---|
 | 1 | Retirar la firma por ser dato personal | Rechazada | La firma identifica al autor y aparece igual en `priorizacion.md`, `backlog.md` y `fichas.md`. La regla de datos personales protege a participantes, partes y datos de prueba (`producto.md`); no hay base para aplicarla a la autoría. Quitarla solo aquí rompería el formato común. Si el equipo decide retirarla, el cambio es para todos los documentos |
-| 2 | Corregir «no se proponen cifras ni plazos» y pasar el cronograma a etapas | Aceptada en parte | La frase era inexacta. Las convenciones dicen ahora que el plan propone un ritmo semanal y una composición mínima, ambos pendientes de aprobación (decisión 9). Las semanas se conservan: son relativas, cierran por puerta y no fijan duración. La composición mínima es estructural (un participante por rol), no un tamaño |
+| 2 | Corregir “no se proponen cifras ni plazos” y pasar el cronograma a etapas | Aceptada en parte | La frase era inexacta. Las convenciones dicen ahora que el plan propone un ritmo semanal y una composición mínima, ambos pendientes de aprobación (decisión 9). Las semanas se conservan: son relativas, cierran por puerta y no fijan duración. La composición mínima es estructural (un participante por rol), no un tamaño |
 | 3 | Distinguir la propuesta al reto del carácter oficial | Aceptada | Sección 1, puerta de la 2.1, invitación, acuerdo de participación, riesgos y decisión 3 |
-| 4 | No dar por comprobado el estado actual | Aceptada en parte | «No ha abierto» sí se sigue de los documentos base y se conserva con sus citas. «Sin participantes» no consta en ninguno y pasa a [Supuesto] por confirmar. La 2.1 aclara que la falta de issues no dice cuánto avanzó cada historia |
+| 4 | No dar por comprobado el estado actual | Aceptada en parte | “No ha abierto” sí se sigue de los documentos base y se conserva con sus citas. “Sin participantes” no consta en ninguno y pasa a [Supuesto] por confirmar. La 2.1 aclara que la falta de issues no dice cuánto avanzó cada historia |
 | 5 | Contradicción sobre la cartera de control | Aceptada en parte | La contradicción existía y se resolvió. No se adoptó tenerla operando con procesos reales antes de admitir carteras: `producto.md` solo permite consultar radicados registrados por usuarios. En su lugar, el procedimiento y la regla de selección quedan fijados antes de abrir, se ensayan en la semana 0 y se aplican en la semana 2. La observación no empieza sin ella |
 | 6 | Cobertura verificada no es cobertura universal | Aceptada | La puerta es una matriz por fuente y despacho con los estados de la historia 1. Una fuente sin cobertura se declara y no frena el piloto |
 | 7 | Dependencia externa convertida en puerta | Aceptada | La puerta pasa a ser una comunicación que el equipo envía por su cuenta; la respuesta de la plataforma no condiciona. Contacto y permiso quedan separados. Su aprobación es la decisión 10 |
 | 8 | Universidades públicas | Aceptada | No se invitan ni se admiten mientras la asesoría jurídica no lo resuelva (2.3, sección 3 y decisión 7) |
 | 9 | Traspaso en consultorio como requisito de la 1b | Aceptada | La sección 8 separa lo que fijan los documentos base de lo que propone este plan. El traspaso en consultorio sale de las condiciones; se mantiene el cierre de la historia 18 |
-| 10 | Reasignación sin excepciones unilaterales | Aceptada | Se eliminó «no aplicable». La cartera de una sola persona reasigna a un dependiente de práctica sobre datos ficticios. Las excepciones se aprueban antes de la semana 1 |
+| 10 | Reasignación sin excepciones unilaterales | Aceptada | Se eliminó “no aplicable”. La cartera de una sola persona reasigna a un dependiente de práctica sobre datos ficticios. Las excepciones se aprueban antes de la semana 1 |
 | 11 | Definición de omisión | Aceptada | Tres indicadores: omisiones dentro del alcance, huecos declarados y errores de declaración. Las reglas de cómputo cubren lo anterior al alta y lo publicado durante una caída |
-| 12 | Fecha de publicación y revisión manual | Aceptada en parte | Sin fecha de publicación, el retraso se reporta como intervalo o como «no calculable». No se resolvió la diferencia entre la historia 8 y `producto.md`: este plan no modifica documentos base y la deja como decisión 5 |
+| 12 | Fecha de publicación y revisión manual | Aceptada en parte | Sin fecha de publicación, el retraso se reporta como intervalo o como “no calculable”. No se resolvió la diferencia entre la historia 8 y `producto.md`: este plan no modifica documentos base y la deja como decisión 5 |
 | 13 | Responsable y estado de gestión | Aceptada | Dos indicadores separados. Se aclara que la aceptación, la suplencia y el escalamiento son de la historia 16 y no se miden en la 1a |
-| 14 | Qué significa «solo alias y radicado» | Aceptada | El invariante limita los identificadores del caso. Los metadatos operativos y los textos fijos son obligatorios. Se añadió la regla del alias |
-| 15 | Señal de valor medible | Aceptada | La comparación antes y después se hace sobre la cartera de control. La semana sin contraste es «sin dato». Nueva métrica de contrastes recibidos |
+| 14 | Qué significa “solo alias y radicado” | Aceptada | El invariante limita los identificadores del caso. Los metadatos operativos y los textos fijos son obligatorios. Se añadió la regla del alias |
+| 15 | Señal de valor medible | Aceptada | La comparación antes y después se hace sobre la cartera de control. La semana sin contraste es “sin dato”. Nueva métrica de contrastes recibidos |
 | 16 | Reglas de pausa y reanudación | Aceptada | Tabla por hecho, con alcance, quién decide y condición. La petición de una fuente pausa solo esa fuente y exige su visto bueno |
 | 17 | Borrado, retención y evidencia | Aceptada | La sección 4 dice qué debe definir la política antes de la semana 1 y cómo se arma la evidencia sin copiar documentos. No se fijó ningún plazo de retención: lo hace [ENTIDAD RESPONSABLE] (decisión 8) |
 | 18 | Proteger los agregados | Aceptada | Umbral mínimo de publicación por fijar, sin desglose por participante ni despacho. El estado público básico queda separado del historial de la historia 26 |
-| 19 | Trazabilidad normativa | Aceptada | Las convenciones declaran que no se cotejó `evidencia.md`. Los alcances normativos llevan «por verificar». El texto fijo de la historia 8 se presenta como regla del producto. Las referencias se conservan porque vienen de los documentos base y la revisión no demuestra error |
+| 19 | Trazabilidad normativa | Aceptada | Las convenciones declaran que no se cotejó `evidencia.md`. Los alcances normativos llevan “por verificar”. El texto fijo de la historia 8 se presenta como regla del producto. Las referencias se conservan porque vienen de los documentos base y la revisión no demuestra error |
 | 20 | Etiquetas de evidencia | Aceptada en parte | Se corrigieron las etiquetas que mezclaban hecho y recomendación: filas de la 2.1, la 2.2 punto por punto, la entrada de la sección 4 y la sección 8. No se etiquetó cada frase: revisadas contra los documentos base, las demás etiquetas de sección con sus excepciones marcadas son correctas, y repetirlas haría el plan más difícil de leer |
 | 21 | El cierre debe mostrar los fallos corregidos | Aceptada | El criterio pide ninguna violación de invariantes durante el tramo, con reinicio si ocurre una. El informe incluye todos los incidentes |
 | 22 | Conservar lo que ya cumple | Sin cambio | No pide corrección. Esta versión se volvió a revisar: no tiene menciones prohibidas, nombres de fabricantes, radicados ni porcentajes. Lo que dice sobre la firma y los tiempos se trata en los puntos 1 y 2 |

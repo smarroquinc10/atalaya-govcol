@@ -31,7 +31,7 @@ El juez señaló que meter una entidad pública en la primera ola contradice el 
 - **Vigilancia paralela obligatoria.** Nadie deja su proveedor ni su revisión manual durante la validación.
 - **Consulta moderada desde el día 1.** Cadencia controlada, caché y respeto de las políticas de cada fuente (historia 3), para no degradar los portales oficiales ni provocar bloqueos.
 - **Qué se mide**, sobre una cartera conocida: novedades omitidas, retraso de detección, duplicados, novedades sin responsable, comportamiento ante una caída de fuente y, en la Fase 1b, un empalme y un exporte.
-- **Señal de valor.** Se retira de verdad una tarea (la hoja manual, un reporte duplicado) sin que aumenten las omisiones. El «uso habitual» no cuenta como prueba.
+- **Señal de valor.** Se retira de verdad una tarea (la hoja manual, un reporte duplicado) sin que aumenten las omisiones. El “uso habitual” no cuenta como prueba.
 - **Criterio de salida.** El usuario detecta un hueco de cobertura, vuelve al canal oficial y reasigna una novedad urgente sin perderla ni exponerla.
 - **Umbrales.** Se fijan antes de empezar; hoy no hay dato para proponerlos.
 

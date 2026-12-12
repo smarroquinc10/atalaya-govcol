@@ -2,7 +2,7 @@
 
 Atalaya GovCol es la propuesta que [ENTIDAD RESPONSABLE] presenta al reto de la Rama Judicial en el GovTech Hackathon 2026: una bandeja única de novedades de procesos que hoy están en seis lugares (correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ). Sitio: https://atalayagovcol.tech (respaldo: https://atalaya-govcol.vercel.app). El prototipo usa datos ficticios y no constituye un servicio operativo de la Rama Judicial.
 
-Las respuestas salen de los documentos del proyecto: el plan y el diseño que sustentaron la versión 1, el guion de presentación, la propuesta de arquitectura de indexación, el análisis de roles y la priorización del piloto. Cuando esos documentos no resuelven algo o no coinciden entre sí, la respuesta lo dice como riesgo o pendiente. «Hoy» se refiere a lo que muestra el prototipo; «el diseño» y «la propuesta», a lo que no está construido o no consta como construido. Son 8 preguntas técnicas, 9 jurídicas y 8 de negocio, más la pregunta transversal de la sección 5.
+Las respuestas salen de los documentos del proyecto: el plan y el diseño que sustentaron la versión 1, el guion de presentación, la propuesta de arquitectura de indexación, el análisis de roles y la priorización del piloto. Cuando esos documentos no resuelven algo o no coinciden entre sí, la respuesta lo dice como riesgo o pendiente. “Hoy” se refiere a lo que muestra el prototipo; “el diseño” y “la propuesta”, a lo que no está construido o no consta como construido. Son 8 preguntas técnicas, 9 jurídicas y 8 de negocio, más la pregunta transversal de la sección 5.
 
 ## 1. Preguntas y respuestas
 
@@ -10,7 +10,7 @@ Las respuestas salen de los documentos del proyecto: el plan y el diseño que su
 
 **1. ¿Qué pasa si Croma o una fuente cambia sin aviso?**
 
-Hay que separar dos cosas. En la demostración, la única consulta en vivo sale por la API de Croma. Si falla, el guion prevé un solo reintento, mostrar el fallo como «no pudimos consultar» y seguir con una respuesta grabada, rotulada como datos de demostración. En la propuesta de arquitectura, que es diseño y no está implementada, cada fuente va detrás de su propio adaptador, para que se rompa ese conector y no los demás, y Croma queda como contraste por muestreo. Una consulta fallida no produce «sin novedades». Para el caso difícil, una fuente que sigue respondiendo con forma válida pero incompleta, se proponen controles de integridad y de cambios de formato; no garantizan detectar todas las omisiones. No evitamos la rotura; buscamos que no pase en silencio. El riesgo de fondo sigue: ninguna fuente publica un contrato técnico ni un límite de uso, y las condiciones de Croma por escrito están pendientes.
+Hay que separar dos cosas. En la demostración, la única consulta en vivo sale por la API de Croma. Si falla, el guion prevé un solo reintento, mostrar el fallo como “no pudimos consultar” y seguir con una respuesta grabada, rotulada como datos de demostración. En la propuesta de arquitectura, que es diseño y no está implementada, cada fuente va detrás de su propio adaptador, para que se rompa ese conector y no los demás, y Croma queda como contraste por muestreo. Una consulta fallida no produce “sin novedades”. Para el caso difícil, una fuente que sigue respondiendo con forma válida pero incompleta, se proponen controles de integridad y de cambios de formato; no garantizan detectar todas las omisiones. No evitamos la rotura; buscamos que no pase en silencio. El riesgo de fondo sigue: ninguna fuente publica un contrato técnico ni un límite de uso, y las condiciones de Croma por escrito están pendientes.
 
 *Nota para el equipo: el guion de presentación y la arquitectura le dan a Croma papeles distintos para el piloto. El guion lo trata como proveedor de datos, condicionado a condiciones escritas y cupo suficiente; la arquitectura propone consulta directa con aval escrito y Croma solo como contraste. Cierren esa decisión antes de la defensa.*
 
@@ -20,7 +20,7 @@ La unidad de carga es el radicado registrado por un usuario, no el despacho: no 
 
 *Nota para el equipo: no citen como hechos las cifras de despachos ni de procesos de SAMAI del planteamiento del reto. Los documentos del proyecto reconocen que no tienen fuente confirmada. Si el jurado las menciona, digan que son del reto y que no las usamos hasta confirmar fuente y fecha.*
 
-**3. ¿Cómo distinguen «no pasó nada» de «no pudimos consultar»?**
+**3. ¿Cómo distinguen “no pasó nada” de “no pudimos consultar”?**
 
 En el diseño, cada consulta deja un registro con fuente, proceso, hora y resultado. El usuario ve tres estados: con novedades, sin novedades y no se pudo consultar. El tercero siempre lleva el detalle, y ese detalle separa casos que no son lo mismo:
 
@@ -31,21 +31,21 @@ En el diseño, cada consulta deja un registro con fuente, proceso, hora y result
 - La fuente no cubre ese proceso.
 - El proceso no se encontró en la fuente.
 
-Ningún resultado ambiguo se traduce en «sin novedades». El motor solo compara consultas exitosas entre sí; la primera es línea base y no genera avisos. Eso tiene un costo: al registrar un proceso mostramos las actuaciones que ya existen, pero no avisamos sobre ellas, aunque haya un término corriendo; el usuario debe revisarlas. El otro límite es una fuente que responde bien y está incompleta. Para eso se proponen controles de integridad y de cambios de formato, que no garantizan detectar todas las omisiones. Por eso «sin novedades» significa «no encontramos cambios en lo que pudimos leer», no «no hay nada».
+Ningún resultado ambiguo se traduce en “sin novedades”. El motor solo compara consultas exitosas entre sí; la primera es línea base y no genera avisos. Eso tiene un costo: al registrar un proceso mostramos las actuaciones que ya existen, pero no avisamos sobre ellas, aunque haya un término corriendo; el usuario debe revisarlas. El otro límite es una fuente que responde bien y está incompleta. Para eso se proponen controles de integridad y de cambios de formato, que no garantizan detectar todas las omisiones. Por eso “sin novedades” significa “no encontramos cambios en lo que pudimos leer”, no “no hay nada”.
 
-*Nota para el equipo: el guion dice «sin cambios detectados» y «fuera de cobertura»; la arquitectura dice «sin novedades» y agrupa todo lo demás en «no se pudo consultar» con detalle. Recomendación: escojan una sola etiqueta visible y úsenla en la demostración, el guion y este documento.*
+*Nota para el equipo: el guion dice “sin cambios detectados” y “fuera de cobertura”; la arquitectura dice “sin novedades” y agrupa todo lo demás en “no se pudo consultar” con detalle. Recomendación: escojan una sola etiqueta visible y úsenla en la demostración, el guion y este documento.*
 
 **4. ¿Cómo deduplican y qué hacen si dos fuentes se contradicen?**
 
-«Una actuación, varias fuentes» es un objetivo pendiente de validación, no una función. La propuesta de arquitectura identifica cada actuación dentro del registro de una misma fuente y une los registros de dos plataformas solo por radicado exacto. No define todavía cómo reconocer que dos actuaciones de plataformas distintas son la misma. Mientras esa identidad sea incierta mostramos registros separados, cada uno con su fuente, porque fusionar de más podría ocultar una novedad. Si las fuentes difieren, mostramos las dos versiones y marcamos la diferencia; Atalaya no decide cuál es la correcta. La necesidad la vimos en un informe de una plataforma comercial, donde la misma actuación aparecía repetida en la consulta unificada y en SAMAI; es una sola observación. También falta cotejar con la norma la estructura del radicado, de la que dependen las reglas propuestas para recursos y cambios de despacho.
+“Una actuación, varias fuentes” es un objetivo pendiente de validación, no una función. La propuesta de arquitectura identifica cada actuación dentro del registro de una misma fuente y une los registros de dos plataformas solo por radicado exacto. No define todavía cómo reconocer que dos actuaciones de plataformas distintas son la misma. Mientras esa identidad sea incierta mostramos registros separados, cada uno con su fuente, porque fusionar de más podría ocultar una novedad. Si las fuentes difieren, mostramos las dos versiones y marcamos la diferencia; Atalaya no decide cuál es la correcta. La necesidad la vimos en un informe de una plataforma comercial, donde la misma actuación aparecía repetida en la consulta unificada y en SAMAI; es una sola observación. También falta cotejar con la norma la estructura del radicado, de la que dependen las reglas propuestas para recursos y cambios de despacho.
 
 **5. Los estados vienen en PDF, algunos escaneados. ¿Y si la extracción omite un radicado?**
 
-Puede pasar, y es de los riesgos más serios, porque se vería como un «sin novedades» de una consulta exitosa. Por eso siempre enlazamos el documento completo. No hemos medido la calidad de la extracción; incluso el formato de los documentos es un supuesto por verificar. Hasta medirla, la interfaz debe advertir que la lectura de esa fuente es automática y puede omitir registros.
+Puede pasar, y es de los riesgos más serios, porque se vería como un “sin novedades” de una consulta exitosa. Por eso siempre enlazamos el documento completo. No hemos medido la calidad de la extracción; incluso el formato de los documentos es un supuesto por verificar. Hasta medirla, la interfaz debe advertir que la lectura de esa fuente es automática y puede omitir registros.
 
 **6. ¿Para qué usan modelos de lenguaje y qué pasa si se equivocan?**
 
-En el diseño son opcionales y hacen dos cosas: clasificar el tipo de actuación y redactar una explicación en lenguaje claro, solo sobre texto ya público. La detección de novedades no depende de ellos, porque es una comparación entre consultas. La explicación lleva marca visible y el texto original al lado. Un error de clasificación podría dejar sin la marca «para revisar» una actuación importante, pero la novedad aparecería de todas formas. No tenemos mediciones de acierto y no vamos a citar ninguna.
+En el diseño son opcionales y hacen dos cosas: clasificar el tipo de actuación y redactar una explicación en lenguaje claro, solo sobre texto ya público. La detección de novedades no depende de ellos, porque es una comparación entre consultas. La explicación lleva marca visible y el texto original al lado. Un error de clasificación podría dejar sin la marca “para revisar” una actuación importante, pero la novedad aparecería de todas formas. No tenemos mediciones de acierto y no vamos a citar ninguna.
 
 **7. ¿Cómo entra la cartera inicial? Nadie va a digitar cincuenta radicados.**
 
@@ -61,7 +61,7 @@ No pedimos acceso al buzón ni contraseñas. En el diseño, el usuario reenvía 
 
 **9. ¿Cómo garantizan que no se pierda un término?**
 
-No lo garantizamos. Atalaya no es canal de notificación y no calcula términos; cada aviso lleva el texto «Aviso informativo; no reemplaza la notificación del despacho». Lo que buscamos es reducir la omisión silenciosa: fuente y hora de consulta en cada dato, fuentes fallidas visibles y marca «para revisar» en autos, sentencias y traslados. Esa marca depende de la clasificación por modelos de lenguaje, que es opcional y cuyo acierto no hemos medido; sin ella, la novedad aparece igual, pero sin prioridad. El riesgo de confianza excesiva existe y lo tenemos documentado. Los abogados con quienes hablamos coinciden en que la revisión de fondo sigue siendo de una persona.
+No lo garantizamos. Atalaya no es canal de notificación y no calcula términos; cada aviso lleva el texto “Aviso informativo; no reemplaza la notificación del despacho”. Lo que buscamos es reducir la omisión silenciosa: fuente y hora de consulta en cada dato, fuentes fallidas visibles y marca “para revisar” en autos, sentencias y traslados. Esa marca depende de la clasificación por modelos de lenguaje, que es opcional y cuyo acierto no hemos medido; sin ella, la novedad aparece igual, pero sin prioridad. El riesgo de confianza excesiva existe y lo tenemos documentado. Los abogados con quienes hablamos coinciden en que la revisión de fondo sigue siendo de una persona.
 
 **10. Habeas data: las partes de un proceso no les han dado autorización. ¿Con qué base tratan sus datos?**
 
@@ -109,13 +109,13 @@ Atalaya no copia documentos: enlaza a la plataforma oficial, que es la que contr
 
 *Nota para el equipo: la arquitectura es más estricta que la priorización, porque excluye familia completa hasta la revisión jurídica. Unifiquen el criterio.*
 
-**15. El nombre «GovCol» suena oficial. ¿No induce a error?**
+**15. El nombre “GovCol” suena oficial. ¿No induce a error?**
 
 Sí puede, y lo tenemos como riesgo. El nombre y una identidad parecida a la de gov.co sugieren un servicio del Estado en operación. Lo preciso es esto: Atalaya GovCol es una propuesta presentada por [ENTIDAD RESPONSABLE] al reto de la Rama Judicial; el prototipo no constituye un servicio operativo de la Rama Judicial. Participar en el reto no equivale a respaldo institucional ni a operación. La interfaz debe decirlo desde ya; para eso no necesitamos permiso de nadie, y el recorrido de la demostración lleva un pie con esa aclaración. Si el nombre o la identidad visual generan confusión, los cambiamos.
 
-*Nota para el equipo: el pie del guion dice «Herramienta independiente». Revisen que esa palabra sea compatible con la forma en que [ENTIDAD RESPONSABLE] presenta la propuesta.*
+*Nota para el equipo: el pie del guion dice “Herramienta independiente”. Revisen que esa palabra sea compatible con la forma en que [ENTIDAD RESPONSABLE] presenta la propuesta.*
 
-**16. Atalaya dice «sin novedades», el abogado confía y había un auto. ¿Quién responde?**
+**16. Atalaya dice “sin novedades”, el abogado confía y había un auto. ¿Quién responde?**
 
 El régimen de responsabilidad y los términos de uso de Atalaya no están definidos; es trabajo pendiente con asesoría jurídica. Lo que sí está en el diseño es que cada aviso dice que no reemplaza la notificación del despacho e indica qué fuentes se consultaron, a qué hora y cuáles fallaron. En el piloto, además, la vigilancia paralela es obligatoria: nadie deja su proveedor ni su revisión manual durante la validación. No presentamos a Atalaya como sustituto de la revisión profesional; los tres abogados con quienes hablamos dijeron que esa revisión sigue siendo suya. El ciudadano en causa propia no tiene esa revisión de respaldo. Por eso no entra solo al piloto: participa por conducto de un consultorio jurídico, con un supervisor docente que mantiene la vigilancia. Cómo protegerlo en un uso directo sigue sin resolver. Antes de un piloto deben existir términos de uso.
 
@@ -131,7 +131,7 @@ Atalaya no calcula términos. La agenda muestra solo las fechas que publica la f
 
 Quien ya paga un servicio privado y le funciona puede seguir con él; en el piloto, de hecho, nadie deja su proveedor. No hemos hecho una comparación formal y no afirmamos nada sobre productos que no evaluamos. Tenemos dos observaciones, ninguna generalizable. Una firma nos contó que paga dos plataformas privadas y además le asigna la revisión diaria a un practicante. Y un informe comercial que revisamos repetía la misma actuación en dos fuentes. Ese informe incluye calendario de audiencias y agenda de términos; Atalaya solo muestra fechas publicadas por la fuente. No sabemos si esos productos ya muestran procedencia y fallos de consulta, así que no decimos que nadie más lo hace. Nuestra apuesta es otra: procedencia de cada dato, vacíos de consulta declarados, código abierto y un público que incluye a la ciudadanía, por ahora mediante consultorios jurídicos. El código abierto es un compromiso de la propuesta. Solo lo presentaremos como diferencia comprobada con el repositorio accesible y la licencia identificada.
 
-*Nota para el equipo: si el repositorio ya es público, lleven la dirección y el nombre de la licencia. Alineen también el guion de presentación: «la parte que nadie muestra» y su respuesta sobre competidores afirman más de lo que aquí podemos sostener.*
+*Nota para el equipo: si el repositorio ya es público, lleven la dirección y el nombre de la licencia. Alineen también el guion de presentación: “la parte que nadie muestra” y su respuesta sobre competidores afirman más de lo que aquí podemos sostener.*
 
 **19. ¿Quién paga?**
 
@@ -188,7 +188,7 @@ Unas 270 palabras; ensáyenlo con cronómetro. Si pasa de 90 segundos, recorten 
 >
 > Atalaya GovCol es la propuesta de [ENTIDAD RESPONSABLE] para el reto de la Rama Judicial: una bandeja única de novedades. Hoy es un prototipo con datos ficticios y una sola consulta en vivo, rotulada. El usuario registra sus radicados y la bandeja le muestra qué cambió desde la consulta anterior. Cada dato dice de qué fuente salió y cuándo se consultó, y enlaza a la plataforma oficial.
 >
-> Si una consulta falla o una fuente no cubre un proceso, lo decimos de forma expresa. «Sin novedades» nunca significa «no se pudo consultar».
+> Si una consulta falla o una fuente no cubre un proceso, lo decimos de forma expresa. “Sin novedades” nunca significa “no se pudo consultar”.
 >
 > También decimos qué no somos. Atalaya no es un servicio en operación de la Rama Judicial ni reemplaza sus plataformas. No notifica ni calcula términos: la agenda muestra solo las fechas que publica la fuente. No copia documentos del expediente, no evade captchas y no tiene búsqueda por nombre de persona.
 >
@@ -198,11 +198,11 @@ Unas 270 palabras; ensáyenlo con cronómetro. Si pasa de 90 segundos, recorten 
 >
 > Atalaya no revisa por el abogado: le dice dónde mirar y le avisa cuando no pudo mirar.
 
-*Nota para el equipo: si «alrededor de cincuenta procesos» no consta en los hallazgos de las entrevistas, quiten la cantidad. Si el repositorio ya es público y tiene licencia, cambien la frase del código por la afirmación directa.*
+*Nota para el equipo: si “alrededor de cincuenta procesos” no consta en los hallazgos de las entrevistas, quiten la cantidad. Si el repositorio ya es público y tiene licencia, cambien la frase del código por la afirmación directa.*
 
 ## 3. Pitch de 3 minutos
 
-Unas 535 palabras, sin contar los títulos. Los títulos en negrilla son guías para ustedes; no se leen. El marcador «(por verificar)» tampoco se lee.
+Unas 535 palabras, sin contar los títulos. Los títulos en negrilla son guías para ustedes; no se leen. El marcador “(por verificar)” tampoco se lee.
 
 > **El problema.** En nuestras primeras conversaciones, una abogada litigante nos contó que sigue alrededor de cincuenta procesos y entra a las plataformas uno por uno. La información judicial está repartida en seis lugares: el correo y cinco plataformas que no se comunican. En Publicaciones Procesales no se puede buscar por radicado: se consulta por despacho y fecha, y después hay que buscar el proceso dentro de cada estado.
 >
@@ -210,7 +210,7 @@ Unas 535 palabras, sin contar los títulos. Los títulos en negrilla son guías 
 >
 > **Lo que hay hoy.** Un prototipo con datos ficticios y una sola consulta en vivo, rotulada como tal. La lectura directa de CPNU, Publicaciones Procesales y la consulta pública de SAMAI es diseño: no habrá tráfico automatizado real a ninguna fuente sin su aval escrito.
 >
-> **Tres decisiones de diseño.** La primera es la procedencia: cada dato indica de qué fuente salió, cuándo se consultó y enlaza al original. La segunda es mostrar lo que no se pudo ver: cada consulta queda registrada con su resultado, y una consulta fallida nunca produce un «sin novedades». La tercera es un objetivo por validar: que la misma actuación vista en dos plataformas se muestre una sola vez. Mientras la identidad sea incierta mostramos registros separados; si las fuentes difieren, mostramos las dos versiones.
+> **Tres decisiones de diseño.** La primera es la procedencia: cada dato indica de qué fuente salió, cuándo se consultó y enlaza al original. La segunda es mostrar lo que no se pudo ver: cada consulta queda registrada con su resultado, y una consulta fallida nunca produce un “sin novedades”. La tercera es un objetivo por validar: que la misma actuación vista en dos plataformas se muestre una sola vez. Mientras la identidad sea incierta mostramos registros separados; si las fuentes difieren, mostramos las dos versiones.
 >
 > **Los límites.** Atalaya no es un servicio en operación de la Rama Judicial ni reemplaza sus plataformas. No es canal de notificación y no sirve para radicar memoriales. No calcula términos: la agenda muestra solo las fechas que publica la fuente. No copia los documentos del expediente, no guarda credenciales de plataformas oficiales y se detiene ante cualquier captcha. No hay búsqueda por nombre de persona ni se arman perfiles. Los modelos de lenguaje son opcionales: clasifican el tipo de actuación y la explican en lenguaje claro, con el texto original al lado.
 >
@@ -224,7 +224,7 @@ Unas 535 palabras, sin contar los títulos. Los títulos en negrilla son guías 
 
 ## 4. Frases de cierre
 
-1. «Sin novedades» nunca significa «no se pudo consultar».
+1. “Sin novedades” nunca significa “no se pudo consultar”.
 2. Atalaya no revisa por usted: le dice dónde mirar y le avisa cuando no pudo mirar.
 3. No prometemos que no se pierdan términos; prometemos decir qué vimos, de dónde salió y cuándo no pudimos consultar.
 4. Una actuación, varias fuentes: una entrada cuando la identidad está validada, registros separados cuando no.
@@ -260,27 +260,27 @@ Atalaya GovCol es una propuesta al reto, no un servicio en operación.
 | Canal de correo entrante | Diseño; no se activa sin control validado | Versión 1 y arquitectura |
 | Código abierto | Compromiso; repositorio y licencia por identificar | Por confirmar |
 
-*Nota para el equipo: completen esta tabla pantalla por pantalla, diciendo qué corre con lógica real y qué con respuestas grabadas. Confirmen qué radicado usa la consulta en vivo y qué devuelve: el guion exige que no haya ningún dato real en pantalla, y la regla del repositorio solo admite radicados de la lista ficticia de `scripts/verificar_datos_ficticios.py`. La arquitectura advierte que ningún radicado de 23 dígitos es seguro como «ficticio» frente a una fuente real.*
+*Nota para el equipo: completen esta tabla pantalla por pantalla, diciendo qué corre con lógica real y qué con respuestas grabadas. Confirmen qué radicado usa la consulta en vivo y qué devuelve: el guion exige que no haya ningún dato real en pantalla, y la regla del repositorio solo admite radicados de la lista ficticia de `scripts/verificar_datos_ficticios.py`. La arquitectura advierte que ningún radicado de 23 dígitos es seguro como “ficticio” frente a una fuente real.*
 
 ---
 
 ## Correcciones aplicadas (2026-12-12)
 
-Historial de la versión 1. Varias de estas correcciones quedaron superadas por la versión 2; ver «Revisión aplicada».
+Historial de la versión 1. Varias de estas correcciones quedaron superadas por la versión 2; ver “Revisión aplicada”.
 
 Revisión adversarial con un modelo de lenguaje externo, en esfuerzo máximo. Cada hallazgo se cotejó contra el propio texto antes de aplicarlo; solo se corrigieron contradicciones internas y afirmaciones que el documento no respalda.
 
-- Respuesta 1: el monitoreo y las pruebas de contrato pasan a ser diseño, se quita «de inmediato» y se declara que un cambio con datos de forma válida no se detecta.
-- Respuesta 3: se declara que la línea base no avisa sobre actuaciones ya existentes y se define «sin novedades» como «no encontramos nada en lo que pudimos leer».
+- Respuesta 1: el monitoreo y las pruebas de contrato pasan a ser diseño, se quita “de inmediato” y se declara que un cambio con datos de forma válida no se detecta.
+- Respuesta 3: se declara que la línea base no avisa sobre actuaciones ya existentes y se define “sin novedades” como “no encontramos nada en lo que pudimos leer”.
 - Respuesta 4, pitch de 3 minutos y cierre 4: la deduplicación pasa a ser intención; ante la duda se muestran ambas entradas.
 - Respuesta 8: el control de dominio no funciona en un reenvío manual; sin control contra la suplantación el canal no se activa.
-- Respuesta 9: la marca «para revisar» depende de un clasificador opcional y sin medir.
-- Respuesta 10: se corrige «solo se consultan radicados registrados» (excepción de Publicaciones Procesales) y se declara que sí se guardan actuaciones para comparar.
+- Respuesta 9: la marca “para revisar” depende de un clasificador opcional y sin medir.
+- Respuesta 10: se corrige “solo se consultan radicados registrados” (excepción de Publicaciones Procesales) y se declara que sí se guardan actuaciones para comparar.
 - Respuesta 11 y pitch de 3 minutos: las definiciones mínimas de datos pasan al primer hito; se reconoce que un conector real no se prueba con datos ficticios.
 - Respuesta 12: la cuarta regla deja de contradecir el plan (vía autorizada antes de abrir a usuarios reales).
 - Respuestas 13, 14, 15, 16, 18, 19, 20 y 25: secreto profesional del cliente, falta de identificación automática de procesos reservados, aviso de no oficialidad sin esperar a la Rama, ciudadano sin abogado, alcance de la comparación con competidores, operador del piloto, carga que se suma a las plataformas, alcance del código abierto y beneficio sin medir.
 - Respuesta 23: se advierte que los criterios de salida no tienen umbral.
-- Pitches y cierres: se quita «punto único de consulta», «enlace al expediente» pasa a «enlace a la plataforma oficial», «no contamos términos» y «no usamos credenciales» pasan a «hoy», los modelos también clasifican, se unifica la definición de novedad, «los usuarios piden» pasa a «uno de los abogados pidió» y el lema final deja de prometer en absoluto.
+- Pitches y cierres: se quita “punto único de consulta”, “enlace al expediente” pasa a “enlace a la plataforma oficial”, “no contamos términos” y “no usamos credenciales” pasan a “hoy”, los modelos también clasifican, se unifica la definición de novedad, “los usuarios piden” pasa a “uno de los abogados pidió” y el lema final deja de prometer en absoluto.
 - Recuentos de palabras de los pitches actualizados.
 
 Quedaron para el equipo, porque dependían de hechos que el documento no contenía: qué está construido hoy (sección 5), si ya hubo consultas automatizadas de prueba, fuente y fecha de las cifras de despachos y de procesos de SAMAI, umbrales de los criterios de salida y quién opera el piloto. No se aplicó la sugerencia de retirar las notas para el equipo, porque señalan esos vacíos.
@@ -303,12 +303,12 @@ Segunda revisión, hecha por un modelo de lenguaje sobre `defensa-jurado.md` y c
 | 10 | Sin excepción para datos reales | La arquitectura limita desarrollo y pruebas a datos sintéticos y exige evaluación de impacto antes de la primera ingesta real | Respuesta 11 |
 | 11 | Norma con año y marcador | Regla del repositorio; la norma no se cotejó | Respuesta 10 y pitch de 3 minutos. El marcador va entre paréntesis para que no se lea en voz alta |
 | 12 | Marcador [ENTIDAD RESPONSABLE] | Instrucción del encargo; se separa de operador y de roles de tratamiento | Introducción, respuestas 10, 15 y 19, pitches |
-| 13 | Carácter de la propuesta | Distingue postulación, respaldo y operación. Se cambió «esa entidad» por «la Rama Judicial» para que no se confunda con el marcador | Respuesta 15 |
+| 13 | Carácter de la propuesta | Distingue postulación, respaldo y operación. Se cambió “esa entidad” por “la Rama Judicial” para que no se confunda con el marcador | Respuesta 15 |
 | 14 | Autenticación del correo | Conservar encabezados o hallar una dirección en un directorio no prueba autenticidad | Respuesta 8 |
-| 15 | Fallas silenciosas | La versión 1 decía «no lo detectamos» y la arquitectura propone controles; ninguno está construido | Respuestas 1 y 3; cierre del pitch de 3 minutos |
+| 15 | Fallas silenciosas | La versión 1 decía “no lo detectamos” y la arquitectura propone controles; ninguno está construido | Respuestas 1 y 3; cierre del pitch de 3 minutos |
 | 16 | Estados de consulta | La respuesta 3 usaba seis resultados que no coinciden con la arquitectura | Respuesta 3. La etiqueta visible queda como recomendación por cerrar |
 | 17 | Alcance de la deduplicación | La arquitectura identifica actuaciones dentro de cada fuente, no entre plataformas | Respuesta 4, pitch de 3 minutos, cierre 4 |
-| 18 | Qué se conserva | «No copiamos documentos» no describía actuaciones, metadatos ni respuestas minimizadas | Respuestas 10, 13 y 20 |
+| 18 | Qué se conserva | “No copiamos documentos” no describía actuaciones, metadatos ni respuestas minimizadas | Respuestas 10, 13 y 20 |
 | 19 | Métricas | La priorización dice que el uso habitual no cuenta como prueba y que los umbrales se fijan antes del piloto | Respuesta 23; pitch de 3 minutos |
 | 20 | Conteo de fuentes | Son seis lugares: correo y cinco plataformas | Pregunta y respuesta 21; pitches |
 
@@ -316,9 +316,9 @@ Segunda revisión, hecha por un modelo de lenguaje sobre `defensa-jurado.md` y c
 
 | # | Corrección | Qué se aplicó | Qué no, y por qué |
 |---|---|---|---|
-| 3 | Papel de Croma | Se quitó la nota «Croma no aparece»; se separó la consulta en vivo de la demostración del contraste por muestreo de la arquitectura | La divergencia sobre el piloto no se puede resolver con los documentos; queda señalada en la nota de la respuesta 1 |
+| 3 | Papel de Croma | Se quitó la nota “Croma no aparece”; se separó la consulta en vivo de la demostración del contraste por muestreo de la arquitectura | La divergencia sobre el piloto no se puede resolver con los documentos; queda señalada en la nota de la respuesta 1 |
 | 5 | Respaldo de testimonios y cantidades | Se rotulan como testimonio u observación única, se añadió la referencia interna que cita la priorización y una nota de cotejo. El testimonio de la firma y el practicante salió del pitch de 3 minutos | No se retiraron los demás. Las tres entrevistas tienen respaldo en la priorización, y existe un documento interno de hallazgos que no revisé; retirarlos sin cotejarlo sería decidir sin evidencia en la otra dirección |
-| 21 | Afirmaciones competitivas | El código abierto pasa a ser compromiso hasta tener repositorio y licencia identificados | «La parte que nadie muestra» está en el guion de presentación, que no es este archivo; queda como recomendación en la nota de la respuesta 18 |
+| 21 | Afirmaciones competitivas | El código abierto pasa a ser compromiso hasta tener repositorio y licencia identificados | “La parte que nadie muestra” está en el guion de presentación, que no es este archivo; queda como recomendación en la nota de la respuesta 18 |
 | 22 | Datos personales en materiales de apoyo | Este documento no reproduce la firma ni el cargo, y no contiene radicados | El análisis de roles y la priorización son otros archivos. Recomendación: retirar allí la firma personal y validar los radicados de la demostración contra el script de datos ficticios |
 | 23 | Cerrar pendientes y retirar notas e historial | No se declara verificado ningún sitio, permiso, norma, función ni condición comercial | Las notas para el equipo se mantienen porque señalan vacíos que solo ustedes pueden cerrar y no forman parte de los textos que se leen. El historial se mantiene porque el encargo pide una sección de revisión al final |
 

@@ -1,6 +1,6 @@
 # Matriz rol por capacidad
 
-**I** = imprescindible, **D** = deseable, **–** = no aplica. La matriz muestra la necesidad del rol, no el alcance del piloto (ese está en `priorizacion.md`). La accesibilidad técnica (WCAG 2.2 AA) es base para todos; la columna «Claro» marca dónde el lenguaje claro es condición de uso.
+**I** = imprescindible, **D** = deseable, **–** = no aplica. La matriz muestra la necesidad del rol, no el alcance del piloto (ese está en `priorizacion.md`). La accesibilidad técnica (WCAG 2.2 AA) es base para todos; la columna “Claro” marca dónde el lenguaje claro es condición de uso.
 
 Capacidades: **Carga** (incorporar la cartera), **Bandeja** (novedades agrupadas), **Ficha** (expediente por proceso), **Agenda** (audiencias y vencimientos propios), **Fuentes** (estado y cobertura de fuentes), **Alertas** (aviso inmediato), **Equipos** (asignación, roles, traspaso), **Informes** (exportes y bitácora), **API/MCP**, **Claro** (lenguaje claro), **Baja conect.** (uso con poca conexión), **Abiertos** (datos agregados públicos).
 

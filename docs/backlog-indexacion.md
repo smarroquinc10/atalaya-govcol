@@ -30,7 +30,7 @@ Leer el texto íntegro de los Acuerdos 201 de 1997 y 1412 de 2002 y la Circular 
 
 **Criterios de aceptación.**
 - `docs/fuentes/radicado.md` cita cada campo con su norma y artículo; lo no confirmado queda marcado como supuesto.
-- `docs/arquitectura.md:135` dice «consecutivo de recursos», no «instancia».
+- `docs/arquitectura.md:135` dice “consecutivo de recursos”, no “instancia”.
 - Función `decodificar_radicado` con anchos tomados de una sola tabla de configuración; devuelve `radicado_base` (21), despacho de origen (12), año, consecutivo y `consecutivo_recurso`.
 - Pruebas solo con radicados sintéticos: rechaza longitudes distintas de 23, caracteres no numéricos y años fuera de rango.
 
@@ -118,7 +118,7 @@ Identidad separada de versión (arquitectura 4.5): con identificador estable de 
 **Criterios de aceptación.**
 - Pruebas de inyección de fallos: tiempo agotado, 5xx, 429, 403, captcha, HTML o JSON con estructura cambiada, respuesta parcial y HTTP 200 vacío. Ninguno produce `SIN_NOVEDADES`.
 - Un HTTP 200 con cero registros en un despacho o radicado de control que suele tenerlos queda como `deriva_sospechada` y dispara alerta.
-- El umbral de «suele tenerlos» es configuración, no constante en código.
+- El umbral de “suele tenerlos” es configuración, no constante en código.
 - La interfaz y la API muestran para cada fuente la fecha de la última verificación exitosa y el motivo de la última falla.
 
 ## 10. Resolución de identidad y cola de revisión
@@ -155,7 +155,7 @@ Solo por radicado registrado; `id_en_fuente` = `idConexion:idProceso`. Se constr
 
 **Criterios de aceptación.**
 - Valida SPF, DKIM y DMARC y coteja el remitente con el directorio de despachos; el resultado queda en `remitente_coincide_directorio`.
-- Detecta la invitación del SGDE, guarda enlace y vigencia declarada (incluido «indefinido») y avisa al titular; Atalaya no descarga el expediente.
+- Detecta la invitación del SGDE, guarda enlace y vigencia declarada (incluido “indefinido”) y avisa al titular; Atalaya no descarga el expediente.
 - Los adjuntos no se abren ni se guardan.
 - Un mensaje repetido no crea dos aportes (`huella_mensaje`).
 - El aporte genera una tarea de clase señal para el registro correspondiente.

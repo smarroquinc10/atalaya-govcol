@@ -1,13 +1,13 @@
 # Cómo verificar a Atalaya
 
-Las novedades de un proceso judicial están hoy repartidas en seis lugares distintos. Atalaya propone reunir en una bandeja las novedades y los enlaces que puede obtener de esas fuentes, y decirle de dónde salió cada dato. No todas las fuentes se consultan igual ni con el mismo alcance: la sección «Qué fuentes consulta y cómo» lo detalla. Esta página explica cómo comprobar por su cuenta lo que Atalaya le muestra.
+Las novedades de un proceso judicial están hoy repartidas en seis lugares distintos. Atalaya propone reunir en una bandeja las novedades y los enlaces que puede obtener de esas fuentes, y decirle de dónde salió cada dato. No todas las fuentes se consultan igual ni con el mismo alcance: la sección “Qué fuentes consulta y cómo” lo detalla. Esta página explica cómo comprobar por su cuenta lo que Atalaya le muestra.
 
 > **Atalaya es un prototipo con datos ficticios.** Es una propuesta presentada al reto de la Rama Judicial en el GovTech Hackathon 2026. Todavía no es un servicio en operación. Los procesos, radicados y actuaciones que muestra hoy son ficticios.
 
 ## Lo esencial
 
 1. Cada dato dice de qué fuente salió, cuándo se consultó y lleva al original.
-2. «Sin novedades» significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte. Ese resultado vale para los datos que Atalaya obtuvo en esa consulta, no para lo que ocurra después.
+2. “Sin novedades” significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte. Ese resultado vale para los datos que Atalaya obtuvo en esa consulta, no para lo que ocurra después.
 3. Atalaya avisa. Quien notifica es el despacho.
 4. Atalaya no cuenta términos.
 5. Si lo que muestra Atalaya no coincide con el original, guíese por el original. Si dos fuentes oficiales no coinciden entre sí, Atalaya no decide cuál es la correcta.
@@ -42,7 +42,7 @@ Esta sección describe cómo está diseñado Atalaya para trabajar con procesos 
 
 - **Solo sus procesos registrados.** El seguimiento se limita a los procesos que usted registra. Algunas fuentes no se consultan por radicado: Publicaciones Procesales se consulta por despacho y fecha, solo en los despachos de sus procesos registrados. Atalaya no permite buscar por nombre de persona.
 - **Con identificación.** Cada consulta se identifica como Atalaya e incluye un dato de contacto. Atalaya no cambia ni oculta su identidad para seguir consultando.
-- **A ritmo limitado.** Atalaya hace una consulta a la vez por fuente y respeta un tope de consultas. Cuando alcanza ese tope, el resultado es «No consultado hoy», nunca «Sin novedades».
+- **A ritmo limitado.** Atalaya hace una consulta a la vez por fuente y respeta un tope de consultas. Cuando alcanza ese tope, el resultado es “No consultado hoy”, nunca “Sin novedades”.
 - **Sin evadir controles.** Si una fuente pide una verificación de acceso o bloquea la consulta, Atalaya se detiene y se lo informa.
 - **Sin sus credenciales.** Atalaya no usa ni guarda sus credenciales de las plataformas oficiales.
 - **No es en tiempo real.** Atalaya consulta en momentos programados. Entre una consulta y la siguiente puede haber actuaciones que Atalaya todavía no ha visto. Por eso cada dato lleva la fecha y la hora de consulta.
@@ -55,7 +55,7 @@ Esta sección describe cómo está diseñado Atalaya para trabajar con procesos 
 
 **Hecho.** El prototipo está preparado para obtener los datos de los procesos por medio de Croma, el proveedor de datos del reto, y no directamente de la plataforma oficial.
 
-**Regla de diseño.** Cuando un dato llega así, la línea de procedencia lo dice: «Fuente: [fuente], vía Croma».
+**Regla de diseño.** Cuando un dato llega así, la línea de procedencia lo dice: “Fuente: [fuente], vía Croma”.
 
 **Supuesto.** No está establecido qué tan completo y qué tan reciente es el dato del intermediario frente a la plataforma oficial. Tampoco está decidido qué papel tendrá en un piloto.
 
@@ -66,7 +66,7 @@ Esta sección describe cómo está diseñado Atalaya para trabajar con procesos 
 | Lo que Atalaya no hace | Qué significa para usted |
 |---|---|
 | **No notifica.** Atalaya no es un canal de notificación. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley. | Un aviso de Atalaya no es una notificación. Que Atalaya no le haya avisado tampoco significa que no exista una. |
-| **No cuenta términos.** Atalaya no cuenta términos. | La agenda muestra audiencias y diligencias cuya fecha aparece en el texto de una actuación; no muestra vencimientos. La marca «Para revisar» indica que ese tipo de actuación suele exigir una acción; no dice cuánto tiempo tiene usted. |
+| **No cuenta términos.** Atalaya no cuenta términos. | La agenda muestra audiencias y diligencias cuya fecha aparece en el texto de una actuación; no muestra vencimientos. La marca “Para revisar” indica que ese tipo de actuación suele exigir una acción; no dice cuánto tiempo tiene usted. |
 | **No reemplaza la revisión oficial.** Atalaya no reemplaza la revisión en las plataformas oficiales. | Atalaya le ayuda a saber dónde mirar. La revisión del expediente sigue siendo suya. |
 | **No guarda el expediente.** Atalaya no guarda copia del expediente. El enlace lo lleva a la plataforma oficial donde reposa. | Para leer una providencia o un documento, ábralo en la plataforma oficial. |
 | **No radica memoriales.** Atalaya no sirve para radicar memoriales. Preséntelos por el canal que indique el despacho. | Atalaya es solo de consulta. |
@@ -94,9 +94,9 @@ Atalaya usa tres fechas y no las mezcla:
 | **Consultado el** | Cuándo Atalaya consultó la fuente. |
 | **Detectado el** | Cuándo Atalaya registró el cambio. |
 
-La «Fecha de la actuación» puede ser anterior a «Detectado el». No es un error: los despachos a veces registran actuaciones con fecha anterior.
+La “Fecha de la actuación” puede ser anterior a “Detectado el”. No es un error: los despachos a veces registran actuaciones con fecha anterior.
 
-«Consultado el» es siempre el momento en que Atalaya hizo la consulta. Si el dato llegó por un intermediario que lo tenía guardado de una consulta anterior, eso se dice aparte, con una segunda línea:
+“Consultado el” es siempre el momento en que Atalaya hizo la consulta. Si el dato llegó por un intermediario que lo tenía guardado de una consulta anterior, eso se dice aparte, con una segunda línea:
 
 > Dato obtenido por el proveedor el [fecha], [hora].
 
@@ -111,10 +111,10 @@ Esa segunda fecha es la que indica qué tan reciente es el dato. Si el intermedi
 | **Cambio en las actuaciones** | Algo cambió, pero Atalaya no puede establecer qué actuación corresponde a cuál. Muestra el antes y el después, sin afirmar cuál corrigió a cuál. | Compare el antes y el después con el original. |
 | **Ya no aparece** | Esta actuación estaba en la consulta anterior y ya no figura en la fuente. Atalaya solo usa esta etiqueta cuando puede confirmar que recibió el historial completo del mismo registro del proceso que había consultado antes. No significa que la actuación haya quedado sin efectos. | Verifique en la plataforma oficial o en el despacho. |
 | **Para revisar** | Este tipo de actuación suele exigir una acción. Atalaya no cuenta términos. | Lea la providencia en la fuente. Contar el término le corresponde a usted. |
-| **Sin novedades** | La fuente respondió y Atalaya no detectó cambios en los datos que obtuvo, frente a la consulta anterior. Si el historial llegó parcial o de una copia guardada, el resultado vale solo para esos datos. | Mire la fecha de «Consultado el» y, si aparece, la de «Dato obtenido por el proveedor». Lo ocurrido después todavía no está en Atalaya. |
+| **Sin novedades** | La fuente respondió y Atalaya no detectó cambios en los datos que obtuvo, frente a la consulta anterior. Si el historial llegó parcial o de una copia guardada, el resultado vale solo para esos datos. | Mire la fecha de “Consultado el” y, si aparece, la de “Dato obtenido por el proveedor”. Lo ocurrido después todavía no está en Atalaya. |
 | **No se pudo consultar** | La fuente no respondió o respondió con un error. No sabemos si hubo cambios. | Consulte directamente en la fuente. |
 | **Las fuentes no coinciden** | Dos fuentes dicen cosas distintas sobre la misma actuación. Atalaya muestra ambas versiones. | Revise ambas en el original. Si la diferencia se mantiene, consulte al despacho. |
-| **Aparece en [fuente] y en [fuente]** | La misma actuación se encontró en dos fuentes. Se muestra una sola vez y debe conservar la procedencia de cada fuente. El criterio para decidir que es la misma actuación no está definido ni comprobado (ver «Supuestos»). | Puede comprobarla en cualquiera de las dos. Si duda de que sea la misma, revise ambas. |
+| **Aparece en [fuente] y en [fuente]** | La misma actuación se encontró en dos fuentes. Se muestra una sola vez y debe conservar la procedencia de cada fuente. El criterio para decidir que es la misma actuación no está definido ni comprobado (ver “Supuestos”). | Puede comprobarla en cualquiera de las dos. Si duda de que sea la misma, revise ambas. |
 | **Historial parcial** | La fuente entregó solo una parte de las actuaciones. | Para el historial completo, abra el expediente oficial. |
 | **Primera consulta** | Es el punto de partida. No genera avisos. | Revise usted las últimas actuaciones al registrar el proceso. |
 
@@ -132,10 +132,10 @@ Esa segunda fecha es la que indica qué tan reciente es el dato. Si el intermedi
 
 Alcance de estos resultados:
 
-- **«Con información» no siempre equivale a vigilar novedades.** En SAMAI, mientras Atalaya no tenga acceso a las actuaciones, una consulta exitosa solo indica que ubicó el proceso. La etiqueta para ese caso está por definir.
-- **«Sin información» describe lo que devolvió esa consulta.** No prueba que el proceso no tenga actuaciones: el radicado puede tener un error o el proceso puede estar en otra fuente. Hoy la etiqueta no distingue entre un proceso que no se encontró y un proceso que se encontró sin actuaciones.
-- **«No consultado hoy» no es una falla de la fuente ni una consulta sin novedades.** El diseño prevé mostrar, junto a esa etiqueta, el último dato confirmado y la próxima revisión programada.
-- **«No se pudo consultar» no dice dónde estuvo la falla.** Cuando la consulta pasa por un intermediario, la falla puede estar en el intermediario, en la plataforma oficial o en Atalaya.
+- **“Con información” no siempre equivale a vigilar novedades.** En SAMAI, mientras Atalaya no tenga acceso a las actuaciones, una consulta exitosa solo indica que ubicó el proceso. La etiqueta para ese caso está por definir.
+- **“Sin información” describe lo que devolvió esa consulta.** No prueba que el proceso no tenga actuaciones: el radicado puede tener un error o el proceso puede estar en otra fuente. Hoy la etiqueta no distingue entre un proceso que no se encontró y un proceso que se encontró sin actuaciones.
+- **“No consultado hoy” no es una falla de la fuente ni una consulta sin novedades.** El diseño prevé mostrar, junto a esa etiqueta, el último dato confirmado y la próxima revisión programada.
+- **“No se pudo consultar” no dice dónde estuvo la falla.** Cuando la consulta pasa por un intermediario, la falla puede estar en el intermediario, en la plataforma oficial o en Atalaya.
 
 ### Estado de cada fuente
 
@@ -152,11 +152,11 @@ Estas etiquetas describen lo que Atalaya logra consultar, no el estado de la pla
 
 ## Cómo comprobar un dato en la fuente original
 
-1. Ubique la línea de procedencia del dato. Allí están la fuente y la fecha de «Consultado el».
-2. Seleccione «Ver original». Se abre la plataforma oficial.
+1. Ubique la línea de procedencia del dato. Allí están la fuente y la fecha de “Consultado el”.
+2. Seleccione “Ver original”. Se abre la plataforma oficial.
 3. Si la plataforma no abre el proceso directamente, escriba allí el radicado completo, con sus 23 dígitos.
 4. Compare tres cosas: el despacho, la fecha de la actuación y el texto de la actuación.
-5. Tenga presente la fecha de «Consultado el» y, si aparece, la de «Dato obtenido por el proveedor». La fuente puede tener actuaciones posteriores que Atalaya aún no ha visto.
+5. Tenga presente la fecha de “Consultado el” y, si aparece, la de “Dato obtenido por el proveedor”. La fuente puede tener actuaciones posteriores que Atalaya aún no ha visto.
 6. Si algo no coincide, guíese por el original y repórtelo como se indica más abajo. Si lo que no coincide son dos fuentes oficiales entre sí, revise ambas y consulte al despacho.
 
 | Fuente | Dónde | Cómo comprobar allí |
@@ -183,7 +183,7 @@ Estas etiquetas describen lo que Atalaya logra consultar, no el estado de la pla
 ### Límites que vienen del diseño
 
 - Atalaya no ve lo que ocurre entre una consulta y la siguiente.
-- Cuando alcanza su tope de consultas, Atalaya deja procesos sin consultar ese día y lo marca como «No consultado hoy».
+- Cuando alcanza su tope de consultas, Atalaya deja procesos sin consultar ese día y lo marca como “No consultado hoy”.
 - La lectura automática de un estado puede omitir un radicado o señalar una coincidencia equivocada. Por eso las coincidencias se muestran para que usted las confirme. Si espera una decisión, revise el estado completo.
 - Atalaya no consulta SGDE ni la consulta de procesos de SIUGJ.
 - En SAMAI, Atalaya ubica el proceso, pero no detecta novedades mientras no tenga acceso a las actuaciones.
@@ -196,7 +196,7 @@ Estas etiquetas describen lo que Atalaya logra consultar, no el estado de la pla
 ### Supuestos
 
 - Qué tan completo y reciente es el dato que llega por el intermediario.
-- Cuántas actuaciones entrega el intermediario por consulta y en qué orden. Su documentación indica hasta 40; el equipo no lo ha verificado. Cuando Atalaya no puede confirmar que recibió el historial completo, muestra «Historial parcial» y no marca ninguna actuación como «Ya no aparece».
+- Cuántas actuaciones entrega el intermediario por consulta y en qué orden. Su documentación indica hasta 40; el equipo no lo ha verificado. Cuando Atalaya no puede confirmar que recibió el historial completo, muestra “Historial parcial” y no marca ninguna actuación como “Ya no aparece”.
 - Si un mismo radicado tiene más de un registro en una fuente.
 - Cómo decide Atalaya que dos fuentes muestran la misma actuación. El criterio no está definido ni comprobado: Atalaya podría agrupar actuaciones distintas o mostrar dos veces la misma.
 - La forma en que CPNU entrega las actuaciones.
@@ -267,7 +267,7 @@ El texto de una actuación puede incluir nombres de personas, porque así lo pub
 
 Usted puede pedir conocer, actualizar, corregir o borrar sus datos, y revocar sus autorizaciones. No necesita tener cuenta para hacerlo: escriba a [canal de protección de datos].
 
-**Regla de diseño.** El diseño del piloto prevé que, con cuenta, usted encuentre en «Mis autorizaciones y datos» las opciones «Descargar mis datos» y «Borrar mi cuenta y mis datos». No se ha verificado que estén disponibles en el prototipo. Mientras tanto, use el canal anterior.
+**Regla de diseño.** El diseño del piloto prevé que, con cuenta, usted encuentre en “Mis autorizaciones y datos” las opciones “Descargar mis datos” y “Borrar mi cuenta y mis datos”. No se ha verificado que estén disponibles en el prototipo. Mientras tanto, use el canal anterior.
 
 ### Lo que falta
 
@@ -282,7 +282,7 @@ Usted puede pedir conocer, actualizar, corregir o borrar sus datos, y revocar su
 Escriba a [correo de contacto] e incluya:
 
 1. El radicado y la fuente del dato.
-2. La fecha y la hora de «Consultado el» que muestra Atalaya.
+2. La fecha y la hora de “Consultado el” que muestra Atalaya.
 3. Qué muestra Atalaya y qué muestra la plataforma oficial.
 4. La dirección de la página de Atalaya donde lo vio. Envíela solo por correo.
 
@@ -311,7 +311,7 @@ Tenga en cuenta:
 
 - La detección de cambios resulta de comparar una consulta con la anterior. No la hace un modelo de lenguaje.
 - El texto de cada actuación se muestra tal como lo publicó la fuente.
-- Si una pantalla ofrece una «Explicación en lenguaje claro», lleva esta marca: «Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original está al lado y es el que vale.»
+- Si una pantalla ofrece una “Explicación en lenguaje claro”, lleva esta marca: “Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original está al lado y es el que vale.”
 - Esa explicación no agrega términos, consejos ni consecuencias que no estén en el texto original.
 - Esta página y parte de la documentación técnica se redactaron o se revisaron con apoyo de modelos de lenguaje. [ENTIDAD RESPONSABLE] responde por su contenido.
 
@@ -331,38 +331,38 @@ Tenga en cuenta:
 
 **Contradicciones entre los documentos de contexto y cómo quedaron en la página:**
 
-1. **Papel de Croma.** `matriz.md` lo deja en decisión pendiente; `arquitectura.md` lo usa como fuente principal. La página lo nombra como intermediario del prototipo y deja su papel futuro como supuesto. Si sale del proyecto, hay que retirar «Por dónde llega el dato» y las menciones en estados, límites y datos.
-2. **Carácter oficial y nombre.** AL-11 está condicionado. `arquitectura.md` usa «herramienta independiente», retira «GovCol» de lo visible y desaconseja dominios que sugieran oficialidad. El encargo habla de «propuesta oficial para el reto» y fija el sitio https://atalayagovcol.tech. La página dice «prototipo» y «propuesta presentada al reto», no usa «oficial» ni «independiente» y conserva el sitio del encargo. Sigue pendiente de decisión.
+1. **Papel de Croma.** `matriz.md` lo deja en decisión pendiente; `arquitectura.md` lo usa como fuente principal. La página lo nombra como intermediario del prototipo y deja su papel futuro como supuesto. Si sale del proyecto, hay que retirar “Por dónde llega el dato” y las menciones en estados, límites y datos.
+2. **Carácter oficial y nombre.** AL-11 está condicionado. `arquitectura.md` usa “herramienta independiente”, retira “GovCol” de lo visible y desaconseja dominios que sugieran oficialidad. El encargo habla de “propuesta oficial para el reto” y fija el sitio https://atalayagovcol.tech. La página dice “prototipo” y “propuesta presentada al reto”, no usa “oficial” ni “independiente” y conserva el sitio del encargo. Sigue pendiente de decisión.
 3. **Explicación en lenguaje claro.** `lenguaje.md` la prevé; `arquitectura.md` la excluye de la primera versión. Quedó en condicional.
 4. **SAMAI.** `lenguaje.md` 3.4 y 3.6 dicen que Atalaya muestra actuaciones; `matriz.md` dice que solo ubica el proceso. Seguí `matriz.md`.
-5. **Etiquetas de estado.** Seguí `lenguaje.md`. De `arquitectura.md` vienen «Historial parcial», «Primera consulta», «No consultado hoy», «Cambio en las actuaciones» y la línea «Dato obtenido por el proveedor el…». Las definiciones de los cuatro estados de fuente son mías, porque `lenguaje.md` solo trae las etiquetas.
+5. **Etiquetas de estado.** Seguí `lenguaje.md`. De `arquitectura.md` vienen “Historial parcial”, “Primera consulta”, “No consultado hoy”, “Cambio en las actuaciones” y la línea “Dato obtenido por el proveedor el…”. Las definiciones de los cuatro estados de fuente son mías, porque `lenguaje.md` solo trae las etiquetas.
 6. **Nombres de partes.** `matriz.md` compromete no guardarlos; `arquitectura.md` los muestra tras confirmar el proceso y conserva el texto original. La página lo declara como pendiente y no promete ninguna de las dos cosas.
 7. **Correo.** `matriz.md` habla de leer el buzón institucional; `arquitectura.md` y `lenguaje.md`, de reenvío por el usuario. Seguí el reenvío.
-8. **«Sin novedades».** AL-06 dice «la fuente respondió y no hubo cambios»; `arquitectura.md` 3.6 usa «No detectamos cambios en los datos obtenidos». Mantuve AL-06 literal y añadí su alcance.
-9. **Fecha de consulta.** `lenguaje.md` fija «Consultado el»; `arquitectura.md` 3.3 usa «Obtenido» y, para copias guardadas, la hora de obtención del proveedor. La página mantiene «Consultado el» con un solo significado y añade la segunda línea.
-10. **Estados judiciales.** `arquitectura.md` 3.3 declara que Atalaya vigila actuaciones, no estados; `matriz.md` prevé un conector de Publicaciones Procesales con coincidencias por confirmar; `lenguaje.md` 3.4 afirma «Encontramos este radicado…». Seguí `matriz.md` y lo presenté como diseño.
+8. **“Sin novedades”.** AL-06 dice “la fuente respondió y no hubo cambios”; `arquitectura.md` 3.6 usa “No detectamos cambios en los datos obtenidos”. Mantuve AL-06 literal y añadí su alcance.
+9. **Fecha de consulta.** `lenguaje.md` fija “Consultado el”; `arquitectura.md` 3.3 usa “Obtenido” y, para copias guardadas, la hora de obtención del proveedor. La página mantiene “Consultado el” con un solo significado y añade la segunda línea.
+10. **Estados judiciales.** `arquitectura.md` 3.3 declara que Atalaya vigila actuaciones, no estados; `matriz.md` prevé un conector de Publicaciones Procesales con coincidencias por confirmar; `lenguaje.md` 3.4 afirma “Encontramos este radicado…”. Seguí `matriz.md` y lo presenté como diseño.
 11. **Registro por NIT, nombre de entidad y cédula.** `vision.md` y `arquitectura.md` 2.2 prevén NIT y nombre de entidad, y la cédula propia en el piloto. `matriz.md` mantiene deshabilitada la búsqueda por documento y recomienda dejar apagada la de cédula. La página lo deja como supuesto.
 
 **Cambios que deben tramitarse primero en `lenguaje.md`:**
 
 - AL-06, frente a la fórmula de `arquitectura.md` 3.6.
-- Las explicaciones fijas de «Con información» y «Sin información» (3.6). Falta distinguir proceso no encontrado, proceso ubicado sin actuaciones y proceso con actuaciones.
-- Las etiquetas «No consultado hoy» y «Cambio en las actuaciones», la línea «Dato obtenido por el proveedor el…» y el texto para cuando el intermediario no informa la fecha de obtención.
-- «Estado encontrado» (3.4), para presentarlo como coincidencia por confirmar.
+- Las explicaciones fijas de “Con información” y “Sin información” (3.6). Falta distinguir proceso no encontrado, proceso ubicado sin actuaciones y proceso con actuaciones.
+- Las etiquetas “No consultado hoy” y “Cambio en las actuaciones”, la línea “Dato obtenido por el proveedor el…” y el texto para cuando el intermediario no informa la fecha de obtención.
+- “Estado encontrado” (3.4), para presentarlo como coincidencia por confirmar.
 - La primera oración de AL-10, frente a la consulta por despacho y fecha de Publicaciones Procesales.
 - Las descripciones de SAMAI en 3.4 y 3.6.
 
 **Por decidir o confirmar antes de publicar:**
 
 - **Incidente del reconocimiento.** La página no menciona el radicado de prueba que resultó real. Publicarlo o no le corresponde al equipo jurídico.
-- **Consulta en vivo en la demostración.** `arquitectura.md` (sección 0) admite hasta una consulta en vivo, rotulada. Si se hizo o se hará, hay que ajustar la afirmación de que todo lo mostrado es ficticio y revisar la regla «Solo con autorización».
+- **Consulta en vivo en la demostración.** `arquitectura.md` (sección 0) admite hasta una consulta en vivo, rotulada. Si se hizo o se hará, hay que ajustar la afirmación de que todo lo mostrado es ficticio y revisar la regla “Solo con autorización”.
 - **Reportes y solicitudes de titulares.** El procedimiento no está en los documentos de contexto. La página propone el mínimo, sin tiempos.
 - **Prueba de procedencia y ruta `/fuentes`.** Vienen de `vision.md` y `arquitectura.md`. Hay que comprobarlas en el repositorio y retirar las advertencias cuando se confirmen.
-- **«Descargar mis datos» y «Borrar mi cuenta y mis datos».** Hay que comprobar si existen en el prototipo.
+- **“Descargar mis datos” y “Borrar mi cuenta y mis datos”.** Hay que comprobar si existen en el prototipo.
 - **Datos de cuenta y de operación del prototipo.** Hay que verificar qué se trata en cada servicio de terceros.
 - **Coincidencias dudosas entre fuentes.** Falta el criterio. La revisión propone mantenerlas separadas.
 - **Casos con indicadores de reserva.** Falta definir qué ve el usuario mientras se revisan.
-- **Ley 1581 de 2012.** Va marcada «por verificar»; la marca se retira al cotejarla con el texto oficial.
+- **Ley 1581 de 2012.** Va marcada “por verificar”; la marca se retira al cotejarla con el texto oficial.
 
 ## Revisión aplicada
 
@@ -379,42 +379,42 @@ Acepté una corrección cuando tiene respaldo en esos documentos o corrige una c
 
 | N.º | Qué se hizo | Por qué es fundada |
 |---|---|---|
-| 1 | Apertura reescrita: Atalaya «propone reunir» lo que puede obtener y remite a la tabla de fuentes. | La misma página dice que SGDE y la consulta de SIUGJ no se consultan y que SAMAI solo ubica el proceso. `arquitectura.md` 3.5 retira la promesa de «un solo lugar». |
-| 2 | Nueva marca «Regla de diseño». En la tabla de fuentes el diseño tiene su propia columna y «Hecho» quedó para lo comprobado. Las reglas de consulta, el tratamiento del correo, las credenciales, las etiquetas y el uso de modelos de lenguaje llevan esa marca. | `arquitectura.md` ya separa hecho y decisión. Una regla escrita no prueba que el prototipo la cumpla. Se mantiene la distinción de hechos, supuestos y recomendaciones. |
-| 3 (en parte) | «Descargar mis datos» y «Borrar mi cuenta y mis datos» quedan como previstas en el diseño del piloto. La tabla de datos advierte que describe el diseño y la bitácora de equipos va como «previsto». | `arquitectura.md` 6.3 ubica exportación y borrado en el piloto. |
+| 1 | Apertura reescrita: Atalaya “propone reunir” lo que puede obtener y remite a la tabla de fuentes. | La misma página dice que SGDE y la consulta de SIUGJ no se consultan y que SAMAI solo ubica el proceso. `arquitectura.md` 3.5 retira la promesa de “un solo lugar”. |
+| 2 | Nueva marca “Regla de diseño”. En la tabla de fuentes el diseño tiene su propia columna y “Hecho” quedó para lo comprobado. Las reglas de consulta, el tratamiento del correo, las credenciales, las etiquetas y el uso de modelos de lenguaje llevan esa marca. | `arquitectura.md` ya separa hecho y decisión. Una regla escrita no prueba que el prototipo la cumpla. Se mantiene la distinción de hechos, supuestos y recomendaciones. |
+| 3 (en parte) | “Descargar mis datos” y “Borrar mi cuenta y mis datos” quedan como previstas en el diseño del piloto. La tabla de datos advierte que describe el diseño y la bitácora de equipos va como “previsto”. | `arquitectura.md` 6.3 ubica exportación y borrado en el piloto. |
 | 4 (en parte) | La prueba de procedencia pasa a exigencia del diseño no comprobada. De `/fuentes` se dice que no se comprobó su contenido ni su acceso sin cuenta. | `vision.md` la enuncia como criterio de verificación, no como evidencia. Las notas del borrador reconocían que no se comprobó. |
-| 5 (en parte) | «Solo por radicado» pasa a «Solo sus procesos registrados», con la aclaración sobre Publicaciones Procesales. El registro por NIT o nombre de entidad y la búsqueda por cédula quedan como supuestos declarados. | La regla contradecía la tabla de fuentes de la misma página. `arquitectura.md` 2.2 y `matriz.md` no coinciden sobre esas búsquedas. |
-| 6 (en parte) | Se añadió el alcance de «Sin novedades»: datos obtenidos, fecha, historial parcial y copia guardada. | `arquitectura.md` 2.5 y 3.6. |
-| 7 | Se añadió el resultado «No consultado hoy», con su alcance. | `arquitectura.md` 1.3, regla 6. |
-| 8 (en parte) | Aclaración bajo la tabla: «Sin información» no prueba que el proceso carezca de actuaciones y no distingue proceso no encontrado. | CPNU no cubre todos los procesos. `arquitectura.md` 2.4 distingue los resultados «no encontrado» y «sin cobertura». |
+| 5 (en parte) | “Solo por radicado” pasa a “Solo sus procesos registrados”, con la aclaración sobre Publicaciones Procesales. El registro por NIT o nombre de entidad y la búsqueda por cédula quedan como supuestos declarados. | La regla contradecía la tabla de fuentes de la misma página. `arquitectura.md` 2.2 y `matriz.md` no coinciden sobre esas búsquedas. |
+| 6 (en parte) | Se añadió el alcance de “Sin novedades”: datos obtenidos, fecha, historial parcial y copia guardada. | `arquitectura.md` 2.5 y 3.6. |
+| 7 | Se añadió el resultado “No consultado hoy”, con su alcance. | `arquitectura.md` 1.3, regla 6. |
+| 8 (en parte) | Aclaración bajo la tabla: “Sin información” no prueba que el proceso carezca de actuaciones y no distingue proceso no encontrado. | CPNU no cubre todos los procesos. `arquitectura.md` 2.4 distingue los resultados “no encontrado” y “sin cobertura”. |
 | 9 (en parte) | Aclaración bajo la tabla: en SAMAI, una consulta exitosa solo ubica el proceso. | `matriz.md`: SAMAI es conector de solo búsqueda. |
-| 10 (en parte) | «Consultado el» conserva un solo significado. El dato guardado por el intermediario lleva una segunda línea. | `lenguaje.md` 2.4 fija el significado de la etiqueta. `arquitectura.md` 2.5 y 3.6 exigen mostrar la hora de obtención del proveedor. |
-| 11 (en parte) | Nota en «Estado de cada fuente» y en límites: las etiquetas describen lo que Atalaya logra consultar y una respuesta del intermediario no prueba el estado de la plataforma oficial. | `arquitectura.md` 2.5 distingue el dato guardado del dato recién obtenido. `matriz.md` documenta que el intermediario puede fallar por la fuente. |
+| 10 (en parte) | “Consultado el” conserva un solo significado. El dato guardado por el intermediario lleva una segunda línea. | `lenguaje.md` 2.4 fija el significado de la etiqueta. `arquitectura.md` 2.5 y 3.6 exigen mostrar la hora de obtención del proveedor. |
+| 11 (en parte) | Nota en “Estado de cada fuente” y en límites: las etiquetas describen lo que Atalaya logra consultar y una respuesta del intermediario no prueba el estado de la plataforma oficial. | `arquitectura.md` 2.5 distingue el dato guardado del dato recién obtenido. `matriz.md` documenta que el intermediario puede fallar por la fuente. |
 | 12 | Las coincidencias en estados se presentan como coincidencias por confirmar, con omisión y coincidencia equivocada como riesgos. | `matriz.md`, estrategia de Publicaciones Procesales. |
-| 13 | Se añadió «Cambio en las actuaciones» y se acotó «Modificada». | `arquitectura.md` 2.5, punto 5. |
+| 13 | Se añadió “Cambio en las actuaciones” y se acotó “Modificada”. | `arquitectura.md` 2.5, punto 5. |
 | 14 (en parte) | El criterio de coincidencia entre fuentes pasa a supuesto. La actuación agrupada debe conservar la procedencia de cada fuente. | `lenguaje.md` 2.3 exige procedencia en todo dato. `arquitectura.md` 2.5 advierte que la huella de contenido no prueba identidad. |
-| 15 | «Ya no aparece» exige historial completo del mismo registro y aclara que no habla de los efectos de la actuación. El registro múltiple va como supuesto. | `arquitectura.md` 2.4 y 2.5, punto 6. |
-| 16 | La regla «Solo con autorización» cubre expresamente los datos que llegan por intermediario. | `matriz.md` y `arquitectura.md` (sección 4) dejan sin revisar por escrito las condiciones de Croma. |
-| 17 | «El prototipo funciona con datos ficticios» pasa a «los procesos, radicados y actuaciones… son ficticios». Los datos de cuenta y operación van como supuesto. | `arquitectura.md` 1.2 prevé enviar el informe al buzón de la cuenta, que es un dato real de operación. |
-| 18 (en parte) | La contradicción sobre nombres de partes se declara como pendiente en la página pública y en «Lo que falta». | `matriz.md` y `arquitectura.md` 2.1 y 2.4 dicen cosas distintas. |
+| 15 | “Ya no aparece” exige historial completo del mismo registro y aclara que no habla de los efectos de la actuación. El registro múltiple va como supuesto. | `arquitectura.md` 2.4 y 2.5, punto 6. |
+| 16 | La regla “Solo con autorización” cubre expresamente los datos que llegan por intermediario. | `matriz.md` y `arquitectura.md` (sección 4) dejan sin revisar por escrito las condiciones de Croma. |
+| 17 | “El prototipo funciona con datos ficticios” pasa a “los procesos, radicados y actuaciones… son ficticios”. Los datos de cuenta y operación van como supuesto. | `arquitectura.md` 1.2 prevé enviar el informe al buzón de la cuenta, que es un dato real de operación. |
+| 18 (en parte) | La contradicción sobre nombres de partes se declara como pendiente en la página pública y en “Lo que falta”. | `matriz.md` y `arquitectura.md` 2.1 y 2.4 dicen cosas distintas. |
 | 19 | Se añadió como pendiente la finalidad y el fundamento para datos de terceros. | `arquitectura.md` 3.4: la autorización cubre los datos del usuario, no los de terceros. |
 | 20 (en parte) | Se añadió la revisión de casos con indicadores de reserva en cualquier especialidad. | `arquitectura.md` 3.4. |
 | 21 | El descarte del correo se limita a Atalaya. Se añadieron el trato de los enlaces con código de acceso y la confirmación de correos dudosos. | `arquitectura.md` 2.3, puntos 3, 4 y 6. |
 | 22 | El reporte público excluye enlaces de expediente, direcciones de páginas y capturas. El reporte por correo excluye credenciales, códigos y la dirección de reenvío. | `arquitectura.md` 2.3, puntos 1 y 4. |
-| 23 | «Vale la plataforma oficial» pasa a «guíese por el original». La discrepancia entre fuentes oficiales remite a revisar ambas y consultar al despacho. | AL-09. `matriz.md` deja pendiente si la CPNU es solo informativa. |
+| 23 | “Vale la plataforma oficial” pasa a “guíese por el original”. La discrepancia entre fuentes oficiales remite a revisar ambas y consultar al despacho. | AL-09. `matriz.md` deja pendiente si la CPNU es solo informativa. |
 | 24 | Sin cambios en el cuerpo. La contradicción quedó en las notas, con el conflicto del dominio. | El borrador ya distinguía propuesta al reto de servicio en operación. |
 | 25 (en parte) | La nota sobre SAMAI cita ahora `lenguaje.md` 3.4 y 3.6. Se precisó qué marcadores se completan. | Ambas secciones describen SAMAI con actuaciones. |
-| 26 | Sin cambios. Se conserva la Ley 1581 de 2012 con la marca «por verificar» y no se añadieron otras citas normativas. | La observación confirma lo que el borrador ya cumplía. |
+| 26 | Sin cambios. Se conserva la Ley 1581 de 2012 con la marca “por verificar” y no se añadieron otras citas normativas. | La observación confirma lo que el borrador ya cumplía. |
 
 ### Rechazado o no aplicado
 
 | N.º | Qué no se aplicó | Por qué |
 |---|---|---|
-| 3 | Marcar como «previstas» todas las pantallas y etiquetas, incluida la comparación de versiones. | `arquitectura.md` 6.3 documenta bandeja, procedencia y estado de fuentes como parte de la demostración. La página dice que no se comprobaron, que es lo que se sabe. |
-| 4 | Presentar `/fuentes` como «prevista». | Por la misma razón: está documentada en la demostración. Lo no comprobado es su contenido y su acceso público. |
-| 6, 8, 9 | Reemplazar AL-06 y las explicaciones fijas de «Con información» y «Sin información». | `lenguaje.md` 3.1 y 3.6 los declaran textos fijos que se cambian primero en la guía. Se mantuvieron literales, con la aclaración al lado, y el cambio quedó anotado. |
-| 9 | Aplicar «Con información» al SGDE. | Atalaya no consulta SGDE, así que no produce resultados de consulta para esa fuente. |
-| 10 | Crear las etiquetas «Consulta de Atalaya», «Dato obtenido de la fuente por el proveedor» y «Fecha de obtención no informada». | Ningún documento las define. Usé el texto que ya trae `arquitectura.md` 3.6. El aviso para la fecha no informada quedó como texto por definir. |
+| 3 | Marcar como “previstas” todas las pantallas y etiquetas, incluida la comparación de versiones. | `arquitectura.md` 6.3 documenta bandeja, procedencia y estado de fuentes como parte de la demostración. La página dice que no se comprobaron, que es lo que se sabe. |
+| 4 | Presentar `/fuentes` como “prevista”. | Por la misma razón: está documentada en la demostración. Lo no comprobado es su contenido y su acceso público. |
+| 6, 8, 9 | Reemplazar AL-06 y las explicaciones fijas de “Con información” y “Sin información”. | `lenguaje.md` 3.1 y 3.6 los declaran textos fijos que se cambian primero en la guía. Se mantuvieron literales, con la aclaración al lado, y el cambio quedó anotado. |
+| 9 | Aplicar “Con información” al SGDE. | Atalaya no consulta SGDE, así que no produce resultados de consulta para esa fuente. |
+| 10 | Crear las etiquetas “Consulta de Atalaya”, “Dato obtenido de la fuente por el proveedor” y “Fecha de obtención no informada”. | Ningún documento las define. Usé el texto que ya trae `arquitectura.md` 3.6. El aviso para la fecha no informada quedó como texto por definir. |
 | 11 | Afirmar que `/fuentes` distingue intermediario y fuente oficial. | El diseño documentado no lo prevé. Quedó como pendiente. |
 | 14 | Afirmar que las coincidencias dudosas permanecen separadas. | Ningún documento define ese comportamiento. Quedó como propuesta en las notas. |
 | 18 | Documentar qué campos se muestran y cuáles se guardan. | Es una decisión del equipo que la edición del texto no puede tomar. |

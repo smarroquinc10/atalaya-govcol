@@ -1,0 +1,83 @@
+{
+  "plantillas": {
+    "civil": [
+      "demanda",
+      "reparto",
+      "admisión",
+      "notificación",
+      "contestación y excepciones",
+      "audiencia inicial",
+      "audiencia de instrucción y juzgamiento",
+      "sentencia",
+      "recursos",
+      "segunda instancia",
+      "ejecución"
+    ],
+    "contencioso": [
+      "demanda",
+      "reparto",
+      "admisión",
+      "notificación",
+      "traslado y contestación",
+      "audiencia inicial",
+      "pruebas",
+      "alegatos",
+      "sentencia",
+      "recursos"
+    ],
+    "laboral": [
+      "demanda",
+      "admisión",
+      "notificación",
+      "contestación",
+      "audiencia de conciliación y decisión de excepciones",
+      "audiencia de trámite y juzgamiento",
+      "recursos"
+    ],
+    "tutela": [
+      "solicitud",
+      "admisión",
+      "traslado",
+      "fallo",
+      "impugnación",
+      "segunda instancia",
+      "cumplimiento o desacato"
+    ],
+    "familia": [
+      "demanda",
+      "reparto",
+      "admisión",
+      "notificación",
+      "contestación y excepciones",
+      "audiencia inicial",
+      "audiencia de instrucción y juzgamiento",
+      "sentencia",
+      "recursos",
+      "segunda instancia",
+      "ejecución"
+    ]
+  },
+  "reglas": {
+    "admisión": [
+      "auto admite",
+      "admision",
+      "admite demanda",
+      "admite tutela"
+    ],
+    "notificación": [
+      "notificacion"
+    ],
+    "contestación y excepciones": [
+      "contestacion",
+      "excepciones"
+    ],
+    "traslado y contestación": [
+      "traslado",
+      "contestacion"
+    ],
+    "cumplimiento o desacato": [
+      "cumplimiento",
+      "desacato"
+    ]
+  }
+}

@@ -19,8 +19,34 @@ Cambios pendientes en `arquitectura-indexacion.md`: sustituir NFKD por NFC en la
 
 ## 2. Vencimientos: línea de tiempo neutra
 
-**Coincidencia unánime: la opción B.** Una línea de tiempo con las fechas que publica la fuente y una marca de «hoy», sin colores de urgencia, rotulada «Transcrito de la fuente». Es gráfica y no promete nada que Atalaya no pueda garantizar.
+**Coincidencia unánime: la opción B.** Una línea de tiempo con las fechas que publica la fuente y una marca de “hoy”, sin colores de urgencia, rotulada “Transcrito de la fuente”. Es gráfica y no promete nada que Atalaya no pueda garantizar.
 
-**Opción C como mejora del piloto, por mayoría.** Colores de cercanía solo sobre fechas que registra el propio abogado, rotuladas «Fecha registrada por usted», y validadas con abogados reales antes de activarse.
+**Opción C como mejora del piloto, por mayoría.** Colores de cercanía solo sobre fechas que registra el propio abogado, rotuladas “Fecha registrada por usted”, y validadas con abogados reales antes de activarse.
 
-**Descartada la opción D.** Que Atalaya calcule y coloree vencimientos exigiría contar días hábiles, suspensiones y errores de la fuente; un «verde» equivocado haría perder un término. Contradice el principio de que Atalaya no cuenta términos.
+**Descartada la opción D.** Que Atalaya calcule y coloree vencimientos exigiría contar días hábiles, suspensiones y errores de la fuente; un “verde” equivocado haría perder un término. Contradice el principio de que Atalaya no cuenta términos.
+
+
+## Adenda del operador · 12 de diciembre de 2026 · cálculo asistido v1
+
+El operador decidió incorporar el tablero **Términos** con cálculo asistido, datos
+confirmados por el usuario y cálculo visible día por día. Esta decisión sustituye
+las restricciones anteriores que afirmaban que Atalaya no calcula términos.
+La agenda y el tablero comparten el mismo motor y los umbrales: más de cinco días
+hábiles, A tiempo; de dos a cinco, Atención; uno o el mismo día, Vence pronto;
+fecha pasada, Vencido; notificación sin confirmar, Sin confirmar. La forma y el
+texto acompañan siempre el color. Los días calendario se registran explícitamente
+(por ejemplo, tutela; el usuario verifica la norma aplicable).
+
+Rótulo: “Cálculo según datos registrados”. Nota fija: “Cálculo de apoyo con los datos
+que usted confirmó. No reemplaza la verificación en el expediente ni incluye
+suspensiones que no haya registrado.”
+
+Reglas versionadas: CO-L51-1983-v1/vacancia-20dic-10ene-v1/PCSJA26-12615-v1.
+La vacancia es desactivable para cada despacho/término y las suspensiones propias
+registran desde, hasta y nota. El acuerdo PCSJA26-12615 excluye el 13 al 17 de
+noviembre de 2026 en el cálculo hábil y aparece citado en cada día excluido;
+el usuario puede desactivarlo cuando corresponda una excepción. La referencia
+oficial se encuentra en Publicaciones Procesales de la Rama Judicial, publicaciones
+del 13 de noviembre de 2026 sobre el acuerdo PCSJA26-12615.
+Los ejemplos permanecen rotulados como ficticios y usan el 11 de diciembre de
+2026 como referencia; los términos propios usan la fecha actual en Bogotá.

@@ -44,7 +44,7 @@ El 12 de diciembre de 2026 se comprobó que cada URL responde. No se cotejó el 
 
 La ley hace correr los términos desde el acuse o desde el acceso constatado [H1, N3]. Hay dos lecturas en disputa, ninguna con fuente:
 
-- La propuesta del council: un conector que abra el buzón podría contar como «acceso». Por eso planteó recibir solo correos reenviados por regla del servidor.
+- La propuesta del council: un conector que abra el buzón podría contar como “acceso”. Por eso planteó recibir solo correos reenviados por regla del servidor.
 - La objeción del juez: el acuse puede producirse en el servidor receptor al entregar el mensaje, haya o no lectura o reenvío posterior. Si es así, el reenvío no protege nada ni agrava nada.
 
 Antes de construir cualquier entrada por correo hacen falta un concepto jurídico y un análisis técnico de los recibos de entrega y de lectura (DSN y MDN) en los servidores institucionales.

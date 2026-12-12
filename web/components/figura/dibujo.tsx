@@ -1,5 +1,5 @@
 /*
-  Piezas de dibujo de la figura (versión reducida de kit/react/draw.tsx de la habilidad «anatomy»).
+  Piezas de dibujo de la figura (versión reducida de kit/react/draw.tsx de la habilidad anatomy).
   Sin estado ni efectos: sirven en el servidor y en el cliente.
 */
 import type { Flat, LineTone, SolidPaths, Tone } from "./iso-kit";

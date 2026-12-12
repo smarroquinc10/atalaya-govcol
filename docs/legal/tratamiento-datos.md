@@ -69,7 +69,7 @@ Supuestos según la naturaleza de [ENTIDAD RESPONSABLE]:
 - **Si es una entidad pública** (incluida una dependencia de la Rama Judicial): puede evaluarse el art. 10, lit. a, de la Ley 1581 de 2012 como fundamento del tratamiento de datos de terceros (sección 6); la Ley 1712 de 2014 aplica directamente; la contratación con proveedores sigue el régimen de contratación estatal; y, ante una infracción, la SIC remite la actuación a la Procuraduría (art. 23, parágrafo, Ley 1581 de 2012). [VERIFICAR] (V1) (V10)
 - **Si es una persona jurídica privada:** aplica el régimen general, sin el fundamento del art. 10, lit. a.
 
-La falta de formalización no elimina al responsable: la ley lo define como «persona natural o jurídica» (art. 3, lit. e). Si la operación quedara de hecho en cabeza de un equipo sin personería, responderían personalmente las personas naturales que deciden sobre el tratamiento, con exposición a las sanciones del art. 23 (multas de hasta dos mil salarios mínimos mensuales y, tratándose de datos sensibles, cierre inmediato y definitivo de esa operación). Por eso [ENTIDAD RESPONSABLE] debe estar confirmada y formalizada antes de tratar datos reales.
+La falta de formalización no elimina al responsable: la ley lo define como “persona natural o jurídica” (art. 3, lit. e). Si la operación quedara de hecho en cabeza de un equipo sin personería, responderían personalmente las personas naturales que deciden sobre el tratamiento, con exposición a las sanciones del art. 23 (multas de hasta dos mil salarios mínimos mensuales y, tratándose de datos sensibles, cierre inmediato y definitivo de esa operación). Por eso [ENTIDAD RESPONSABLE] debe estar confirmada y formalizada antes de tratar datos reales.
 
 **Hipótesis de trabajo** (por confirmar):
 
@@ -80,7 +80,7 @@ La falta de formalización no elimina al responsable: la ley lo define como «pe
 | Correos reenviados y lista de radicados de un usuario profesional (abogado, firma, entidad) | Encargado del usuario profesional, o responsable en asocio con él | El usuario decide qué procesos y qué correos entrega; Atalaya define los medios. [VERIFICAR] (V2) |
 | Correos reenviados por un ciudadano en causa propia | Responsable | El ciudadano podría estar en el ámbito personal o doméstico (art. 2, lit. a, Ley 1581 de 2012; art. 2, Decreto 1377 de 2013). Esa excepción no cubre a Atalaya. [VERIFICAR] (V3) |
 
-**Tensión en la hipótesis de encargo.** El radicado que registra un usuario profesional dispara una consulta que alimenta la base de actuaciones de Atalaya, compartida entre usuarios que registran el mismo radicado. Ese uso para fines propios es difícil de conciliar con tratar datos solo «por cuenta del Responsable». La hipótesis más defendible es que [ENTIDAD RESPONSABLE] es responsable de radicados y actuaciones, y que el encargo se limita, si acaso, al contenido de los correos, con aislamiento por usuario. [VERIFICAR] (V2)
+**Tensión en la hipótesis de encargo.** El radicado que registra un usuario profesional dispara una consulta que alimenta la base de actuaciones de Atalaya, compartida entre usuarios que registran el mismo radicado. Ese uso para fines propios es difícil de conciliar con tratar datos solo “por cuenta del Responsable”. La hipótesis más defendible es que [ENTIDAD RESPONSABLE] es responsable de radicados y actuaciones, y que el encargo se limita, si acaso, al contenido de los correos, con aislamiento por usuario. [VERIFICAR] (V2)
 
 **Consecuencias:**
 
@@ -114,9 +114,9 @@ La falta de formalización no elimina al responsable: la ley lo define como «pe
 **Si son datos públicos.**
 
 - El art. 10, lit. b, de la Ley 1581 de 2012 exime de autorización el tratamiento de "datos de naturaleza pública".
-- El art. 3, num. 2, del Decreto 1377 de 2013 define dato público como «el dato que no sea semiprivado, privado o sensible» (con remisión a la tipología del art. 3 de la Ley 1266 de 2008) y menciona como ejemplo las "sentencias judiciales debidamente ejecutoriadas que no estén sometidas a reserva".
+- El art. 3, num. 2, del Decreto 1377 de 2013 define dato público como “el dato que no sea semiprivado, privado o sensible” (con remisión a la tipología del art. 3 de la Ley 1266 de 2008) y menciona como ejemplo las "sentencias judiciales debidamente ejecutoriadas que no estén sometidas a reserva".
 - Las actuaciones, autos y estados de procesos en curso no son sentencias ejecutoriadas. La lista es enunciativa ("entre otros"), pero no es seguro que el contenido de una actuación en trámite sea dato público para estos efectos. [VERIFICAR] (V5)
-- Que un dato sea accesible no lo vuelve público. El art. 5, inciso 2, del Decreto 1377 de 2013 permite tratar los datos de fuentes de acceso público «siempre y cuando, por su naturaleza, sean datos públicos». El art. 123 del Código General del Proceso, que restringe quién puede examinar el expediente, pesa contra la tesis del dato público. [VERIFICAR] (V5)
+- Que un dato sea accesible no lo vuelve público. El art. 5, inciso 2, del Decreto 1377 de 2013 permite tratar los datos de fuentes de acceso público “siempre y cuando, por su naturaleza, sean datos públicos”. El art. 123 del Código General del Proceso, que restringe quién puede examinar el expediente, pesa contra la tesis del dato público. [VERIFICAR] (V5)
 - Colombia no prevé una base de legitimación por interés legítimo. Si V5 se resuelve en contra, la base de actuaciones, que es el núcleo del producto, carecería de fundamento. La alternativa por evaluar es el art. 10, lit. a, de la Ley 1581 de 2012 (información requerida por una entidad pública en ejercicio de sus funciones legales), viable solo si [ENTIDAD RESPONSABLE] es una entidad pública con funciones que cubran esta finalidad. Por eso V5 es condición previa del piloto (sección 17). [VERIFICAR] (V1) (V5)
 
 **Aunque lo fueran, los principios siguen aplicando.**
@@ -187,9 +187,9 @@ La falta de formalización no elimina al responsable: la ley lo define como «pe
 ## 10. Correo reenviado y secreto profesional
 
 - **Correspondencia:** el usuario es destinatario legítimo de los mensajes. El reenvío a un tercero es decisión suya, pero puede estar limitado por políticas de su firma o entidad y por el art. 15 de la Constitución respecto de otros intervinientes. [VERIFICAR] (V12)
-- **Secreto profesional:** el abogado debe guardarlo (Constitución, art. 74; Ley 1123 de 2007, art. 28, num. 9, y art. 34, lit. f). El art. 34, lit. f, de la Ley 1123 de 2007 sanciona revelar o utilizar los secretos confiados por el cliente «a menos que haya recibido autorización escrita de aquel». El estándar por analizar es esa autorización escrita, no un simple aviso. Debe confirmarse si entregar correos a un proveedor tecnológico con obligación de confidencialidad constituye revelación, y preverse una cláusula modelo de autorización del cliente. [VERIFICAR] (V11)
+- **Secreto profesional:** el abogado debe guardarlo (Constitución, art. 74; Ley 1123 de 2007, art. 28, num. 9, y art. 34, lit. f). El art. 34, lit. f, de la Ley 1123 de 2007 sanciona revelar o utilizar los secretos confiados por el cliente “a menos que haya recibido autorización escrita de aquel”. El estándar por analizar es esa autorización escrita, no un simple aviso. Debe confirmarse si entregar correos a un proveedor tecnológico con obligación de confidencialidad constituye revelación, y preverse una cláusula modelo de autorización del cliente. [VERIFICAR] (V11)
 - **Finalidad limitada:** detectar avisos judiciales. Los mensajes que no provengan de dominios institucionales verificables deben descartarse sin análisis de contenido. Un correo reenviado a mano llega desde el dominio del usuario, así que esa verificación exige analizar encabezados o una redirección automática que los conserve, y no está probada.
-- **Revocatoria** (art. 9, Decreto 1377 de 2013): el responsable y el encargado deben ofrecer «mecanismos gratuitos y de fácil acceso»; la solicitud se tramita como reclamo (art. 15, Ley 1581 de 2012) y no procede si el titular tiene un deber legal o contractual de permanecer en la base. Como buena práctica, no como exigencia legal colombiana, conviene que sea tan sencilla como la autorización y que desactive la dirección de reenvío y suprima lo ingresado.
+- **Revocatoria** (art. 9, Decreto 1377 de 2013): el responsable y el encargado deben ofrecer “mecanismos gratuitos y de fácil acceso”; la solicitud se tramita como reclamo (art. 15, Ley 1581 de 2012) y no procede si el titular tiene un deber legal o contractual de permanecer en la base. Como buena práctica, no como exigencia legal colombiana, conviene que sea tan sencilla como la autorización y que desactive la dirección de reenvío y suprima lo ingresado.
 
 ## 11. Proveedores y flujo internacional de datos
 
@@ -221,7 +221,7 @@ La función, la identidad jurídica y los datos que recibe cada proveedor de la 
 ## 12. Modelos de lenguaje
 
 - **Condición del diseño:** son opcionales y operan "solo sobre texto ya público". El texto público sigue conteniendo datos personales (sección 6).
-- **Premisa por revisar:** «texto ya público» no equivale a dato público (sección 6). Según nuestra lectura, la Circular Externa 002 de 2024 de la SIC sostiene que la información accesible al público no es por eso de naturaleza pública. Si se confirma, la premisa del diseño cae por la misma razón que V5. [VERIFICAR] (V18)
+- **Premisa por revisar:** “texto ya público” no equivale a dato público (sección 6). Según nuestra lectura, la Circular Externa 002 de 2024 de la SIC sostiene que la información accesible al público no es por eso de naturaleza pública. Si se confirma, la premisa del diseño cae por la misma razón que V5. [VERIFICAR] (V18)
 - **Riesgo principal:** si el proveedor conserva o reutiliza el texto para fines propios, por ejemplo para entrenar sus modelos, deja de ser encargado y habría transferencia. [VERIFICAR] (V18)
 
 **Condiciones mínimas antes de activarlos:**
@@ -245,7 +245,7 @@ La función, la identidad jurídica y los datos que recibe cada proveedor de la 
 
 - **Derechos** (art. 8, Ley 1581 de 2012): conocer, actualizar, rectificar, solicitar prueba de la autorización, ser informado del uso, quejarse ante la SIC, revocar, pedir supresión y acceder gratuitamente.
 - **Consultas** (art. 14): respuesta en máximo diez (10) días hábiles, prorrogables por cinco (5) días hábiles.
-- **Reclamos** (art. 15): respuesta en máximo quince (15) días hábiles, prorrogables por ocho (8) días hábiles. Si el reclamo está incompleto, se requiere al interesado dentro de los cinco (5) días siguientes; recibido completo, se incluye la leyenda «reclamo en trámite» en máximo dos (2) días hábiles.
+- **Reclamos** (art. 15): respuesta en máximo quince (15) días hábiles, prorrogables por ocho (8) días hábiles. Si el reclamo está incompleto, se requiere al interesado dentro de los cinco (5) días siguientes; recibido completo, se incluye la leyenda “reclamo en trámite” en máximo dos (2) días hábiles.
 - **Acceso gratuito** (art. 21, Decreto 1377 de 2013): al menos una vez cada mes calendario y cada vez que cambien sustancialmente las políticas.
 - **Legitimación** (art. 20, Decreto 1377 de 2013): titulares, causahabientes, representantes y apoderados.
 - **Queja ante la SIC** (art. 16): procede después de agotar el trámite ante el responsable o encargado.
@@ -260,7 +260,7 @@ La función, la identidad jurídica y los datos que recibe cada proveedor de la 
 
 ## 16. Otros riesgos jurídicos conexos
 
-- **Consulta automatizada de plataformas de la Rama Judicial.** No conocemos términos de uso que la permitan o la prohíban. Hay además riesgo penal, que no se limita a evadir controles: el art. 269A del Código Penal (adicionado por la Ley 1273 de 2009) sanciona el acceso «sin autorización o por fuera de lo acordado» a un sistema informático «protegido o no con una medida de seguridad», y el art. 269F sanciona a quien, sin estar facultado, obtenga o compile datos personales con provecho propio o de un tercero. Recomendación: formalizar con la Rama Judicial, en el marco de la propuesta oficial, una vía autorizada o un convenio antes de consultar con usuarios reales. [VERIFICAR] (V22)
+- **Consulta automatizada de plataformas de la Rama Judicial.** No conocemos términos de uso que la permitan o la prohíban. Hay además riesgo penal, que no se limita a evadir controles: el art. 269A del Código Penal (adicionado por la Ley 1273 de 2009) sanciona el acceso “sin autorización o por fuera de lo acordado” a un sistema informático “protegido o no con una medida de seguridad”, y el art. 269F sanciona a quien, sin estar facultado, obtenga o compile datos personales con provecho propio o de un tercero. Recomendación: formalizar con la Rama Judicial, en el marco de la propuesta oficial, una vía autorizada o un convenio antes de consultar con usuarios reales. [VERIFICAR] (V22)
 - **Nombre "GovCol", identidad visual y alcance del carácter oficial.** Hecho: Atalaya GovCol es una propuesta oficial para el reto de la Rama Judicial en el GovTech Hackathon 2026. Riesgo: que el usuario entienda un alcance mayor del que tiene en cada etapa (por ejemplo, que es un canal de notificación o que reemplaza a las plataformas de la Rama Judicial). Si la comunicación induce a error, la autorización puede quedar viciada: el art. 4, inciso final, del Decreto 1377 de 2013 prohíbe utilizar medios engañosos o fraudulentos para recolectar datos. También deben evaluarse la publicidad engañosa (Ley 1480 de 2011) y la competencia desleal (Ley 256 de 1996), según la naturaleza de [ENTIDAD RESPONSABLE]. Debe revisarse la regulación de la marca gov.co (entendemos que es la Resolución 2893 de 2020 de MinTIC) y validarse con [ENTIDAD RESPONSABLE] y la Rama Judicial el texto que describe el carácter oficial. [VERIFICAR] (V23)
 
 ## 17. Condiciones previas al piloto
@@ -327,7 +327,7 @@ Se cotejaron las citas principales de la Ley 1581 de 2012 con fuentes oficiales 
 
 - Autorización previa e informada: art. 9. Coincide con el borrador.
 - Finalidad legítima e informada: art. 4, lit. b. Coincide.
-- Deber de informar la finalidad al solicitar la autorización: art. 12, lit. a (el lit. c se refiere a los derechos del titular). La versión anterior de esta nota decía «lit. c»; queda corregido.
+- Deber de informar la finalidad al solicitar la autorización: art. 12, lit. a (el lit. c se refiere a los derechos del titular). La versión anterior de esta nota decía “lit. c”; queda corregido.
 - Transferencia internacional: art. 26 (prohibición hacia países sin nivel adecuado), lit. a (autorización expresa e inequívoca del titular) y parágrafo 1 (declaración de conformidad de la SIC). Coincide.
 - Las fuentes consultadas no reportan modificación, derogatoria ni inexequibilidad de esos artículos.
 
@@ -342,13 +342,13 @@ Revisión con un modelo de lenguaje externo en esfuerzo máximo. Antes de aplica
 Cotejado contra el texto oficial y corregido:
 
 - Anexo B: la finalidad está en el art. 12, lit. a, de la Ley 1581, no en el lit. c. Además se aclara que el cotejo cubrió solo cuatro citas.
-- Sección 6: se agrega el art. 5, inciso 2, del Decreto 1377 («siempre y cuando, por su naturaleza, sean datos públicos») y la definición de dato público del art. 3, num. 2, que excluye lo sensible. V5 pasa a ser condición previa del piloto.
+- Sección 6: se agrega el art. 5, inciso 2, del Decreto 1377 (“siempre y cuando, por su naturaleza, sean datos públicos”) y la definición de dato público del art. 3, num. 2, que excluye lo sensible. V5 pasa a ser condición previa del piloto.
 - Sección 7: un dato sensible no es dato público, así que el art. 10, lit. b, no ampara el texto de actuaciones con datos sensibles. Se recomienda no almacenar ese texto o excluir esas especialidades.
-- Sección 8: el art. 9 de la Ley 2213 excluye del estado la providencia, no el registro. Se agrega el supuesto de medidas cautelares. El art. 12 del Decreto 1377 exige la autorización del representante legal, y «sin correos» pasa a ser regla firme.
+- Sección 8: el art. 9 de la Ley 2213 excluye del estado la providencia, no el registro. Se agrega el supuesto de medidas cautelares. El art. 12 del Decreto 1377 exige la autorización del representante legal, y “sin correos” pasa a ser regla firme.
 - Sección 3: un operador sin personería no elimina al responsable. Se agregan las sanciones del art. 23 y la remisión a la Procuraduría para autoridades públicas.
 - Sección 10: el art. 34, lit. f, de la Ley 1123 exige autorización escrita del cliente. La revocatoria se ajusta al estándar del art. 9 del Decreto 1377, y la regla de que sea tan sencilla como la autorización queda como buena práctica.
-- Sección 14: se agregan la leyenda «reclamo en trámite», el plazo de cinco días para completar el reclamo, el acceso gratuito mensual y la legitimación de causahabientes y representantes.
-- Sección 16: se agrega la prohibición de medios engañosos del art. 4 del Decreto 1377, aplicable al nombre «GovCol».
+- Sección 14: se agregan la leyenda “reclamo en trámite”, el plazo de cinco días para completar el reclamo, el acceso gratuito mensual y la legitimación de causahabientes y representantes.
+- Sección 16: se agrega la prohibición de medios engañosos del art. 4 del Decreto 1377, aplicable al nombre “GovCol”.
 
 Agregado como análisis o riesgo, sin cotejo oficial en esta pasada y marcado [VERIFICAR]:
 

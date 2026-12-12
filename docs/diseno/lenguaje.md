@@ -24,36 +24,36 @@ Principios del tono:
 
 1. **Trato de usted, siempre.** No se usa el tuteo ni el voseo.
 2. **Sin signos de exclamación, emojis ni humor.** Quien lee puede estar frente a una decisión judicial adversa.
-3. **Sin adjetivos de venta.** No se usan «fácil», «rápido», «inteligente», «potente» ni «automático» como elogio.
-4. **Certeza delimitada.** Atalaya dice «según [fuente]» y «Atalaya encontró»; no dice «el juez decidió» por cuenta propia.
+3. **Sin adjetivos de venta.** No se usan “fácil”, “rápido”, “inteligente”, “potente” ni “automático” como elogio.
+4. **Certeza delimitada.** Atalaya dice “según [fuente]” y “Atalaya encontró”; no dice “el juez decidió” por cuenta propia.
 5. **Una disculpa basta.** En los errores se explica qué pasó y qué hacer, sin disculpas repetidas.
-6. **Traducción, no calco.** Se escribe en español colombiano natural: «enlace», «ingresar», «solicitar» y «finalmente», no «link», «loguearse», «aplicar» ni «eventualmente».
+6. **Traducción, no calco.** Se escribe en español colombiano natural: “enlace”, “ingresar”, “solicitar” y “finalmente”, no “link”, “loguearse”, “aplicar” ni “eventualmente”.
 
 ## 2. Reglas de redacción
 
 ### 2.1 Claridad
 
 1. Una idea por oración. Sujeto, verbo y complemento, en ese orden.
-2. Voz activa: «El despacho publicó un auto», no «Fue publicado un auto».
+2. Voz activa: “El despacho publicó un auto”, no “Fue publicado un auto”.
 3. Lo importante va primero: qué pasó, en qué proceso y según qué fuente.
-4. Los botones empiezan con verbo en infinitivo y dicen adónde llevan: «Abrir el expediente en [plataforma]».
-5. Los enlaces describen su destino. No se escribe «clic aquí» ni «ver más».
+4. Los botones empiezan con verbo en infinitivo y dicen adónde llevan: “Abrir el expediente en [plataforma]”.
+5. Los enlaces describen su destino. No se escribe “clic aquí” ni “ver más”.
 6. Ningún estado se comunica solo con color o con un ícono; siempre lleva texto.
 
 ### 2.2 Términos jurídicos
 
-1. El término procesal no se reemplaza: se explica. «Auto admisorio» sigue siendo «auto admisorio», con su explicación del glosario disponible.
+1. El término procesal no se reemplaza: se explica. “Auto admisorio” sigue siendo “auto admisorio”, con su explicación del glosario disponible.
 2. El texto original de una actuación nunca se edita, se resume ni se corrige. Se muestra tal como lo publicó la fuente.
-3. Un mismo concepto lleva siempre el mismo nombre. No se alterna «actuación», «movimiento» y «anotación».
-4. No se usan latinismos ni fórmulas forenses propias («proveído», «de marras», «libelo»). Si vienen en el texto original, se respetan allí.
+3. Un mismo concepto lleva siempre el mismo nombre. No se alterna “actuación”, “movimiento” y “anotación”.
+4. No se usan latinismos ni fórmulas forenses propias (“proveído”, “de marras”, “libelo”). Si vienen en el texto original, se respetan allí.
 
 ### 2.3 Honestidad sobre lo que se pudo ver
 
-1. **«Sin novedades» solo se escribe cuando la fuente respondió y no hubo cambios.** Si la fuente falló, se dice «No se pudo consultar».
+1. **“Sin novedades” solo se escribe cuando la fuente respondió y no hubo cambios.** Si la fuente falló, se dice “No se pudo consultar”.
 2. Todo dato lleva su fuente, la fecha y hora de consulta y un enlace al original.
 3. Si dos fuentes difieren, se muestran ambas versiones. Atalaya no elige.
-4. Atalaya no usa el verbo «notificar» para sus propios mensajes. Atalaya **avisa**; quien **notifica** es el despacho.
-5. Atalaya no usa «vence», «le quedan», «plazo» ni «urgente». La marca es «Para revisar».
+4. Atalaya no usa el verbo “notificar” para sus propios mensajes. Atalaya **avisa**; quien **notifica** es el despacho.
+5. Atalaya no usa “vence”, “le quedan”, “plazo” ni “urgente”. La marca es “Para revisar”.
 
 ### 2.4 Fechas, números y nombres
 
@@ -61,23 +61,23 @@ Principios del tono:
    - **Fecha de la actuación:** la que registra la fuente.
    - **Consultado el:** cuándo Atalaya consultó la fuente.
    - **Detectado el:** cuándo Atalaya registró el cambio.
-2. Las fechas son absolutas: [día] de [mes] de [año], y la hora con a. m. o p. m. No se usan fechas relativas como «ayer» o «hace poco».
+2. Las fechas son absolutas: [día] de [mes] de [año], y la hora con a. m. o p. m. No se usan fechas relativas como “ayer” o “hace poco”.
 3. El radicado se escribe completo, con sus 23 dígitos, sin abreviar ni truncar.
 4. En listas y avisos, el proceso se identifica por alias y radicado. Los avisos por correo nunca llevan nombres de partes.
-5. Los nombres de las plataformas se escriben como los escribe la Rama Judicial: CPNU, Publicaciones Procesales, SAMAI, SGDE y SIUGJ. La primera vez en cada pantalla van con una descripción: «CPNU, la consulta de procesos de la Rama Judicial».
+5. Los nombres de las plataformas se escriben como los escribe la Rama Judicial: CPNU, Publicaciones Procesales, SAMAI, SGDE y SIUGJ. La primera vez en cada pantalla van con una descripción: “CPNU, la consulta de procesos de la Rama Judicial”.
 6. Solo llevan mayúscula inicial la primera palabra y los nombres propios, tanto en títulos como en botones.
 
 ### 2.5 Modelos de lenguaje
 
 1. Toda explicación redactada por un modelo de lenguaje lleva marca visible y el texto original al lado.
-2. La tecnología se nombra como «modelos de lenguaje» o «procesamiento automático». No se usan otras denominaciones ni siglas.
+2. La tecnología se nombra como “modelos de lenguaje” o “procesamiento automático”. No se usan otras denominaciones ni siglas.
 3. La explicación nunca agrega plazos, consejos ni consecuencias que no estén en el texto original.
 
 ### 2.6 Vocabulario fijo
 
 | Decimos | No decimos | Razón |
 |---|---|---|
-| Aviso | Notificación, alerta | «Notificación» es un acto del despacho. |
+| Aviso | Notificación, alerta | “Notificación” es un acto del despacho. |
 | Novedad | Actualización, evento | Es el término de la bandeja. |
 | Actuación | Movimiento, anotación, registro | Es el término de las fuentes oficiales. |
 | Fuente | Portal, sistema, base de datos | Cubre plataformas y correo por igual. |
@@ -98,16 +98,16 @@ Estos textos no se editan, no se abrevian y no se parafrasean. Si alguno debe ca
 
 | Código | Texto | Dónde aparece |
 |---|---|---|
-| AL-01 | Atalaya no cuenta términos. | Agenda, marca «Para revisar», pie de los avisos por correo. |
+| AL-01 | Atalaya no cuenta términos. | Agenda, marca “Para revisar”, pie de los avisos por correo. |
 | AL-02 | Aviso informativo; no reemplaza la notificación del despacho. | Todos los avisos por correo y la bandeja. |
 | AL-03 | Atalaya no es un canal de notificación. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley. | Registro, ayuda, pie de página. |
-| AL-04 | Atalaya no guarda copia del expediente. El enlace lo lleva a la plataforma oficial donde reposa. | Ficha de proceso, sección «Expediente». |
+| AL-04 | Atalaya no guarda copia del expediente. El enlace lo lleva a la plataforma oficial donde reposa. | Ficha de proceso, sección “Expediente”. |
 | AL-05 | Atalaya no sirve para radicar memoriales. Preséntelos por el canal que indique el despacho. | Ficha de proceso, ayuda. |
-| AL-06 | «Sin novedades» significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte. | Bandeja, estado de las fuentes. |
+| AL-06 | “Sin novedades” significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte. | Bandeja, estado de las fuentes. |
 | AL-07 | Atalaya no reemplaza la revisión en las plataformas oficiales. | Registro, pie de página. |
 | AL-08 | Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original está al lado y es el que vale. | Junto a cada explicación en lenguaje claro. |
 | AL-09 | Las fuentes no coinciden. Atalaya muestra ambas versiones y no decide cuál es la correcta. | Ficha de proceso, cuando hay discrepancia. |
-| AL-10 | Atalaya solo consulta los radicados que usted registra. No permite buscar por nombre de persona. | Registro, «Mis autorizaciones y datos». |
+| AL-10 | Atalaya solo consulta los radicados que usted registra. No permite buscar por nombre de persona. | Registro, “Mis autorizaciones y datos”. |
 | AL-11 | Atalaya no es un servicio oficial de la Rama Judicial. **[Condicionado]** | Encabezado o pie de página, según se defina. |
 
 ### 3.2 Registro
@@ -118,8 +118,8 @@ Estos textos no se editan, no se abrevian y no se parafrasean. Si alguno debe ca
 |---|---|
 | Título | Sus procesos judiciales, en un solo punto de consulta |
 | Descripción | Registre sus radicados una vez. Atalaya consulta las fuentes y le muestra qué cambió desde su última visita. |
-| Lista «Qué hace» | Reúne las actuaciones de sus procesos. · Indica de qué fuente salió cada dato y cuándo se consultó. · Le dice qué no pudo consultar. · Lo lleva al expediente en la plataforma oficial. |
-| Lista «Qué no hace» | No notifica. · No cuenta términos. · No radica memoriales. · No guarda copia del expediente. |
+| Lista “Qué hace” | Reúne las actuaciones de sus procesos. · Indica de qué fuente salió cada dato y cuándo se consultó. · Le dice qué no pudo consultar. · Lo lleva al expediente en la plataforma oficial. |
+| Lista “Qué no hace” | No notifica. · No cuenta términos. · No radica memoriales. · No guarda copia del expediente. |
 | Botón principal | Crear cuenta |
 | Botón secundario | Ingresar |
 | Casilla de autorización | Leí y acepto la política de tratamiento de datos personales. **[Condicionado: texto de autorización pendiente de asesoría jurídica]** |
@@ -224,7 +224,7 @@ La agenda muestra audiencias y diligencias cuya fecha aparece en el texto de una
 |---|---|
 | Título | Estado de las fuentes |
 | Subtítulo | Qué pudo consultar Atalaya y qué no. |
-| Nota fija | «Sin novedades» significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte. |
+| Nota fija | “Sin novedades” significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte. |
 | Estado de la fuente | En funcionamiento · Con fallas · Fuera de servicio · Sin consulta automática |
 | Última consulta | Última consulta exitosa: [fecha], [hora] |
 | Último intento | Último intento: [fecha], [hora] · [resultado] |
@@ -396,8 +396,8 @@ Son 60 términos, cada uno con una explicación de una línea. Las definiciones 
 
 1. ¿Trata de usted y no lleva exclamaciones, emojis ni adjetivos de venta?
 2. ¿Dice de qué fuente sale el dato y cuándo se consultó?
-3. ¿Distingue «sin novedades» de «no se pudo consultar»?
-4. ¿Evita «notificar», «vence», «plazo» y «urgente» para hablar de lo que hace Atalaya?
+3. ¿Distingue “sin novedades” de “no se pudo consultar”?
+4. ¿Evita “notificar”, “vence”, “plazo” y “urgente” para hablar de lo que hace Atalaya?
 5. ¿Usa las etiquetas fijas de fecha y fechas absolutas?
 6. ¿Usa el vocabulario fijo de la sección 2.6 y los términos del glosario sin sinónimos?
 7. ¿Deja intacto el texto original de la actuación?
@@ -412,10 +412,36 @@ Son 60 términos, cada uno con una explicación de una línea. Las definiciones 
 
 | Tema | Qué falta decidir | Textos afectados |
 |---|---|---|
-| Vencimientos | Si Atalaya no muestra vencimientos, transcribe el término que publica la fuente o calcula una fecha estimada. Esta guía está escrita para las dos primeras opciones. La tercera obliga a reescribir AL-01, la agenda y la marca «Para revisar». | AL-01, sección 3.5 |
+| Vencimientos | Si Atalaya no muestra vencimientos, transcribe el término que publica la fuente o calcula una fecha estimada. Esta guía está escrita para las dos primeras opciones. La tercera obliga a reescribir AL-01, la agenda y la marca “Para revisar”. | AL-01, sección 3.5 |
 | Carácter oficial | Si Atalaya es o no un servicio oficial, lo cual se define con la Rama Judicial. | AL-11, nombre del producto en la interfaz |
-| Incorporación de procesos | Cómo se registra la relación inicial de procesos cuando son muchos. | «Registrar varios radicados», sección 3.2 |
+| Incorporación de procesos | Cómo se registra la relación inicial de procesos cuando son muchos. | “Registrar varios radicados”, sección 3.2 |
 | Autorizaciones | Texto de autorización y política de tratamiento de datos, con asesoría jurídica. | Casillas de las secciones 3.2 y 3.7 |
-| Remitentes de correo | Si los despachos escriben desde dominios institucionales verificables. | «Remitente no verificado», sección 3.7 |
-| Calendario | Si la agenda permite copiar eventos al calendario del usuario. | «Agregar a mi calendario», sección 3.5 |
+| Remitentes de correo | Si los despachos escriben desde dominios institucionales verificables. | “Remitente no verificado”, sección 3.7 |
+| Calendario | Si la agenda permite copiar eventos al calendario del usuario. | “Agregar a mi calendario”, sección 3.5 |
 | Glosario | Revisión de las 60 definiciones por un abogado del equipo antes de publicarlas. | Sección 4 |
+
+
+## Adenda del operador · 12 de diciembre de 2026 · cálculo asistido v1
+
+El operador decidió incorporar el tablero **Términos** con cálculo asistido, datos
+confirmados por el usuario y cálculo visible día por día. Esta decisión sustituye
+las restricciones anteriores que afirmaban que Atalaya no calcula términos.
+La agenda y el tablero comparten el mismo motor y los umbrales: más de cinco días
+hábiles, A tiempo; de dos a cinco, Atención; uno o el mismo día, Vence pronto;
+fecha pasada, Vencido; notificación sin confirmar, Sin confirmar. La forma y el
+texto acompañan siempre el color. Los días calendario se registran explícitamente
+(por ejemplo, tutela; el usuario verifica la norma aplicable).
+
+Rótulo: “Cálculo según datos registrados”. Nota fija: “Cálculo de apoyo con los datos
+que usted confirmó. No reemplaza la verificación en el expediente ni incluye
+suspensiones que no haya registrado.”
+
+Reglas versionadas: CO-L51-1983-v1/vacancia-20dic-10ene-v1/PCSJA26-12615-v1.
+La vacancia es desactivable para cada despacho/término y las suspensiones propias
+registran desde, hasta y nota. El acuerdo PCSJA26-12615 excluye el 13 al 17 de
+noviembre de 2026 en el cálculo hábil y aparece citado en cada día excluido;
+el usuario puede desactivarlo cuando corresponda una excepción. La referencia
+oficial se encuentra en Publicaciones Procesales de la Rama Judicial, publicaciones
+del 13 de noviembre de 2026 sobre el acuerdo PCSJA26-12615.
+Los ejemplos permanecen rotulados como ficticios y usan el 11 de diciembre de
+2026 como referencia; los términos propios usan la fecha actual en Bogotá.

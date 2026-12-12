@@ -12,7 +12,7 @@ export function soloDigitos(r: string): string {
 }
 
 export function esRadicadoValido(r: string): boolean {
-  return /^\d{23}$/.test(soloDigitos(r));
+  return /^\d{23}$/.test(r.replace(/[\s.-]/g, ""));
 }
 
 function aFecha(v: string): Date {
@@ -53,19 +53,19 @@ export function plural(n: number, uno: string, varios: string): string {
   return `${n} ${n === 1 ? uno : varios}`;
 }
 
-/** Hora en 24 horas, «06:08», como pide DESIGN.md 9.2. Agregue «hora de Colombia» una vez por pantalla. */
+/** Hora en 24 horas, 06:08, como pide DESIGN.md 9.2. Agregue hora de Colombia una vez por pantalla. */
 export function hora24(v: string): string {
   return new Intl.DateTimeFormat("es-CO", { timeZone: ZONA, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(aFecha(v));
 }
 
-/** «11 dic. 2026», el formato de DESIGN.md 9.2 (Intl en es-CO da «11 de dic de 2026»). */
+/** 11 dic. 2026, el formato de DESIGN.md 9.2 (Intl en es-CO da 11 de dic de 2026). */
 export function fechaCorta(v: string): string {
   const partes = new Intl.DateTimeFormat("es-CO", { timeZone: ZONA, day: "numeric", month: "short", year: "numeric" }).formatToParts(aFecha(v));
   const de = (t: string) => partes.find((p) => p.type === t)?.value.replace(/\./g, "") ?? "";
   return `${de("day")} ${de("month")}. ${de("year")}`;
 }
 
-/** «11 dic. 2026, 06:08» */
+/** 11 dic. 2026, 06:08 */
 export function fechaHora24(v: string): string {
   return `${fechaCorta(v)}, ${hora24(v)}`;
 }

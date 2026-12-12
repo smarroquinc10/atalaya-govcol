@@ -31,7 +31,7 @@ const pages = {
     "description": "Qué aporta y qué límite tiene cada fuente: correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ. El estado mostrado es un ejemplo ficticio.",
     "openGraph": {
       "title": "Las seis fuentes que reúne Atalaya GovCol",
-      "description": "Qué aporta y qué límite tiene cada fuente: correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ. «Sin novedades» significa que la fuente respondió y no hubo cambios; si una fuente no responde, Atalaya lo dice aparte. El estado que se muestra es un ejemplo con datos ficticios."
+      "description": "Qué aporta y qué límite tiene cada fuente: correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ. Sin novedades significa que la fuente respondió y no hubo cambios; si una fuente no responde, Atalaya lo dice aparte. El estado que se muestra es un ejemplo con datos ficticios."
     }
   },
   "/transparencia": {

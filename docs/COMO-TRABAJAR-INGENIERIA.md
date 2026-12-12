@@ -18,7 +18,7 @@ Bienvenido, Manuel. Respondes por la **arquitectura**, las **bases de datos** y 
 
 1. Toma una tarea asignada (Issues → Assigned to me) o abre una nueva con la etiqueta adecuada.
 2. Crea una rama `arquitectura/…`, `datos/…`, `conector/…` o `infra/…`.
-3. Abre una solicitud de cambio (pull request) con «Cierra #N». La integración continua corre ruff, pytest, la compilación web y el verificador de datos ficticios.
+3. Abre una solicitud de cambio (pull request) con “Cierra #N”. La integración continua corre ruff, pytest, la compilación web y el verificador de datos ficticios.
 4. Lo que toca `src/`, `alembic/`, `.github/workflows/` o `docs/arquitectura*.md` te pide revisión automáticamente (`CODEOWNERS`).
 
 **Revisar lo que producen los agentes es parte central del trabajo.** Cuando un cambio generado no te convenza, coméntalo en la solicitud de cambio o abre una tarea: tu criterio prevalece sobre el de un modelo.
@@ -39,4 +39,4 @@ También funciona sin instalar nada: **Code → Codespaces → Create codespace 
 - Ningún dato real de procesos, partes, cédulas o correos en el repositorio. El verificador de la integración continua lo bloquea.
 - Ninguna clave en el código: variables de entorno.
 - No evadir captchas ni controles de acceso; respetar robots.txt y términos de uso; ritmo identificado y moderado.
-- Cada dato con fuente, fecha de consulta y enlace; «sin novedades» distinto de «no se pudo consultar».
+- Cada dato con fuente, fecha de consulta y enlace; “sin novedades” distinto de “no se pudo consultar”.

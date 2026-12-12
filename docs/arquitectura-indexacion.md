@@ -29,7 +29,7 @@ Propuesta técnica para centralizar el seguimiento de procesos de las seis fuent
 
 **Cómo se construye.** En el piloto, un solo PostgreSQL con respaldos probados; la réplica de lectura entra cuando la demanda la justifique. Colas dentro de la misma base (`for update skip locked`), sin bus de mensajes aparte. Un proceso de trabajo por fuente, con concurrencia uno y un presupuesto de cortesía que vive en una tabla. Respuestas crudas minimizadas, comprimidas y guardadas por su huella SHA-256 (en el piloto basta un directorio con respaldo; el almacenamiento de objetos llega con el volumen), de modo que el índice se reconstruye sin volver a tocar las fuentes dentro de la ventana de retención. Particionado por fecha para mantenimiento y retención, no por capacidad.
 
-**Qué no se negocia.** No se evade ningún captcha ni control de acceso. Se respeta robots.txt (SAMAI veda las páginas de detalle). User-Agent institucional, IP fija declarada y ritmo moderado. Mínimo dato personal: no se guardan nombres de partes y no hay búsqueda por persona. Cada dato lleva fuente, fecha de consulta y enlace. «Sin novedades» nunca se confunde con «no se pudo consultar».
+**Qué no se negocia.** No se evade ningún captcha ni control de acceso. Se respeta robots.txt (SAMAI veda las páginas de detalle). User-Agent institucional, IP fija declarada y ritmo moderado. Mínimo dato personal: no se guardan nombres de partes y no hay búsqueda por persona. Cada dato lleva fuente, fecha de consulta y enlace. “Sin novedades” nunca se confunde con “no se pudo consultar”.
 
 **Qué decide el paso a escala.** Un dato que hoy no existe: cuántas peticiones por radicado y por día cuesta de verdad el mantenimiento. El piloto lo mide; con ese dato, el techo de 2 pet/s se traduce en un número de radicados.
 
@@ -87,7 +87,7 @@ El cálculo de capacidad trabaja con 4 a 5 millones de procesos [R]. La evidenci
 | Universo | Qué es | Cómo se alimenta | Dimensionamiento |
 |---|---|---|---|
 | **Activo oficial** | Procesos en trámite según el inventario de la Rama Judicial | Canal oficial (lote inicial y novedades) | Pendiente: la cifra oficial entra a `scripts/capacidad_indexacion.py` como un universo aparte, con fuente y fecha, antes de comprar infraestructura |
-| **Histórico** | El acumulado de 4 a 5 millones que plantea el operador, incluido el «más de 4,9 millones» de SAMAI [R] | Carga por convenio, delimitada por la finalidad, o nada | 251,7 a 810,8 GB según el cálculo actual |
+| **Histórico** | El acumulado de 4 a 5 millones que plantea el operador, incluido el “más de 4,9 millones” de SAMAI [R] | Carga por convenio, delimitada por la finalidad, o nada | 251,7 a 810,8 GB según el cálculo actual |
 
 La cifra de SAMAI tampoco tiene fuente identificada: hay que pedir a esa corporación qué cuenta (sección 8). El cálculo usa 6.234 despachos [R]; la cifra oficial difiere en uno y se cotejará al recalcular.
 
@@ -99,7 +99,7 @@ La cifra de SAMAI tampoco tiene fuente identificada: hay que pedir a esa corpora
 
 El código único de radicación tiene 23 dígitos. Lo define el Acuerdo 201 de 1997 de la Sala Administrativa del Consejo Superior de la Judicatura, con su artículo 4 modificado por el Acuerdo 1412 de 2002; la Circular PCSJC19-7 de 2019 recuerda su cumplimiento. Según esa circular, los 12 primeros dígitos identifican el despacho y los 11 restantes son año (4), consecutivo (5) y consecutivo de recursos (2). El desglose interno de los 12 primeros (departamento 2, municipio 3, entidad 2, especialidad 2, despacho 3) viene del reto y **sigue pendiente de cotejo** con el texto íntegro del Acuerdo 201. Por eso los anchos son parámetros, no constantes.
 
-- **Corrección pendiente.** `docs/arquitectura.md:135` llama «instancia» a los dos últimos dígitos. Son el consecutivo de recursos; el campo se llama `consecutivo_recurso`.
+- **Corrección pendiente.** `docs/arquitectura.md:135` llama “instancia” a los dos últimos dígitos. Son el consecutivo de recursos; el campo se llama `consecutivo_recurso`.
 - **No hay dígito de verificación** en la estructura conocida, así que un error de digitación no se detecta por forma. Al registrar un radicado se le muestran al usuario el despacho y el año decodificados para que confirme.
 
 ### 2.2 Tres niveles de identidad
@@ -108,7 +108,7 @@ El código único de radicación tiene 23 dígitos. Lo define el Acuerdo 201 de 
 |---|---|---|
 | `proceso` | `radicado_base` de 21 dígitos (12 del despacho de origen, 4 de año, 5 de consecutivo) | El litigio |
 | `radicacion` | `radicado` de 23 dígitos | El proceso en un recurso dado |
-| `registro_fuente` | (`fuente`, `id_en_fuente`) | Lo que cada fuente llama «un proceso» |
+| `registro_fuente` | (`fuente`, `id_en_fuente`) | Lo que cada fuente llama “un proceso” |
 
 Un radicado puede devolver varios registros en una misma fuente: en la CPNU se verificó que `idConexion` varía y que un radicado puede traer varios procesos (ficha de la CPNU). Por eso `id_en_fuente` en la CPNU es el par `idConexion:idProceso`. En SAMAI, qué identificador devuelve `Jprocesos.ashx` y si es estable **no está verificado** (la prueba dio cero ítems): se trata como supuesto.
 
@@ -301,13 +301,13 @@ stateDiagram-v2
 |---|---|---|
 | Tiempo agotado o error 5xx | Reintento con espera exponencial y variación aleatoria; el número de intentos es configuración. Al agotarse, la tarea va a descartadas | No se pudo consultar |
 | 429, 403 o captcha | Se pausa toda la fuente y se reduce el ritmo al reanudar. Nunca se insiste ni se rodea el bloqueo | No se pudo consultar |
-| «No encontrado» | Observación negativa, no error. Se vuelve a revisar con intervalo espaciado | No se pudo verificar, con la explicación |
+| “No encontrado” | Observación negativa, no error. Se vuelve a revisar con intervalo espaciado | No se pudo verificar, con la explicación |
 | El analizador no reconoce el formato | Se guarda el crudo minimizado, se detiene ese analizador y se alerta. No se reintenta | No se pudo consultar |
-| HTTP 200 con cero registros donde suele haberlos | Alerta de deriva estructural (sección 6). La observación no cuenta como «sin novedades» | No se pudo consultar |
+| HTTP 200 con cero registros donde suele haberlos | Alerta de deriva estructural (sección 6). La observación no cuenta como “sin novedades” | No se pudo consultar |
 
 ### 4.4 Estados de consulta
 
-Cada petición deja una fila en `observacion` con un resultado técnico fino y un estado para el usuario derivado de él. Ningún resultado técnico ambiguo se traduce en «sin novedades».
+Cada petición deja una fila en `observacion` con un resultado técnico fino y un estado para el usuario derivado de él. Ningún resultado técnico ambiguo se traduce en “sin novedades”.
 
 | Resultado técnico | Estado para el usuario |
 |---|---|
@@ -719,14 +719,14 @@ stateDiagram-v2
 | Cupo usado frente al presupuesto, por fuente y clase | Si se está dentro de la cortesía |
 | Deuda de frescura: activos sin revisión exitosa en el día hábil e inactivos sin revisión en la semana | Si se cumple la regla del cálculo |
 | Distribución de resultados por fuente (`CON_NOVEDADES`, `SIN_NOVEDADES`, `NO_SE_PUDO_CONSULTAR` y su detalle) | Si la fuente está sana o está frenando |
-| **Detector de deriva estructural**: HTTP 200 con cero registros en despachos o radicados que suelen tenerlos | Si cambió el formato sin que fallara la petición. La observación queda como `deriva_sospechada`, nunca como «sin novedades» |
+| **Detector de deriva estructural**: HTTP 200 con cero registros en despachos o radicados que suelen tenerlos | Si cambió el formato sin que fallara la petición. La observación queda como `deriva_sospechada`, nunca como “sin novedades” |
 | Radicados de control (del propio portafolio, con permiso) | Si el analizador sigue leyendo bien |
 | Cambios detectados por día | Una caída a cero delata una falla silenciosa |
 | Huella de robots.txt y de los términos de uso | Si cambiaron las reglas |
 | Concordancia entre fuentes (publicación sin actuación; Croma frente al índice) | Calidad y rezago |
 | Profundidad de colas y tareas descartadas | Si el planificador da abasto |
 
-**Regla de cara al usuario.** Cada proceso muestra, por fuente, cuándo se verificó por última vez, con su enlace. Si la última revisión falló, dice «no se pudo consultar» y por qué. El estado de las fuentes es público.
+**Regla de cara al usuario.** Cada proceso muestra, por fuente, cuándo se verificó por última vez, con su enlace. Si la última revisión falló, dice “no se pudo consultar” y por qué. El estado de las fuentes es público.
 
 ---
 
@@ -745,7 +745,7 @@ El análisis jurídico lo valida un abogado; lo que sigue son decisiones de dise
   - **Supresión o restricción.** Retira el proceso del índice, de las particiones, de la réplica, de los agregados derivados y de los crudos (objetos borrados y `cuerpo_borrado_en` marcado), y lo inscribe en una lista de supresión que bloquea la reingesta. Los respaldos no se editan: la lista se reaplica de forma automática después de cualquier restauración, antes de abrir el servicio.
   - **Rectificación.** Se distingue el error de la fuente (se remite a la fuente y se marca el dato como controvertido) del error propio de Atalaya, del normalizador o de la resolución de identidad (se corrige aquí, se registra en `identidad_evento` y se reprocesa).
   - **Retiro por reserva.** Distinto de una corrección editorial: se aplica la regla de reserva de este apartado, no solo `retirada_en`.
-- **Ambientes.** Desarrollo y pruebas solo con radicados sintéticos: ningún radicado de 23 dígitos es seguro como «ficticio» (matriz, paso 0).
+- **Ambientes.** Desarrollo y pruebas solo con radicados sintéticos: ningún radicado de 23 dígitos es seguro como “ficticio” (matriz, paso 0).
 - **Exposición.** Páginas no indexables por buscadores web y sin exportación masiva.
 
 ---
@@ -866,7 +866,7 @@ Revisión del 12-dic-2026 por un modelo de lenguaje de otro fabricante, en modo 
 | 9 | Grave | La reconstrucción completa contradecía la retención de crudos | Secciones 4.5 y 5.2 | Se conserva el último crudo de una reconciliación completa; reconstrucción prometida solo dentro de la ventana, probada después de la purga |
 | 10 | Medio | Techo de ritmo presentado como capacidad | Script `dias()` | Tabla de capacidad efectiva con tiempo de servicio [S] y texto en 4.1 |
 | 11 | Medio | Cola sin recuperación tras caída; unicidad bloqueaba señales; inanición | `operacion.tarea` | Arriendo `tomada_hasta`, unicidad solo sobre tareas vivas, generaciones, cupo mínimo y envejecimiento |
-| 12 | Medio | «Cabe en PostgreSQL» no probaba operabilidad para tres personas | El cálculo omitía GIN, crudos, cola y auditoría | El rango se declara piso; piloto sin réplica y con crudos en directorio con respaldo; horas de revisión humana como criterio de paso |
+| 12 | Medio | “Cabe en PostgreSQL” no probaba operabilidad para tres personas | El cálculo omitía GIN, crudos, cola y auditoría | El rango se declara piso; piloto sin réplica y con crudos en directorio con respaldo; horas de revisión humana como criterio de paso |
 | 13 | Medio | X-Road como requisito sin servicio de datos confirmado | Sección 8 | La compuerta es un contrato de datos probado; el transporte es el que ofrezca la entidad |
 | 14 | Menor | 1,5 / 22 no es probabilidad y 22 × 12 = 264 ≠ 240 | Script | Mes de 20 días derivado del año y probabilidad de Poisson: 7,23 % |
 
@@ -875,3 +875,28 @@ Revisión del 12-dic-2026 por un modelo de lenguaje de otro fabricante, en modo 
 **Rechazado.** Ningún hallazgo se rechazó en su fondo. Se rechazó adoptar como datos las cifras ilustrativas del revisor, que dependen de supuestos que él mismo declara no medidos.
 
 **Pendiente.** Los supuestos nuevos (frecuencia de reconciliación, documentos por publicación, tiempo de servicio, multiplicidad por fuente) son [S] y se miden en el piloto (backlog, tarea 2). Esta revisión es de una sola familia externa; el análisis jurídico de los puntos 6 a 8 lo valida un abogado.
+
+
+## Planificación y fallos · adenda del 12 de diciembre de 2026
+
+Una fuente que falla en la corrida de las 06:00 tiene hasta cinco reintentos
+adicionales durante la mañana, en America/Bogota, antes de las 12:00. La función
+pura `atalaya.planificacion.calendario_reintentos` devuelve el calendario; no hace
+peticiones ni inicia un servicio de planificación. El ejecutor debe detener la
+secuencia después de una respuesta satisfactoria.
+
+El intervalo crece exponencialmente: 20 × 1,5^n minutos, con fluctuación de ±10 %
+y tope absoluto de 140 minutos incluso después de la fluctuación. Se persiste la
+semilla por fuente y corrida: recalcular tras una caída produce las mismas horas.
+El cierre de ventana descarta los intentos que quedarían fuera de la mañana.
+El parámetro `presupuesto` representa las solicitudes aún disponibles después de
+reservar la consulta ordinaria. Nunca se suman cupos: los reintentos consumen el
+mismo presupuesto de cortesía por fuente, respetando concurrencia uno, separación
+entre solicitudes y pausas indicadas por la fuente. Un 429 o Retry-After debe
+posponer el envío; si la espera supera la ventana, se omite ese intento. Cada
+página del conector consume su propia reserva, no un único cupo por proceso.
+
+La bandeja y Fuentes muestran un historial ficticio coherente al corte de las
+06:40: fallo inicial 06:00, reintento 1 fallido 06:20, siguiente 06:50 (intento 2
+de 5). Es una ilustración redondeada del calendario, no evidencia de una corrida
+real. La integración del ejecutor persistente queda fuera de esta función pura.

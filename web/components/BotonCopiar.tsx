@@ -6,9 +6,9 @@ import { IconoCheck, IconoCopiar } from "./Iconos";
 import { partirRadicado } from "./Radicado";
 
 /*
-  Radicado de la ficha con «Copiar radicado» (plan-impacto 4.3, F1).
+  Radicado de la ficha con Copiar radicado (plan-impacto 4.3, F1).
   Al copiar, los siete bloques se iluminan uno tras otro (40 ms cada uno) y se anuncia
-  «Radicado copiado: 23 dígitos». Confirma lo que se copió, bloque por bloque.
+  Radicado copiado: 23 dígitos. Confirma lo que se copió, bloque por bloque.
   Con movimiento reducido, el resaltado es instantáneo.
 */
 export function RadicadoCopiable({ valor }: { valor: string }) {

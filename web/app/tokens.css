@@ -5,10 +5,10 @@
   - hoja-2, hundido, filete, filete-suave y neutro-tinte pasan a neutros fríos de la familia
     de la tinta (tono 263): los papeles cálidos (tono 85) sobre un lienzo frío se veían sucios.
     Contrastes recalculados: texto-2 sobre lienzo 5,99; sobre hundido 5,47; control sobre lienzo 4,29 y sobre hundido 3,92 (sigue sobre 3:1 de WCAG 1.4.11).
-  - Los reinicios «initial» del tema (sección 4) quedan APAGADOS mientras bandeja, ficha, agenda,
+  - Los reinicios “initial” del tema (sección 4) quedan APAGADOS mientras bandeja, ficha, agenda,
     fuentes y registro sigan usando la escala de Tailwind. Se encienden al terminar la migración
     (DESIGN.md 12.3). Lo nuevo (portada, encabezado, pie) ya usa solo la escala del sistema.
-  - Se añaden: escalón de exhibición «tapa», tonos de noche para las tapas y el azul de GOV.CO.
+  - Se añaden: escalón de exhibición “tapa”, tonos de noche para las tapas y el azul de GOV.CO.
 
   Atalaya: tokens del sistema visual (versión 2, tras la revisión adversarial)
   ---------------------------------------------------------------------------
@@ -127,29 +127,29 @@
   --seleccion: var(--prim-tinta-100); /* texto sobre selección: 14,68 */
   --foco: var(--prim-tinta-900); /* anillo de 2 px */
   --foco-halo: var(--prim-papel-0); /* separación de 2 px entre elemento y anillo */
-  --novedad: var(--prim-tinta-950); /* punto de «no vista» y contador */
+  --novedad: var(--prim-tinta-950); /* punto de “no vista” y contador */
 
-  /* Marca: solo logo y la marca «para revisar» (relleno con glifo noche: 7,84) */
+  /* Marca: solo logo y la marca “para revisar” (relleno con glifo noche: 7,84) */
   --marca-noche: var(--prim-tinta-900);
   --marca-ambar: var(--prim-ambar);
 
-  /* Estado: atención («para revisar», «requiere su autorización») */
+  /* Estado: atención (“para revisar”, “requiere su autorización”) */
   --atencion-texto: var(--prim-ambar-tinta); /* 7,13 / 6,89; sobre su tinte 6,33 */
   --atencion-tinte: var(--prim-ambar-tinte);
   --atencion-grafico: var(--prim-ambar-grafico); /* 3,96 / 3,83 */
   --atencion-borde: var(--prim-ambar-tinta); /* borde de 1 px del relleno ámbar: sobre su tinte 6,33 */
 
-  /* Estado: conforme («funcionando», «consultada») */
+  /* Estado: conforme (“funcionando”, “consultada”) */
   --conforme-texto: var(--prim-verde-tinta); /* 7,65 / 7,40; sobre su tinte 6,67 */
   --conforme-tinte: var(--prim-verde-tinte);
   --conforme-grafico: var(--prim-verde-grafico); /* 3,69 / 3,57 */
 
-  /* Estado: falla («no respondió», «con fallas»). Un solo tono para texto y gráfico. */
+  /* Estado: falla (“no respondió”, “con fallas”). Un solo tono para texto y gráfico. */
   --falla-texto: var(--prim-vino); /* 8,92 / 8,62; sobre su tinte 7,75 */
   --falla-tinte: var(--prim-vino-tinte);
   --falla-grafico: var(--prim-vino);
 
-  /* Estado: neutro («sin conector», «no aplica») */
+  /* Estado: neutro (“sin conector”, “no aplica”) */
   --neutro-texto: var(--prim-pizarra); /* 6,48 / 6,27; sobre su tinte 5,55 */
   --neutro-tinte: var(--prim-niebla-150);
   --neutro-grafico: var(--prim-tinta-500); /* anillo hueco: 4,64 / 4,49 */
@@ -178,7 +178,7 @@
     --control: var(--prim-tinta-400); /* 5,78 / 6,23 */
     --enlace: var(--prim-azul-claro); /* 9,76 / 10,52 */
     --seleccion: #2d3b55; /* texto claro encima: 9,68 */
-    --foco: var(--prim-azul-claro); /* 9,76 / 10,52; el ámbar queda solo para «actuar» */
+    --foco: var(--prim-azul-claro); /* 9,76 / 10,52; el ámbar queda solo para “actuar” */
     --foco-halo: var(--prim-grafito-950);
     --novedad: var(--prim-claro);
     --marca-noche: var(--prim-papel-0); /* igual que el SVG negativo */
@@ -440,7 +440,7 @@
   max-width: var(--container-lectura);
 }
 
-/* Rótulo visible de quién habla: «Texto del despacho», «Explicación de Atalaya» (WCAG 1.3.1) */
+/* Rótulo visible de quién habla: “Texto del despacho”, “Explicación de Atalaya” (WCAG 1.3.1) */
 @utility rotulo-voz {
   font-family: var(--font-sans);
   font-weight: 500;
@@ -449,7 +449,7 @@
   color: var(--texto-2);
 }
 
-/* Llamada de referencia en voladita serif, como nota al pie de un memorial: «…la demanda¹» */
+/* Llamada de referencia en voladita serif, como nota al pie de un memorial: “…la demanda¹” */
 @utility llamada {
   font-family: var(--font-display);
   font-weight: 600;

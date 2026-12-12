@@ -61,7 +61,7 @@ Atalaya es un punto de partida para detectar cambios dentro de una cobertura dec
 | Principio | Qué significa | Criterios en [SPEC.md](SPEC.md) |
 |---|---|---|
 | Cada dato con fuente, fecha y enlace | Ningún dato llega a la pantalla sin procedencia; si lo entregó un intermediario, se nombra | CA-01, CA-02 |
-| «Sin novedades» no es «no se pudo consultar» | Los estados nunca se mezclan: con novedades, no detectamos cambios, no pudimos consultar y fuera de cobertura. Una fuente caída siempre se muestra | CA-03 a CA-07 |
+| “Sin novedades” no es “no se pudo consultar” | Los estados nunca se mezclan: con novedades, no detectamos cambios, no pudimos consultar y fuera de cobertura. Una fuente caída siempre se muestra | CA-03 a CA-07 |
 | No notifica ni cuenta términos | Aviso permanente de que no reemplaza la notificación del despacho; la agenda solo muestra fechas publicadas por la fuente | CA-18 a CA-22 |
 | Datos mínimos, Ley 1581 de 2012 | No hay búsqueda por nombre de persona ni perfiles; solo se consultan radicados registrados; los avisos llevan alias y radicado, sin nombres de partes | CA-20, CA-29 a CA-35 |
 

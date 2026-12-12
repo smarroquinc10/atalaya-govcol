@@ -1,8 +1,7 @@
 /*
   Consulta en vivo de un radicado contra la API de Croma (Rama Judicial).
   - No guarda nada: ni el radicado ni la respuesta.
-  - Devuelve solo despacho, fechas y actuaciones. Omite partes, documentos de identidad
-    y nombres de funcionarios para minimizar datos personales.
+  - Conserva los datos públicos de la fuente; excluye estrictamente la reserva de origen.
   - La clave vive en CROMA_API_KEY (variable de entorno) y nunca se envía al navegador.
 */
 
@@ -78,11 +77,11 @@ export async function POST(request: Request) {
   try {
     cuerpo = (await request.json()) as Json;
   } catch {
-    return error(400, "La solicitud no es válida. Envía el radicado en el campo «radicado».");
+    return error(400, "La solicitud no es válida. Envíe el radicado en el campo radicado.");
   }
 
   if (!objeto(cuerpo)) return error(400, "La solicitud debe ser un objeto JSON.");
-  const radicado = String(cuerpo.radicado ?? cuerpo.registration_number ?? "").replace(/[\s-]/g, "");
+  const radicado = String(cuerpo.radicado ?? cuerpo.registration_number ?? "").replace(/[\s.-]/g, "");
   if (!/^\d{23}$/.test(radicado)) {
     return error(422, `El radicado debe tener 23 dígitos. Recibimos ${radicado.length}.`);
   }
@@ -130,15 +129,19 @@ export async function POST(request: Request) {
   }
 
   if (!r.ok) console.error(`[api/consulta] la fuente respondió ${r.status}`);
-  if (r.status === 429) return error(429, "Se alcanzó el límite de consultas por ahora. Intenta más tarde.");
+  if (r.status === 429) return error(429, "Se alcanzó el límite de consultas por ahora. Intente más tarde.");
   if (r.status === 401 || r.status === 403) return error(502, "El servicio de consulta rechazó la credencial configurada.");
-  if (!r.ok) return error(502, "La fuente devolvió un error. Consulta directamente en la Consulta de Procesos de la Rama Judicial.");
+  if (!r.ok) return error(502, "La fuente devolvió un error. Consulte directamente en la Consulta de Procesos de la Rama Judicial.");
 
   const json: unknown = await r.json().catch(() => null);
   const data = objeto(json) && "data" in json ? json.data : json;
   if (!objeto(data) || typeof data.found !== "boolean") return error(502, "La respuesta de la fuente llegó vacía o en un formato inesperado.");
 
   const consultado = new Date().toISOString();
+  const casosReserva = Array.isArray(data.cases) ? data.cases : [];
+  if ([data, data.process, data.details, data.primary_case, ...casosReserva].some(v => objeto(v) && v.is_private === true)) {
+    return Response.json({ ok: true, reservado: true, mensaje: "Reservado en la fuente oficial" }, { headers: { "Cache-Control": "no-store" } });
+  }
 
   if (data.found === false) {
     return Response.json(
@@ -154,7 +157,7 @@ export async function POST(request: Request) {
   const detalles = objeto(data.details) ? data.details : {};
   const proceso = objeto(data.process) ? data.process : {};
   const principal = samai ? detalles : (objeto(data.primary_case) ? data.primary_case : casos[0] ?? {});
-  const acciones = data.actions as Json[];
+  const acciones = (data.actions as Json[]).filter(a => a.is_private !== true);
 
   const resultado = {
     ok: true,
@@ -172,7 +175,7 @@ export async function POST(request: Request) {
     etapa: texto(samai ? detalles.stage : null),
     enlaceOficial: samai ? enlaceSeguro(proceso.official_url) : null,
     partes: samai
-      ? (Array.isArray(data.parties) ? data.parties.filter(objeto).map((p) => ({ rol: texto(p.role), nombre: texto(p.name) })) : [])
+      ? (Array.isArray(data.parties) ? data.parties.filter(objeto).filter(p => p.is_private !== true).map((p) => ({ rol: texto(p.role), nombre: texto(p.name) })) : [])
       : (texto(casos[0]?.parties_text) ?? "").split("|").map((s) => s.trim()).filter(Boolean).map((s) => { const k = s.indexOf(":"); return { rol: k > 0 ? s.slice(0, k).trim() : null, nombre: (k > 0 ? s.slice(k + 1) : s).trim() }; }),
     departamento: texto(principal.department),
     tipo: texto(samai ? detalles.process_type : casos[0]?.proceeding_type),
@@ -181,6 +184,7 @@ export async function POST(request: Request) {
     ultimaActuacion: texto(samai ? data.last_action_date : principal.last_action_date),
     totalActuaciones: samai && typeof data.total === "number" ? data.total : typeof (data.pagination as Json | undefined)?.total === "number" ? (data.pagination as Json).total : acciones.length,
     actuaciones: acciones.map((a) => ({
+      idExterno: a.id == null ? null : String(a.id),
       orden: typeof a.sequence === "number" ? a.sequence : null,
       fecha: texto(a.action_date),
       tipo: texto(a.action_type),
@@ -190,17 +194,11 @@ export async function POST(request: Request) {
       registrada: texto(samai ? a.registered_at : a.registered_date),
       conDocumentos: samai ? typeof a.attachments === "number" && a.attachments > 0 : a.has_documents === true,
       documentos: samai && typeof a.attachments === "number" ? a.attachments : null,
+      anexos: Array.isArray(a.attachments) ? a.attachments.filter(objeto).filter(a => a.is_private !== true && enlaceSeguro(a.url ?? a.document_url)).map(a => ({ nombre: texto(a.name ?? a.title) ?? "Documento publicado", url: enlaceSeguro(a.url ?? a.document_url) })) : [],
     })),
   };
 
-  // Proceso reservado en la fuente: solo metadatos mínimos, como los muestra la propia fuente.
-  if (resultado.reservado) {
-    const { radicado: rad, consultado: cons, despacho, departamento } = resultado;
-    return Response.json(
-      { ok: true, encontrado: true, reservado: true, radicado: rad, consultado: cons, fuente, enlace: resultado.enlace, despacho, departamento, partes: [], actuaciones: [], totalActuaciones: null },
-      { headers: { "Cache-Control": "no-store" } },
-    );
-  }
+  if (acciones.length < data.actions.length) resultado.totalActuaciones = acciones.length;
 
   return Response.json(resultado, { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
 }

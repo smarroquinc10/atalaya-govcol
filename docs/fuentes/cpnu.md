@@ -6,7 +6,7 @@
 - **Endpoints probados en vivo (V):**
   - `GET /Procesos/Consulta/NumeroRadicacion?numero&SoloActivos&pagina` → 200 con `procesos[]` (`idProceso`, `idConexion`, `llaveProceso`, `fechaProceso`, `fechaUltimaActuacion`, `despacho`, `departamento`, `sujetosProcesales`, `esPrivado`) y `paginacion` de 20 registros por página. Sin 23 dígitos responde 404 con mensaje.
   - `GET /Proceso/Detalle/{idProceso}` → 200 con despacho, ponente, tipo, clase, subclase, recurso, ubicación y `ultimaActualizacion`. Si no existe, 404.
-  - `GET /Proceso/Actuaciones/{idProceso}?fechaIni&fechaFin&pagina` → solo se vio el 404 «No se encontraron Actuaciones».
+  - `GET /Proceso/Actuaciones/{idProceso}?fechaIni&fechaFin&pagina` → solo se vio el 404 “No se encontraron Actuaciones”.
 - **Deducidos del JS, sin probar (P):**
   - forma de actuaciones (`fechaActuacion`, `actuacion`, `anotacion`, `fechaInicial`, `fechaFinal`, `fechaRegistro`, `conDocumentos`);
   - `/Procesos/Consulta/NombreRazonSocial`, `/Procesos/Consulta/JuezClaseProceso`, `/Proceso/Sujetos/{id}`, `/Proceso/Documentos/{id}`, `/Proceso/DocumentosActuacion/{id}`;

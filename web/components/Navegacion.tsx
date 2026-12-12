@@ -5,16 +5,21 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MarcaCompacta, MarcaGovcol } from "./marca/Marca";
 
+import { useCartera } from "./CarteraLocal";
+
 /*
   Cabecera de la aplicación.
   - Hoja con filete inferior en las pantallas de trabajo; sobre noche en la portada (tapa).
   - Activo: texto en tinta con filete inferior de 2 px. Nunca ámbar ni píldora.
-  - Celular: botón «Menú» que abre la navegación a pantalla completa y anuncia su estado.
-  «Cómo funciona» se agrega cuando exista su página (plan-impacto 4.7).
+  - Celular: botón Menú que abre la navegación a pantalla completa y anuncia su estado.
+  Cómo funciona se agrega cuando exista su página (plan-impacto 4.7).
 */
 const ENLACES = [
   { href: "/bandeja", texto: "Bandeja" },
+  { href: "/cartera", texto: "Mi cartera" },
+  { href: "/crear-cuenta", texto: "Mi cuenta" },
   { href: "/agenda", texto: "Agenda" },
+  { href: "/terminos", texto: "Términos" },
   { href: "/fuentes", texto: "Fuentes" },
   { href: "/registrar", texto: "Registrar" },
   { href: "/como-funciona", texto: "Cómo funciona" },
@@ -25,23 +30,39 @@ export function Navegacion() {
   const tapa = ruta === "/" || ruta === "/como-funciona";
   const [abierto, setAbierto] = useState(false);
   const boton = useRef<HTMLButtonElement>(null);
+  const origen = useRef<HTMLButtonElement | null>(null);
+  const cartera = useCartera();
+  const pendientes = cartera.procesos.reduce((n, p) => n + p.novedades.filter(a => !a.revisada).length, 0);
+  const fallas = cartera.procesos.length ? new Set(cartera.procesos.filter(p => !p.resultado?.ok).map(p => p.resultado?.fuente ?? "Sin identificar")).size : 0;
+  const contador = (href: string) => href === "/bandeja" ? ` · ${pendientes}` : href === "/fuentes" ? ` · ${fallas} sin respuesta` : "";
   const panel = useRef<HTMLDivElement>(null);
   const activo = (href: string) => ruta === href || (href === "/bandeja" && ruta.startsWith("/proceso"));
 
   // Cerrar con Escape y devolver el foco al botón; bloquear el desplazamiento del fondo.
   useEffect(() => {
     if (!abierto) return;
+    const fondoInerte = Array.from(document.body.children).filter((el): el is HTMLElement => el instanceof HTMLElement && !el.contains(panel.current));
+    const inertesPrevios = fondoInerte.map(el => el.inert);
+    fondoInerte.forEach(el => { el.inert = true; });
     const previo = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     panel.current?.querySelector<HTMLElement>("a, button")?.focus();
     const tecla = (e: KeyboardEvent) => {
+      if (e.key === "Tab") {
+        const nodos = panel.current?.querySelectorAll<HTMLElement>("a, button");
+        if (!nodos?.length) return;
+        const primero = nodos[0]; const ultimo = nodos[nodos.length - 1];
+        if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+        if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+      }
       if (e.key === "Escape") {
         setAbierto(false);
-        boton.current?.focus();
+        (origen.current ?? boton.current)?.focus();
       }
     };
     document.addEventListener("keydown", tecla);
     return () => {
+      fondoInerte.forEach((el, i) => { el.inert = inertesPrevios[i]; });
       document.body.style.overflow = previo;
       document.removeEventListener("keydown", tecla);
     };
@@ -52,7 +73,7 @@ export function Navegacion() {
   const tintaActivo = tapa ? "text-noche-texto border-noche-texto" : "text-texto-titular border-filete-fuerte";
 
   return (
-    <header className={`border-b ${fondo}`}>
+    <header className={`cabecera-app border-b ${fondo}`}>
       <div className="mx-auto flex h-14 max-w-pagina items-center justify-between gap-6 px-4 sm:px-6 lg:h-18 lg:px-8">
         <Link href="/" className="inline-flex min-h-11 items-center no-underline" aria-label="Atalaya GovCol, ir a la portada">
           {/* Celular: compacta (DESIGN.md 11.2). Escritorio: marca completa con el descriptor GOVCOL de la lámina. */}
@@ -73,7 +94,7 @@ export function Navegacion() {
                       a ? tintaActivo : `border-transparent ${tintaEnlace}`
                     }`}
                   >
-                    {e.texto}
+                    {e.texto}{contador(e.href)}
                   </Link>
                 </li>
               );
@@ -89,7 +110,7 @@ export function Navegacion() {
           }`}
           aria-expanded={abierto}
           aria-controls="menu-principal"
-          onClick={() => setAbierto(true)}
+          onClick={(e) => { origen.current = e.currentTarget; setAbierto(true); }}
         >
           <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true" focusable="false">
             <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" strokeWidth="1.5" fill="none" />
@@ -105,16 +126,16 @@ export function Navegacion() {
           role="dialog"
           aria-modal="true"
           aria-label="Menú principal"
-          className="sobre-noche fixed inset-0 z-50 flex flex-col bg-noche text-noche-texto md:hidden"
+          className="menu-movil sobre-noche fixed inset-0 z-50 flex flex-col bg-noche text-noche-texto md:hidden"
         >
-          <div className="flex h-14 items-center justify-between border-b border-noche-filete px-4">
+          <div className="menu-cabecera flex h-14 items-center justify-between border-b border-noche-filete px-4">
             <MarcaCompacta tono="negativo" decorativa className="block h-6 w-auto" />
             <button
               type="button"
               className="inline-flex min-h-11 items-center gap-2 rounded-sello border border-noche-trazo px-3 text-ui font-medium text-noche-texto"
               onClick={() => {
                 setAbierto(false);
-                boton.current?.focus();
+                (origen.current ?? boton.current)?.focus();
               }}
             >
               <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true" focusable="false">
@@ -123,33 +144,33 @@ export function Navegacion() {
               Cerrar
             </button>
           </div>
-          <nav aria-label="Principal" className="px-4">
+          <nav aria-label="Principal" className="menu-lista px-4">
             <ul>
-              <li className="border-b border-noche-filete">
-                <Link href="/" onClick={() => setAbierto(false)} className="flex min-h-16 items-center text-titulo-2 font-semibold text-noche-texto no-underline">
-                  Portada
-                </Link>
-              </li>
               {ENLACES.map((e) => (
                 <li key={e.href} className="border-b border-noche-filete">
                   <Link
                     href={e.href}
                     onClick={() => setAbierto(false)}
                     aria-current={activo(e.href) ? "page" : undefined}
-                    className="flex min-h-16 items-center justify-between text-titulo-2 font-semibold text-noche-texto no-underline"
+                    className="menu-enlace flex min-h-11 items-center justify-between text-titulo-3 text-noche-texto no-underline"
                   >
-                    {e.texto}
+                    {e.texto}{contador(e.href)}
                     {activo(e.href) ? <span className="text-meta font-normal text-noche-texto-2">Está aquí</span> : null}
                   </Link>
                 </li>
               ))}
+              <li><Link href="/" aria-current={ruta === "/" ? "page" : undefined} onClick={() => setAbierto(false)} className="menu-enlace flex min-h-11 items-center justify-between text-titulo-3 text-noche-texto no-underline">Portada {ruta === "/" ? <span className="text-meta">Está aquí</span> : null}</Link></li>
             </ul>
           </nav>
-          <p className="mt-auto border-t border-noche-filete px-4 py-4 text-meta text-noche-texto-2">
+          <p className="border-t border-noche-filete px-4 py-4 text-meta text-noche-texto-2">
             Propuesta para el reto de la Rama Judicial. Prototipo con datos ficticios.
           </p>
         </div>
       ) : null}
+      {ruta !== "/" ? <nav aria-label="Accesos de audiencia" className="barra-inferior sobre-noche">
+        {["/bandeja", "/terminos", "/agenda"].flatMap(href => ENLACES.filter(e => e.href === href)).map(e => <Link key={e.href} href={e.href} aria-current={activo(e.href) ? "page" : undefined}><span aria-hidden="true">{e.href === "/bandeja" ? "▤" : e.href === "/agenda" ? "▦" : "+"}</span><span>{e.texto}{e.href === "/bandeja" ? ` ${pendientes}` : ""}</span></Link>)}
+        <button type="button" aria-expanded={abierto} aria-controls="menu-principal" onClick={e => { origen.current = e.currentTarget; setAbierto(true); }}><span aria-hidden="true">···</span><span>Más</span></button>
+      </nav> : null}
     </header>
   );
 }

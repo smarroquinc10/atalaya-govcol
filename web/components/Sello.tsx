@@ -38,12 +38,12 @@ export function Sello({ procedencias, id }: { procedencias: Procedencia[]; id?: 
                 {SIGLA[p.fuente]}
               </span>
               <span className="cifras col-start-2 text-texto-2 sm:col-start-auto">
-                {verbo(p)} {fechaHora24(p.consultado)}
+                Modo demostración · {verbo(p).toLowerCase()} el {fechaHora24(p.consultado)} (simulado)
               </span>
               <span className="col-start-2 sm:col-start-auto">
                 {p.url ? (
-                  <a href={p.url} target="_blank" rel="noreferrer" className="inline-flex min-h-6 items-center gap-1 text-enlace">
-                    Ver actuación original
+                  <a href={p.url} target="_blank" rel="noreferrer" className="inline-flex min-h-fila items-center gap-1 text-enlace">
+                    Verificar en la fuente oficial
                     <IconoExterno className="size-3 shrink-0" />
                     <span className="sr-only"> en {f.nombre}, se abre en otra pestaña</span>
                   </a>
@@ -60,7 +60,7 @@ export function Sello({ procedencias, id }: { procedencias: Procedencia[]; id?: 
   );
 }
 
-/** Sello abreviado para el expediente: siglas con su llamada («SGDE¹ · CPNU²»). */
+/** Sello abreviado para el expediente: siglas con su llamada (SGDE¹ · CPNU²). */
 export function SelloAbreviado({ procedencias }: { procedencias: Procedencia[] }) {
   return (
     <p className="text-meta text-texto-2">

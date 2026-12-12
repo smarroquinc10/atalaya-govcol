@@ -8,7 +8,7 @@
   - `POST /modulosEspeciales_SIUGJ/paginasFunciones/funcionesBuscadorProceso.php` usa `funcion=2` para búsqueda y `funcion=4` para actuaciones, ambas con `captcha_token`;
   - hay reCAPTCHA v2 desde la carga, y el reconocimiento se detuvo sin enviar búsquedas.
 - **Publicaciones (V, sin captcha):** `/principalPortal/publicaciones.php`, con `POST /modulosEspeciales_SIUGJ/paginasFunciones/funcionesScriptsFormularios.php`:
-  - `funcion=19` busca despachos («laboral» devuelve 471);
+  - `funcion=19` busca despachos (“laboral” devuelve 471);
   - `funcion=15` da el conteo por mes;
   - `funcion=18` lista `{idRegistro, noEstado, idDocumento, fechaEstado, totalProvidencias}`;
   - las respuestas tardan entre 0,4 y 2,3 s.

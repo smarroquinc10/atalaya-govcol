@@ -49,17 +49,10 @@ def comparar(anterior: dict[str, str], actual: dict[str, str]) -> list[tuple[str
 
 
 def _buscar_actuacion(sesion, consulta, dato):
-    """Busca primero la identidad de la fuente y luego coincidencia entre fuentes."""
-    acto = sesion.scalar(select(Actuacion).join(Observacion).join(Consulta).where(
+    """La identidad pertenece a la fuente; coincidencias textuales no fusionan registros."""
+    return sesion.scalar(select(Actuacion).where(
         Actuacion.proceso_id == consulta.proceso_id,
-        Consulta.fuente_id == consulta.fuente_id, Observacion.clave == dato.clave))
-    if acto is not None:
-        return acto
-    usados = select(Observacion.actuacion_id).join(Consulta).where(
-        Consulta.fuente_id == consulta.fuente_id)
-    return sesion.scalar(select(Actuacion).join(Observacion).where(
-        Actuacion.proceso_id == consulta.proceso_id, Observacion.huella == dato.huella,
-        Actuacion.id.not_in(usados)).order_by(Actuacion.id))
+        Actuacion.clave == f"{consulta.fuente_id}:{dato.clave}"))
 
 
 def _guardar_observaciones(sesion, consulta, datos):

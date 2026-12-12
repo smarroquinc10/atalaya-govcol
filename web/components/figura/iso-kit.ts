@@ -1,5 +1,5 @@
 /*
-  Copia del núcleo de la habilidad «anatomy» (kit/iso-kit.ts): cámara isométrica, sólidos y trazos.
+  Copia del núcleo de la habilidad anatomy (kit/iso-kit.ts): cámara isométrica, sólidos y trazos.
   No se edita a mano; si se actualiza, se vuelve a copiar. Solo lo usa components/figura.
 */
 export type Flat = [number, number];

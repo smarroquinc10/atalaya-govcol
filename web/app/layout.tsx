@@ -1,3 +1,5 @@
+import { BarraAccesibilidad } from "@/components/BarraAccesibilidad";
+import { INICIO_ACCESIBILIDAD } from "@/lib/accesibilidad";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import { BarraGovco } from "@/components/BarraGovco";
@@ -36,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | Atalaya GovCol",
   },
   description:
-    "Propuesta para el reto de la Rama Judicial. Atalaya consulta cada mañana el correo y las plataformas judiciales y le muestra solo lo que cambió en sus procesos, con la fuente y el enlace al original. Prototipo con datos ficticios.",
+    "Propuesta para el reto de la Rama Judicial. Atalaya reúne las consultas que usted solicita, con su procedencia y un enlace para verificarlas. Incluye ejemplos ficticios identificados como demostración.",
 };
 
 export const viewport: Viewport = {
@@ -47,7 +49,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-tema="claro": el modo oscuro de tokens.css se enciende cuando todas las pantallas usen
     // los tokens semánticos; hoy bandeja, ficha, agenda, fuentes y registro aún llevan colores fijos.
-    <html lang="es-CO" data-tema="claro" className={`${serif.variable} ${sans.variable} ${mono.variable} h-full antialiased`}>
+    <html suppressHydrationWarning lang="es-CO" data-tema="claro" className={`${serif.variable} ${sans.variable} ${mono.variable} h-full antialiased`}>
+      <head><script dangerouslySetInnerHTML={{ __html: INICIO_ACCESIBILIDAD }} /></head>
       <body className="flex min-h-full flex-col bg-lienzo text-texto">
         <a
           href="#contenido"
@@ -57,8 +60,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <BarraGovco />
         <p className="border-b border-filete bg-hundido">
-          <span className="mx-auto block max-w-pagina px-4 py-2.5 font-mono text-micro uppercase text-texto-2 sm:px-6 lg:px-8">
-            Propuesta para el reto de la Rama Judicial · Prototipo con datos ficticios
+          <span className="aviso-prototipo mx-auto block max-w-pagina text-texto-2">
+            Atalaya es un proyecto independiente. No es un sitio oficial del Estado ni de la Rama Judicial.
           </span>
         </p>
         <Navegacion />
@@ -66,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Pie />
+        <BarraAccesibilidad />
       </body>
     </html>
   );

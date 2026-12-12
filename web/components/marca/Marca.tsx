@@ -35,7 +35,7 @@ interface Props {
   decorativa?: boolean;
 }
 
-/** Marca completa con el descriptor «GOVCOL». Mínimo 320 px de ancho. */
+/** Marca completa con el descriptor GOVCOL. Mínimo 320 px de ancho. */
 export function MarcaGovcol({ tono = "claro", className, decorativa }: Props) {
   const g = HORIZONTAL;
   return (

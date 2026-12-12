@@ -27,4 +27,4 @@ Logo de la diseñadora (Camila): un ojo con un reloj, porque Atalaya vigila los 
 
 ## Decisión pendiente del operador
 
-El descriptor: «GOVCOL», como en la lámina, o «VIGILANCIA PROCESAL». Hay un juego completo de archivos para cada uno. La recomendación (DESIGN.md, 1.3) es sacar el descriptor del logo y dejar «GovCol 2026» solo como sufijo del evento, porque «Gov» junto a un ojo sugiere carácter oficial y vigilancia estatal. Mientras se decide, la aplicación usa la marca compacta, sin descriptor.
+El descriptor: “GOVCOL”, como en la lámina, o “VIGILANCIA PROCESAL”. Hay un juego completo de archivos para cada uno. La recomendación (DESIGN.md, 1.3) es sacar el descriptor del logo y dejar “GovCol 2026” solo como sufijo del evento, porque “Gov” junto a un ojo sugiere carácter oficial y vigilancia estatal. Mientras se decide, la aplicación usa la marca compacta, sin descriptor.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ConsultaEnVivo, PegarRadicados, RegistrarProceso, SubirHoja } from "@/components/Registro";
+import { ConsultaEnVivo } from "@/components/Registro";
+import { CargaMasiva } from "@/components/CargaMasiva";
 
 export const metadata: Metadata = { title: "Registrar un proceso" };
 
@@ -11,13 +12,15 @@ export const metadata: Metadata = { title: "Registrar un proceso" };
 */
 
 export default function Registrar() {
+  const configurado = Number(process.env.ATALAYA_LIMITE_LOTE ?? 20);
+  const limite = Number.isSafeInteger(configurado) && configurado > 0 ? Math.min(configurado, 50) : 20;
   return (
     <div>
       <header className="border-b border-filete bg-hoja">
         <div className="mx-auto max-w-pagina px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
           <h1 className="titular text-titulo-1 sm:text-cifra">Registrar un proceso</h1>
           <p className="mt-3 max-w-lectura text-cuerpo text-texto-2">
-            Desde que lo registra, Atalaya lo consulta cada mañana en las fuentes que lo cubren y le avisa solo si hay algo nuevo.
+            Consulte procesos y guárdelos en su cartera de este navegador. Las consultas se hacen cuando usted las solicita; no se envían avisos automáticos.
           </p>
         </div>
       </header>
@@ -27,17 +30,17 @@ export default function Registrar() {
           <h2 id="uno" className="sr-only">
             Registrar un proceso por su radicado
           </h2>
-          <RegistrarProceso />
+          <ConsultaEnVivo />
         </section>
 
         <aside aria-label="Antes de registrar" className="lg:pt-1">
           <div className="border-t border-filete-fuerte pt-3">
             <p className="versalitas text-texto-2">Nota</p>
             <p className="mt-2 text-ui text-texto">
-              La primera consulta es el punto de partida: lo que ya existía en el expediente no se le avisa como novedad.
+              Atalaya no es un canal de notificación. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley.
             </p>
             <p className="mt-3 text-ui text-texto-2">
-              Esta es una demostración: nada de lo que escriba aquí se guarda.
+              Atalaya no reemplaza la revisión en las plataformas oficiales. Cálculo de apoyo con los datos que usted confirmó. No reemplaza la verificación en el expediente ni incluye suspensiones que no haya registrado.
             </p>
           </div>
         </aside>
@@ -48,28 +51,10 @@ export default function Registrar() {
           <h2 id="varios" className="titular text-titulo-2">
             Registrar varios procesos
           </h2>
-          <p className="mt-1 max-w-lectura text-ui text-texto-2">
-            Prototipo: revisa que cada radicado tenga 23 dígitos, pero todavía no los registra.
-          </p>
-          <div className="mt-6 grid gap-10 lg:grid-cols-2">
-            <PegarRadicados />
-            <SubirHoja />
-          </div>
+          <CargaMasiva limite={limite} />
         </div>
       </section>
 
-      <section aria-labelledby="en-vivo" className="mx-auto max-w-pagina px-4 pt-12 sm:px-6 lg:px-8">
-        <h2 id="en-vivo" className="titular text-titulo-2">
-          Consultar un radicado en vivo
-        </h2>
-        <p className="mt-1 max-w-lectura text-ui text-texto-2">
-          Escriba un radicado real: Atalaya consulta la CPNU de la Rama Judicial y le muestra despacho, fechas y actuaciones, sin las partes. Es la
-          única consulta real de esta demostración.
-        </p>
-        <div className="mt-6 max-w-3xl">
-          <ConsultaEnVivo />
-        </div>
-      </section>
     </div>
   );
 }

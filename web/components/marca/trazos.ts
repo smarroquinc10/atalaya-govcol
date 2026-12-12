@@ -1,7 +1,7 @@
 /*
   Trazos de la marca de Atalaya, extraídos de docs/diseno/marca/*.svg (generados por generar_marca.py).
   No se editan a mano: si cambia la marca, se regeneran desde esos SVG.
-  Logotipo (Montserrat 700) y descriptor «GOVCOL» (Montserrat 500) van trazados a contornos.
+  Logotipo (Montserrat 700) y descriptor GOVCOL (Montserrat 500) van trazados a contornos.
 */
 
 /** Marca horizontal con descriptor. viewBox 0 0 459.38 103.28 */

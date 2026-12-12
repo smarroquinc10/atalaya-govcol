@@ -19,7 +19,7 @@ BORRADOR – requiere revisión de abogado
 - **[S]** supuesto por verificar.
 - **[R]** recomendación de esta evaluación.
 - **V0 a V32:** pendientes jurídicos de la lista consolidada de `tratamiento-datos.md`.
-- **«por verificar»:** norma no cotejada con el texto oficial (sección 15).
+- **“por verificar”:** norma no cotejada con el texto oficial (sección 15).
 
 ## 1. Conclusión
 
@@ -48,7 +48,7 @@ BORRADOR – requiere revisión de abogado
 
 - [H] El prototipo usa datos ficticios y una cuenta de demostración aislada, sin usuarios reales.
 - [H] En el reconocimiento de fuentes, un radicado de prueba que se creía ficticio resultó real. Los datos recibidos se borraron, pero la matriz de fuentes exige una revisión documentada que sigue pendiente. [R] Cerrarla antes de cualquier solicitud formal a la Rama Judicial.
-- [D] La arquitectura admite «como máximo, una consulta en vivo» en la demostración. Esa consulta trae datos reales de un proceso real. [R] Omitirla, o limitarla a un proceso propio de quien presenta, sin mostrar nombres de partes y sin dejar rastro en capturas, videos ni en el repositorio.
+- [D] La arquitectura admite “como máximo, una consulta en vivo” en la demostración. Esa consulta trae datos reales de un proceso real. [R] Omitirla, o limitarla a un proceso propio de quien presenta, sin mostrar nombres de partes y sin dejar rastro en capturas, videos ni en el repositorio.
 - [S] El sitio público genera registros técnicos de sus visitantes en el proveedor de alojamiento. Falta el inventario de cookies (V24).
 
 ### 2.3 Responsable y roles
@@ -130,7 +130,7 @@ BORRADOR – requiere revisión de abogado
 |---|---|---|
 | Cuenta, preferencias y registros de uso del usuario | Autorización previa, expresa e informada (Ley 1581 de 2012, art. 9), con prueba conservada (Decreto 1377 de 2013, art. 8, por verificar). [D] Casilla no premarcada, con versión del texto y fecha. | Viable. Falta el texto de la autorización y validar el mecanismo (V32). |
 | Radicados, alias y seguimientos | La misma autorización. [H] Registrar un radicado no prueba que el usuario sea parte o apoderado. | Viable para los datos del usuario. No cubre a las partes. |
-| Actuaciones de procesos en curso (datos de las partes) | Excepción de dato público (Ley 1581 de 2012, art. 10, lit. b, por verificar). Está en duda: solo ampara datos públicos «por su naturaleza» (Decreto 1377 de 2013, art. 3, num. 2, y art. 5, inciso 2). El ejemplo de la norma son las sentencias ejecutoriadas, no las actuaciones en trámite. Según el análisis jurídico, Colombia no prevé el interés legítimo. | **Sin fundamento confirmado (V5).** Alternativa si opera una entidad pública: art. 10, lit. a (por verificar). |
+| Actuaciones de procesos en curso (datos de las partes) | Excepción de dato público (Ley 1581 de 2012, art. 10, lit. b, por verificar). Está en duda: solo ampara datos públicos “por su naturaleza” (Decreto 1377 de 2013, art. 3, num. 2, y art. 5, inciso 2). El ejemplo de la norma son las sentencias ejecutoriadas, no las actuaciones en trámite. Según el análisis jurídico, Colombia no prevé el interés legítimo. | **Sin fundamento confirmado (V5).** Alternativa si opera una entidad pública: art. 10, lit. a (por verificar). |
 | Datos sensibles dentro de actuaciones o correos | Tratamiento prohibido salvo excepción (Ley 1581 de 2012, art. 6, por verificar). Un dato sensible no es dato público, así que la excepción anterior no aplica. La excepción de defensa judicial (art. 6, lit. d) es de alcance dudoso para un proveedor tecnológico. | **Sin fundamento confirmado (V8).** [R] No almacenar el texto donde abunden. |
 | Datos de niños, niñas y adolescentes | Exigen autorización del representante legal (Decreto 1377 de 2013, art. 12), que no existe. | Fuera del piloto [D]. |
 | Contenido de correos reenviados (datos de terceros) | La autorización del usuario no suple la de los terceros. Depende de la legitimación del usuario como parte o apoderado y de la calificación de roles (V2). Para abogados, autorización escrita del cliente (Ley 1123 de 2007, art. 34, lit. f; alcance por verificar, V11). | Pendiente. [R] Autorización separada y opcional. |
@@ -142,7 +142,7 @@ BORRADOR – requiere revisión de abogado
 | Correo | [D] El usuario reenvía el correo del despacho a una dirección propia de Atalaya. Lo recibe Resend y lo entrega por un webhook firmado. | Remitente, asunto, cuerpo, adjuntos y enlaces. Puede traer datos de partes, terceros y menores. | [D] Solo los campos extraídos del n.º 5 del inventario. Cuerpo y adjuntos se descartan. | Simulado hoy. [S] Resend almacena los correos recibidos; retención y borrado sin verificar. |
 | SGDE | [H] No tiene consulta pública. El despacho comparte el expediente con un enlace y un token enviados al correo del destinatario. | El expediente completo, al que Atalaya no entra. | El enlace que llegó por correo y la vigencia que declare. [D] El servidor nunca abre el enlace. | Sin conector. La persona destinataria abre el expediente con sus propios permisos. |
 | CPNU | [D] Hoy, a través de Croma (`cases-by-radicado`). [H] La consulta pública directa responde por radicado sin autenticación. | Despacho, clase, actuaciones y sujetos procesales. [H] Entrega nombres de partes sin autenticación. | Despacho, clase, actuaciones y resultado de cada consulta. [R] Sin sujetos procesales. | Vía Croma en la arquitectura y el código. Conector directo apagado hasta tener autorización. |
-| SAMAI | [H] Búsqueda directa por radicado y corporación, sin autenticación. [S] Cobertura a través de Croma sin establecer. | Datos básicos del proceso; los resultados traen nombres de partes. No hay acceso verificado a las actuaciones. | Existencia del proceso y despacho. | Conector de solo búsqueda, apagado hasta tener autorización. Hoy un proceso de SAMAI aparece como «fuera de cobertura». |
+| SAMAI | [H] Búsqueda directa por radicado y corporación, sin autenticación. [S] Cobertura a través de Croma sin establecer. | Datos básicos del proceso; los resultados traen nombres de partes. No hay acceso verificado a las actuaciones. | Existencia del proceso y despacho. | Conector de solo búsqueda, apagado hasta tener autorización. Hoy un proceso de SAMAI aparece como “fuera de cobertura”. |
 | Publicaciones Procesales | [H] Páginas por despacho y rango de fechas, con PDF de estados. No hay búsqueda por radicado. | Estados, traslados, avisos y edictos con nombres de partes de procesos propios y ajenos. | [D] Nada en la primera versión: Atalaya vigila actuaciones, no estados. [R] Si se construye, sin guardar el PDF ni su texto y con confirmación humana de cada coincidencia. | No construido. |
 | Gestor SIUGJ | [H] La consulta de procesos exige captcha y permite buscar por nombre o cédula. Las publicaciones por despacho no tienen captcha. | Estados por despacho con número, fecha y total de providencias. | Nada de la consulta de procesos. De las publicaciones, solo un aviso a nivel de despacho. | Consulta de procesos: manual, sin conector. Publicaciones: conector tardío y condicionado. |
 | Croma (intermediario, no es una de las seis fuentes) | [D] API comercial con clave. Atalaya le envía radicados y, para entidades, NIT o nombre. | [S] Procesos y hasta cuarenta actuaciones por radicado, según su documentación. | Lo indicado para CPNU. | Ruta principal hoy. Origen de sus datos, condiciones y rol jurídico sin establecer. |
@@ -172,7 +172,7 @@ BORRADOR – requiere revisión de abogado
 | RG7 | Responsable sin definir: nadie responde por derechos, incidentes ni contratos (V1, V25). | Alta | Alto | Alto |
 | RG8 | Consulta automatizada sin autorización de las plataformas y uso de un intermediario cuyo título de acceso a los datos no se conoce (V22; Ley 599 de 2000, arts. 269A y 269F, por verificar). | Alta | Alto | Alto |
 | RG9 | Envío de datos a proveedores en otros países sin contrato de transmisión revisado ni región elegida (V14 a V17). | Media | Medio | Medio |
-| RG10 | Datos inexactos: copia de una actuación ya corregida o retirada en la fuente, o un «sin cambios» que en realidad fue una consulta fallida o incompleta. | Media | Alto | Alto |
+| RG10 | Datos inexactos: copia de una actuación ya corregida o retirada en la fuente, o un “sin cambios” que en realidad fue una consulta fallida o incompleta. | Media | Alto | Alto |
 | RG11 | Apariencia de servicio oficial que vicia la autorización (V23). | Alta | Medio | Medio |
 | RG12 | Incidente de seguridad: llave expuesta, acceso indebido a la base o datos reales en el repositorio público. | Media | Alto | Alto |
 | RG13 | Partes de un proceso sin vía para ejercer sus derechos (V7). | Alta | Medio | Medio |
@@ -193,8 +193,8 @@ BORRADOR – requiere revisión de abogado
 | C8 | Exclusión de penal, familia y procesos con menores; clasificación por contenido e indicadores de reserva en cualquier especialidad. | [D] | RG2 |
 | C9 | Modo restringido donde abunden datos sensibles (laboral, responsabilidad médica, tutelas de salud): solo fecha, tipo y enlace; sin correos. | [R] | RG1, RG2 |
 | C10 | Minimización: sin campo de partes; sin nombres en registros, cachés ni telemetría; respuesta cruda apagada. | [D] | RG1, RG2, RG14 |
-| C11 | Exactitud: tres estados que no se mezclan, procedencia y hora de obtención visibles, «historial parcial». Revalidación contra la fuente y propagación de retiros. | [D] los estados y la procedencia; [R] la revalidación | RG10 |
-| C12 | Aviso de herramienta independiente y de no notificación; sin identidad visual oficial; «GovCol» fuera de lo visible. | [D] | RG11 |
+| C11 | Exactitud: tres estados que no se mezclan, procedencia y hora de obtención visibles, “historial parcial”. Revalidación contra la fuente y propagación de retiros. | [D] los estados y la procedencia; [R] la revalidación | RG10 |
+| C12 | Aviso de herramienta independiente y de no notificación; sin identidad visual oficial; “GovCol” fuera de lo visible. | [D] | RG11 |
 | C13 | Secretos fuera del código y revocación inmediata; cifrado en tránsito; auditoría con esquema cerrado. Procedimiento de incidentes y de reporte a la SIC (V20). | [D] lo técnico; [R] el procedimiento; [S] cifrado en reposo a cargo de cada proveedor | RG12 |
 | C14 | Canal de titulares sin necesidad de cuenta, verificación proporcional y registro de solicitudes. Procedimiento para partes que no son usuarias. | [D] el canal; [R] el procedimiento | RG13 |
 | C15 | Plazos por categoría, supresión de actuaciones que nadie sigue e inventario de copias por proveedor. | [R] | RG14 |
@@ -232,7 +232,7 @@ El residual supone que los controles [D] funcionan y que los [R] se adoptan. Cua
 
 **Usuarios:**
 
-- [D] La pantalla «Mis autorizaciones y datos» permite revocar, exportar y borrar.
+- [D] La pantalla “Mis autorizaciones y datos” permite revocar, exportar y borrar.
 - [R] Revocar el reenvío de correos desactiva la dirección y suprime lo ingresado (Decreto 1377 de 2013, art. 9).
 
 **Partes y otros terceros:**
@@ -247,7 +247,7 @@ El residual supone que los controles [D] funcionan y que los [R] se adoptan. Cua
 - **Consultas:** respuesta en máximo diez días hábiles, prorrogables por cinco.
 - **Reclamos:** respuesta en máximo quince días hábiles, prorrogables por ocho.
 - **Reclamo incompleto:** se requiere al interesado dentro de los cinco días siguientes.
-- **Reclamo completo:** se incluye la leyenda «reclamo en trámite» en máximo dos días hábiles.
+- **Reclamo completo:** se incluye la leyenda “reclamo en trámite” en máximo dos días hábiles.
 - **Acceso gratuito:** al menos una vez cada mes calendario.
 - **Legitimados:** titulares, causahabientes, representantes y apoderados.
 - **Queja ante la SIC:** después de agotar el trámite ante el responsable.
@@ -326,8 +326,8 @@ Los insumos no dicen lo mismo en varios puntos. La tabla indica qué criterio si
 | Decisiones que el análisis jurídico aún trata como abiertas | Modelos de lenguaje (opcionales frente a fuera de la primera versión), contenido de correos (V13) y especialidades excluidas (V10). | Se sigue la arquitectura, que es la decisión más reciente y la más restrictiva. [R] Cerrar formalmente V10 y V13. |
 | Nombres de partes y anotaciones | El modelo de datos no tiene campo de partes y la matriz pide no guardar sujetos procesales ni anotaciones. La arquitectura muestra las partes tras confirmar el proceso y guarda el texto original de la actuación. | Se asume que no se persisten nombres de partes. [R] Definir qué campos de la fuente componen el texto original. |
 | Búsqueda por cédula | La arquitectura la admite en el piloto para el ciudadano en causa propia. La matriz la excluye. | Deshabilitada. La autorización del solicitante no cubre a las demás personas que devuelva la búsqueda. |
-| Nombre y dominio | La arquitectura retira «GovCol» de lo visible y dice que no se compró dominio. El sitio vigente es atalayagovcol.tech, con respaldo en atalaya-govcol.vercel.app. | RG11 queda en medio. [R] Decidir nombre y dominio con la Rama Judicial (V23). |
-| Términos de los arts. 14 y 15 | El anexo C del análisis jurídico los da por cotejados. La arquitectura los mantiene como pendientes. | Se citan con la marca «por verificar». [R] Que el revisor jurídico cierre el punto. |
+| Nombre y dominio | La arquitectura retira “GovCol” de lo visible y dice que no se compró dominio. El sitio vigente es atalayagovcol.tech, con respaldo en atalaya-govcol.vercel.app. | RG11 queda en medio. [R] Decidir nombre y dominio con la Rama Judicial (V23). |
+| Términos de los arts. 14 y 15 | El anexo C del análisis jurídico los da por cotejados. La arquitectura los mantiene como pendientes. | Se citan con la marca “por verificar”. [R] Que el revisor jurídico cierre el punto. |
 | Cohorte del piloto y exclusiones | Las fichas ponen en fase 1a a abogados y consultorios que llevan procesos de familia. La arquitectura excluye familia. | [R] Rechazar o restringir esos radicados al registrarlos. [S] Los dígitos de especialidad del radicado lo permitirían; las tutelas exigen clasificación por contenido. |
 | Modo de acceso al correo | La arquitectura prevé el reenvío por el usuario. La matriz describe la lectura directa del buzón institucional. | Solo se evaluó el reenvío. La lectura directa exige credenciales y una evaluación nueva. |
 | Firma en las fichas | `fichas.md` termina con el nombre y el cargo de una persona. | [R] Confirmar si es un dato real y, si lo es, retirarlo del repositorio público. |

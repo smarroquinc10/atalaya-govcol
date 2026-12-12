@@ -12,7 +12,7 @@ function cargar(respuesta, limite = '20') {
   }).outputText;
   vm.runInNewContext(codigo, {
     exports: modulo.exports, module: modulo, Response, Request, URL, AbortSignal, console,
-    process: { env: { CROMA_API_KEY: 'credencial-ficticia', ATALAYA_LIMITE_DIA: limite } },
+    process: { env: { CROMA_API_KEY: 'credencial-ficticia', ATALAYA_LIMITE_DIA: limite, ATALAYA_LIMITE_IP: '3' } },
     fetch: async (url, opciones) => {
       llamadas.push({ url, opciones });
       return Response.json({ data: respuesta });
@@ -28,7 +28,7 @@ function solicitud(radicado, ip = 'ficticia', origen = 'https://example.org') {
   });
 }
 
-test('SAMAI normaliza actuaciones sin exponer partes', async () => {
+test('SAMAI conserva partes públicas según la decisión del operador', async () => {
   const { post, llamadas } = cargar({
     found: true, process: { plaintiff: 'Persona Ficticia', clase: 'Clase ficticia' },
     parties: [{ name: 'Persona Ficticia' }],
@@ -44,8 +44,16 @@ test('SAMAI normaliza actuaciones sin exponer partes', async () => {
   assert.equal(d.enlace, 'https://example.org/exp');
   assert.equal(d.actuaciones[0].registrada, '2099-01-03');
   assert.equal(d.actuaciones[0].conDocumentos, true);
-  assert.equal(JSON.stringify(d).includes('Persona Ficticia'), false);
+  assert.equal(d.partes[0].nombre, 'Persona Ficticia');
+  assert.equal(JSON.parse(llamadas[0].opciones.body).per_page, 200);
   assert.equal(r.headers.get('cache-control'), 'no-store');
+});
+
+test('expediente reservado no expone metadatos ni partes', async () => {
+  const {post}=cargar({found:true,process:{is_private:true},details:{court:'Despacho reservado'},parties:[{name:'Parte reservada'}],actions:[]});
+  const d=await(await post(solicitud('76001333300720259007800'))).json();
+  assert.equal(d.reservado,true);
+  for(const campo of ['despacho','radicado','partes','totalActuaciones','enlace']) assert.equal(d[campo],undefined);
 });
 
 test('CPNU conserva ruta y fuente; found falso no inventa actuaciones', async () => {
@@ -54,6 +62,14 @@ test('CPNU conserva ruta y fuente; found falso no inventa actuaciones', async ()
   assert.equal(d.fuente, 'Rama Judicial vía Croma');
   assert.equal(d.encontrado, false);
   assert.match(llamadas[0].url, /rama-judicial/);
+});
+
+test('la ruta pública consulta Civil en Rama y nunca invoca SAMAI', async () => {
+  const { post, llamadas } = cargar({ found: false });
+  assert.equal((await post(solicitud('11001.31.03.012.2025.90456.00'))).status, 200);
+  assert.equal(llamadas.length, 1);
+  assert.match(llamadas[0].url, /rama-judicial/);
+  assert.ok(llamadas.every(l => !l.url.includes('samai')));
 });
 
 test('mantiene mismo origen y límites por IP y diarios', async () => {

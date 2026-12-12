@@ -28,7 +28,7 @@ Todos los SVG de la marca llevan el logotipo y el descriptor **trazados a contor
 
 ## 1. Veredicto del logo
 
-**Se conserva el logo de la diseñadora.** El concepto ojo con reloj nombra lo que hace el producto (vigilar procesos y el tiempo de sus actuaciones), evita la iconografía gastada del derecho (balanzas, mazos, columnas) y la pareja azul noche más ámbar cae en la familia cromática de las firmas y bases jurídicas de referencia (Cravath usa `#002554`, Lexis+ `#00172E`). Ninguna revisión encontró una razón fuerte para reemplazarlo. La revisión adversarial sí señaló dos riesgos de lectura (el descriptor «GOVCOL» y el parecido del símbolo con íconos de biblioteca) que se tratan en 1.3 y 1.6 como decisiones y propuestas, no como reemplazos.
+**Se conserva el logo de la diseñadora.** El concepto ojo con reloj nombra lo que hace el producto (vigilar procesos y el tiempo de sus actuaciones), evita la iconografía gastada del derecho (balanzas, mazos, columnas) y la pareja azul noche más ámbar cae en la familia cromática de las firmas y bases jurídicas de referencia (Cravath usa `#002554`, Lexis+ `#00172E`). Ninguna revisión encontró una razón fuerte para reemplazarlo. La revisión adversarial sí señaló dos riesgos de lectura (el descriptor “GOVCOL” y el parecido del símbolo con íconos de biblioteca) que se tratan en 1.3 y 1.6 como decisiones y propuestas, no como reemplazos.
 
 ### 1.1 Qué se conserva
 
@@ -38,7 +38,7 @@ Todos los SVG de la marca llevan el logotipo y el descriptor **trazados a contor
 - La proporción ancho : alto del ojo, 1,82 : 1, y el diámetro del iris respecto al grosor del trazo (6,7 veces).
 - La posición de las manecillas (larga a las 12, corta hacia las 4) y el arco desde las 12 hasta cerca de las 2:30.
 - El logotipo en Montserrat 700 y la equivalencia entre el fuste de las letras y el grosor del párpado (10 unidades cada uno).
-- El descriptor «GOVCOL» de la lámina, en su propio juego de archivos y con sus medidas: mayúscula al 36 % de la del nombre, ancho del 55 % del nombre, separación de 0,52 alturas de mayúscula (medido en la lámina).
+- El descriptor “GOVCOL” de la lámina, en su propio juego de archivos y con sus medidas: mayúscula al 36 % de la del nombre, ancho del 55 % del nombre, separación de 0,52 alturas de mayúscula (medido en la lámina).
 - El ícono de aplicación con esquinas redondeadas: es convención de la plataforma.
 
 ### 1.2 Qué se refina y por qué
@@ -54,28 +54,28 @@ Unidad de medida: u = grosor del párpado.
 | La punta de la manecilla larga quedaba a 0,2 u del arco y se tocaban a 180 px | Manecilla larga acortada de 12,64 a 11,6: holgura de 0,3 u | Revisión adversarial, m4. |
 | Versión de una tinta: el arco se funde con el anillo | En las versiones mono el arco se adelgaza (0,5 u) y se separa 0,34 u del anillo | Impresión, sello, fax. |
 | Gris `#565E72` del descriptor sobre azul noche: 2,20 : 1 | En negativo el descriptor va en `#B4BAC7` (7,32 : 1) | Legibilidad. |
-| El descriptor empezaba 9 px a la derecha de la «A» | Borde izquierdo del descriptor alineado con la tinta del nombre (calculado sobre los contornos, no a ojo) | Alineación óptica. |
+| El descriptor empezaba 9 px a la derecha de la “A” | Borde izquierdo del descriptor alineado con la tinta del nombre (calculado sobre los contornos, no a ojo) | Alineación óptica. |
 | Logotipo como texto: sin Montserrat instalada salía Arial | Logotipo y descriptor trazados a contornos en todos los SVG | Revisión adversarial, G3. |
 | El reloj se vuelve mancha a 24 px | Símbolo solo desde 32 px; favicon dibujado de 16 a 31 px | Revisión adversarial, m5. |
 
-### 1.3 El descriptor: «GOVCOL» o «VIGILANCIA PROCESAL»
+### 1.3 El descriptor: “GOVCOL” o “VIGILANCIA PROCESAL”
 
 **Decisión del operador, antes del concurso.** Se entregan dos juegos completos de archivos para que la decisión no dependa de editar nada:
 
 - `*-govcol.svg`: fiel a la lámina de Camila.
-- `*-vigilancia.svg`: con «VIGILANCIA PROCESAL».
+- `*-vigilancia.svg`: con “VIGILANCIA PROCESAL”.
 
-**Recomendación: el descriptor sale del logo**, y «GovCol 2026» queda solo como sufijo del evento, en texto corrido («Atalaya · GovCol 2026»). Razones:
+**Recomendación: el descriptor sale del logo**, y “GovCol 2026” queda solo como sufijo del evento, en texto corrido (“Atalaya · GovCol 2026”). Razones:
 
-- «Gov» más «Col» se lee como gobierno de Colombia. Junto a un ojo, se lee además como «el gobierno vigila», una lectura sensible en un país con historia de interceptaciones ilegales.
+- “Gov” más “Col” se lee como gobierno de Colombia. Junto a un ojo, se lee además como “el gobierno vigila”, una lectura sensible en un país con historia de interceptaciones ilegales.
 - En un servicio privado que reúne datos de la Rama Judicial, sugiere un carácter oficial que no tiene.
-- «Vigilancia procesal» es el nombre de oficio de lo que hace el producto, y cambia la lectura del ojo: vigila expedientes, no personas.
+- “Vigilancia procesal” es el nombre de oficio de lo que hace el producto, y cambia la lectura del ojo: vigila expedientes, no personas.
 
-En la versión 1 los SVG refinados reemplazaron «GOVCOL» antes de que el operador decidiera. Eso se corrige aquí: el juego `govcol` restituye la lámina.
+En la versión 1 los SVG refinados reemplazaron “GOVCOL” antes de que el operador decidiera. Eso se corrige aquí: el juego `govcol` restituye la lámina.
 
-Las consecuencias jurídicas de usar «gov» (Decisión 486 de la CAN, publicidad engañosa, dominio .gov.co) son supuestos sin verificar. Deben consultarse con fuente oficial antes de afirmarlas. La nota del repositorio dice que el nombre está por confirmar con los organizadores del hackathon.
+Las consecuencias jurídicas de usar “gov” (Decisión 486 de la CAN, publicidad engañosa, dominio .gov.co) son supuestos sin verificar. Deben consultarse con fuente oficial antes de afirmarlas. La nota del repositorio dice que el nombre está por confirmar con los organizadores del hackathon.
 
-Una asociación más que conviene conocer: «La Atalaya» es el título en español de la revista de los testigos de Jehová. Un logotipo propio y el descriptor ayudan a diferenciarse en las búsquedas; se evitan imágenes de torres.
+Una asociación más que conviene conocer: “La Atalaya” es el título en español de la revista de los testigos de Jehová. Un logotipo propio y el descriptor ayudan a diferenciarse en las búsquedas; se evitan imágenes de torres.
 
 ### 1.4 Desacuerdos y cómo se resolvieron
 
@@ -90,19 +90,19 @@ Una asociación más que conviene conocer: «La Atalaya» es el título en espa�
 ### 1.5 Lo que la diseñadora debe hacer con estos archivos
 
 1. Enviar su archivo fuente (Illustrator o SVG) para comparar. Los SVG de aquí se construyeron midiendo un PNG.
-2. Revisar el ajuste de pares sobre los contornos. Distancias entre tintas medidas a 1200 px: A–t 16, t–a 7, a–l 20, l–a 16, a–y 22, y–a 15. «t–a» queda apretado y «a–l» abierto. Punto de partida: +10/1000 eme en t–a, −15/1000 en a–l, −5/1000 en l–a.
+2. Revisar el ajuste de pares sobre los contornos. Distancias entre tintas medidas a 1200 px: A–t 16, t–a 7, a–l 20, l–a 16, a–y 22, y–a 15. “t–a” queda apretado y “a–l” abierto. Punto de partida: +10/1000 eme en t–a, −15/1000 en a–l, −5/1000 en l–a.
 3. Elegir entre la marca actual y las propuestas de 1.6.
 
 ### 1.6 Propuestas para Camila (no reemplazan su marca)
 
 Están en `docs/diseno/marca/propuestas/` con una lámina de comparación en PNG.
 
-**Símbolo grabado** (`simbolo-grabado.svg`, `simbolo-grabado-sin-indice.svg`). La revisión adversarial observó que un ojo monolínea de grosor uniforme junto a un reloj monolínea se lee como dos pictogramas de biblioteca pegados (el «eye» y el «clock» de Lucide o Feather). La propuesta conserva la idea y cambia el oficio del trazo:
+**Símbolo grabado** (`simbolo-grabado.svg`, `simbolo-grabado-sin-indice.svg`). La revisión adversarial observó que un ojo monolínea de grosor uniforme junto a un reloj monolínea se lee como dos pictogramas de biblioteca pegados (el “eye” y el “clock” de Lucide o Feather). La propuesta conserva la idea y cambia el oficio del trazo:
 
 - párpado de trazo modulado: 1,0 u en el centro superior e inferior, que se adelgaza a 0,6 u hacia las puntas, con punta en inglete en lugar de redonda; da aspecto de grabado o de instrumento;
 - opcional: marcas de índice de 0,3 u a las 3, 6 y 9, para que se lea como cuadrante de instrumento. La de las 12 no se dibuja: ahí empiezan el arco y la manecilla larga.
 
-**Logotipo A**: Montserrat a peso 640 (la fuente es variable) con interletrado de −2,5 %. Es el paso previo al pedido de fondo: remates cortados rectos en «t», «a» y la cola de «y», a juego con los remates rectos de las manecillas, para que deje de reconocerse como Montserrat Bold de fábrica. Ese corte de remates es dibujo a mano y le corresponde a ella.
+**Logotipo A**: Montserrat a peso 640 (la fuente es variable) con interletrado de −2,5 %. Es el paso previo al pedido de fondo: remates cortados rectos en “t”, “a” y la cola de “y”, a juego con los remates rectos de las manecillas, para que deje de reconocerse como Montserrat Bold de fábrica. Ese corte de remates es dibujo a mano y le corresponde a ella.
 
 **Logotipo B**: Source Serif 4 Semibold en corte de exhibición, coherente con la voz serif de la interfaz.
 
@@ -114,10 +114,10 @@ La lámina `logotipo-a-b.png` muestra las tres opciones a la misma escala con la
 
 1. **Documento, no tablero.** Atalaya se compone como un expediente bien llevado: filas, filetes, márgenes y tipografía. No hay tarjetas flotantes, indicadores gigantes ni gráficas de adorno.
 2. **Cada dato con su cita.** La procedencia (fuente, hora de consulta, enlace) se ve siempre, en el mismo lugar y con la misma forma, como un aparato de cita: llamada en voladita y nota al pie, como en un memorial. Nunca va escondida en un globo emergente.
-3. **Dos voces que no se mezclan, y que se nombran.** Lo que dice el despacho va en serif bajo el rótulo «Texto del despacho»; lo que dice Atalaya va en sans bajo «Explicación de Atalaya». La tipografía refuerza, pero el rótulo es lo que cuenta para un lector de pantalla, el modo lectura y la impresión (WCAG 1.3.1).
+3. **Dos voces que no se mezclan, y que se nombran.** Lo que dice el despacho va en serif bajo el rótulo “Texto del despacho”; lo que dice Atalaya va en sans bajo “Explicación de Atalaya”. La tipografía refuerza, pero el rótulo es lo que cuenta para un lector de pantalla, el modo lectura y la impresión (WCAG 1.3.1).
 4. **Una tinta y un acento.** El azul noche hace el trabajo de titulares, filetes y selección; el cuerpo de texto va en un azul casi negro. El ámbar aparece solo donde una persona debe actuar, y en ningún otro lugar, tampoco en el foco del modo oscuro.
 5. **El color nunca habla solo.** Todo estado lleva forma, ícono y texto (WCAG 1.4.1).
-6. **Incertidumbre visible.** «Sin novedades» y «no se pudo consultar» se ven distintos. Una pantalla que parece tranquila mientras oculta una consulta fallida es el peor error de diseño posible aquí.
+6. **Incertidumbre visible.** “Sin novedades” y “no se pudo consultar” se ven distintos. Una pantalla que parece tranquila mientras oculta una consulta fallida es el peor error de diseño posible aquí.
 7. **Densidad con aire.** Filas de 44 px y texto de interfaz de 14 px, con medida de lectura limitada (68 caracteres) en el texto de las actuaciones.
 8. **Primero el celular.** Todo funciona a 320 px sin desplazamiento horizontal. En el celular la bandeja es una lista compacta; el detalle vive en la ficha.
 
@@ -132,7 +132,7 @@ Las tres familias tienen licencia SIL Open Font License y están en `next/font/g
 | Voz | Familia | Uso | Por qué |
 |---|---|---|---|
 | Exhibición y texto del despacho | **Source Serif 4** (ejes `opsz` y `wght`; normal e itálica) | Titulares, nombre del proceso y de las partes, texto original de cada actuación, llamadas de referencia | Serif de libro con tamaños ópticos: a 32 px toma el corte de exhibición y a 16 px el de lectura. Tiene la seriedad editorial de los referentes sin la solemnidad de una Garamond. |
-| Interfaz | **IBM Plex Sans** (400, 500, 600) | Navegación, tablas, controles, explicaciones, microcopia | Grotesca de voz técnica, cifras tabulares por defecto y «I», «l» y «1» distinguibles, que importa junto a radicados. No es Inter ni Montserrat. |
+| Interfaz | **IBM Plex Sans** (400, 500, 600) | Navegación, tablas, controles, explicaciones, microcopia | Grotesca de voz técnica, cifras tabulares por defecto y “I”, “l” y “1” distinguibles, que importa junto a radicados. No es Inter ni Montserrat. |
 | Identificadores | **IBM Plex Mono** (400, 500) | Solo radicados, siglas de fuente y números de folio | Armoniza con la sans. |
 | Marca | Montserrat 700 y 500 | **Solo** dentro del logotipo, trazada a contornos | Se respeta el trabajo de la diseñadora sin contagiar la interfaz. |
 
@@ -198,7 +198,7 @@ Todos tienen el tono fijo en OKLCH, para que la escala no se vuelva parda en los
 
 **Papel** (tono 85): 0 `#FFFFFF` · **50 `#FCFBF9` (lienzo)** · 100 `#F6F4F0` · 150 `#F0EDE9` · 200 `#E7E4DF` · 300 `#D8D5CF` · 400 `#C1BDB7`.
 
-El lienzo pasó de `#F6F4F0` a casi blanco. El anterior estaba a ΔE2000 1,6 de Tailwind `stone-100` y a 1,2 del crema típico, bajo el umbral perceptible, y crema con serif de exhibición y azul noche es hoy la firma de la página «elegante» generada en serie y del cliché jurídico de azul, dorado y crema. El nuevo lienzo casi no se distingue del blanco (ΔE 1,3), y es la intención: **las hojas se separan con filetes, no con el color del fondo.**
+El lienzo pasó de `#F6F4F0` a casi blanco. El anterior estaba a ΔE2000 1,6 de Tailwind `stone-100` y a 1,2 del crema típico, bajo el umbral perceptible, y crema con serif de exhibición y azul noche es hoy la firma de la página “elegante” generada en serie y del cliché jurídico de azul, dorado y crema. El nuevo lienzo casi no se distingue del blanco (ΔE 1,3), y es la intención: **las hojas se separan con filetes, no con el color del fondo.**
 
 **Grafito** (oscuro; tono 264, croma 0,025): 950 `#0E131D` · 925 `#121722` · 900 `#151B27` · 850 `#1D2330` · 800 `#232936` · 700 `#313947`.
 
@@ -230,9 +230,9 @@ Otros pares verificados: `texto-2` sobre `hundido` 5,55 en claro y 9,21 en oscur
 | Estado | Significa | Texto (claro) | Tinte | Gráfico | Forma obligatoria | Texto sobre hoja / lienzo / tinte | Gráfico sobre hoja / lienzo |
 |---|---|---|---|---|---|---|---|
 | **Conforme** | Fuente funcionando; consulta completa | `#1A5E4A` | `#E6F2EE` | `#3A9478` | Círculo lleno con chulo | 7,65 / 7,40 / 6,67 | 3,69 / 3,57 |
-| **Atención** | «Para revisar»; «requiere su autorización» | `#7A4F00` | `#FBF1D6` | `#F2B704` con borde de 1 px `atencion-borde` `#7A4F00`, o `#A67800` | Cuadrado ámbar con glifo noche; candado | 7,13 / 6,89 / 6,33 | 3,96 / 3,83 |
-| **Falla** | «No respondió»; «con fallas» | `#8E1B33` | `#F9ECEE` | `#8E1B33` | Cuadrado lleno (no disponible); triángulo (con fallas) | 8,92 / 8,62 / 7,75 | 8,92 / 8,62 |
-| **Neutro** | «Sin conector»; «no aplica» | `#565E72` | `#F0EDE9` | `#657594` | Anillo hueco con guion | 6,48 / 6,27 / 5,55 | 4,64 / 4,49 |
+| **Atención** | “Para revisar”; “requiere su autorización” | `#7A4F00` | `#FBF1D6` | `#F2B704` con borde de 1 px `atencion-borde` `#7A4F00`, o `#A67800` | Cuadrado ámbar con glifo noche; candado | 7,13 / 6,89 / 6,33 | 3,96 / 3,83 |
+| **Falla** | “No respondió”; “con fallas” | `#8E1B33` | `#F9ECEE` | `#8E1B33` | Cuadrado lleno (no disponible); triángulo (con fallas) | 8,92 / 8,62 / 7,75 | 8,92 / 8,62 |
+| **Neutro** | “Sin conector”; “no aplica” | `#565E72` | `#F0EDE9` | `#657594` | Anillo hueco con guion | 6,48 / 6,27 / 5,55 | 4,64 / 4,49 |
 | **Novedad** | Actuación no vista | `#0E192E` | — | `#0E192E` | Título en 600 y punto lleno de 8 px | 17,54 / 16,96 | 17,54 / 16,96 |
 
 - El ámbar sobre su propio tinte da 1,62 : 1, por eso el relleno ámbar lleva siempre el borde `atencion-borde` (6,33 : 1 sobre el tinte). La versión 1 lo usaba en el espécimen sin declararlo.
@@ -245,9 +245,9 @@ Separación bajo daltonismo (matrices de Machado 2009, severidad completa, recal
 ### 5.4 Reglas del ámbar
 
 1. `#F2B704` **nunca** es texto, borde ni ícono sobre fondo claro: da 1,82 : 1 sobre blanco. Va como relleno con borde `atencion-borde` y glifo o texto noche encima (7,84 : 1).
-2. Significa una sola cosa: **una persona debe actuar** («para revisar», «requiere su autorización»). No significa plazo, porque Atalaya no cuenta términos. Tampoco es decoración, botón, enlace, foco, progreso ni categoría.
+2. Significa una sola cosa: **una persona debe actuar** (“para revisar”, “requiere su autorización”). No significa plazo, porque Atalaya no cuenta términos. Tampoco es decoración, botón, enlace, foco, progreso ni categoría.
 3. Para texto en tono ámbar se usa `#7A4F00`. Para un gráfico ámbar sin borde sobre claro, `#A67800`.
-4. Proporción: si una pantalla tiene más ámbar que la marca «para revisar» de unas pocas filas, algo está mal. Es una heurística de revisión.
+4. Proporción: si una pantalla tiene más ámbar que la marca “para revisar” de unas pocas filas, algo está mal. Es una heurística de revisión.
 
 ### 5.5 Modo oscuro
 
@@ -299,7 +299,7 @@ No hay barras laterales gruesas. La versión 1 usaba la barra izquierda tres vec
 
 **Sombras.** Ninguna en la página. Una sola (`shadow-flotante`) para lo que flota: menú, diálogo, aviso emergente.
 
-**Movimiento.** 120 a 200 ms con curva `ease-sobrio`, solo para explicar un cambio de estado. La única animación del tema es `animate-aparece`. No hay pulsos, ruedas giratorias ni alertas que «respiran». Se respeta `prefers-reduced-motion`.
+**Movimiento.** 120 a 200 ms con curva `ease-sobrio`, solo para explicar un cambio de estado. La única animación del tema es `animate-aparece`. No hay pulsos, ruedas giratorias ni alertas que “respiran”. Se respeta `prefers-reduced-motion`.
 
 ---
 
@@ -307,8 +307,8 @@ No hay barras laterales gruesas. La versión 1 usaba la barra izquierda tres vec
 
 - **Catálogo propio**, dibujado en `web/components/Iconos.tsx`: retícula de 16, trazo de 1,5 px, remates rectos como los de las manecillas del logo y uniones en inglete. Se retira `@carbon/icons-react`. Tamaños de 16 px en filas y 20 px en navegación, `currentColor`, un solo color por ícono.
 - **Catálogo cerrado de 14 conceptos:** enlace externo, copiar, conforme, atención, falla, sin conector, candado (autorización), documento, correo, filtro, buscar, calendario, reintentar, información. No hay íconos de adorno delante de cada dato.
-- **Prohibido el ojo como ícono de acción.** El ojo es la marca. Para «ver» se usa texto («Ver actuación original») o el ícono de documento.
-- El enlace a una fuente externa no usa «↗»: dice «(fuente externa)» en texto, o lleva el ícono dibujado de enlace externo con ese texto para lector de pantalla.
+- **Prohibido el ojo como ícono de acción.** El ojo es la marca. Para “ver” se usa texto (“Ver actuación original”) o el ícono de documento.
+- El enlace a una fuente externa no usa “↗”: dice “(fuente externa)” en texto, o lleva el ícono dibujado de enlace externo con ese texto para lector de pantalla.
 - Las seis fuentes **no** tienen logo ni color propio. Se identifican con su sigla en Plex Mono (`sigla`, 13 px): CORREO, SGDE, SAMAI, CPNU, PUB y SIUGJ. La primera vez que aparecen en una pantalla llevan el nombre completo al lado.
 
 ---
@@ -328,10 +328,10 @@ Es la cita de cada dato, al pie del contenido que respalda, separado por un file
 
 - Columnas: `[n]` · sigla · verbo y fecha · enlace. Por debajo de 640 px, cada fuente ocupa dos líneas: número y sigla arriba; fecha y enlace abajo.
 - El número va en serif 600, el mismo de la llamada en voladita del texto (`llamada`). En el PDF exportado remite a una nota con la URL legible.
-- Sigla en `sigla`. Verbo («Consultado», «Recibido», «Publicado») y fecha en `text-meta` y `texto-2`, con `cifras`.
-- Enlace subrayado, seguido de «(fuente externa)» y, para lector de pantalla, «se abre en otra pestaña».
+- Sigla en `sigla`. Verbo (“Consultado”, “Recibido”, “Publicado”) y fecha en `text-meta` y `texto-2`, con `cifras`.
+- Enlace subrayado, seguido de “(fuente externa)” y, para lector de pantalla, “se abre en otra pestaña”.
 - Fecha de la actuación, fecha de publicación y hora de consulta son campos distintos y nunca se funden en uno.
-- **Estados:** una fuente; varias que coinciden («Misma actuación en 2 fuentes»); fuentes que no coinciden (8.3); enlace que pide ingreso («Ver original (pide iniciar sesión en SAMAI)»); sin enlace (el original está en el buzón).
+- **Estados:** una fuente; varias que coinciden (“Misma actuación en 2 fuentes”); fuentes que no coinciden (8.3); enlace que pide ingreso (“Ver original (pide iniciar sesión en SAMAI)”); sin enlace (el original está en el buzón).
 - Prohibido: globo emergente como único lugar de la procedencia, fechas relativas sin la fecha absoluta, URL truncada sin texto.
 
 ### 8.2 Bandeja e ítem de novedad
@@ -341,7 +341,7 @@ Es la cita de cada dato, al pie del contenido que respalda, separado por un file
 ```
 ●  Auto que admite la demanda   ■ Para revisar             Fecha de la actuación: 11 dic. 2026
    Texto del despacho
-      «Por reunir los requisitos de ley, se ADMITE la demanda…»¹ ²        ← serif, sangría de 24 px
+      “Por reunir los requisitos de ley, se ADMITE la demanda…”¹ ²        ← serif, sangría de 24 px
    Explicación de Atalaya
    El juzgado aceptó estudiar la demanda y ordenó notificar…              ← sans, texto-2
    ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
@@ -355,23 +355,23 @@ Es la cita de cada dato, al pie del contenido que respalda, separado por un file
    11 dic. 2026, SAMAI CORREO
 ```
 
-- Línea 1: tipo de actuación (600 si no vista, 400 y `texto-2` si vista) y la marca «Para revisar».
+- Línea 1: tipo de actuación (600 si no vista, 400 y `texto-2` si vista) y la marca “Para revisar”.
 - Línea 2: fecha y siglas. El alias del proceso se añade cuando la lista no está agrupada por proceso.
-- El texto original, la explicación y el sello completo van en la ficha. Si se quiere un adelanto, un extracto de dos líneas con «Leer todo» explícito.
+- El texto original, la explicación y el sello completo van en la ficha. Si se quiere un adelanto, un extracto de dos líneas con “Leer todo” explícito.
 - En escritorio también puede elegirse la fila compacta.
 
 **Partes del ítem completo:**
 
-- Columna de 28 px a la izquierda con el punto de novedad si no se ha visto. «No vista» se marca **por peso** (título 600 frente a 400 en `texto-2`), además del punto y de un texto oculto «No vista».
-- Rótulos visibles «Texto del despacho» y «Explicación de Atalaya» (`rotulo-voz`). El texto original va en `<blockquote aria-label="Texto del despacho">` con `texto-original`: serif, sangría de 24 px, sin barra, con comillas angulares, como una transcripción. Va completo o con «Leer todo»; nunca recortado sin aviso.
-- La explicación dice cuando la produjo un modelo de lenguaje: «Explicación generada automáticamente; el texto válido es el original».
-- La fila entera no es un enlace: el título lleva a la ficha y «Ver actuación original» lleva a la fuente.
+- Columna de 28 px a la izquierda con el punto de novedad si no se ha visto. “No vista” se marca **por peso** (título 600 frente a 400 en `texto-2`), además del punto y de un texto oculto “No vista”.
+- Rótulos visibles “Texto del despacho” y “Explicación de Atalaya” (`rotulo-voz`). El texto original va en `<blockquote aria-label="Texto del despacho">` con `texto-original`: serif, sangría de 24 px, sin barra, con comillas angulares, como una transcripción. Va completo o con “Leer todo”; nunca recortado sin aviso.
+- La explicación dice cuando la produjo un modelo de lenguaje: “Explicación generada automáticamente; el texto válido es el original”.
+- La fila entera no es un enlace: el título lleva a la ficha y “Ver actuación original” lleva a la fuente.
 
-**Barra de filtros** sobre la bandeja: «Para revisar (n)», «No vistas (n)», por proceso y por fuente, con el contador en cifras tabulares. El filtro activo va relleno en tinta. A la derecha, «Marcar grupo como visto», por grupo de proceso.
+**Barra de filtros** sobre la bandeja: “Para revisar (n)”, “No vistas (n)”, por proceso y por fuente, con el contador en cifras tabulares. El filtro activo va relleno en tinta. A la derecha, “Marcar grupo como visto”, por grupo de proceso.
 
 **Cabecera de grupo:** alias del proceso (`text-titulo-2`, `titular`), radicado completo (`radicado`) y despacho (`text-meta`). **Queda fija al desplazar** (`position: sticky`), para que siempre se sepa de qué proceso es la novedad que se lee.
 
-**Estados:** no vista, vista, para revisar, discrepancia entre fuentes, lectura de PDF posiblemente incompleta («El documento no se pudo leer completo; ábralo en la fuente»), foco de teclado (anillo doble), seleccionada (`seleccion`).
+**Estados:** no vista, vista, para revisar, discrepancia entre fuentes, lectura de PDF posiblemente incompleta (“El documento no se pudo leer completo; ábralo en la fuente”), foco de teclado (anillo doble), seleccionada (`seleccion`).
 
 ### 8.3 Línea de tiempo numerada del expediente
 
@@ -385,30 +385,30 @@ No.     FECHA          ACTUACIÓN
 
 - De la más reciente a la más antigua. El número es el orden cronológico dentro del expediente (la primera actuación es 001), en Plex Mono 500 con ceros a la izquierda, como un folio, en columna fija de 56 px.
 - Fecha en sans con `cifras`. Tipo de actuación en sans 600. Texto original en serif. Sello abreviado (siglas con su llamada); el completo se abre en la misma entrada.
-- **Discrepancia entre fuentes:** «≠» en mono y una frase neutra en `texto`, con los dos valores y su fuente. Sin color de falla: una diferencia entre fuentes no es una emergencia.
-- Encabezado de la ficha: partes (`text-titulo-1`, `titular`), radicado completo con «Copiar radicado», despacho, fuentes que aplican a ese proceso con su estado (8.4) y «Abrir expediente en [plataforma]».
+- **Discrepancia entre fuentes:** “≠” en mono y una frase neutra en `texto`, con los dos valores y su fuente. Sin color de falla: una diferencia entre fuentes no es una emergencia.
+- Encabezado de la ficha: partes (`text-titulo-1`, `titular`), radicado completo con “Copiar radicado”, despacho, fuentes que aplican a ese proceso con su estado (8.4) y “Abrir expediente en [plataforma]”.
 - Lista semántica ordenada (`<ol reversed>`), con la fecha dentro de `<time datetime>`.
 
 ### 8.4 Indicador de estado de fuente
 
 | Estado | Forma | Color | Texto |
 |---|---|---|---|
-| Funcionando | Círculo lleno con chulo | conforme | «Funcionando» |
-| Con fallas | Triángulo | falla | «Con fallas: respondió 2 de 5 consultas» |
-| No disponible | Cuadrado lleno | falla | «No respondió» |
-| Requiere su autorización | Candado sobre cuadrado ámbar con borde | atención | «Requiere su autorización» |
-| Sin conector | Anillo hueco con guion | neutro | «Sin conector todavía» |
+| Funcionando | Círculo lleno con chulo | conforme | “Funcionando” |
+| Con fallas | Triángulo | falla | “Con fallas: respondió 2 de 5 consultas” |
+| No disponible | Cuadrado lleno | falla | “No respondió” |
+| Requiere su autorización | Candado sobre cuadrado ámbar con borde | atención | “Requiere su autorización” |
+| Sin conector | Anillo hueco con guion | neutro | “Sin conector todavía” |
 
-- Columnas: sigla y nombre completo · estado · último intento · último éxito · procesos afectados · «Consultar en [plataforma]».
+- Columnas: sigla y nombre completo · estado · último intento · último éxito · procesos afectados · “Consultar en [plataforma]”.
 - El último intento y el último éxito son columnas distintas. Confundirlos es el error que más daña la confianza.
 - La forma mide 10 px y queda centrada con la primera línea del texto.
 
-### 8.5 Nota «Atalaya no cuenta términos»
+### 8.5 Nota “Atalaya no cuenta términos”
 
 - Fija y no descartable en la ficha del proceso y en cualquier exportación que muestre fechas.
-- Forma de nota marginal (`nota-margen`): rótulo «NOTA» en `versalitas`, colgado en el margen izquierdo, y el texto en `text-ui` a su derecha. Sin barra, sin ámbar ni rojo: informa, no alarma.
-- Texto: «Atalaya no cuenta términos. Las fechas de esta ficha son las de las actuaciones y las de nuestras consultas; el cómputo de términos se hace sobre el expediente oficial».
-- Cuando una actuación suele abrir un término, la ficha puede decirlo sin calcular nada: «Esta actuación puede abrir un término. Verifíquelo en el expediente».
+- Forma de nota marginal (`nota-margen`): rótulo “NOTA” en `versalitas`, colgado en el margen izquierdo, y el texto en `text-ui` a su derecha. Sin barra, sin ámbar ni rojo: informa, no alarma.
+- Texto: “Atalaya no cuenta términos. Las fechas de esta ficha son las de las actuaciones y las de nuestras consultas; el cómputo de términos se hace sobre el expediente oficial”.
+- Cuando una actuación suele abrir un término, la ficha puede decirlo sin calcular nada: “Esta actuación puede abrir un término. Verifíquelo en el expediente”.
 
 ### 8.6 Encabezado del resumen diario
 
@@ -423,12 +423,12 @@ Viernes 12 de diciembre de 2026
 ─────────────────────────────────────────────────────────────────────  ← 1 px vino
 ```
 
-- **Estilo de membrete.** «Resumen diario» en sans 14/500 `texto-2` a la izquierda, sobre la misma línea base que el estado de la consulta a la derecha; la fecha en serif `text-titulo-1` debajo. Se retira el rótulo en versalitas sobre fecha gigante, que es el patrón de cabecera de las páginas de aterrizaje generadas.
+- **Estilo de membrete.** “Resumen diario” en sans 14/500 `texto-2` a la izquierda, sobre la misma línea base que el estado de la consulta a la derecha; la fecha en serif `text-titulo-1` debajo. Se retira el rótulo en versalitas sobre fecha gigante, que es el patrón de cabecera de las páginas de aterrizaje generadas.
 - Línea de resumen en `text-ui` con `cifras`, cifras separadas por comas, no por puntos medios. **No hay tarjetas de indicadores.**
 - Cierre con filete de 2 px en tinta.
 - Si falló alguna fuente, la **banda de falla** va inmediatamente debajo (`banda-falla`): filete de 1 px arriba y abajo en `falla-grafico`, cuadrado de 10 px y texto en `falla-texto`, sin tinte de fondo, sin barra izquierda y sin botón de cerrar mientras dure la falla. Dice qué pasó, qué implica y qué hacer.
-- **Estados:** todas respondieron («6 de 6 fuentes respondieron, sin novedades desde el 11 dic., 18:00»); alguna falló; primera vez («Aún no hay consultas. La primera se hará a las 06:00»); sin conexión.
-- Jamás muestra «Todo al día» si falló una fuente aplicable a los procesos del usuario.
+- **Estados:** todas respondieron (“6 de 6 fuentes respondieron, sin novedades desde el 11 dic., 18:00”); alguna falló; primera vez (“Aún no hay consultas. La primera se hará a las 06:00”); sin conexión.
+- Jamás muestra “Todo al día” si falló una fuente aplicable a los procesos del usuario.
 
 ### 8.7 Controles
 
@@ -436,21 +436,21 @@ Viernes 12 de diciembre de 2026
 |---|---|---|
 | **Botón primario** | Relleno `filete-fuerte` (tinta), texto `texto-invertido` sans 500 14 px, radio 2 px, 44 px de alto, sin sombra. En oscuro, relleno `#ECEEF3` con texto grafito. | Uno por pantalla. Foco con anillo doble. Deshabilitado: `control` sobre `hundido` y la razón escrita al lado, no solo gris. |
 | **Botón secundario** | Borde de 1 px en `control`, fondo `hoja`, texto `texto`. | Igual que el primario. |
-| **Acción destructiva** | Solo texto subrayado en `falla-texto` («Dejar de seguir»). | Siempre pide confirmación con el nombre del proceso. |
-| **Campo de radicado** | Etiqueta visible «Radicado (23 dígitos)», campo de 44 px en Plex Mono 500, borde `control`. Acepta pegar con espacios, guiones o puntos y los limpia. | Validación al salir del campo, no al teclear: «Faltan 3 dígitos» o «Sobran 2 dígitos», en `falla-texto` con `aria-describedby`. Se muestra agrupado en siete bloques al validar. |
+| **Acción destructiva** | Solo texto subrayado en `falla-texto` (“Dejar de seguir”). | Siempre pide confirmación con el nombre del proceso. |
+| **Campo de radicado** | Etiqueta visible “Radicado (23 dígitos)”, campo de 44 px en Plex Mono 500, borde `control`. Acepta pegar con espacios, guiones o puntos y los limpia. | Validación al salir del campo, no al teclear: “Faltan 3 dígitos” o “Sobran 2 dígitos”, en `falla-texto` con `aria-describedby`. Se muestra agrupado en siete bloques al validar. |
 | **Casilla** | 20 px de lado dentro de un objetivo de 44, borde `control`, marcada en tinta con chulo blanco. | `<input type="checkbox">` nativo con estilo; nunca un `div`. |
 | **Navegación móvil** | Barra inferior de 4 destinos con ícono y texto (Bandeja, Procesos, Fuentes, Cuenta), 56 px de alto, filete superior. El destino actual en 600 con filete superior de 2 px en tinta. | `aria-current="page"`. Sin insignias rojas; el contador de no vistas va en cifras dentro del texto. |
 | **Filtro** | Botón con borde `control`; activo, relleno en tinta. | `aria-pressed`. |
-| **Diálogo de autorización de fuente** | Hoja con `shadow-flotante`, título serif «Autorizar consulta de SGDE», qué datos se leen, por cuánto tiempo, cómo se revoca, y dos botones: primario «Autorizar» y secundario «Ahora no». | Trampa de foco, `Escape` cierra, foco vuelve al disparador. Enlaza la política de datos. |
-| **Aviso emergente** | Franja con `shadow-flotante` abajo, texto de una línea y acción opcional («Deshacer»). Sin ícono de color. | `role="status"`. Se queda mientras tenga el foco o el cursor; nunca para errores que requieren acción. |
-| **Consultando** | «Consultando SAMAI, 2 de 6 fuentes» con el arco del reloj de la marca como **progreso real** (porcentaje de fuentes consultadas), en tinta, sin rueda giratoria y sin ámbar. | `role="progressbar"` con `aria-valuenow`. Si una fuente tarda más de 20 s, se dice cuál. |
+| **Diálogo de autorización de fuente** | Hoja con `shadow-flotante`, título serif “Autorizar consulta de SGDE”, qué datos se leen, por cuánto tiempo, cómo se revoca, y dos botones: primario “Autorizar” y secundario “Ahora no”. | Trampa de foco, `Escape` cierra, foco vuelve al disparador. Enlaza la política de datos. |
+| **Aviso emergente** | Franja con `shadow-flotante` abajo, texto de una línea y acción opcional (“Deshacer”). Sin ícono de color. | `role="status"`. Se queda mientras tenga el foco o el cursor; nunca para errores que requieren acción. |
+| **Consultando** | “Consultando SAMAI, 2 de 6 fuentes” con el arco del reloj de la marca como **progreso real** (porcentaje de fuentes consultadas), en tinta, sin rueda giratoria y sin ámbar. | `role="progressbar"` con `aria-valuenow`. Si una fuente tarda más de 20 s, se dice cuál. |
 
 ### 8.8 Reporte de consulta (PDF)
 
-La versión 1 proponía una variante «constancia» para PDF, con membrete, filete de 2 px y «Fuente · Fecha y hora de consulta». Se retira el nombre y la forma: en Colombia la constancia secretarial es un acto del juzgado, y un PDF así puede presentarse como certificación.
+La versión 1 proponía una variante “constancia” para PDF, con membrete, filete de 2 px y “Fuente · Fecha y hora de consulta”. Se retira el nombre y la forma: en Colombia la constancia secretarial es un acto del juzgado, y un PDF así puede presentarse como certificación.
 
-- Nombre: **«Reporte de consulta»**.
-- Cabecera fija en cada página: «Documento informativo de un servicio privado. No es constancia ni certificación judicial».
+- Nombre: **“Reporte de consulta”**.
+- Cabecera fija en cada página: “Documento informativo de un servicio privado. No es constancia ni certificación judicial”.
 - Sin formas de sello, sin filete de membrete y sin la marca en tamaño de encabezado institucional: la marca compacta va pequeña en el pie.
 - Cada dato conserva su llamada y su nota con fuente, fecha y hora de consulta y URL legible.
 
@@ -460,7 +460,7 @@ La firma visual de Atalaya es su aparato de cita; las capturas deben mostrarlo. 
 
 1. el resumen de las 06:00 con la banda de falla de SIUGJ;
 2. una novedad con llamadas en voladita y su sello de dos fuentes;
-3. una discrepancia «≠ Las fuentes no coinciden»;
+3. una discrepancia “≠ Las fuentes no coinciden”;
 4. el expediente numerado como folios.
 
 `especimen.png` es el boceto de esa pantalla.
@@ -471,36 +471,36 @@ La firma visual de Atalaya es su aparato de cita; las capturas deben mostrarlo. 
 
 ### 9.1 Tono
 
-Exacto, sobrio, en usted, como un buen dependiente judicial que informa a su abogado. Conserva el término procesal y lo explica al lado. El código actual mezcla «tus procesos»; se unifica en usted.
+Exacto, sobrio, en usted, como un buen dependiente judicial que informa a su abogado. Conserva el término procesal y lo explica al lado. El código actual mezcla “tus procesos”; se unifica en usted.
 
 | Sí | No |
 |---|---|
-| «Auto admisorio notificado por estado» | «¡Nueva actualización en tu caso!» |
-| «Sin actuaciones nuevas en CPNU desde el 11 dic. 2026, 18:00» | «Todo al día 🎉» |
-| «SIUGJ no respondió. Las novedades de SIUGJ pueden estar incompletas» | «Ups, algo salió mal» |
-| «Consultado 12 dic. 2026, 06:02» | «Hace 2 horas» (solo, sin fecha) |
-| «Ver actuación original (fuente externa)» | «Ver más ↗», «Click aquí» |
-| «Copiar radicado» | «Copiar» |
-| «Marcar como vista» | «Listo» |
+| “Auto admisorio notificado por estado” | “¡Nueva actualización en tu caso!” |
+| “Sin actuaciones nuevas en CPNU desde el 11 dic. 2026, 18:00” | “Todo al día 🎉” |
+| “SIUGJ no respondió. Las novedades de SIUGJ pueden estar incompletas” | “Ups, algo salió mal” |
+| “Consultado 12 dic. 2026, 06:02” | “Hace 2 horas” (solo, sin fecha) |
+| “Ver actuación original (fuente externa)” | “Ver más ↗”, “Click aquí” |
+| “Copiar radicado” | “Copiar” |
+| “Marcar como vista” | “Listo” |
 
 ### 9.2 Formatos
 
-- **Fecha:** `12 dic. 2026`. Con día de la semana, solo en encabezados: «viernes 12 de diciembre de 2026».
-- **Hora:** 24 horas, `06:02`, y «hora de Colombia» una vez por pantalla.
+- **Fecha:** `12 dic. 2026`. Con día de la semana, solo en encabezados: “viernes 12 de diciembre de 2026”.
+- **Hora:** 24 horas, `06:02`, y “hora de Colombia” una vez por pantalla.
 - **Radicado:** siempre los 23 dígitos.
 - **Números:** punto de miles (`17.000`) y coma decimal.
 - **Listas de cifras en una línea:** separadas por comas, no por puntos medios.
 - **Siglas:** nombre completo la primera vez en cada pantalla.
-- Nada de signos de exclamación, emojis, «¡Listo!», «Ups» ni flechas decorativas.
+- Nada de signos de exclamación, emojis, “¡Listo!”, “Ups” ni flechas decorativas.
 
 ### 9.3 Textos fijos
 
 - **Aviso de no oficialidad, en dos largos:**
-  - corto y persistente en el pie y en el encabezado de escritorio: «Servicio privado. No es plataforma oficial ni canal de notificación»;
-  - completo en la pantalla de ingreso: «Servicio privado. No es una plataforma de la Rama Judicial ni de ninguna entidad del Estado, y no es un canal de notificación. Cada dato enlaza a su fuente oficial».
-- **Estado vacío, sin novedades** (solo si todas las fuentes aplicables respondieron): «Sin actuaciones nuevas desde el [fecha, hora]. Se consultaron [n] de [n] fuentes».
-- **Estado vacío, sin procesos:** «Aún no sigue ningún proceso. Registre uno con su radicado de 23 dígitos».
-- **Estado vacío, consulta pendiente:** «La primera consulta se hará a las [hora]». Nunca se infiere «sin novedades» de los otros estados.
+  - corto y persistente en el pie y en el encabezado de escritorio: “Servicio privado. No es plataforma oficial ni canal de notificación”;
+  - completo en la pantalla de ingreso: “Servicio privado. No es una plataforma de la Rama Judicial ni de ninguna entidad del Estado, y no es un canal de notificación. Cada dato enlaza a su fuente oficial”.
+- **Estado vacío, sin novedades** (solo si todas las fuentes aplicables respondieron): “Sin actuaciones nuevas desde el [fecha, hora]. Se consultaron [n] de [n] fuentes”.
+- **Estado vacío, sin procesos:** “Aún no sigue ningún proceso. Registre uno con su radicado de 23 dígitos”.
+- **Estado vacío, consulta pendiente:** “La primera consulta se hará a las [hora]”. Nunca se infiere “sin novedades” de los otros estados.
 
 ---
 
@@ -509,8 +509,8 @@ Exacto, sobrio, en usted, como un buen dependiente judicial que informa a su abo
 Una pantalla se rechaza en revisión si tiene cualquiera de estas cosas:
 
 1. Tarjetas con sombra difusa y radio de 8 px o más para listar novedades o datos que deberían ir en una tabla.
-2. Fila de tarjetas de indicadores arriba («Total», «Nuevos», «Pendientes», «Vencidos») con números gigantes y flechas de colores.
-3. Degradados, vidrio esmerilado, orbes, brillos, cajas tipo «bento» o fondos con textura.
+2. Fila de tarjetas de indicadores arriba (“Total”, “Nuevos”, “Pendientes”, “Vencidos”) con números gigantes y flechas de colores.
+3. Degradados, vidrio esmerilado, orbes, brillos, cajas tipo “bento” o fondos con textura.
 4. Una sola familia geométrica de moda para todo (Inter, Poppins, Montserrat). Montserrat fuera del logotipo.
 5. Íconos de balanzas, mazos, maletines o columnas; íconos a color; un ícono delante de cada dato; íconos de biblioteca sin redibujar.
 6. Ilustraciones de personas, escenas isométricas o celebraciones en estados vacíos o en el ingreso.
@@ -520,7 +520,7 @@ Una pantalla se rechaza en revisión si tiene cualquiera de estas cosas:
 10. Colores, tamaños, pesos o interlíneas fuera del sistema.
 11. Microcopia de entusiasmo, signos de exclamación o emojis.
 12. Un ojo como ícono de acción.
-13. Escudo, bandera, tricolor (también compuesto con los colores de estado), barra azul de ancho completo o la palabra «trámite» en sentido de entidad.
+13. Escudo, bandera, tricolor (también compuesto con los colores de estado), barra azul de ancho completo o la palabra “trámite” en sentido de entidad.
 14. Animaciones en bucle o elementos que pulsan para llamar la atención.
 15. Barras laterales gruesas como forma de aviso o de cita.
 
@@ -544,8 +544,8 @@ Una pantalla se rechaza en revisión si tiene cualquiera de estas cosas:
 | Arco ámbar | Radio 18,14 (17,74 en mono, con trazo de 5); trazo de 7; de 0° a 72°; remate recto |
 | Manecillas | Trazo de 7; larga de 11,6 a las 12 (holgura de 3 con el arco); corta de 8,6 a 120°; remate recto y unión redonda |
 | Logotipo | Montserrat 700 en contornos, cuerpo 64, altura de mayúscula 44,8, interletrado −1,5 %; ancho de tinta 239,8 |
-| Descriptor «VIGILANCIA PROCESAL» | Montserrat 500 en contornos, cuerpo 17, justificado al ancho de tinta del nombre (interletrado 2,13), a 0,5 alturas de mayúscula bajo el nombre |
-| Descriptor «GOVCOL» | Montserrat 500 en contornos, cuerpo 23,3, ancho de tinta del 54,6 % del nombre (interletrado 5,99), a 0,52 alturas de mayúscula bajo el nombre; centrado en la vertical |
+| Descriptor “VIGILANCIA PROCESAL” | Montserrat 500 en contornos, cuerpo 17, justificado al ancho de tinta del nombre (interletrado 2,13), a 0,5 alturas de mayúscula bajo el nombre |
+| Descriptor “GOVCOL” | Montserrat 500 en contornos, cuerpo 23,3, ancho de tinta del 54,6 % del nombre (interletrado 5,99), a 0,52 alturas de mayúscula bajo el nombre; centrado en la vertical |
 | Separación símbolo–nombre | 3 u en la marca completa; 3 u por la escala del símbolo en la compacta |
 | Compacta | Símbolo a 1,4 veces la altura de mayúscula, sin descriptor |
 
@@ -587,7 +587,7 @@ Lo que sigue no se tocó: es trabajo de implementación.
 5. `web/components/Iconos.tsx`: redibujar los 14 conceptos de la sección 7. No instalar `@carbon/icons-react`.
 6. `web/public/` conserva los SVG de la plantilla de Next.js (`next.svg`, `vercel.svg`, `globe.svg`, `file.svg`, `window.svg`): se borran. Reemplazar `web/app/favicon.ico` por uno exportado de `favicon.svg`.
 7. El encabezado usa `atalaya-compacta.svg` como `<img>`; al ir en contornos, ya no hace falta cargar Montserrat.
-8. Faltan variantes de la marca: imagen para compartir de 1200 × 630, íconos PWA de 192 y 512 en versión `maskable` y firma de correo. La plantilla del PDF es el «Reporte de consulta» de 8.8.
+8. Faltan variantes de la marca: imagen para compartir de 1200 × 630, íconos PWA de 192 y 512 en versión `maskable` y firma de correo. La plantilla del PDF es el “Reporte de consulta” de 8.8.
 9. Pruebas de aceptación:
    - dos radicados que difieran en una sola posición, distinguibles y copiables, con zoom al 200 % y a 320 px;
    - una página impresa en blanco y negro donde se sigan distinguiendo términos, fallas y fuentes pendientes;
@@ -604,13 +604,13 @@ Revisión hecha el 12 de diciembre de 2026 sobre la versión 1 de este documento
 
 | # | Hallazgo | Decisión | Qué se hizo |
 |---|---|---|---|
-| G1 | `tokens.css` no bloqueaba lo que la sección 10 prometía: compilaban animaciones, desenfoques, degradados, `font-bold`, `tracking-widest`, `leading-loose`, `text-shadow-lg` y `perspective-dramatic`; la sección 10.10 decía «comprobado». | **Aceptado**, con un ajuste. | El tema anula pesos, interletrado, interlínea, sombras de texto, desenfoques, animaciones y perspectiva, y vuelve a declarar 400, 500, 600 y `aparece`. Se creó `chequeo-plantilla.mjs` para lo que el tema no puede apagar; también detecta `leading-none` y `tracking-tight`, que son utilidades estáticas y siguen compilando. Se reescribió la sección 10 con lo verificado. **Rechazado** bloquear `aspect-video`: ninguna prohibición lo cubre y sirve para vistas previas de documentos. |
-| G2 | «GOVCOL» junto a un ojo se lee como «el gobierno vigila»; los SVG cambiaron el descriptor antes de que el operador decidiera. | **Aceptado.** | Dos juegos completos (`-govcol` fiel a la lámina, con sus medidas originales; `-vigilancia`). Recomendación escrita en 1.3. La decisión es del operador. |
+| G1 | `tokens.css` no bloqueaba lo que la sección 10 prometía: compilaban animaciones, desenfoques, degradados, `font-bold`, `tracking-widest`, `leading-loose`, `text-shadow-lg` y `perspective-dramatic`; la sección 10.10 decía “comprobado”. | **Aceptado**, con un ajuste. | El tema anula pesos, interletrado, interlínea, sombras de texto, desenfoques, animaciones y perspectiva, y vuelve a declarar 400, 500, 600 y `aparece`. Se creó `chequeo-plantilla.mjs` para lo que el tema no puede apagar; también detecta `leading-none` y `tracking-tight`, que son utilidades estáticas y siguen compilando. Se reescribió la sección 10 con lo verificado. **Rechazado** bloquear `aspect-video`: ninguna prohibición lo cubre y sirve para vistas previas de documentos. |
+| G2 | “GOVCOL” junto a un ojo se lee como “el gobierno vigila”; los SVG cambiaron el descriptor antes de que el operador decidiera. | **Aceptado.** | Dos juegos completos (`-govcol` fiel a la lámina, con sus medidas originales; `-vigilancia`). Recomendación escrita en 1.3. La decisión es del operador. |
 | G3 | Montserrat en el logotipo contradice al sistema; sin la fuente, sale Arial. | **Aceptado en parte.** | Logotipo y descriptor trazados a contornos en todos los SVG (adiós Arial). Propuestas A (Montserrat 640, −2,5 %) y B (Source Serif 4 Semibold) para Camila. Marca compacta (símbolo a 1,4 veces la mayúscula) para el encabezado. **No se cambió** el logotipo de uso: el corte de remates es dibujo a mano y le corresponde a la autora. |
-| G4 | El símbolo se lee como los íconos «eye» y «clock» de Lucide o Feather pegados. | **Aceptado como propuesta.** | `propuestas/simbolo-grabado.svg`: párpado modulado de 1,0 a 0,6 u con punta en inglete y marcas de índice a las 3, 6 y 9 (la de las 12 se omite porque la ocupan el arco y la manecilla). No reemplaza la marca. |
-| G5 | La bandeja no aguanta 50 procesos en el celular. | **Aceptado.** | Fila compacta por omisión bajo 640 px, barra de filtros, «Marcar grupo como visto», cabecera de proceso fija y fila compacta por preferencia también en táctil (8.2, 6). `especimen-celular.png` lo muestra a 375 px. |
+| G4 | El símbolo se lee como los íconos “eye” y “clock” de Lucide o Feather pegados. | **Aceptado como propuesta.** | `propuestas/simbolo-grabado.svg`: párpado modulado de 1,0 a 0,6 u con punta en inglete y marcas de índice a las 3, 6 y 9 (la de las 12 se omite porque la ocupan el arco y la manecilla). No reemplaza la marca. |
+| G5 | La bandeja no aguanta 50 procesos en el celular. | **Aceptado.** | Fila compacta por omisión bajo 640 px, barra de filtros, “Marcar grupo como visto”, cabecera de proceso fija y fila compacta por preferencia también en táctil (8.2, 6). `especimen-celular.png` lo muestra a 375 px. |
 | G6 | El modo oscuro violaba la regla del ámbar (foco ámbar) y usaba el azul de marca como hoja de lectura; no tenía espécimen. | **Aceptado.** | Foco `#AFC3F0`; hoja grafito `#151B27`; lienzo `#0E131D` y el resto de superficies en el mismo tono; contrastes recalculados (5.2), que coinciden con los de la crítica; `especimen-oscuro.png`. |
-| G7 | La variante «constancia» para PDF puede presentarse como certificación judicial. | **Aceptado.** | Se llama «Reporte de consulta», con cabecera fija de no oficialidad y sin formas de sello ni filete de membrete (8.8). |
+| G7 | La variante “constancia” para PDF puede presentarse como certificación judicial. | **Aceptado.** | Se llama “Reporte de consulta”, con cabecera fija de no oficialidad y sin formas de sello ni filete de membrete (8.8). |
 
 ### 13.2 Medias
 
@@ -619,15 +619,15 @@ Revisión hecha el 12 de diciembre de 2026 sobre la versión 1 de este documento
 | M1 | El lienzo `#F6F4F0` cae en otro valor por defecto y en el cliché azul, dorado y crema. | **Aceptado.** | Lienzo `#FCFBF9`; cuerpo de texto `#0E192E` (17,54 : 1); `#1B2A49` queda para titulares (`texto-titular`), marca y filetes fuertes. Nota honesta: el nuevo lienzo también está cerca de un valor por defecto (ΔE 1,3 del blanco); es intencional, porque la separación ya no depende del fondo. |
 | M2 | Plex Sans, Plex Mono e íconos Carbon son el sistema Carbon de IBM. | **Aceptado en parte.** | Se retiran los íconos Carbon y se dibuja un catálogo propio (7). **Se rechaza** cambiar la sans: se probaron Libre Franklin (sin cifras tabulares, medido) y Source Sans 3 (altura de x 0,478 frente a 0,516, obliga a subir la escala). Source Sans 3 queda documentada como alternativa para el operador (3.1). |
 | M3 | La barra izquierda se usaba tres veces con tres significados; la del aviso era la alerta de Bootstrap. | **Aceptado.** | Texto original con sangría y sin barra; nota con rótulo colgado; banda de falla con filetes arriba y abajo y sin tinte (6, 8.5, 8.6). Prohibición 15. |
-| M4 | Rótulo en versalitas sobre fecha serif gigante es patrón de página de aterrizaje. | **Aceptado.** | Membrete: «Resumen diario» en sans 14/500 y estado de la consulta en la misma línea base; fecha debajo (8.6). |
+| M4 | Rótulo en versalitas sobre fecha serif gigante es patrón de página de aterrizaje. | **Aceptado.** | Membrete: “Resumen diario” en sans 14/500 y estado de la consulta en la misma línea base; fecha debajo (8.6). |
 | M5 | `sigla` usaba 12 px y la sigla es procedencia. | **Aceptado.** | 13 px (`text-meta`) e interletrado de 0,02 em. |
-| M6 | Quién habla se comunicaba solo con la tipografía (WCAG 1.3.1). | **Aceptado.** | Rótulos visibles «Texto del despacho» y «Explicación de Atalaya», `<blockquote>` con `aria-label`, utilidad `rotulo-voz`. |
+| M6 | Quién habla se comunicaba solo con la tipografía (WCAG 1.3.1). | **Aceptado.** | Rótulos visibles “Texto del despacho” y “Explicación de Atalaya”, `<blockquote>` con `aria-label`, utilidad `rotulo-voz`. |
 | M7 | Radicado con `nowrap` desborda a 320 px con cualquier aumento de letra (WCAG 1.4.10). | **Aceptado.** | `radicado` parte solo entre bloques (`flex-wrap`, cada bloque sin partir). Se mantiene el rechazo a truncarlo. |
 | M8 | El sello ponía varias fuentes en una línea. | **Aceptado.** | Rejilla de una fuente por línea; dos líneas por fuente bajo 640 px (8.1). |
 | M9 | Favicon en tema oscuro: cuña ámbar sobre iris claro a 1,50 : 1. | **Aceptado.** | En oscuro el iris es anillo y la cuña queda sobre la pestaña: 8,85 : 1 sobre `#202124` (11.3). Verificado a 16 px con ampliación. |
-| M10 | Faltaban componentes. | **Aceptado, con un ajuste.** | Botones, campo de radicado, casilla, navegación móvil, filtros, diálogo de autorización, aviso emergente y estado «consultando» (8.7). **Ajuste:** el arco de progreso va en tinta, no en ámbar, para no romper la regla 5.4.2. |
+| M10 | Faltaban componentes. | **Aceptado, con un ajuste.** | Botones, campo de radicado, casilla, navegación móvil, filtros, diálogo de autorización, aviso emergente y estado “consultando” (8.7). **Ajuste:** el arco de progreso va en tinta, no en ámbar, para no romper la regla 5.4.2. |
 | M11 | La paleta contiene la bandera. | **Aceptado.** | Falla en vino `#8E1B33` (8,92 : 1 sobre blanco, ΔE 15,1 del rojo de la bandera), un solo token para texto y gráfico, y regla de no juntar bandas de atención y de falla (5.3). Daltonismo recalculado. |
-| M12 | «No vista» se marcaba solo con un punto de 8 px. | **Aceptado.** | Título 600 si no vista, 400 en `texto-2` si vista; el punto se conserva como refuerzo. |
+| M12 | “No vista” se marcaba solo con un punto de 8 px. | **Aceptado.** | Título 600 si no vista, 400 en `texto-2` si vista; el punto se conserva como refuerzo. |
 | M13 | Las capturas se olvidan; la firma debe ser el aparato de cita. | **Aceptado.** | Llamadas en voladita serif (`llamada`) enlazadas al sello numerado, y especificación de la pantalla de demostración (8.9), que es lo que muestra `especimen.png`. |
 
 ### 13.3 Menores
@@ -636,7 +636,7 @@ Revisión hecha el 12 de diciembre de 2026 sobre la versión 1 de este documento
 |---|---|
 | m1 | **Aceptado.** Token `--atencion-borde` `#7A4F00`. |
 | m2 | **Aceptado.** `marca-noche` en oscuro es `#FFFFFF`, igual que el SVG negativo. |
-| m3 | **Aceptado.** Sin «↗» ni puntos medios: «(fuente externa)» y cifras separadas por comas. |
+| m3 | **Aceptado.** Sin “↗” ni puntos medios: “(fuente externa)” y cifras separadas por comas. |
 | m4 | **Aceptado.** Manecilla larga de 11,6; holgura de 0,3 u con el arco. |
 | m5 | **Aceptado.** Símbolo desde 32 px; favicon de 16 a 31. |
 | m6 | **Aceptado.** Borde interior `#374767` en el ícono de aplicación. |
@@ -645,11 +645,11 @@ Revisión hecha el 12 de diciembre de 2026 sobre la versión 1 de este documento
 
 ### 13.4 Segunda opinión de DeepSeek
 
-Se acogen las mismas decisiones de la revisión: se aceptan su espécimen oscuro (G6), la leyenda de las voces (M6), agrupar sellos (M8), el punto de novedad (M12) y el aviso en dos largos (m8). Se rechazan: su corrección del ámbar (`#B8860B` como texto da 3,25 : 1 y falla), reducir a dos familias, permitir tarjetas, truncar el radicado (`11001 31 03 … 00123 00` oculta el despacho y el año), cambiar «Ver» por «Vea» (el infinitivo es la convención para botones), más tamaños de letra, animaciones más lentas y la afirmación de que Plex es una fuente gubernamental (es de una empresa).
+Se acogen las mismas decisiones de la revisión: se aceptan su espécimen oscuro (G6), la leyenda de las voces (M6), agrupar sellos (M8), el punto de novedad (M12) y el aviso en dos largos (m8). Se rechazan: su corrección del ámbar (`#B8860B` como texto da 3,25 : 1 y falla), reducir a dos familias, permitir tarjetas, truncar el radicado (`11001 31 03 … 00123 00` oculta el despacho y el año), cambiar “Ver” por “Vea” (el infinitivo es la convención para botones), más tamaños de letra, animaciones más lentas y la afirmación de que Plex es una fuente gubernamental (es de una empresa).
 
 ### 13.5 Lo que se sostiene sin cambios
 
-«Documento, no tablero» y la ausencia de tarjetas de indicadores; la procedencia siempre visible; el expediente numerado como folios; «sin novedades» distinto de «no se pudo consultar»; el concepto y la geometría del logo de Camila.
+“Documento, no tablero” y la ausencia de tarjetas de indicadores; la procedencia siempre visible; el expediente numerado como folios; “sin novedades” distinto de “no se pudo consultar”; el concepto y la geometría del logo de Camila.
 
 ---
 

@@ -1,5 +1,5 @@
 /*
-  Sello «Para revisar»: el único significado del ámbar es que una persona debe actuar.
+  Sello Para revisar: el único significado del ámbar es que una persona debe actuar.
   Relleno #F2B704 con borde atencion-borde (#7A4F00) y glifo y texto en noche (7,84:1).
   El color nunca habla solo: lleva forma (cuadrado con glifo) y texto.
 */

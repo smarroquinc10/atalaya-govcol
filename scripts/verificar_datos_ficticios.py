@@ -41,6 +41,10 @@ RADICADOS_FICTICIOS: frozenset[str] = frozenset(
         "76001333300720259007800",
     }
 )
+# Municipio inexistente 00000; serie cerrada de doce procesos de la semilla.
+RADICADOS_FICTICIOS |= frozenset(
+    f"00000{'33' if 3 <= i < 6 else '31'}030002025{90001+i:05d}00" for i in range(12)
+)
 
 DOMINIOS_PERMITIDOS: tuple[str, ...] = (
     "example.com",

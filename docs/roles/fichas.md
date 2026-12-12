@@ -1,6 +1,6 @@
 # Fichas de roles
 
-Una ficha por rol. Las referencias entre corchetes remiten a `evidencia.md`. Ningún rol tiene conteo de población verificado: todo tamaño es SUPUESTO [S7]. La columna «Fase» remite a `priorizacion.md`.
+Una ficha por rol. Las referencias entre corchetes remiten a `evidencia.md`. Ningún rol tiene conteo de población verificado: todo tamaño es SUPUESTO [S7]. La columna “Fase” remite a `priorizacion.md`.
 
 Campos de cada ficha: **Sigue** (qué procesos y en qué fuentes), **Teme** (qué teme perder), **Necesita** (lo imprescindible en Atalaya), **Cuidado** (datos, reserva o cobertura) y **Fase**.
 
@@ -16,7 +16,7 @@ Campos de cada ficha: **Sigue** (qué procesos y en qué fuentes), **Teme** (qu�
 ### R2. Dependiente judicial y practicante
 - **Sigue:** toda la cartera de quien lo autoriza, más una hoja de control manual.
 - **Teme:** que se le pase algo y la culpa recaiga en él.
-- **Necesita:** asignación por proceso, la marca «revisado en la fuente oficial», bitácora, una exportación que reemplace la hoja manual y acceso revocable.
+- **Necesita:** asignación por proceso, la marca “revisado en la fuente oficial”, bitácora, una exportación que reemplace la hoja manual y acceso revocable.
 - **Cuidado:** el acceso depende de la autorización del abogado y termina con ella.
 - **Fase:** 1a.
 
@@ -30,7 +30,7 @@ Campos de cada ficha: **Sigue** (qué procesos y en qué fuentes), **Teme** (qu�
 ### R4. Auxiliares de la justicia
 - **Sigue:** ejecutivos, sucesiones y liquidaciones. La insolvencia ante Supersociedades queda fuera de la Rama.
 - **Teme:** requerimientos con término, la exclusión de la lista, los honorarios.
-- **Necesita:** la vista «procesos donde soy auxiliar», sin asumir que todos son apoderados, y lenguaje claro.
+- **Necesita:** la vista “procesos donde soy auxiliar”, sin asumir que todos son apoderados, y lenguaje claro.
 - **Cuidado:** no expone a las partes de los procesos que administra.
 - **Fase:** segunda ola.
 
@@ -227,7 +227,7 @@ Campos de cada ficha: **Sigue** (qué procesos y en qué fuentes), **Teme** (qu�
 ### R26. Persona en causa propia
 - **Sigue:** tutela, mínima cuantía, alimentos; el correo (a veces en spam) y la CPNU si tiene el radicado.
 - **Teme:** el plazo para impugnar, una citación, un requerimiento.
-- **Necesita:** alta asistida; lenguaje claro junto al original; el aviso «esto puede exigir que usted actúe» con remisión; los canales del despacho.
+- **Necesita:** alta asistida; lenguaje claro junto al original; el aviso “esto puede exigir que usted actúe” con remisión; los canales del despacho.
 - **Cuidado:** la ciudadanía no ha sido investigada todavía.
 - **Fase:** 1a a través de R25; directa en segunda ola.
 

@@ -35,7 +35,7 @@ En la página del repositorio: botón verde **Code → Codespaces → Create cod
 
 - **Nunca datos reales** de procesos, partes, cédulas o correos, ni en capturas. Solo ejemplos inventados.
 - **Todo dato visible lleva su procedencia**: fuente, fecha y hora de consulta, enlace al original.
-- **«Sin novedades» y «no se pudo consultar» se ven distintos.**
+- **“Sin novedades” y “no se pudo consultar” se ven distintos.**
 - **Accesibilidad WCAG 2.2 AA**: contraste mínimo 4,5:1 en texto, nada comunicado solo con color, todo usable con teclado.
 - **Celular primero**: cada pantalla debe funcionar a 320 px de ancho.
 - **No debe parecer sitio oficial del Estado.**

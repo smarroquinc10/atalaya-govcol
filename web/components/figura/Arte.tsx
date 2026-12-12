@@ -1,12 +1,12 @@
 /*
-  Figura «Seis fuentes, una bandeja»: dibujo estático, construido en el servidor.
+  Figura Seis fuentes, una bandeja: dibujo estático, construido en el servidor.
   Un banco de trabajo con tres conjuntos:
     1. el casillero de las seis fuentes (un cajetín por plataforma, con piloto y banderín de falla);
     2. seis canales que bajan las fichas hasta la unidad Atalaya, con el ojo y el reloj en la tapa;
     3. la bandeja de salida, donde cada ficha cae con una pestaña que dice de qué fuente vino.
   El SVG se dibuja ya en su estado final (corrida terminada); la parte viva (Viva.tsx) lo anima.
   Los elementos que se mueven llevan atributos data-* para que la parte viva los encuentre.
-  Orden de pintura: de atrás hacia adelante y de abajo hacia arriba (habilidad «anatomy», craft 5).
+  Orden de pintura: de atrás hacia adelante y de abajo hacia arriba (habilidad anatomy, craft 5).
 */
 import {
   corners,

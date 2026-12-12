@@ -9,7 +9,7 @@ import { Llamadas, Sello } from "./Sello";
 
 /*
   Piezas de una actuación (DESIGN.md 8.2 y 8.3). Dos voces que nunca se mezclan:
-  - el despacho habla en serif, transcrito con comillas angulares y sangría, sin barra lateral;
+  - el despacho habla en serif, transcrito con comillas inglesas y sangría, sin barra lateral;
   - Atalaya habla en sans, aparte y rotulado, con la advertencia AL-08.
 */
 
@@ -18,7 +18,7 @@ export function TextoDespacho({ a, grande = false }: { a: TActuacion; grande?: b
     <div className="mt-4">
       <p className="rotulo-voz">Texto del despacho</p>
       <blockquote aria-label="Texto del despacho" className={`texto-original mt-1.5 text-texto ${grande ? "text-cuerpo sm:text-titulo-3" : "text-cuerpo"}`}>
-        «{a.original}»
+        {a.original}
         <Llamadas n={a.procedencias.length} />
       </blockquote>
     </div>
@@ -28,14 +28,14 @@ export function TextoDespacho({ a, grande = false }: { a: TActuacion; grande?: b
 export function Explicacion({ a }: { a: TActuacion }) {
   return (
     <div className="mt-4 max-w-lectura">
-      <p className="rotulo-voz">Explicación de Atalaya</p>
+      <p className="rotulo-voz">Explicación en lenguaje claro</p>
       <p className="mt-1 text-ui text-texto">{a.claro}</p>
-      <p className="mt-1 text-meta text-texto-2">Explicación generada automáticamente; el texto válido es el original.</p>
+      <p className="mt-1 text-meta text-texto-2">Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original está al lado y es el que vale.</p>
     </div>
   );
 }
 
-/** «≠ Las fuentes no coinciden» (AL-09): neutra, sin color de falla. */
+/** ≠ Las fuentes no coinciden (AL-09): neutra, sin color de falla. */
 export function Discrepancia({ a }: { a: TActuacion }) {
   if (!a.discrepancia) return null;
   return (
@@ -59,6 +59,7 @@ export function Discrepancia({ a }: { a: TActuacion }) {
 }
 
 export function EnlaceDocumento({ a }: { a: TActuacion }) {
+  if (a.anexos) return <ul>{a.anexos.map((anexo, i) => <li key={`${anexo.url}-${i}`} className="text-ui"><a href={anexo.url} target="_blank" rel="noreferrer" className="inline-flex min-h-fila items-center">Ver anexo (PDF): {anexo.nombre} · {anexo.fecha ?? a.fecha} (ejemplo ficticio, otra pestaña)</a><Sello procedencias={a.procedencias} />{anexo.lectura === "No se pudo leer" ? <p className="text-meta text-texto-2">Anexo disponible en la fuente oficial</p> : null}</li>)}</ul>;
   if (!a.documento) return null;
   const origen = a.procedencias.find((p) => p.url === a.documento!.url) ?? a.procedencias[0];
   const f = fuente(origen.fuente);
@@ -70,7 +71,7 @@ export function EnlaceDocumento({ a }: { a: TActuacion }) {
       className="relative inline-flex min-h-fila max-w-full items-center gap-2 rounded-sello border border-noche-2 bg-noche-2 px-4 py-2 text-ui font-medium text-noche-texto no-underline hover:bg-noche"
     >
       <IconoDocumento className="size-4 shrink-0" />
-      <span>Abrir documento en {f.nombre}</span>
+      <span>{a.documento.url.includes("/documents/") || /\.pdf(?:[?#]|$)/i.test(a.documento.url) ? "Ver documento en la fuente" : `Abrir portal oficial de ${f.nombre}`}</span>
       <span className="sr-only">: {a.documento.nombre}, fuente externa, se abre en otra pestaña</span>
     </a>
   );
@@ -78,7 +79,7 @@ export function EnlaceDocumento({ a }: { a: TActuacion }) {
 
 /**
  * Novedad completa de la bandeja (DESIGN.md 8.2). La fila entera no es un enlace: el título lleva a la
- * ficha y «Ver actuación original» lleva a la fuente. «acciones» recibe el botón «Marcar como vista».
+ * ficha y Ver actuación original lleva a la fuente. acciones recibe el botón Marcar como vista.
  */
 export function NovedadContenido({ a, procesoId, acciones, estadoVista }: { a: TActuacion; procesoId: string; acciones?: ReactNode; estadoVista?: ReactNode }) {
   return (
@@ -104,12 +105,12 @@ export function NovedadContenido({ a, procesoId, acciones, estadoVista }: { a: T
           </p>
         </div>
         {a.paraRevisar ? (
-          <p className="mt-1 text-meta text-texto-2">Este tipo de actuación suele exigir una acción. Atalaya no cuenta términos.</p>
+          <p className="mt-1 text-meta text-texto-2">Este tipo de actuación suele exigir una acción. Verifique la notificación y, si corresponde, registre el término para calcularlo.</p>
         ) : null}
         <TextoDespacho a={a} grande />
         <Discrepancia a={a} />
         <Explicacion a={a} />
-        {a.documento || acciones ? (
+        {a.documento || a.anexos || acciones ? (
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
             <EnlaceDocumento a={a} />
             {acciones}

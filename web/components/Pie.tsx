@@ -13,18 +13,24 @@ export function Pie() {
         </div>
 
         <div className="lg:col-span-5">
-          <h2 className="text-meta font-semibold text-noche-texto">Lo que Atalaya no es</h2>
+          <h2 className="text-meta font-semibold text-noche-texto">Alcance de Atalaya</h2>
           <p className="mt-3 max-w-lectura text-ui text-noche-texto-2">
             Atalaya no es un canal de notificación. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley.
           </p>
           <p className="mt-3 max-w-lectura text-ui text-noche-texto-2">
             Atalaya no reemplaza la revisión en las plataformas oficiales. Cada dato enlaza a la plataforma de donde salió.
           </p>
+          <p className="mt-3 text-ui text-noche-texto-2">Cálculo de términos según los datos registrados. Usted confirma la notificación y la norma; puede revisar cada día contado y excluido.</p>
+          <p className="mt-3 text-ui text-noche-texto-2">El estado Sin novedades indica que la fuente respondió y no se detectaron cambios en los datos recibidos. Las consultas fallidas se informan por separado.</p>
+          <p className="mt-3 text-ui text-noche-texto-2">Las partes, anotaciones y documentos públicos se muestran a todos los perfiles. Se excluye lo que la fuente marca como reservado.</p>
         </div>
 
         <div className="lg:col-span-3">
           <h2 className="text-meta font-semibold text-noche-texto">El proyecto</h2>
+          <p className="mt-3 text-ui">Responsable: [ENTIDAD RESPONSABLE]. Convenio pendiente.</p>
+          <p className="mt-3 text-ui">Contacto: [CORREO DE CONTACTO], [TELÉFONO] y [DIRECCIÓN]. Canales pendientes de habilitación.</p>
           <ul className="mt-2">
+            {[["/privacidad", "Privacidad y tratamiento de datos"], ["/terminos-de-uso", "Términos de uso"], ["/accesibilidad", "Accesibilidad"], ["/mapa-del-sitio", "Mapa del sitio"], ["/estado-fuentes", "Estado de las fuentes"], ["/seguridad", "Seguridad"]].map(([url, texto]) => <li key={url}><a className="enlace-tactil" href={url}>{texto}</a></li>)}
             <li>
               <a
                 href="https://github.com/smarroquinc10/atalaya-govcol"
@@ -35,13 +41,13 @@ export function Pie() {
             </li>
           </ul>
           <p className="mt-3 text-meta text-noche-texto-2">
-            Las cifras de la portada provienen del planteamiento oficial del reto de la Rama Judicial. El reto no publica su fecha de corte.
+              Fuente: planteamiento oficial del reto de la Rama Judicial, GovCol 2026.
           </p>
         </div>
       </div>
       <div className="border-t border-noche-filete">
         <p className="mx-auto max-w-pagina px-4 py-4 font-mono text-micro text-noche-texto-2 sm:px-6 lg:px-8">
-          Propuesta para el reto de la Rama Judicial. Prototipo con datos ficticios. Diciembre de 2026.
+          Proyecto independiente. Los ejemplos están identificados como Modo demostración. Diciembre de 2026.
         </p>
       </div>
     </footer>

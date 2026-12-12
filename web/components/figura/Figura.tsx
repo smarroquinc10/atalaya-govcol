@@ -1,5 +1,5 @@
 /*
-  Figura «Cómo funciona»: une el dibujo estático (servidor) con la parte viva (cliente).
+  Figura Cómo funciona: une el dibujo estático (servidor) con la parte viva (cliente).
   Los textos del lector salen de data/demo.ts; aquí no se escribe ningún dato nuevo.
 */
 import { FUENTES } from "@/data/demo";

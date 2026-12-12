@@ -15,6 +15,7 @@ export type FuenteId =
 export type EstadoFuente = "consultada" | "fallo" | "parcial";
 
 export interface Fuente {
+  sinAutomatica?: boolean;
   id: FuenteId;
   nombre: string;
   nombreCompleto: string;
@@ -56,6 +57,8 @@ export interface Actuacion {
   fecha: string;
   categoria: Categoria;
   documento?: { nombre: string; url: string };
+  anexos?: { nombre: string; url: string; fecha?: string; lectura?: string }[];
+  lecturaEstado?: "Menciona su proceso" | "No menciona su proceso" | "No se pudo leer el documento";
   procedencias: Procedencia[];
   novedad?: boolean;
   paraRevisar?: boolean;
@@ -95,7 +98,7 @@ export interface Evento {
   /** Solo si la fuente publica las fechas del término; Atalaya no las calcula. */
   desdeSegunFuente?: string;
   venceSegunFuente?: string;
-  /** Actuación de la que se tomó la fecha (enlace «Abrir la actuación»). */
+  /** Actuación de la que se tomó la fecha (enlace “Abrir la actuación”). */
   actuacionId?: string;
   procedencia: Procedencia;
 }
@@ -117,6 +120,7 @@ const URL = {
 export const FUENTES: Fuente[] = [
   {
     id: "correo",
+    sinAutomatica: true,
     nombre: "Correo",
     nombreCompleto: "Correo electrónico del abogado",
     aporta: "Citaciones, enlaces a audiencias virtuales y oficios que los despachos envían al buzón.",
@@ -124,10 +128,11 @@ export const FUENTES: Fuente[] = [
     estado: "consultada",
     ultimoIntento: "2026-12-11T06:02:00-05:00",
     ultimoExito: "2026-12-11T06:02:00-05:00",
-    detalle: "Se leyeron solo los mensajes de dominios oficiales de la Rama Judicial.",
+    detalle: "Sin consulta automática. Solo avisos que usted reenvía con autorización; los datos visibles son ficticios.",
   },
   {
     id: "sgde",
+    sinAutomatica: true,
     nombre: "SGDE",
     nombreCompleto: "Sistema de Gestión de Documentos Electrónicos",
     aporta: "El expediente electrónico: demanda, autos, memoriales y actas.",
@@ -136,7 +141,7 @@ export const FUENTES: Fuente[] = [
     estado: "consultada",
     ultimoIntento: "2026-12-11T06:08:00-05:00",
     ultimoExito: "2026-12-11T06:08:00-05:00",
-    detalle: "Disponible en más de 4.800 despachos.",
+    detalle: "Sin consulta automática. Atalaya conserva los enlaces que usted registra; consulte el expediente en la fuente.",
   },
   {
     id: "samai",
@@ -146,10 +151,10 @@ export const FUENTES: Fuente[] = [
     limite: "El acceso al expediente se pide proceso por proceso.",
     url: URL.samai,
     estado: "fallo",
-    ultimoIntento: "2026-12-11T06:12:00-05:00",
+    ultimoIntento: "2026-12-11T06:20:00-05:00",
     ultimoExito: "2026-12-10T18:05:00-05:00",
-    detalle: "La plataforma no respondió en tres intentos. Se reintentará en la siguiente corrida.",
-    intentos: ["2026-12-11T06:10:00-05:00", "2026-12-11T06:11:00-05:00", "2026-12-11T06:12:00-05:00"],
+    detalle: "La plataforma no respondió a las 06:00 ni al reintento de las 06:20. Próximo reintento: 06:50 · intento 2 de 5.",
+    intentos: ["2026-12-11T06:00:00-05:00", "2026-12-11T06:20:00-05:00"],
   },
   {
     id: "cpnu",
@@ -165,6 +170,7 @@ export const FUENTES: Fuente[] = [
   },
   {
     id: "publicaciones",
+    sinAutomatica: true,
     nombre: "Publicaciones Procesales",
     nombreCompleto: "Portal de Publicaciones Procesales",
     aporta: "Estados electrónicos, autos y traslados publicados por cada despacho.",
@@ -173,10 +179,11 @@ export const FUENTES: Fuente[] = [
     estado: "consultada",
     ultimoIntento: "2026-12-11T06:24:00-05:00",
     ultimoExito: "2026-12-11T06:24:00-05:00",
-    detalle: "Se revisaron los estados del día de los despachos de sus procesos.",
+    detalle: "Sin consulta automática por las condiciones de uso. Abra el portal filtrado por despacho y fecha; los estados mostrados aquí son ficticios.",
   },
   {
     id: "siugj",
+    sinAutomatica: true,
     nombre: "SIUGJ",
     nombreCompleto: "Gestor del Sistema Integrado Único de Gestión Judicial",
     aporta: "Actuaciones y audiencias de los procesos que ya migraron.",
@@ -185,7 +192,7 @@ export const FUENTES: Fuente[] = [
     estado: "consultada",
     ultimoIntento: "2026-12-11T06:31:00-05:00",
     ultimoExito: "2026-12-11T06:31:00-05:00",
-    detalle: "Aplica a 2 de sus procesos (especialidad laboral).",
+    detalle: "Sin consulta automática. Revise la fuente oficial para los procesos que ya migraron.",
   },
 ];
 
@@ -212,7 +219,7 @@ export const PROCESOS: Proceso[] = [
     actuaciones: [
       {
         id: "a1",
-        tipo: "Radicación de demanda",
+        tipo: "Demanda",
         claro: "Se presentó la demanda.",
         original: "Demanda verbal de mayor cuantía con 14 anexos.",
         fecha: "2025-03-04",
@@ -239,7 +246,7 @@ export const PROCESOS: Proceso[] = [
       },
       {
         id: "a3",
-        tipo: "Auto admite demanda",
+        tipo: "Auto admisorio",
         claro: "El juez aceptó estudiar la demanda.",
         original: "Admítase la demanda verbal de mayor cuantía. Notifíquese a la parte demandada y córrase traslado por el término de veinte (20) días.",
         fecha: "2025-04-02",
@@ -259,7 +266,7 @@ export const PROCESOS: Proceso[] = [
       },
       {
         id: "a5",
-        tipo: "Notificación personal",
+        tipo: "Envío de notificación personal",
         claro: "La parte demandada quedó notificada.",
         original: "Notificación personal a la demandada mediante mensaje de datos (art. 8, Ley 2213 de 2022).",
         fecha: "2025-04-28",
@@ -281,7 +288,7 @@ export const PROCESOS: Proceso[] = [
         id: "a7",
         tipo: "Auto fija fecha de audiencia",
         claro: "El juez programó la audiencia inicial.",
-        original: "Se fija el día tres (3) de febrero de 2027 a las 9:00 a. m. para llevar a cabo la audiencia inicial de que trata el artículo 372 del C.G.P., de manera virtual.",
+        original: "Se fija el día tres (3) de febrero de 2027 a las 9:00 a. m. para llevar a cabo la audiencia inicial de que trata el artículo 372 del CGP, de manera virtual.",
         fecha: "2026-12-10",
         categoria: "audiencia",
         documento: { nombre: "07AutoFijaFecha.pdf", url: URL.rama },
@@ -373,7 +380,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "ejecutivo-barranquilla-015",
-    alias: "Ejecutivo cooperativa, Barranquilla",
+    alias: "Ejecutivo de cooperativa, Barranquilla",
     radicado: "08001400301520259023300",
     despacho: "Juzgado 15 Civil Municipal",
     ciudad: "Barranquilla",
@@ -444,7 +451,7 @@ export const PROCESOS: Proceso[] = [
         id: "e2",
         tipo: "Citación a audiencia virtual",
         claro: "Lo citan a audiencia por videollamada; el enlace llegó por correo.",
-        original: "Se cita a las partes a la audiencia única del art. 392 del C.G.P. el miércoles 16 de diciembre de 2026 a las 10:00 a. m. Enlace de conexión adjunto.",
+        original: "Se cita a las partes a la audiencia única del art. 392 del CGP el miércoles 16 de diciembre de 2026 a las 10:00 a. m. Enlace de conexión adjunto.",
         fecha: "2026-12-10",
         categoria: "audiencia",
         procedencias: [p("correo", "06:02")],
@@ -609,17 +616,31 @@ export const PROCESOS: Proceso[] = [
   },
 ];
 
+// Versión de ejemplos con estados consecutivos: ninguna publicación se descarta por relevancia.
+const ESTADOS_FICTICIOS: Actuacion[] = [
+  { id: "estado-09", tipo: "Fijación en estado", fecha: "2026-12-09", categoria: "notificacion", novedad: true,
+    lecturaEstado: "Menciona su proceso", original: "Ejemplo ficticio: se notifica el auto que fija audiencia para el proceso de esta ficha.", claro: "Este estado ficticio incluye su proceso.", procedencias: [p("publicaciones", "06:24", URL.publicaciones)],
+    anexos: [{ nombre: "Estado ficticio del 9 de diciembre", fecha: "2026-12-09", url: "https://example.com/estado-ficticio-09.pdf" }, { nombre: "Auto ficticio notificado por estado", fecha: "2026-12-09", url: "https://example.com/auto-ficticio-09.pdf" }] },
+  { id: "estado-10", tipo: "Fijación en estado", fecha: "2026-12-10", categoria: "notificacion", novedad: true,
+    lecturaEstado: "No menciona su proceso", original: "Estado ficticio de otro proceso, conservado para la revisión del despacho.", claro: "La lectura ficticia no encontró el radicado; el estado permanece visible.", procedencias: [p("publicaciones", "06:24", URL.publicaciones)],
+    anexos: [{ nombre: "Estado ficticio del 10 de diciembre", fecha: "2026-12-10", url: "https://example.com/estado-ficticio-10.pdf" }] },
+  { id: "estado-11", tipo: "Fijación en estado", fecha: "2026-12-11", categoria: "notificacion", novedad: true,
+    lecturaEstado: "No se pudo leer el documento", original: "Documento ficticio sin texto legible.", claro: "No sabemos si el estado menciona su proceso; revise los anexos.", procedencias: [p("publicaciones", "06:24", URL.publicaciones)],
+    anexos: [{ nombre: "Estado ficticio sin texto", fecha: "2026-12-11", url: "https://example.com/estado-ficticio-11.pdf", lectura: "No se pudo leer" }, { nombre: "Auto ficticio adjunto sin lectura", fecha: "2026-12-11", url: "https://example.com/auto-ficticio-11.pdf", lectura: "No se pudo leer" }] },
+];
+PROCESOS[0].actuaciones.push(...ESTADOS_FICTICIOS);
+
 export const EVENTOS: Evento[] = [
   {
     id: "ev1",
     procesoId: "pequenas-causas-bogota-020",
     tipo: "audiencia",
-    titulo: "Audiencia única (art. 392 C.G.P.)",
+    titulo: "Audiencia única (art. 392 CGP)",
     actuacionId: "e2",
     inicio: "2026-12-16T10:00:00-05:00",
     fin: "2026-12-16T12:00:00-05:00",
     lugar: "Virtual. El enlace está en el correo del despacho.",
-    textoFuente: "Se cita a las partes a la audiencia única del art. 392 del C.G.P. el miércoles 16 de diciembre de 2026 a las 10:00 a. m.",
+    textoFuente: "Se cita a las partes a la audiencia única del art. 392 del CGP el miércoles 16 de diciembre de 2026 a las 10:00 a. m.",
     procedencia: p("correo", "06:02"),
   },
   {
@@ -667,12 +688,12 @@ export const EVENTOS: Evento[] = [
     id: "ev6",
     procesoId: "verbal-bogota-012",
     tipo: "audiencia",
-    titulo: "Audiencia inicial (art. 372 C.G.P.)",
+    titulo: "Audiencia inicial (art. 372 CGP)",
     actuacionId: "a7",
     inicio: "2027-02-03T09:00:00-05:00",
     fin: "2027-02-03T12:00:00-05:00",
     lugar: "Virtual.",
-    textoFuente: "Se fija el día tres (3) de febrero de 2027 a las 9:00 a. m. para llevar a cabo la audiencia inicial de que trata el artículo 372 del C.G.P.",
+    textoFuente: "Se fija el día tres (3) de febrero de 2027 a las 9:00 a. m. para llevar a cabo la audiencia inicial de que trata el artículo 372 del CGP",
     procedencia: p("cpnu", "06:15", URL.cpnu),
   },
 ];
@@ -699,17 +720,33 @@ export function resumenDelDia() {
     terminos: EVENTOS.filter((e) => e.tipo === "termino").length,
     paraRevisar: novedades.filter((a) => a.paraRevisar).length,
     sinConsultar: PROCESOS.filter((x) => x.sinConsultar).length,
-    fuentesOk: FUENTES.filter((f) => f.estado !== "fallo").length,
-    fuentesTotal: FUENTES.length,
+    fuentesOk: FUENTES.filter((f) => !f.sinAutomatica && f.estado !== "fallo").length,
+    fuentesTotal: FUENTES.filter(f => !f.sinAutomatica).length,
   };
 }
 
 /**
  * Historial FICTICIO de las últimas mañanas, solo para la demostración de /fuentes.
- * «con» = la fuente respondió con actuaciones; «sin» = respondió sin actuaciones;
- * «fallo» = no se pudo consultar. No proviene de ninguna medición real.
+ * “con” = la fuente respondió con actuaciones; “sin” = respondió sin actuaciones;
+ * “fallo” = no se pudo consultar. No proviene de ninguna medición real.
  */
 export type ResultadoManana = "con" | "sin" | "fallo";
+
+/** Seis términos ficticios; fecha de referencia explícita para la demostración. */
+export const FECHA_TERMINOS_DEMO = '2026-12-11';
+export const TERMINOS: import('../lib/terminos').Termino[] = [7, 2, 3, 1, 1, 2].map((dias, i) => {
+  const p = PROCESOS[i % PROCESOS.length];
+  const notificacion = i === 4 ? '2026-12-09' : '2026-12-11';
+  const apertura = p.actuaciones.filter(a => a.fecha <= notificacion && ['auto', 'audiencia', 'sentencia'].includes(a.categoria)).at(-1)!;
+  return { id: `termino-demo-${i}`, radicado: p.radicado, alias: p.alias, despacho: p.despacho,
+    actuacion: apertura.tipo, notificacion,
+    dias, tipo: i === 5 ? 'calendario' : 'habiles', vacancia: true, suspensiones: [], confirmado: i !== 5,
+    norma: 'Artículo 118 del Código General del Proceso', ejemplo: true,
+    version: 'CO-L51-1983-v1/vacancia-20dic-10ene-v1/PCSJA26-12615-v1' };
+});
+
+export const REINTENTOS_DEMO = { proximo: '06:50', intento: 2, maximo: 5,
+  historial: [{ hora: '06:00', resultado: 'Corrida inicial: sin respuesta' }, { hora: '06:20', resultado: 'Reintento 1: sin respuesta' }] };
 
 const MANANAS = ["2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"];
 const PATRON: Record<FuenteId, string> = {

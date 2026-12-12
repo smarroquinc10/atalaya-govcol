@@ -31,7 +31,7 @@ directo al Consejo de Estado continúa como camino institucional independiente.
   se conservan como exige el contrato y pueden contener datos personales.
 - **Estados:** `found:false → no_cubierta`; HTTP 401/403/429 → `bloqueada`;
   red, timeout, HTTP restante y formato inválido → `fallo` (error en el contrato
-  común). Ningún fallo se presenta como «sin novedades».
+  común). Ningún fallo se presenta como “sin novedades”.
 - **Supuesto probado con datos ficticios:** posiciones 6–7 del radicado (base uno):
   `23` tribunales administrativos, `33` juzgados administrativos, `03` Consejo de
   Estado → SAMAI; otras entidades → Rama Judicial/CPNU. Identifica la entidad de

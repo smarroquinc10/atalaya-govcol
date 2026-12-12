@@ -4,7 +4,7 @@ Este documento fija qué debe hacer Atalaya y cómo se comprueba que lo hace. Es
 
 **Estado.** El proyecto es un prototipo con datos ficticios, presentado como propuesta oficial al reto de la Rama Judicial (GovTech Hackathon 2026). Entidad responsable: [ENTIDAD RESPONSABLE]. El estado de implementación de cada componente está en el [README](README.md#estado-actual); esta especificación describe el comportamiento esperado.
 
-**Convenciones.** «Debe» indica requisito obligatorio. **[D]** es una decisión del equipo; **[S]** es un supuesto pendiente de verificar. Los marcadores V, R y P de la matriz de fuentes significan verificado, reportado sin respaldo y pendiente.
+**Convenciones.** “Debe” indica requisito obligatorio. **[D]** es una decisión del equipo; **[S]** es un supuesto pendiente de verificar. Los marcadores V, R y P de la matriz de fuentes significan verificado, reportado sin respaldo y pendiente.
 
 ## 1. Qué es
 
@@ -71,7 +71,7 @@ Además existen actores internos del proyecto: el operador del servicio, respons
 
 ## 4. Fuentes y modo de acceso
 
-Hay seis lugares donde hoy se reparte la información, más un intermediario comercial. «Viable» significa técnicamente posible, no autorizado: en ninguna fuente se han leído los términos de uso, y la ausencia de captcha, de inicio de sesión o de prohibición en `robots.txt` no equivale a autorización (art. 269A del Código Penal). El detalle está en [docs/fuentes/matriz.md](docs/fuentes/matriz.md).
+Hay seis lugares donde hoy se reparte la información, más un intermediario comercial. “Viable” significa técnicamente posible, no autorizado: en ninguna fuente se han leído los términos de uso, y la ausencia de captcha, de inicio de sesión o de prohibición en `robots.txt` no equivale a autorización (art. 269A del Código Penal). El detalle está en [docs/fuentes/matriz.md](docs/fuentes/matriz.md).
 
 | Fuente | Qué aporta | Modo de acceso previsto | Restricciones del producto |
 |---|---|---|---|
@@ -114,7 +114,7 @@ Definidas en [docs/arquitectura.md](docs/arquitectura.md), sección 2.4. Los dat
 |---|---|---|
 | Identidad de la actuación | ¿Es la misma actuación? Se usa el identificador de la fuente si se comprueba estable | Si no es estable, no se afirma identidad |
 | Versión de la actuación (huella de contenido) | ¿Cambió su contenido? | Sirve para detectar cambios, no para afirmar identidad |
-| Versión de la consulta (huella de la instantánea) | ¿Es igual a la consulta anterior? Si lo es, el resultado es «sin cambios» sin comparar una por una | No cubre la ventana limitada de actuaciones |
+| Versión de la consulta (huella de la instantánea) | ¿Es igual a la consulta anterior? Si lo es, el resultado es “sin cambios” sin comparar una por una | No cubre la ventana limitada de actuaciones |
 | Versión del normalizador | ¿Con qué reglas se normalizó? | Permite reproducir comparaciones |
 
 ### 5.4 Estados por proceso
@@ -124,12 +124,12 @@ Los estados se muestran con texto e ícono, nunca solo con color, y no se mezcla
 | Estado visible | Resultado interno | Texto base |
 |---|---|---|
 | Con novedades | `ok_con_cambios` | Novedades agrupadas por proceso |
-| No detectamos cambios | `ok_sin_cambios` | «No detectamos cambios en los datos obtenidos. Obtenido el {fecha}, {hora}.» |
-| No pudimos consultar | `fallo_fuente` | «No pudimos consultar este proceso hoy. Esto no significa que no haya novedades. Último dato confirmado: {fecha}.» |
-| Fuera de cobertura | `sin_cobertura`, `no_encontrado` | «Este proceso no aparece en la fuente que consultamos. Puede estar en otro sistema, como SAMAI.» |
-| No consultado hoy | `sin_cupo` | Cupo agotado; nunca se muestra como «sin cambios» |
-| Historial parcial | `parcial` | «Mostramos las actuaciones que entrega la fuente. Para el historial completo, abra el expediente oficial.» |
-| Aún sin comparar | Una sola observación | «Todavía no hemos comparado dos consultas de este proceso.» |
+| No detectamos cambios | `ok_sin_cambios` | “No detectamos cambios en los datos obtenidos. Obtenido el {fecha}, {hora}.” |
+| No pudimos consultar | `fallo_fuente` | “No pudimos consultar este proceso hoy. Esto no significa que no haya novedades. Último dato confirmado: {fecha}.” |
+| Fuera de cobertura | `sin_cobertura`, `no_encontrado` | “Este proceso no aparece en la fuente que consultamos. Puede estar en otro sistema, como SAMAI.” |
+| No consultado hoy | `sin_cupo` | Cupo agotado; nunca se muestra como “sin cambios” |
+| Historial parcial | `parcial` | “Mostramos las actuaciones que entrega la fuente. Para el historial completo, abra el expediente oficial.” |
+| Aún sin comparar | Una sola observación | “Todavía no hemos comparado dos consultas de este proceso.” |
 
 ### 5.5 Tipos de novedad
 
@@ -142,7 +142,7 @@ Los estados se muestran con texto e ícono, nunca solo con color, y no se mezcla
 ### 5.6 Reglas de comparación
 
 1. Se compara cada consulta exitosa con la última consulta exitosa de esa fuente y ese proceso.
-2. Una consulta fallida nunca produce «sin novedades».
+2. Una consulta fallida nunca produce “sin novedades”.
 3. Se comparan conjuntos, no posiciones ni fechas: los despachos a veces registran actuaciones con fecha anterior.
 4. Tres fechas que no se mezclan: la de la actuación (fecha de calendario), la de la consulta y la de la detección. Si el dato viene de caché, se muestra la hora de obtención del proveedor.
 5. La misma actuación en dos fuentes es una sola entrada con ambas fuentes; si las fuentes difieren, se muestran las dos versiones y se marca la diferencia. Atalaya no decide cuál es la correcta.
@@ -156,7 +156,7 @@ Los estados se muestran con texto e ícono, nunca solo con color, y no se mezcla
 - Objetivo: WCAG 2.2 AA. Hasta contar con auditoría completa e informe publicado, se presenta como objetivo y no como conformidad.
 - Celular primero.
 - Estado con texto e ícono, no solo color.
-- Lenguaje claro y sin jerga: el usuario no ve «API», «sincronizar», «créditos» ni «instantánea». La guía está en [docs/diseno/lenguaje.md](docs/diseno/lenguaje.md).
+- Lenguaje claro y sin jerga: el usuario no ve “API”, “sincronizar”, “créditos” ni “instantánea”. La guía está en [docs/diseno/lenguaje.md](docs/diseno/lenguaje.md).
 
 ### 6.2 Cortesía con las fuentes
 
@@ -169,14 +169,14 @@ Los estados se muestran con texto e ícono, nunca solo con color, y no se mezcla
 | Prohibido | Rotar identidad o IP, usar cookies o credenciales ajenas, suprimir validaciones de cliente, llamar funciones internas distintas de las revisadas |
 | Captcha | El conector se detiene y lo reporta |
 | Pausa | Una pausa entre peticiones no es autorización |
-| Cupo | Frecuencia explícita por proceso, visible para el usuario; cupo agotado se informa como «No consultado hoy» |
+| Cupo | Frecuencia explícita por proceso, visible para el usuario; cupo agotado se informa como “No consultado hoy” |
 
 ### 6.3 Privacidad y protección de datos
 
 Ley 1581 de 2012. Estos requisitos orientan el diseño; un abogado de protección de datos debe validarlos antes del piloto ([docs/legal/](docs/legal/politica-tratamiento.md)).
 
 - **Datos mínimos.** No se persisten nombres de partes ni anotaciones; no se guardan los PDF ni su texto, ni el cuerpo y los adjuntos de los correos. Esto se extiende a registros técnicos, cachés y telemetría.
-- **Avisos.** Contienen alias y radicado, sin nombres de partes, y el texto fijo «Aviso informativo; no reemplaza la notificación del despacho».
+- **Avisos.** Contienen alias y radicado, sin nombres de partes, y el texto fijo “Aviso informativo; no reemplaza la notificación del despacho”.
 - **Sin perfiles.** No hay búsqueda por nombre de persona ni indexación por persona. La búsqueda por documento permanece deshabilitada (sección 9).
 - **Autorización.** Casilla no premarcada, con versión del texto y fecha; cubre los datos del usuario, no los de terceros.
 - **Derechos del titular.** Canal de atención sin necesidad de cuenta, con verificación proporcional de identidad y registro desde el inicio.
@@ -187,9 +187,9 @@ Ley 1581 de 2012. Estos requisitos orientan el diseño; un abogado de protecció
 
 ### 6.4 Confianza y apariencia
 
-- El aviso «Atalaya no es un canal de notificación judicial ni reemplaza la revisión del expediente» va en el registro, en el pie de cada informe y en cada estado de fallo.
-- Pie: «Propuesta para el reto de la Rama Judicial. No reemplaza las plataformas oficiales ni la notificación del despacho.»
-- El remitente de los correos es «Atalaya» y el asunto nunca dice «Notificación».
+- El aviso “Atalaya no es un canal de notificación judicial ni reemplaza la revisión del expediente” va en el registro, en el pie de cada informe y en cada estado de fallo.
+- Pie: “Propuesta para el reto de la Rama Judicial. No reemplaza las plataformas oficiales ni la notificación del despacho.”
+- El remitente de los correos es “Atalaya” y el asunto nunca dice “Notificación”.
 
 ## 7. Interfaces
 
@@ -202,15 +202,15 @@ Aplicación web adaptable (Next.js, carpeta `web/`). Rutas presentes en el árbo
 | `/` | Portada |
 | `/bandeja` | Pantalla principal. Tres grupos: con novedades; no pudimos consultar; sin cambios detectados (plegado). El fallo va segundo, nunca al final |
 | `/proceso/[id]` | Ficha del proceso: actuaciones como lista numerada, cada una con su línea de procedencia |
-| `/agenda` | Solo fechas publicadas por la fuente, con la leyenda «Atalaya no la calcula» |
+| `/agenda` | Solo fechas publicadas por la fuente, con la leyenda “Atalaya no la calcula” |
 | `/fuentes` | Estado por fuente: último intento, último éxito y límite conocido |
 | `/registrar` | Carga de radicados: pegar uno por línea, o subir Excel o CSV |
 | `/como-funciona` | Explicación del servicio |
 | `/api/consulta` | Ruta de servidor para consultas |
 
-La pantalla «Mis autorizaciones y datos» (revocar, exportar, borrar) está prevista en el Hito 3 de [docs/producto.md](docs/producto.md) y no aparece en el árbol actual.
+La pantalla “Mis autorizaciones y datos” (revocar, exportar, borrar) está prevista en el Hito 3 de [docs/producto.md](docs/producto.md) y no aparece en el árbol actual.
 
-La línea de procedencia de cada actuación sigue este patrón: «Fuente: {sistema}, vía {intermediario, si lo hay} · Obtenido: {fecha y hora} · Ver en la fuente».
+La línea de procedencia de cada actuación sigue este patrón: “Fuente: {sistema}, vía {intermediario, si lo hay} · Obtenido: {fecha y hora} · Ver en la fuente”.
 
 ### 7.2 API REST
 
@@ -235,7 +235,7 @@ Informe cada día hábil, aun sin novedades, con la fuente, la hora de consulta 
 
 ## 8. Criterios de aceptación
 
-«Prototipo» indica que se comprueba con datos ficticios; «Piloto» indica que se exige antes de operar con usuarios reales.
+“Prototipo” indica que se comprueba con datos ficticios; “Piloto” indica que se exige antes de operar con usuarios reales.
 
 ### 8.1 Procedencia y estados
 
@@ -243,8 +243,8 @@ Informe cada día hábil, aun sin novedades, con la fuente, la hora de consulta 
 |---|---|---|---|
 | CA-01 | Todo dato de actuación en web, API y MCP incluye fuente, fecha y hora de consulta y enlace al original | Prueba automática que recorre respuestas con datos ficticios y falla si falta alguno de los tres | Prototipo |
 | CA-02 | Si la respuesta viene de caché del proveedor, se muestra la hora de obtención del proveedor y no la actual | Prueba con una respuesta de caché simulada | Prototipo |
-| CA-03 | Una consulta fallida nunca produce el estado «No detectamos cambios»; muestra «No pudimos consultar» y el último dato confirmado | Prueba con un conector simulado que falla | Prototipo |
-| CA-04 | Con el cupo agotado, el proceso se muestra como «No consultado hoy» y no como «sin cambios» | Prueba con cupo en cero | Prototipo |
+| CA-03 | Una consulta fallida nunca produce el estado “No detectamos cambios”; muestra “No pudimos consultar” y el último dato confirmado | Prueba con un conector simulado que falla | Prototipo |
+| CA-04 | Con el cupo agotado, el proceso se muestra como “No consultado hoy” y no como “sin cambios” | Prueba con cupo en cero | Prototipo |
 | CA-05 | Los estados con novedades, sin cambios, no pudimos consultar y fuera de cobertura se distinguen por texto e ícono, no solo por color | Revisión visual con la pantalla en escala de grises y lectura con lector de pantalla | Prototipo |
 | CA-06 | `/fuentes` muestra, por cada fuente, último intento, último éxito y límite conocido | Revisión de la pantalla con una fuente caída simulada | Prototipo |
 | CA-07 | En una consulta por lote, un fallo individual dentro de una respuesta HTTP exitosa se registra como fallo de ese proceso | Prueba con un lote mixto simulado | Prototipo |
@@ -259,17 +259,17 @@ Informe cada día hábil, aun sin novedades, con la fuente, la hora de consulta 
 | CA-11 | Una actuación nueva en la segunda consulta produce exactamente una novedad de tipo nueva | Prueba de comparación | Prototipo |
 | CA-12 | La misma actuación en dos fuentes se muestra una sola vez con ambas fuentes; si difieren, se muestran las dos versiones y la diferencia | Prueba con dos fuentes simuladas | Prototipo |
 | CA-13 | Procesar dos veces la misma respuesta no duplica observaciones ni novedades | Prueba que repite el procesamiento | Prototipo |
-| CA-14 | Una actuación ausente de una ventana limitada no se declara retirada; se muestra «historial parcial» | Prueba con una respuesta truncada | Prototipo |
+| CA-14 | Una actuación ausente de una ventana limitada no se declara retirada; se muestra “historial parcial” | Prueba con una respuesta truncada | Prototipo |
 | CA-15 | La fecha de la actuación, la de la consulta y la de la detección se guardan y se muestran por separado | Revisión del modelo en `src/atalaya/modelo` y de la ficha de proceso | Prototipo |
 | CA-16 | Dos usuarios que siguen el mismo radicado tienen cada uno su línea base y solo ven lo nuevo desde que empezaron a vigilarlo | Prueba con dos seguimientos | Prototipo |
-| CA-17 | La marca «para revisar» se asigna por tipo de actuación y no incluye ningún cálculo de plazos | Prueba y revisión del texto mostrado | Prototipo |
+| CA-17 | La marca “para revisar” se asigna por tipo de actuación y no incluye ningún cálculo de plazos | Prueba y revisión del texto mostrado | Prototipo |
 
 ### 8.3 Límites y avisos
 
 | N.º | Criterio | Cómo se verifica | Aplica a |
 |---|---|---|---|
-| CA-18 | Ninguna pantalla, informe, API ni herramienta MCP calcula términos; `/agenda` solo muestra fechas publicadas por la fuente, con la leyenda «Atalaya no la calcula» | Búsqueda en el código y revisión de `/agenda` | Prototipo |
-| CA-19 | El aviso de no notificación aparece en el registro, en cada estado de fallo y en el pie de cada informe; el asunto de los correos nunca dice «Notificación» | Revisión de pantallas y de las plantillas de correo | Prototipo |
+| CA-18 | Ninguna pantalla, informe, API ni herramienta MCP calcula términos; `/agenda` solo muestra fechas publicadas por la fuente, con la leyenda “Atalaya no la calcula” | Búsqueda en el código y revisión de `/agenda` | Prototipo |
+| CA-19 | El aviso de no notificación aparece en el registro, en cada estado de fallo y en el pie de cada informe; el asunto de los correos nunca dice “Notificación” | Revisión de pantallas y de las plantillas de correo | Prototipo |
 | CA-20 | Ninguna interfaz permite buscar por nombre de persona | Revisión de las rutas web, de la API y de las herramientas MCP | Prototipo |
 | CA-21 | El radicado se acepta con exactamente 23 dígitos después de limpiar guiones, espacios y puntos; un valor en notación científica generado por Excel se explica en lugar de fallar en silencio | Prueba de validación con casos límite | Prototipo |
 | CA-22 | El pie de la web dice que Atalaya es una propuesta para el reto de la Rama Judicial y que no reemplaza las plataformas oficiales ni la notificación | Revisión de `web/components/Pie.tsx` y de las pantallas | Prototipo |
@@ -305,7 +305,7 @@ Informe cada día hábil, aun sin novedades, con la fuente, la hora de consulta 
 | CA-37 | La bandeja, la ficha de proceso y el estado de fuentes se usan sin desplazamiento horizontal en pantalla de celular | Revisión manual en pantalla de celular | Prototipo |
 | CA-38 | La web, la API y el MCP entregan la misma procedencia para el mismo dato | Prueba comparada de las tres interfaces | Prototipo |
 | CA-39 | Se envía un informe cada día hábil, aun sin novedades, con la lista de las fuentes que fallaron | Prueba del planificador con un día hábil sin cambios | Piloto |
-| CA-40 | En la primera versión ninguna interfaz entrega texto generado por modelos de lenguaje; si se incorporara después, llevaría el rótulo «resumen, verifique en la fuente» con el texto original al lado | Búsqueda en el código y revisión de pantallas | Prototipo |
+| CA-40 | En la primera versión ninguna interfaz entrega texto generado por modelos de lenguaje; si se incorporara después, llevaría el rótulo “resumen, verifique en la fuente” con el texto original al lado | Búsqueda en el código y revisión de pantallas | Prototipo |
 
 ## 9. Decisiones abiertas
 
@@ -315,8 +315,8 @@ Puntos donde los documentos del repositorio no coinciden o falta una decisión d
 |---|---|---|
 | D1 | Papel de Croma | La arquitectura y el código lo usan como fuente principal; la matriz de fuentes lo deja como decisión pendiente del operador |
 | D2 | Búsqueda por documento | La arquitectura admite el NIT y, en el piloto, la cédula propia del ciudadano en causa propia; la matriz la mantiene deshabilitada. Hasta decidir, permanece apagada |
-| D3 | Identidad visual | `docs/vision.md` menciona lineamientos GOV.CO y el prototipo incluye `BarraGovco.tsx`; `docs/arquitectura.md` pide no imitar la estructura visual de portales estatales ni mostrar «GovCol» en la interfaz. Debe definirse con la Rama Judicial y declararse en la interfaz |
-| D4 | Trato al usuario | Las pantallas mezclan «tú» y «usted»; para abogados se recomienda «usted» en toda la interfaz |
+| D3 | Identidad visual | `docs/vision.md` menciona lineamientos GOV.CO y el prototipo incluye `BarraGovco.tsx`; `docs/arquitectura.md` pide no imitar la estructura visual de portales estatales ni mostrar “GovCol” en la interfaz. Debe definirse con la Rama Judicial y declararse en la interfaz |
+| D4 | Trato al usuario | Las pantallas mezclan “tú” y “usted”; para abogados se recomienda “usted” en toda la interfaz |
 | D5 | Modelos de lenguaje | `docs/producto.md` los admite como opcionales; `docs/arquitectura.md` los excluye de la primera versión. Esta especificación sigue la segunda |
 | D6 | Integración masiva | La visión prevé API y MCP para firmas; la priorización del piloto deja la integración masiva fuera |
 | D7 | Responsable del tratamiento | Falta identificar la persona jurídica operadora y asignar roles por operación; entidad: [ENTIDAD RESPONSABLE] |

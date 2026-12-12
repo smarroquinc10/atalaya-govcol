@@ -1,7 +1,7 @@
 "use client";
 
 /*
-  Parte viva de la figura «Cómo funciona».
+  Parte viva de la figura Cómo funciona.
   - Al entrar en pantalla, reproduce UNA vez la corrida de la mañana (06:00 a 06:40, unos 7 s):
     cada fuente baja su ficha por su canal a la hora real de demo.ts; SAMAI levanta su banderín.
   - Elegir una fuente (botón, o clic en su cajetín) resalta su canal y la pestaña de su ficha,

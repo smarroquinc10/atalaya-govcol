@@ -1,0 +1,25 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import ts from 'typescript';
+const require=createRequire(import.meta.url);
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
+test('el cupo global persiste, cuenta ítems y comparte consumo entre conexiones e IP',async()=>{
+  const { crearCupo }=require('../lib/cupo-servidor.ts');
+  const carpeta=fs.mkdtempSync(path.join(os.tmpdir(),'atalaya-cupo-prueba-'));
+  const archivo=path.join(carpeta,'cupo.sqlite');
+  const a=crearCupo(archivo,5,4); const b=crearCupo(archivo,5,4);
+  assert.equal(await a.reservar('192.0.2.1',3,'2026-12-12'),true);
+  assert.equal(await b.reservar('192.0.2.1',2,'2026-12-12'),false);
+  assert.equal(await b.reservar('192.0.2.2',2,'2026-12-12'),true);
+  a.cerrar(); b.cerrar();
+  const c=crearCupo(archivo,5,4);
+  assert.equal(await c.reservar('192.0.2.3',1,'2026-12-12'),false);
+  assert.equal(await c.reservar('192.0.2.1',4,'2026-12-13'),true);
+  c.cerrar();
+  assert.equal(fs.readFileSync(archivo).includes(Buffer.from('192.0.2.1')),false);
+  fs.rmSync(carpeta,{recursive:true});
+});

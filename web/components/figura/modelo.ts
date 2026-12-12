@@ -1,5 +1,5 @@
 /*
-  Modelo de la figura «Cómo funciona». Puro: sin DOM ni geometría.
+  Modelo de la figura Cómo funciona. Puro: sin DOM ni geometría.
   Todo sale de la corrida de demostración de data/demo.ts (viernes 11 dic. 2026, 06:00–06:40):
   la hora de cada consulta, qué fuente falló y en qué orden llegan las fichas a la bandeja.
   La figura no inventa tiempos: si demo.ts cambia, la figura cambia con él.

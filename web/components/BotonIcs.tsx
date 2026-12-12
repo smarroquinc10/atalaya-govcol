@@ -11,6 +11,7 @@ export interface EventoIcs {
   fin?: string;
   /** Día completo (AAAA-MM-DD), solo si la fuente publica la fecha. */
   dia?: string;
+  alarmas?: string[];
 }
 
 function utc(v: string): string {
@@ -53,6 +54,7 @@ export function construirIcs(eventos: EventoIcs[]): string {
     }
     lineas.push(plegar(`SUMMARY:${escapar(e.titulo)}`), plegar(`DESCRIPTION:${escapar(e.descripcion)}`));
     if (e.lugar) lineas.push(plegar(`LOCATION:${escapar(e.lugar)}`));
+    for (const alarma of e.alarmas ?? []) lineas.push('BEGIN:VALARM', 'ACTION:DISPLAY', `TRIGGER;VALUE=DATE-TIME:${utc(alarma)}`, plegar(`DESCRIPTION:${escapar(e.titulo)}`), 'END:VALARM');
     lineas.push("END:VEVENT");
   }
   lineas.push("END:VCALENDAR");

@@ -1,0 +1,28 @@
+import { ProcedenciaConsulta } from "./ProcedenciaConsulta";
+import { PORTAL_CPNU, urlSegura, type ActuacionConsulta, type Anexo } from "@/lib/cartera";
+import { enlacePublicaciones } from "@/lib/publicaciones";
+
+export function DocumentosConsulta({ a, radicado, despacho, fuente = "", consultado }: { a: ActuacionConsulta; radicado: string; despacho?: string | null; fuente?: string; consultado?: string }) {
+  const samai = fuente.includes("SAMAI");
+  return <div className="mt-2 text-ui break-words">
+    <p>{a.conDocumentos ? "Tiene documento" : "La fuente no indica documentos para esta actuación."}</p>
+    {a.conDocumentos && !samai ? <a className="inline-flex min-h-fila items-center" href={PORTAL_CPNU} target="_blank" rel="noreferrer">Ver el auto en la Consulta de Procesos<span className="sr-only"> (otra pestaña)</span></a> : null}
+    <Adjuntos anexos={a.anexos ?? []} fecha={a.fecha} samai={samai} fuente={fuente} consultado={consultado} />
+    {samai ? <DocumentosSamai a={a} /> : null}
+    <BusquedaEstado a={a} radicado={radicado} despacho={despacho} />
+  </div>;
+}
+function Adjuntos({ anexos, fecha, samai, fuente, consultado }: { anexos: Anexo[]; fecha: string | null; samai: boolean; fuente: string; consultado?: string }) {
+  return <>{anexos.filter(x => urlSegura(x.url)).map((anexo, i) => <div key={`${anexo.url}-${i}`}><a className="inline-flex min-h-fila items-center" href={anexo.url} target="_blank" rel="noreferrer">{samai ? "Ver auto (PDF)" : "Ver anexo (PDF)"}: {anexo.nombre} · {anexo.fecha ?? fecha ?? "Fecha no publicada"}<span className="sr-only"> (otra pestaña)</span></a>{anexo.lectura === "No se pudo leer" ? <span className="block">Anexo disponible en la fuente oficial</span> : null}<ProcedenciaConsulta fuente={fuente} consultado={consultado} enlace={anexo.url} /></div>)}</>;
+}
+function DocumentosSamai({ a }: { a: ActuacionConsulta }) {
+  if (!a.conDocumentos || a.anexos?.length) return null;
+  return <p>Anexo disponible en la fuente oficial. {urlSegura(a.documentosUrl) ? <a className="inline-flex min-h-fila items-center" href={a.documentosUrl} target="_blank" rel="noreferrer">Abrir documentos en SAMAI (otra pestaña)</a> : null}</p>;
+}
+function BusquedaEstado({ a, radicado, despacho }: { a: ActuacionConsulta; radicado: string; despacho?: string | null }) {
+  return <>
+    <p className="mt-1 text-meta text-texto-2">Radicado: <span className="break-all">{radicado}</span>. Despacho: {despacho ?? radicado.slice(0, 12)}. Fecha de la actuación: {a.fecha ?? "No publicada"}.</p>
+    <a className="inline-flex min-h-fila items-center" href={enlacePublicaciones(radicado.slice(0, 12), a.fecha)} target="_blank" rel="noreferrer">Buscar el estado en Publicaciones Procesales<span className="sr-only"> (otra pestaña)</span></a>
+    <p className="text-meta text-texto-2">Enlace con despacho y fecha. No se pudo leer el estado desde Atalaya; revise los filtros y todos los anexos en el portal oficial.</p>
+  </>;
+}

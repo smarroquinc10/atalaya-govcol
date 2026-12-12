@@ -5,13 +5,13 @@ import { SIGLA } from "./portada/siglas";
 import { FormaEstado, type Forma } from "./Estado";
 
 /*
-  Tira de fuentes: el motivo de «seis líneas que se vuelven una» a escala media (plan-impacto 1.1).
+  Tira de fuentes: el motivo de seis líneas que se vuelven una a escala media (plan-impacto 1.1).
   Seis celdas en el orden real de la corrida (CORREO 06:02 → SIUGJ 06:31). Cada celda dice su estado
   con forma y texto, nunca solo con color, y enlaza a su registro en /fuentes.
   Modos:
-  - «corrida»: estado de la mañana y hora del último intento (bandeja).
-  - «proceso»: qué fuentes cubren un proceso y cuál falló (ficha).
-  - «registro»: qué fuentes consultaría Atalaya para un radicado nuevo (registrar).
+  - corrida: estado de la mañana y hora del último intento (bandeja).
+  - proceso: qué fuentes cubren un proceso y cuál falló (ficha).
+  - registro: qué fuentes consultaría Atalaya para un radicado nuevo (registrar).
   La coreografía (globals.css, .tira-fuentes) llena las celdas una vez, 80 ms cada una.
 */
 
@@ -22,6 +22,7 @@ type Modo =
 
 function forma(id: FuenteId, m: Modo): Forma {
   const f = FUENTES.find((x) => x.id === id)!;
+  if (f.sinAutomatica) return "no-aplica";
   if (m.modo === "corrida") return f.estado;
   if (!m.aplican.includes(id)) return "no-aplica";
   if (m.modo === "proceso" && m.caida === id) return "fallo";
@@ -30,6 +31,7 @@ function forma(id: FuenteId, m: Modo): Forma {
 
 function linea(id: FuenteId, fm: Forma, m: Modo): string {
   const f = FUENTES.find((x) => x.id === id)!;
+  if (f.sinAutomatica) return "Sin consulta automática";
   if (m.modo === "registro") return fm === "no-aplica" ? "No aplica" : "Se consultará";
   if (fm === "no-aplica") return "No aplica";
   if (fm === "fallo") return "No respondió";

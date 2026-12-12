@@ -5,6 +5,7 @@ import os
 from sqlalchemy import create_engine, pool
 
 from alembic import context
+from atalaya.modelo import cuentas  # noqa: F401: registra las tablas de cuentas
 from atalaya.modelo.entidades import Base
 
 config = context.config

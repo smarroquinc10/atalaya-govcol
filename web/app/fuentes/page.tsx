@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ReintentosFuente } from '@/components/ReintentosFuente';
 import { CORRIDA, FUENTES, HISTORIAL, PROCESOS, type Fuente, type ResultadoManana } from "@/data/demo";
 import { fechaCorta, fechaHora24, hora24, plural } from "@/lib/formato";
 import { Estado, FormaEstado } from "@/components/Estado";
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Estado de las fuentes" };
 
 /*
   Estado de las fuentes. Modo: operar, página pública. Plan en docs/diseno/sistema/plan-impacto.md, 4.5.
-  Es el «tablero de control» resuelto como acta de consulta: E1 tapa nocturna (la única de una
+  Es el tablero de control resuelto como acta de consulta: E1 tapa nocturna (la única de una
   pantalla de trabajo, porque declara el estado del sistema) con la pista de la corrida · E2 registro
   de cada fuente con su historial de mañanas. Último intento y último éxito nunca se funden.
 */
@@ -26,7 +27,7 @@ function Pista() {
   return (
     <figure className="pista pista-animada mt-10" aria-labelledby="pista-titulo">
       <figcaption id="pista-titulo" className="flex flex-wrap items-baseline justify-between gap-2 text-ui text-noche-texto">
-        <span className="font-medium">Pista de la corrida</span>
+        <span className="font-medium">Línea de tiempo de la consulta</span>
         <span className="cifras text-meta text-noche-texto-2">Cada trazo va de las 06:00 a la hora del último intento de esa fuente</span>
       </figcaption>
       <div className="relative mt-4 [--col:4.25rem] sm:[--col:5.5rem]">
@@ -37,7 +38,7 @@ function Pista() {
           ))}
         </div>
         <ol aria-label="Hora del último intento de cada fuente" className="relative">
-          {FUENTES.map((f) => {
+          {FUENTES.filter(f => !f.sinAutomatica).map((f) => {
             const falla = f.estado === "fallo";
             const fin = f.ultimoIntento;
             return (
@@ -117,7 +118,7 @@ function Historial({ f }: { f: Fuente }) {
   const dias = HISTORIAL[f.id];
   return (
     <div>
-      <p className="text-meta text-texto-2">Últimas {dias.length} mañanas</p>
+      <p className="text-meta text-texto-2">Historial de {dias.length} consultas ficticias</p>
       <ol className="mt-1.5 flex gap-1.5" aria-label={`Historial de consultas de ${f.nombre}, datos ficticios de demostración`}>
         {dias.map((d) => (
           <li key={d.fecha} className="flex flex-col items-center gap-1">
@@ -129,14 +130,14 @@ function Historial({ f }: { f: Fuente }) {
         ))}
       </ol>
       <p aria-hidden="true" className="cifras mt-1 text-micro text-texto-2">
-        {fechaCorta(dias[0].fecha).replace(" 2026", "")} a {fechaCorta(dias[dias.length - 1].fecha).replace(" 2026", "")}
+        {fechaCorta(dias[0].fecha)} a {fechaCorta(dias[dias.length - 1].fecha)}
       </p>
     </div>
   );
 }
 
 export default function Fuentes() {
-  const ok = FUENTES.filter((f) => f.estado !== "fallo");
+  const ok = FUENTES.filter((f) => !f.sinAutomatica && f.estado !== "fallo");
   const caidas = FUENTES.filter((f) => f.estado === "fallo");
   const ultimo = FUENTES.map((f) => f.ultimoIntento).sort().at(-1)!;
 
@@ -155,8 +156,8 @@ export default function Fuentes() {
           <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-8">
             <p className="text-tapa font-semibold text-noche-texto lg:col-span-8">
               {caidas.length === 0
-                ? `Las seis fuentes respondieron a las ${hora24(ultimo)}.`
-                : `${PALABRA[ok.length]} de ${PALABRA[FUENTES.length].toLowerCase()} fuentes respondieron.`}
+                ? `Las fuentes consultadas respondieron a las ${hora24(ultimo)} en este ejemplo ficticio.`
+                : `${PALABRA[ok.length]} de las fuentes consultadas ${ok.length === 1 ? "respondió" : "respondieron"} en este ejemplo ficticio.`}
             </p>
             {caidas.length ? (
               <div className="lg:col-span-4 lg:self-end">
@@ -172,7 +173,7 @@ export default function Fuentes() {
           <Pista />
 
           <p className="mt-8 max-w-lectura text-ui text-noche-texto-2">
-            «Sin novedades» significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte.
+            Sin novedades significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte.
           </p>
         </div>
       </header>
@@ -184,7 +185,7 @@ export default function Fuentes() {
             <h2 id="registro" className="titular text-titulo-2">
               Las seis fuentes, una por una
             </h2>
-            <p className="mt-1 max-w-lectura text-ui text-texto-2">Qué pudo consultar Atalaya y qué no. El historial de mañanas es ficticio, de demostración.</p>
+            <p className="mt-1 max-w-lectura text-ui text-texto-2">Modo demostración · Historial ficticio de consultas. Para revisar sus consultas, abra Estado de las fuentes en el pie de página.</p>
           </div>
           <ul aria-label="Convenciones del historial" className="flex flex-wrap gap-x-5 gap-y-1 text-meta text-texto-2">
             {(["con", "sin", "fallo"] as ResultadoManana[]).map((r) => (
@@ -213,7 +214,8 @@ export default function Fuentes() {
                   </h3>
                   <p className="mt-1 text-meta text-texto-2">{f.nombreCompleto}</p>
                   <div className="mt-3">
-                    <Estado estado={f.estado} texto={falla ? "No respondió" : "Respondió"} />
+                    {f.sinAutomatica ? <span className="text-ui text-neutro-texto">○ Sin consulta automática</span> : <Estado estado={f.estado} texto={falla ? "No respondió" : "Respondió"} />}
+                    {falla && <ReintentosFuente />}
                   </div>
                 </div>
 
@@ -221,11 +223,11 @@ export default function Fuentes() {
                   <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
                     <div>
                       <dt className="text-meta text-texto-2">Último intento</dt>
-                      <dd className="cifras text-ui text-texto">{fechaHora24(f.ultimoIntento)}</dd>
+                      <dd className="cifras text-ui text-texto">{f.sinAutomatica ? "Sin consulta automática" : fechaHora24(f.ultimoIntento)}</dd>
                     </div>
                     <div>
-                      <dt className="text-meta text-texto-2">Último éxito</dt>
-                      <dd className={`cifras text-ui ${falla ? "font-semibold text-falla-texto" : "text-texto"}`}>{fechaHora24(f.ultimoExito)}</dd>
+                      <dt className="text-meta text-texto-2">Última consulta exitosa</dt>
+                      <dd className={`cifras text-ui ${falla ? "font-semibold text-falla-texto" : "text-texto"}`}>{f.sinAutomatica ? "Sin consulta automática" : fechaHora24(f.ultimoExito)}</dd>
                     </div>
                     <div>
                       <dt className="text-meta text-texto-2">{falla ? "Procesos sin consultar" : "Procesos que cubre"}</dt>
@@ -240,7 +242,7 @@ export default function Fuentes() {
                 </div>
 
                 <div className="flex flex-col gap-4 lg:items-end">
-                  <Historial f={f} />
+                  {!f.sinAutomatica ? <Historial f={f} /> : null}
                   {f.url ? (
                     <a href={f.url} target="_blank" rel="noreferrer" className="inline-flex min-h-fila items-center gap-1.5 text-ui font-medium">
                       Consultar en {f.nombre}

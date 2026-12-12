@@ -23,3 +23,4 @@ dist/
 .DS_Store
 Thumbs.db
 .playwright-mcp/
+casos_aceptacion.local.txt

@@ -4,7 +4,7 @@ import { SelloRevisar } from "./SelloRevisar";
 import { SIGLA } from "./siglas";
 
 /*
-  Tapa de la portada: «seis líneas que se vuelven una».
+  Tapa de la portada: seis líneas que se vuelven una.
   Seis filetes de 1 px, uno por fuente y en el orden real de la corrida de demo.ts, bajan de su
   sigla y convergen en una sola línea que entra al borde de una hoja. La hoja es la bandeja real
   (datos de demo.ts), no una captura. SAMAI no respondió: su línea va punteada y lo dice en texto.
@@ -127,7 +127,7 @@ function Hoja() {
         <p className="versalitas text-texto-2">Resumen diario</p>
         <p className="titular mt-1 text-titulo-2">{capitalizar(fechaLarga(CORRIDA.fecha))}</p>
         <p className="cifras mt-2 text-meta text-texto-2">
-          Consulta terminada a las {hora24(CORRIDA.fin)}, hora de Colombia. {r.fuentesOk} de {r.fuentesTotal} fuentes respondieron. {r.actuaciones}{" "}
+          Consulta ficticia terminada a las {hora24(CORRIDA.fin)}, hora de Colombia. {r.fuentesOk} de {r.fuentesTotal} fuentes {r.fuentesOk === 1 ? "respondió" : "respondieron"}. {r.actuaciones}{" "}
           novedades en {r.conNovedad} procesos.
         </p>
         {fallida ? (
@@ -158,7 +158,7 @@ function Hoja() {
             </p>
             <p className="rotulo-voz mt-3">Texto del despacho</p>
             <blockquote className="mt-1 font-display text-titulo-3 font-normal text-texto">
-              «{a.original}»<span className="llamada text-texto-titular">1</span>
+              {a.original}<span className="llamada text-texto-titular">1</span>
             </blockquote>
             <p className="cifras mt-3 border-t border-dashed border-filete pt-2 text-meta text-texto-2">
               <span className="font-display font-semibold text-texto-titular">1</span>{" "}

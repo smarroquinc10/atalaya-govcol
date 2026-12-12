@@ -47,16 +47,15 @@ def test_base_fallo_modificacion_desaparicion_e_idempotencia(sesion):
     assert len(sesion.scalars(select(Novedad)).all()) == 2
 
 
-def test_coincidencias_y_discrepancias_entre_fuentes(sesion):
+def test_identidad_de_fuente_no_fusiona_coincidencias_de_contenido(sesion):
     ejecutar(sesion, consulta(0, [dato()]))
     ejecutar(sesion, consulta(1, [dato()]), fuente=2)
     actos = sesion.scalars(select(Actuacion)).all()
-    assert len(actos) == 1
-    assert {v.consulta.fuente_id for v in actos[0].observaciones} == {1, 2}
+    assert len(actos) == 2
+    assert {v.consulta.fuente_id for v in actos[0].observaciones} == {1}
     ejecutar(sesion, consulta(2, [dato("Texto discrepante ficticio")]), fuente=2)
-    assert len(sesion.scalars(select(Actuacion)).all()) == 1
-    assert actos[0].discrepante
-    assert {v.texto_original for v in actos[0].observaciones} == {
+    assert len(sesion.scalars(select(Actuacion)).all()) == 2
+    assert {v.texto_original for v in actos[1].observaciones} == {
         "Texto ficticio", "Texto discrepante ficticio"}
 
 
@@ -202,4 +201,4 @@ def test_desaparicion_reaparicion_y_fuentes_independientes(sesion):
     assert ejecutar(sesion, consulta(3, [dato()]), fuente=2).estado == "sin_cambios"
     r = ejecutar(sesion, consulta(4, [dato()]))
     assert [n.tipo for n in r.novedades] == ["nueva"]
-    assert len(sesion.scalars(select(Actuacion)).all()) == 1
+    assert len(sesion.scalars(select(Actuacion)).all()) == 2

@@ -30,29 +30,10 @@ const CIFRAS = [
   },
 ];
 
-const NO_HACE = [
-  {
-    dice: "No cuenta términos.",
-    hace: "Muestra los plazos tal como los publica el despacho. El cómputo sigue siendo suyo.",
-  },
-  {
-    dice: "No reemplaza la notificación del despacho.",
-    hace: "Sus avisos son informativos. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley.",
-  },
-  {
-    dice: "No confunde «sin novedades» con «no se pudo consultar».",
-    hace: "«Sin novedades» significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte.",
-  },
-  {
-    dice: "No guarda copia del expediente.",
-    hace: "El enlace lo lleva a la plataforma oficial donde reposa.",
-  },
-];
-
 const LEYENDA = [
-  { n: "1", texto: "Lo que publicó el despacho, sin tocar." },
+  { n: "1", texto: "El texto del despacho, tal como lo publicó." },
   { n: "2", texto: "La explicación en lenguaje claro, aparte y rotulada." },
-  { n: "3", texto: "De qué fuente salió y a qué hora se consultó." },
+  { n: "3", texto: "De qué fuente salió y cuándo se consultó." },
   { n: "4", texto: "El enlace al original, en la plataforma oficial." },
 ];
 
@@ -94,11 +75,11 @@ export default function Portada() {
         <div className="mx-auto grid max-w-pagina gap-10 px-4 pt-12 sm:px-6 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pt-16">
           <div className="lg:col-span-6 lg:self-start lg:pb-16 lg:pt-14">
             <h1 id="titulo-tapa" className="text-tapa font-semibold text-noche-texto">
-              <span className="block">Seis plataformas judiciales.</span> <span className="block">Una sola bandeja.</span>
+              <span className="block">Seis fuentes.</span> <span className="block">Una sola bandeja.</span>
             </h1>
             <p className="mt-6 max-w-[34rem] text-titulo-3 text-noche-texto-2">
-              Atalaya consulta cada mañana el correo y las plataformas de la Rama Judicial, y le muestra solo lo que cambió en sus
-              procesos, con la fuente y el enlace al original de cada dato.
+              Atalaya reúne las fuentes judiciales y muestra las actuaciones con su procedencia. Puede consultar procesos en vivo
+              y guardar su cartera en este navegador. El resumen de ejemplo usa datos ficticios; no hay acceso a su buzón ni vigilancia automática.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
               <BotonBandeja sobreNoche />
@@ -107,7 +88,7 @@ export default function Portada() {
               </a>
             </div>
             <p className="mt-6 max-w-[34rem] text-ui text-noche-texto-2">
-              Demostración con datos ficticios. Atalaya no es un canal de notificación ni cuenta términos.
+              Ejemplos con datos ficticios. Atalaya no cuenta términos. Atalaya no es un canal de notificación. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley.
             </p>
           </div>
           <div className="-mx-4 sm:mx-0 lg:col-span-6 lg:self-end">
@@ -126,7 +107,7 @@ export default function Portada() {
               Lo que hoy cuesta seguir un proceso
             </h2>
             <p className="mt-5 max-w-[26rem] text-cuerpo text-texto-2">
-              Hoy un abogado revisa estas plataformas una por una, proceso por proceso. Atalaya hace esa ronda por usted cada mañana.
+              Hoy un abogado revisa estas plataformas una por una, proceso por proceso. Atalaya reúne las consultas que usted solicita. No reemplaza la revisión en las plataformas oficiales.
             </p>
           </div>
           <div className="lg:col-span-8">
@@ -155,7 +136,7 @@ export default function Portada() {
             </dl>
             <p className="mt-4 flex gap-2 text-meta text-texto-2">
               <span className="font-display font-semibold text-texto-titular">1</span>
-              <span>Planteamiento oficial del reto de la Rama Judicial, GovCol 2026. El reto no publica la fecha de corte de estas cifras.</span>
+              <span>Fuente: planteamiento oficial del reto de la Rama Judicial, GovCol 2026.</span>
             </p>
           </div>
         </div>
@@ -185,7 +166,7 @@ export default function Portada() {
                 <div>
                   <p className="rotulo-voz">Texto del despacho</p>
                   <blockquote className="mt-1 font-display text-titulo-2 font-normal text-texto">
-                    «{act.original}»<span className="llamada text-texto-titular">1</span>
+                    {act.original}<span className="llamada text-texto-titular">1</span>
                   </blockquote>
                 </div>
               </div>
@@ -193,8 +174,9 @@ export default function Portada() {
               <div data-parte="2" className="parte mt-6 grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4">
                 <Numero n="2" />
                 <div>
-                  <p className="rotulo-voz">Explicación de Atalaya</p>
+                  <p className="rotulo-voz">Explicación en lenguaje claro</p>
                   <p className="mt-1 text-cuerpo text-texto">{act.claro}</p>
+                  <p className="mt-2 text-meta text-texto-2">Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original está al lado y es el que vale.</p>
                 </div>
               </div>
 
@@ -211,7 +193,7 @@ export default function Portada() {
                   <Numero n="4" />
                   {proc0.url ? (
                     <a href={proc0.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-ui font-medium">
-                      Ver actuación original en {fuente0.nombre} (fuente externa)
+                      Abrir portal oficial de {fuente0.nombre} (fuente externa)
                     </a>
                   ) : (
                     <p className="text-ui text-texto-2">El original está en su buzón de correo.</p>
@@ -232,26 +214,9 @@ export default function Portada() {
               ))}
             </ol>
             <p className="mt-6 text-ui text-texto-2">
-              En Atalaya no es opcional: un dato sin fuente, hora de consulta y enlace no llega a la pantalla.
+              Cada dato lleva su fuente y la hora de consulta, y el enlace al original cuando la fuente lo tiene.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* S4 · Lo que Atalaya no hace */}
-      <section aria-labelledby="titulo-no-hace" className="bg-lienzo">
-        <div className="mx-auto max-w-pagina px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <h2 id="titulo-no-hace" className="titular text-titulo-1">
-            Lo que Atalaya no hace
-          </h2>
-          <ul className="mt-10 border-t-2 border-filete-fuerte">
-            {NO_HACE.map((n) => (
-              <li key={n.dice} className="grid gap-x-8 gap-y-2 border-b border-filete py-7 lg:grid-cols-12">
-                <p className="text-titulo-2 font-medium text-texto-titular text-balance lg:col-span-7 lg:text-titulo-1">{n.dice}</p>
-                <p className="max-w-[34rem] text-ui text-texto-2 lg:col-span-5 lg:pt-1.5">{n.hace}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -263,7 +228,7 @@ export default function Portada() {
           </div>
           <div className="lg:col-span-6">
             <h2 id="titulo-cierre" className="text-titulo-1 font-medium text-noche-texto text-balance">
-              Que la ciudadanía y los abogados vean una Rama Judicial tecnológica, organizada y transparente.
+              Atalaya reúne en una sola bandeja lo que publican las fuentes judiciales y dice de dónde salió cada dato.
             </h2>
             <div className="mt-8">
               <BotonBandeja sobreNoche />

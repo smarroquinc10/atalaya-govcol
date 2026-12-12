@@ -1,6 +1,6 @@
 # Atalaya: modelo de gobernanza y sostenibilidad
 
-El contexto del reto presenta a Atalaya GovCol como una propuesta oficial para el reto de la Rama Judicial (GovTech Hackathon 2026): una bandeja única para las novedades de procesos que hoy se reparten en seis lugares (correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ). «Oficial» califica la propuesta dentro del reto, no el servicio: la titularidad y la condición oficial del eventual servicio están pendientes de decisión (sección 8.1). El prototipo está en https://atalayagovcol.tech, con respaldo en https://atalaya-govcol.vercel.app, y usa solo datos ficticios.
+El contexto del reto presenta a Atalaya GovCol como una propuesta oficial para el reto de la Rama Judicial (GovTech Hackathon 2026): una bandeja única para las novedades de procesos que hoy se reparten en seis lugares (correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ). “Oficial” califica la propuesta dentro del reto, no el servicio: la titularidad y la condición oficial del eventual servicio están pendientes de decisión (sección 8.1). El prototipo está en https://atalayagovcol.tech, con respaldo en https://atalaya-govcol.vercel.app, y usa solo datos ficticios.
 
 Este documento define quién responde por el servicio, con qué acuerdos, cómo se estima lo que cuesta sostenerlo y cómo se le piden cuentas. Se apoya en cuatro documentos de base: `arquitectura.md`, `capacidad-indexacion.md`, `vision.md` y `croma.md`.
 
@@ -19,7 +19,7 @@ Este documento define quién responde por el servicio, con qué acuerdos, cómo 
 3. **El convenio con la Rama Judicial es la condición que este documento recomienda para la fase de operación.** El modelo de capacidad solo lo sustenta como necesario para la cobertura nacional. Sin convenio, lo que ese modelo considera razonable es vigilar a demanda los procesos que registran los usuarios, con Publicaciones Procesales como señal por despacho.
 4. **Croma no entra al piloto con datos reales sin condiciones escritas:** título de acceso, rol en el tratamiento, tarifa y borrado.
 5. **El costo se gobierna con una unidad:** costo por proceso único vigilado al mes, con una regla de conteo fija y leído junto con la frecuencia que de verdad se cumplió.
-6. **La continuidad consiste en fallar a la vista:** ante cualquier falla el usuario ve «no pudimos consultar», nunca «sin novedades».
+6. **La continuidad consiste en fallar a la vista:** ante cualquier falla el usuario ve “no pudimos consultar”, nunca “sin novedades”.
 7. **Toda dependencia tiene salida escrita y ensayada, y cada consulta y cada acceso privilegiado deben dejar rastro auditable.** Ese rastro es hoy un diseño por implementar y probar (sección 7.1).
 
 ---
@@ -29,7 +29,7 @@ Este documento define quién responde por el servicio, con qué acuerdos, cómo 
 ### 1.1 Principio
 
 - [ENTIDAD RESPONSABLE] es la titular del servicio. Responde ante usuarios, titulares de datos, la Rama Judicial y las autoridades.
-- [H] `arquitectura.md` (3.4 y 4) exige identificar a la persona jurídica operadora antes del piloto y registra «responsable sin definir» como riesgo legal.
+- [H] `arquitectura.md` (3.4 y 4) exige identificar a la persona jurídica operadora antes del piloto y registra “responsable sin definir” como riesgo legal.
 - El equipo del reto desarrolla el prototipo. No opera con datos reales a título personal; después del reto actúa como proveedor técnico solo si [ENTIDAD RESPONSABLE] lo decide.
 - Las cuentas de Vercel, Supabase, Resend y Croma, el dominio, el repositorio y las llaves quedan a nombre de [ENTIDAD RESPONSABLE], no de personas naturales. Cada función crítica tiene al menos dos personas con acceso.
 - [ENTIDAD RESPONSABLE] se identifica en el sitio, con política de datos y canal de atención humano.
@@ -39,7 +39,7 @@ Este documento define quién responde por el servicio, con qué acuerdos, cómo 
 | Aspecto | Operación institucional | Operación independiente con convenio |
 |---|---|---|
 | Quién es [ENTIDAD RESPONSABLE] | La Rama Judicial o la entidad pública que ella designe | Una persona jurídica distinta de la Rama Judicial |
-| Cómo se presenta | Como servicio oficial, con los signos y el dominio que la entidad autorice | «Herramienta independiente. No es un servicio de la Rama Judicial», sin escudo ni dominio `.gov.co` ([H] `arquitectura.md` 3.5 y 7) |
+| Cómo se presenta | Como servicio oficial, con los signos y el dominio que la entidad autorice | “Herramienta independiente. No es un servicio de la Rama Judicial”, sin escudo ni dominio `.gov.co` ([H] `arquitectura.md` 3.5 y 7) |
 | Acceso a los datos | Interno, por decisión de la propia entidad [S] | Convenio de acceso, con ritmo y ventana pactados |
 | Proveedores | Contratación pública y políticas tecnológicas de la entidad [S] | Contratos privados con cada encargado |
 | Financiación | Presupuesto de la entidad | Tarifa publicada, cooperación o ambas |
@@ -205,7 +205,7 @@ El inventario de encargados es público y lo mantiene protección de datos.
 
 [H] `arquitectura.md` (3.4) pide asignar roles por tratamiento (cuentas, expedientes, seguridad, soporte y analítica) y advierte que, si Atalaya decide finalidades propias, es responsable de esas operaciones.
 
-[S] La matriz es una propuesta por validar con un abogado de protección de datos. Donde los documentos de base no dan sustento, la celda dice «por definir».
+[S] La matriz es una propuesta por validar con un abogado de protección de datos. Donde los documentos de base no dan sustento, la celda dice “por definir”.
 
 | Tratamiento | Finalidad | Datos | Quién decide y quién trata (propuesta) | Fundamento |
 |---|---|---|---|---|
@@ -238,7 +238,7 @@ Ninguna se cotejó contra el texto oficial para este documento. La lista dice d�
 
 ## 4. Estructura de costos
 
-[H] `arquitectura.md` (1.4) define que el presupuesto del piloto suma fuentes, infraestructura, correo, observabilidad, operación, cumplimiento y contingencias, y que se mide el costo por proceso único. [H] Según el mismo documento, la demostración corre con recursos gratuitos o concedidos por el reto, con condiciones; no se presenta como «gratis».
+[H] `arquitectura.md` (1.4) define que el presupuesto del piloto suma fuentes, infraestructura, correo, observabilidad, operación, cumplimiento y contingencias, y que se mide el costo por proceso único. [H] Según el mismo documento, la demostración corre con recursos gratuitos o concedidos por el reto, con condiciones; no se presenta como “gratis”.
 
 ### 4.1 Variables
 
@@ -316,8 +316,8 @@ Al cierre de cada mes se compara lo presupuestado con lo gastado y se publica el
 
 | Escenario | Quién paga | Coherente con | Condición |
 |---|---|---|---|
-| Servicio público sin cobro | Presupuesto de [ENTIDAD RESPONSABLE] o de la Rama Judicial | `vision.md`: «fuente pública y oficial frente a suscripciones privadas» | Rubro aprobado y operación institucional |
-| Recuperación de costos | Organizaciones usuarias, con tarifa pública por proceso vigilado; ciudadanos en causa propia sin cobro y con cupo | `arquitectura.md` 6.3: «precio público y simple» | Costo unitario medido; habilitación legal para cobrar si [ENTIDAD RESPONSABLE] es pública [S] |
+| Servicio público sin cobro | Presupuesto de [ENTIDAD RESPONSABLE] o de la Rama Judicial | `vision.md`: “fuente pública y oficial frente a suscripciones privadas” | Rubro aprobado y operación institucional |
+| Recuperación de costos | Organizaciones usuarias, con tarifa pública por proceso vigilado; ciudadanos en causa propia sin cobro y con cupo | `arquitectura.md` 6.3: “precio público y simple” | Costo unitario medido; habilitación legal para cobrar si [ENTIDAD RESPONSABLE] es pública [S] |
 | Transición | Recursos del reto, cooperación o aportes de los participantes | Fase de piloto | Condiciones de cada recurso anotadas; no cubre la operación |
 
 [H] Los dos documentos apuntan a escenarios distintos; la decisión está abierta (sección 8). No se fija tarifa antes de medir el costo unitario en el piloto.
@@ -328,14 +328,14 @@ Al cierre de cada mes se compara lo presupuestado con lo gastado y se publica el
 
 **Principios.**
 
-- [H] `arquitectura.md` (0) decide que tres estados nunca se mezclan: «no detectamos cambios», «no pudimos consultar» y «fuera de cobertura».
+- [H] `arquitectura.md` (0) decide que tres estados nunca se mezclan: “no detectamos cambios”, “no pudimos consultar” y “fuera de cobertura”.
 - Atalaya no es canal de notificación. Ante una falla, el usuario vuelve a la fuente oficial y cada estado de falla se lo dice.
 - [H] `arquitectura.md` (3.1) prevé que el informe salga cada día hábil, aun sin novedades, y que la salud del servicio se vea en la aplicación: el correo no es la única prueba de que la vigilancia funcionó.
 
 | Situación | Qué ve el usuario | Qué hace la operación |
 |---|---|---|
-| Una fuente o el intermediario no responde | «No pudimos consultar este proceso hoy», con el último dato confirmado; estado en `/fuentes` | Reintentos con espera creciente; si persiste, procedimiento manual documentado y aviso general |
-| Cupo o ritmo agotado | «No consultado hoy» | Prioriza según la frecuencia de cada proceso y no admite cargas nuevas |
+| Una fuente o el intermediario no responde | “No pudimos consultar este proceso hoy”, con el último dato confirmado; estado en `/fuentes` | Reintentos con espera creciente; si persiste, procedimiento manual documentado y aviso general |
+| Cupo o ritmo agotado | “No consultado hoy” | Prioriza según la frecuencia de cada proceso y no admite cargas nuevas |
 | La corrida diaria no termina | Salud visible en la aplicación; el informe dice qué no se revisó | Alerta externa; reanuda la cola sin duplicar novedades |
 | El correo no sale o rebota | Quien tiene sesión activa sigue usando la bandeja web, que es la referencia. Quien no la tiene no puede ingresar, porque el ingreso depende de un código enviado por correo ([H] `arquitectura.md` 3.1): la página de estado se lo dice y lo remite a la fuente oficial | Reenvío desde la bandeja de salida y revisión de rebotes. Activa la vía alterna de envío de códigos de ingreso. Ningún acceso se concede a mano sin verificar identidad y sin dejarlo en `auditoria` |
 | Base de datos caída o pausada | Página de estado fuera de la infraestructura principal | Restauración con el procedimiento ensayado |
@@ -380,7 +380,7 @@ Si otro operador asume el servicio, recibe código, documentación y dominio. Lo
 
 | Proveedor | Qué depende de él | Qué facilita salir | Qué lo dificulta | Ruta de salida |
 |---|---|---|---|---|
-| Croma | Datos de la Rama Judicial | [H] Interfaz propia de proveedores y exportación de seguimientos previstas (`arquitectura.md` 4) | [H] No hay fuente alterna con cobertura equivalente demostrada. [S] Condiciones de conservación tras terminar, sin definir | Consulta directa bajo convenio; entre tanto, procedimiento manual y estado «no pudimos consultar» |
+| Croma | Datos de la Rama Judicial | [H] Interfaz propia de proveedores y exportación de seguimientos previstas (`arquitectura.md` 4) | [H] No hay fuente alterna con cobertura equivalente demostrada. [S] Condiciones de conservación tras terminar, sin definir | Consulta directa bajo convenio; entre tanto, procedimiento manual y estado “no pudimos consultar” |
 | Supabase | Base de datos, autenticación, tareas programadas y cola | Postgres estándar; esquema y políticas de acceso reproducibles desde el repositorio [S] | Cuentas de usuario y sesiones; extensiones de tareas y cola por verificar en el destino [S] | Exportar y restaurar en otro Postgres; los usuarios reingresan con código por correo |
 | Vercel | Interfaz, rutas de servidor y tarea diaria de la demostración | Aplicación Next.js desplegable en otro alojamiento [S] | Configuración propia del proveedor para tareas y variables | Nuevo despliegue y cambio de DNS |
 | Resend | Envío de informes; recepción de reenvíos en el piloto | Dominio y DNS bajo control de [ENTIDAD RESPONSABLE]; bandeja de salida en la base propia | Direcciones de reenvío ya entregadas a usuarios; [S] correos entrantes almacenados por el proveedor | Nuevos registros de correo en el DNS, reemisión de direcciones y solicitud de borrado |
@@ -439,7 +439,7 @@ Los registros de operación no llevan nombres de partes.
 
 | Materia | Pregunta de control | Evidencia |
 |---|---|---|
-| Honestidad de estados | ¿Algún proceso figuró «sin cambios» sin una consulta exitosa que lo respalde? | `observaciones` frente a bandeja e informes |
+| Honestidad de estados | ¿Algún proceso figuró “sin cambios” sin una consulta exitosa que lo respalde? | `observaciones` frente a bandeja e informes |
 | Aislamiento | ¿Una organización puede leer o escribir datos de otra? ¿Un usuario retirado conserva acceso? | Pruebas con dos organizaciones ([H] `arquitectura.md` 3.2) |
 | Privilegios | ¿Quién usó la llave de servicio o vio aportes privados, y con qué autorización? | `auditoria`, una vez cumpla el requisito de 7.1 |
 | Rastro | ¿El registro recoge los eventos definidos, está protegido y se revisa? | Pruebas de los eventos de 7.1 y constancias de revisión |
@@ -504,9 +504,9 @@ Seguridad clasifica y registra cada incidente. El representante decide la notifi
 | N.º | Decisión | Por qué está abierta | Quién decide | Qué bloquea |
 |---|---|---|---|---|
 | 1 | Qué persona jurídica es [ENTIDAD RESPONSABLE] y en cuál configuración opera | [H] `arquitectura.md` la deja pendiente | Proponentes y Rama Judicial | Todo el piloto |
-| 2 | Identidad pública | [H] Señales sin conciliar: el contexto del reto habla de «propuesta oficial»; `arquitectura.md` (3.5) pide marca independiente, sin apariencia estatal y sin «GovCol» a la vista; `vision.md` pide que se sienta institucional y la llama «fuente pública y oficial»; el sitio usa un dominio que contiene «govcol». Este documento no resuelve la contradicción por inferencia | [ENTIDAD RESPONSABLE], con la Rama Judicial | Cláusula de identidad del convenio, dominio y avisos |
+| 2 | Identidad pública | [H] Señales sin conciliar: el contexto del reto habla de “propuesta oficial”; `arquitectura.md` (3.5) pide marca independiente, sin apariencia estatal y sin “GovCol” a la vista; `vision.md` pide que se sienta institucional y la llama “fuente pública y oficial”; el sitio usa un dominio que contiene “govcol”. Este documento no resuelve la contradicción por inferencia | [ENTIDAD RESPONSABLE], con la Rama Judicial | Cláusula de identidad del convenio, dominio y avisos |
 | 3 | Croma en el piloto | [H] `croma.md` registra la decisión como pendiente | [ENTIDAD RESPONSABLE] | Costo de fuentes y cobertura |
-| 4 | Alcance real de la «bandeja única» | [H] `arquitectura.md` (3.5) retira la promesa de «un solo lugar». SGDE y Gestor SIUGJ no tienen ficha en los documentos de base. [S] SAMAI y Publicaciones Procesales tienen límites | Comité | Promesas visibles y alcance del convenio |
+| 4 | Alcance real de la “bandeja única” | [H] `arquitectura.md` (3.5) retira la promesa de “un solo lugar”. SGDE y Gestor SIUGJ no tienen ficha en los documentos de base. [S] SAMAI y Publicaciones Procesales tienen límites | Comité | Promesas visibles y alcance del convenio |
 | 5 | Financiación | [H] `vision.md` y `arquitectura.md` apuntan a escenarios distintos (4.4) | Representante | Fase de operación |
 | 6 | Integraciones de terceros | [H] `vision.md` ofrece API abierta y servidor MCP; la arquitectura no define autorización, cuotas ni condiciones | Comité | Publicación de la API |
 | 7 | Búsqueda por documento en el piloto | [H] `arquitectura.md` (2.2) deshabilita la cédula hoy, prevé para el piloto solo la propia del ciudadano en causa propia con autorización registrada, y prevé la consulta por NIT. `croma.md` mantiene apagada toda búsqueda por documento mientras se concilia | Comité, con acta y opinión de protección de datos | Acceso de ciudadanos en causa propia y carga por NIT de entidades |
@@ -520,7 +520,7 @@ Seguridad clasifica y registra cada incidente. El representante decide la notifi
 | Retención por campo y por proveedor, incluidos `auditoria`, informes, entregas y datos de fuente sin seguimiento activo | Protección de datos | Matriz de datos y concepto jurídico |
 | Plazos de respuesta a titulares y de reporte de incidentes | Protección de datos | Texto oficial de la Ley 1581 de 2012 y su reglamentación (por verificar) |
 | Disposiciones concretas que sustentan competencias, contratación y obligaciones | Representante, con asesoría jurídica | Texto oficial de las normas de 3.5 (por verificar) |
-| Fundamentos y roles «por definir» de la matriz de tratamientos (3.4) | Protección de datos | Concepto jurídico |
+| Fundamentos y roles “por definir” de la matriz de tratamientos (3.4) | Protección de datos | Concepto jurídico |
 | Indicadores de reserva que ponen un caso en revisión | Protección de datos | Matriz de datos y concepto jurídico |
 | Regla de conteo de `P` y criterios de revisión cumplida (resultado parcial, actualidad de la caché) | Comité | Campos de `observaciones` y primeros cierres del piloto |
 | Eventos de auditoría, protección del registro y periodicidad de su revisión | Seguridad y control independiente | Pruebas previas al piloto |
@@ -541,18 +541,18 @@ La revisión del borrador formuló 23 puntos. Cada uno se cotejó contra los doc
 
 | N.º | Corrección | Dónde quedó | Por qué es fundada |
 |---|---|---|---|
-| 2 | Retirar «ambas son viables» | 0 (punto 2) y 1.2 | Ningún documento de base demuestra la viabilidad jurídica, contractual, técnica ni financiera de alguna configuración; la propia tabla de 1.2 tiene supuestos sin verificar |
+| 2 | Retirar “ambas son viables” | 0 (punto 2) y 1.2 | Ningún documento de base demuestra la viabilidad jurídica, contractual, técnica ni financiera de alguna configuración; la propia tabla de 1.2 tiene supuestos sin verificar |
 | 3 | Acotar la necesidad del convenio | 0 (punto 3) y 3.1 | `capacidad-indexacion.md` (6) la sustenta para mantener millones de procesos y describe una alternativa sin convenio: consulta a demanda con Publicaciones Procesales como señal |
-| 4 | Corregir «la vía es el convenio, no el intermediario» | 4.3 | El modelo (6) dice que Croma no escala con el plan gratuito y que la cifra indica el tamaño del contrato; no descarta una oferta comercial |
+| 4 | Corregir “la vía es el convenio, no el intermediario” | 4.3 | El modelo (6) dice que Croma no escala con el plan gratuito y que la cifra indica el tamaño del contrato; no descarta una oferta comercial |
 | 5 | Contextualizar las 74,1 peticiones por segundo | 3.1 | La cifra es la fila de cuatro millones, escenario bajo y ventana de ocho horas; el modelo declara que sus cifras son pisos y que ninguna fuente publica límite. El borrador ya decía que 2,0 era un valor evaluado; se añadió que no es un límite autorizado |
-| 6 | Explicar los «unos cinco procesos» | 4.3 | `arquitectura.md` (1.3) muestra que seis caben con carga inicial y reserva; `capacidad-indexacion.md` (5) da 7,5 con otro calendario y sin reserva |
+| 6 | Explicar los “unos cinco procesos” | 4.3 | `arquitectura.md` (1.3) muestra que seis caben con carga inicial y reserva; `capacidad-indexacion.md` (5) da 7,5 con otro calendario y sin reserva |
 | 7 | Corregir la fórmula de consultas | 4.1 y 4.2 | `arquitectura.md` (1.3) fija frecuencia explícita por proceso; `P × f × D` supone frecuencia uniforme y vigilancia todo el mes |
 | 8 | Separar reserva y consumo | 4.2 | El libro de créditos de `arquitectura.md` (1.3 y 2.4) distingue reserva y consumo; la fórmula del borrador sumaba la reserva como gasto y contingencias volvía a contar los picos |
 | 9 | Definir el denominador del costo unitario | 4.1, 4.3 y 8.2 | `P` no decía cómo contar altas y retiros ni qué hacer sin procesos; `observaciones` distingue `parcial` y caché, que no equivalen a una revisión completa y actual |
-| 10 | Tratar el almacenamiento como piso | 4.1, 4.2 y 4.3 | `capacidad-indexacion.md` (2) lo dice así: «es un piso, no el tamaño a aprovisionar» |
+| 10 | Tratar el almacenamiento como piso | 4.1, 4.2 y 4.3 | `capacidad-indexacion.md` (2) lo dice así: “es un piso, no el tamaño a aprovisionar” |
 | 11 | Corregir la atribución sobre búsqueda por cédula | 2.2 y 8.1 (n.º 7) | `arquitectura.md` (2.2) prevé una excepción en el piloto y `croma.md` apaga toda búsqueda por documento; el borrador atribuía a la arquitectura una exclusión uniforme que no tiene |
 | 12 | Recuperar la reserva por contenido | 1.3, 2.1, 2.2 y 8.2 | `arquitectura.md` (3.4) exige revisar indicadores de reserva en cualquier especialidad; el borrador solo recogía las tres exclusiones |
-| 13 | Aclarar «para el piloto basta» | 3.1 | La frase podía leerse como si el acuerdo acotado reemplazara las condiciones de 1.3 |
+| 13 | Aclarar “para el piloto basta” | 3.1 | La frase podía leerse como si el acuerdo acotado reemplazara las condiciones de 1.3 |
 | 15 | Autenticación cuando falla el correo | 5 y 8.2 | `arquitectura.md` (3.1) define el ingreso por código enviado por correo; sin correo, quien no tiene sesión no llega a la bandeja |
 | 16 | Orden del cierre | 5 | El borrador ordenaba borrar antes de identificar qué debía conservarse |
 | 17 | Cuándo se ensaya la salida | 1.3 y 6 | Las secciones 1.3 y 6 del borrador daban momentos distintos |
@@ -565,8 +565,8 @@ La revisión del borrador formuló 23 puntos. Cada uno se cotejó contra los doc
 
 | N.º | Qué se aceptó | Qué no, y por qué |
 |---|---|---|
-| 1 | La introducción declara que la titularidad y la condición oficial del servicio están pendientes. En 8.1 (n.º 2) se añadió «propuesta oficial» como otra señal sin conciliar | No se escribió «propuesta oficial» como afirmación propia del documento. Ningún documento de base la respalda y `arquitectura.md` (3.5) pide evitar la apariencia oficial; por eso el texto la atribuye al contexto del reto. Mantener visible la contradicción entre `vision.md` y `arquitectura.md` no exigió cambio: 8.1 ya lo hacía |
-| 14 | Matriz por tratamiento, finalidad, datos, actor y fundamento, con soporte, analítica y flujos de correo (3.4). Salida del usuario que distingue aportes privados, datos de fuente compartidos y registros con retención (6) | No se llenaron todos los roles y fundamentos. Donde ningún documento de base ni norma cotejada los respalda quedan «por definir» (8.2): asignarlos aquí sería resolver por inferencia lo que debe validar un abogado de protección de datos |
-| 21 | [H] se limita a los documentos de base y se añadió la nota de alcance. Se reescribieron los pasajes de 3.1, 3.2, 3.3, 5 y 7.1 donde diseño e implementación se confundían | No se volvió a marcar cada [H]. Las demás ya citaban su documento de origen y, con la nota de alcance, no cambian de sentido. En 3.2 el borrador ya decía «según `croma.md`»; solo se añadió que el código no se inspeccionó |
+| 1 | La introducción declara que la titularidad y la condición oficial del servicio están pendientes. En 8.1 (n.º 2) se añadió “propuesta oficial” como otra señal sin conciliar | No se escribió “propuesta oficial” como afirmación propia del documento. Ningún documento de base la respalda y `arquitectura.md` (3.5) pide evitar la apariencia oficial; por eso el texto la atribuye al contexto del reto. Mantener visible la contradicción entre `vision.md` y `arquitectura.md` no exigió cambio: 8.1 ya lo hacía |
+| 14 | Matriz por tratamiento, finalidad, datos, actor y fundamento, con soporte, analítica y flujos de correo (3.4). Salida del usuario que distingue aportes privados, datos de fuente compartidos y registros con retención (6) | No se llenaron todos los roles y fundamentos. Donde ningún documento de base ni norma cotejada los respalda quedan “por definir” (8.2): asignarlos aquí sería resolver por inferencia lo que debe validar un abogado de protección de datos |
+| 21 | [H] se limita a los documentos de base y se añadió la nota de alcance. Se reescribieron los pasajes de 3.1, 3.2, 3.3, 5 y 7.1 donde diseño e implementación se confundían | No se volvió a marcar cada [H]. Las demás ya citaban su documento de origen y, con la nota de alcance, no cambian de sentido. En 3.2 el borrador ya decía “según `croma.md`”; solo se añadió que el código no se inspeccionó |
 
 > Nota: la sección de revisión aplicada quedó incompleta al generarse; el cuerpo del documento está completo.
