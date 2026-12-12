@@ -26,6 +26,7 @@ from pathlib import Path
 # Radicados inventados para la demostración (web/data/demo.ts). FICTICIO
 RADICADOS_FICTICIOS: frozenset[str] = frozenset(
     {
+        "00000000000020990000100",  # FICTICIO: pruebas del conector Croma
         "05001220300020259089001",
         "05001310500420249011200",
         "08001400301520259023300",
