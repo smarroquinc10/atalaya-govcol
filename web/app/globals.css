@@ -396,7 +396,7 @@ html.alto-contraste :focus-visible { outline: 3px solid #ffff00 !important; outl
 html.alto-contraste button:disabled { opacity: 1; border-style: dashed; }
 html.alto-contraste svg { fill: none; }
 :focus-visible { outline: 3px solid var(--color-enlace, #3366cc); outline-offset: 3px; }
-@media (max-width: 640px) { .barra-accesibilidad { top: min(50%, calc(100svh - 340px)); transform: none; } }
+@media (max-width: 640px) { .barra-accesibilidad { top: auto; bottom: calc(96px + env(safe-area-inset-bottom)); transform: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 footer .enlace-tactil { color: var(--color-noche-texto, #fff); }
