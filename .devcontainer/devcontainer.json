@@ -1,0 +1,8 @@
+{
+  "name": "Atalaya",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "postCreateCommand": "corepack enable && cd web && pnpm install",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Atalaya", "onAutoForward": "openPreview" } },
+  "customizations": { "vscode": { "extensions": ["bradlc.vscode-tailwindcss", "figma.figma-vscode-extension"] } }
+}

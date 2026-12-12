@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" role="img" aria-label="Atalaya">
+  <path d="M6 36 Q60 -12 114 36 Q60 84 6 36 Z" fill="none" stroke="#1B2A49" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="60" cy="36" r="20" fill="#fff" stroke="#1B2A49" stroke-width="6"/>
+  <path d="M60 23 A13 13 0 0 1 71.3 29.5" fill="none" stroke="#F2B704" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 26 V36 L67 40" fill="none" stroke="#1B2A49" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
