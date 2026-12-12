@@ -383,7 +383,7 @@ body:has(.portada) .pie-marca {
 @media (max-width: 767px) { .barra-inferior { box-sizing: border-box; height: calc(64px + env(safe-area-inset-bottom)); } }
 
 /* Ajustes de lectura: el ancho reservado evita cubrir controles. */
-body { padding-right: 48px; }
+/* La barra flota sobre el borde, como en los sitios GOV.CO; no reserva columna. */
 .barra-accesibilidad { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 60; width: 48px; background: #3366cc; color: white; border-radius: 12px 0 0 12px; }
 .barra-accesibilidad button, .barra-accesibilidad a { position: relative; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; min-height: 44px; color: inherit; cursor: pointer; border: 0; }
 .barra-accesibilidad button:disabled { cursor: default; opacity: .65; }
