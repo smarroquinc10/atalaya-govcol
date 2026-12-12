@@ -10,6 +10,21 @@ BORRADOR – requiere revisión de abogado
 - Debe pedirse aparte de la aceptación de los términos de uso. El servicio debe funcionar sin ella (art. 6, Decreto 1377 de 2013).
 - Debe guardarse prueba: versión del texto, fecha y hora, cuenta y casillas marcadas (art. 8, Decreto 1377 de 2013). [VERIFICAR] (V32)
 - La dirección de reenvío solo se crea después de otorgada la autorización y se desactiva al revocarla.
+- El responsable se identifica con el marcador [ENTIDAD RESPONSABLE] hasta que se confirme su identidad. [VERIFICAR] (V1)
+- El prototipo funciona con datos ficticios. Esta autorización solo debe mostrarse a usuarios reales cuando se cumplan las condiciones previas al piloto del análisis de tratamiento de datos (sección 17).
+
+### Base normativa (por verificar)
+
+Todas las citas están por verificar contra el texto oficial vigente, salvo los artículos de la Ley 1581 de 2012 que el Anexo B del análisis de tratamiento de datos reporta como cotejados. [VERIFICAR] (V0)
+
+- Ley 1581 de 2012, arts. 5, 6, 7, 8, 9 y 26.
+- Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015, arts. 5, 6, 7, 8, 9, 12, 24 y 25. [VERIFICAR] (V4)
+- Ley 1712 de 2014, arts. 18 y 19 (información clasificada y reservada), según la naturaleza de [ENTIDAD RESPONSABLE]. [VERIFICAR] (V10)
+- Ley 2213 de 2022, arts. 8 y 9 (notificaciones y estados electrónicos). [VERIFICAR] (V27)
+- Ley 1098 de 2006, arts. 33, 75 y 153. [VERIFICAR] (V10)
+- Ley 1123 de 2007, art. 28, num. 9, y art. 34, lit. f (secreto profesional). [VERIFICAR] (V11)
+- Ley 527 de 1999 (mensajes de datos). [VERIFICAR] (V32)
+- Constitución Política, arts. 15 y 74. [VERIFICAR] (V12)
 
 ## Texto resumido (pantalla previa)
 
@@ -22,9 +37,9 @@ BORRADOR – requiere revisión de abogado
 
 ## Texto completo de la autorización
 
-**1. Responsable.** [NOMBRE DEL RESPONSABLE], identificado con [NIT], con domicilio en [DOMICILIO], correo [CORREO DE CONTACTO] y teléfono [TELÉFONO]. [VERIFICAR] (V1) (V25)
+**1. Responsable.** [ENTIDAD RESPONSABLE], identificada con [NIT], con domicilio en [DOMICILIO], correo [CORREO DE CONTACTO] y teléfono [TELÉFONO]. [VERIFICAR] (V1) (V25)
 
-**2. Qué autorizo.** Autorizo de manera previa, expresa e informada a [NOMBRE DEL RESPONSABLE] para recibir y tratar los correos electrónicos que yo reenvíe, de forma manual o mediante una regla automática de mi buzón, a la dirección [DIRECCIÓN DE REENVÍO] que Atalaya me asigne.
+**2. Qué autorizo.** Autorizo de manera previa, expresa e informada a [ENTIDAD RESPONSABLE] para recibir y tratar los correos electrónicos que yo reenvíe, de forma manual o mediante una regla automática de mi buzón, a la dirección [DIRECCIÓN DE REENVÍO] que Atalaya me asigne.
 
 **3. Qué datos se tratan.**
 
@@ -64,7 +79,7 @@ d) Si uso una cuenta de correo de una firma o entidad, sus políticas me permite
 
 **8. Encargados y envío de datos fuera de Colombia.**
 
-- Los mensajes serán tratados por cuenta del responsable por los proveedores de infraestructura indicados en la Política de tratamiento de información: Vercel, Supabase, Croma y [PROVEEDOR DE CORREO]. [VERIFICAR] (V14)
+- Los mensajes serán tratados por cuenta de [ENTIDAD RESPONSABLE] por los proveedores de infraestructura indicados en la Política de tratamiento de información: Vercel, Supabase, Croma y [PROVEEDOR DE CORREO]. [VERIFICAR] (V14)
 - Estos proveedores pueden estar ubicados fuera de Colombia y actúan bajo contrato de transmisión, en los términos de los arts. 24 y 25 del Decreto 1377 de 2013. [VERIFICAR] (V15) (V17)
 - En caso de que algún envío constituya transferencia, autorizo de manera expresa e inequívoca la transferencia de mis propios datos (art. 26, lit. a, Ley 1581 de 2012). Entiendo que esta autorización no cubre datos de terceros. [VERIFICAR] (V16)
 
@@ -83,7 +98,7 @@ d) Si uso una cuenta de correo de una firma o entidad, sus políticas me permite
 
 **12. Conservación.** Los mensajes se conservarán por [PLAZO DE CONSERVACIÓN] y los datos extraídos mientras el proceso esté registrado en mi cuenta. [VERIFICAR] (V19)
 
-**13. Advertencia.** Entiendo que Atalaya no es canal de notificación ni servicio oficial de la Rama Judicial. El reenvío no reemplaza mi deber de revisar mi correo y los canales oficiales. Si el reenvío falla, Atalaya puede no mostrar un aviso que sí llegó a mi buzón.
+**13. Advertencia.** Entiendo que Atalaya no es canal de notificación judicial y que los avisos que muestra no reemplazan la notificación del despacho (arts. 8 y 9, Ley 2213 de 2022 [VERIFICAR] (V27)). El reenvío no reemplaza mi deber de revisar mi correo y los canales del despacho. Si el reenvío falla, Atalaya puede no mostrar un aviso que sí llegó a mi buzón.
 
 ## Casillas (ninguna premarcada)
 
@@ -98,4 +113,3 @@ d) Si uso una cuenta de correo de una firma o entidad, sus políticas me permite
 ## Constancia que guarda el sistema
 
 Cuenta del usuario, versión del texto, casillas marcadas, fecha y hora de la autorización y, si ocurre, fecha y hora de la revocatoria.
-

@@ -4,19 +4,25 @@ BORRADOR – requiere revisión de abogado
 
 **Estado:** pendiente de revisión jurídica. Versión [VERSIÓN].
 
-Esta política se adopta en cumplimiento del art. 17, lit. k, de la Ley 1581 de 2012 y del art. 13 del Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015, art. 2.2.2.25.3.1 [VERIFICAR] (V4)).
+Esta política se adopta en cumplimiento del art. 17, lit. k, de la Ley 1581 de 2012 y del art. 13 del Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015, art. 2.2.2.25.3.1 [VERIFICAR] (V4)). La base normativa completa, por verificar, está en la sección 20.
 
 ## 1. Responsable del tratamiento
 
-- **Nombre:** [NOMBRE DEL RESPONSABLE]
+- **Nombre:** [ENTIDAD RESPONSABLE]
 - **Identificación:** [NIT]
 - **Domicilio y dirección:** [DOMICILIO], [DIRECCIÓN], [CIUDAD]
 - **Correo electrónico:** [CORREO DE CONTACTO]
 - **Teléfono:** [TELÉFONO]
 
-La identidad y naturaleza del responsable están por definir. [VERIFICAR] (V1) También los canales de atención. [VERIFICAR] (V25)
+La identificación completa de [ENTIDAD RESPONSABLE] y su naturaleza jurídica deben confirmarse antes de publicar esta política. [VERIFICAR] (V1) Lo mismo aplica a los canales de atención. [VERIFICAR] (V25)
 
-Atalaya no es un servicio oficial de la Rama Judicial ni del Estado colombiano, salvo que esta política indique expresamente lo contrario. [VERIFICAR] (V23)
+**Sobre Atalaya GovCol:**
+
+- Es una propuesta oficial para el reto de la Rama Judicial en el GovTech Hackathon 2026. [VERIFICAR] (V23)
+- Está disponible en https://atalayagovcol.tech (sitio de respaldo: https://atalaya-govcol.vercel.app).
+- Su versión actual es un prototipo que funciona con datos ficticios de procesos. Esta política rige el tratamiento de datos reales desde su entrada en vigor (sección 19).
+
+Si [ENTIDAD RESPONSABLE] es sujeto obligado de la Ley 1712 de 2014, el acceso a la información pública que administre se rige además por esa ley. [VERIFICAR] (V10)
 
 ## 2. A quién aplica
 
@@ -49,7 +55,7 @@ Aplicamos los principios del art. 4 de la Ley 1581 de 2012: legalidad, finalidad
 | Registros de consulta y de uso, incluidos datos técnicos | Usuario | Los genera el sistema. |
 | Constancia de autorizaciones y revocatorias | Usuario | La genera el sistema. |
 
-No solicitamos ni guardamos credenciales de plataformas oficiales. No guardamos copia del expediente judicial.
+No solicitamos ni guardamos credenciales de las plataformas de la Rama Judicial. No guardamos copia del expediente judicial.
 
 ## 6. Para qué usamos los datos
 
@@ -69,13 +75,14 @@ No solicitamos ni guardamos credenciales de plataformas oficiales. No guardamos 
 - No vendemos ni cedemos datos, ni los usamos para mercadeo.
 - No consultamos procesos que ningún usuario haya registrado.
 - No evadimos captchas ni otros controles de acceso de las fuentes.
+- No sustituimos la notificación judicial: Atalaya no es canal de notificación.
 
 ## 8. Datos de personas que aparecen en procesos judiciales
 
-- **Origen:** estos datos provienen de fuentes de consulta pública de la Rama Judicial. Los tratamos sin autorización de sus titulares, con fundamento preliminar en el art. 10, lit. b, de la Ley 1581 de 2012. [VERIFICAR] (V5)
+- **Origen:** estos datos provienen de fuentes de consulta pública de la Rama Judicial. Los tratamos sin autorización de sus titulares, con fundamento preliminar en el art. 10, lit. b, de la Ley 1581 de 2012. Si [ENTIDAD RESPONSABLE] es una entidad pública que requiere esta información en ejercicio de sus funciones legales, el fundamento podría ser el art. 10, lit. a, de la misma ley. [VERIFICAR] (V5)
 - **Uso:** exclusivamente para mostrarlos al usuario que registró el radicado. De los estados que incluyen varios procesos conservamos solo lo relativo al radicado registrado.
 - **Derechos:** si usted es parte o interviniente en un proceso y quiere saber si Atalaya trata datos suyos, o pedir su supresión, puede usar los canales de la sección 14. No le revelaremos la identidad del usuario que registró el radicado. [VERIFICAR] (V7)
-- **Rectificación:** Atalaya no puede corregir lo que publica la fuente oficial. Esa solicitud se dirige al despacho judicial competente.
+- **Rectificación:** Atalaya no puede corregir lo que publica la fuente. Esa solicitud se dirige al despacho judicial competente.
 
 ## 9. Datos sensibles
 
@@ -88,12 +95,14 @@ No solicitamos ni guardamos credenciales de plataformas oficiales. No guardamos 
 
 - **Usuarios:** Atalaya está dirigido a personas mayores de edad. [VERIFICAR] (V26)
 - **Datos de menores en procesos o correos:** si aparecen, se tratan con las restricciones del art. 7 de la Ley 1581 de 2012 y del art. 12 del Decreto 1377 de 2013, atendiendo a su interés superior. [VERIFICAR] (V9)
+- **Estados electrónicos:** el art. 9 de la Ley 2213 de 2022 excluye del estado ciertas providencias que mencionan menores, pero el registro del proceso puede seguir publicándose. [VERIFICAR] (V9)
 - **Modo restringido:** el usuario debe marcar estos procesos como de tratamiento restringido. [VERIFICAR] (V10)
 
 ## 11. Procesos con reserva
 
 - Atalaya solo lee lo que las fuentes publican sin autenticación.
 - Si un proceso tiene reserva y la fuente no lo muestra, Atalaya informa que no está cubierto.
+- La reserva puede provenir de la ley o de orden judicial, incluidos los arts. 18 y 19 de la Ley 1712 de 2014 cuando sean aplicables. [VERIFICAR] (V10)
 - [Regla por definir sobre reenvío de correos de procesos con reserva: prohibición o modo restringido.] [VERIFICAR] (V10)
 
 ## 12. Procesamiento automatizado con modelos de lenguaje
@@ -106,7 +115,7 @@ No solicitamos ni guardamos credenciales de plataformas oficiales. No guardamos 
 
 ## 13. Encargados y envío de datos fuera de Colombia
 
-Para operar usamos proveedores que tratan datos por nuestra cuenta, como encargados:
+Para operar usamos proveedores que tratan datos por cuenta de [ENTIDAD RESPONSABLE], como encargados:
 
 | Proveedor | Función | Ubicación del tratamiento |
 |---|---|---|
@@ -194,3 +203,14 @@ Todos los plazos están por definir. [VERIFICAR] (V19)
 - **Entrada en vigor:** esta política rige desde [FECHA DE ENTRADA EN VIGOR].
 - **Período de las bases de datos:** se mantendrán mientras el servicio esté en operación y por los plazos de la sección 16. [VERIFICAR] (V19)
 
+## 20. Base normativa (por verificar)
+
+Todas las citas están por verificar contra el texto oficial vigente, salvo los artículos de la Ley 1581 de 2012 que el Anexo B del análisis de tratamiento de datos reporta como cotejados. [VERIFICAR] (V0)
+
+- Ley 1581 de 2012 (protección de datos personales), en especial arts. 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 17 y 26.
+- Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015, en especial arts. 3, 5, 6, 8, 9, 11, 12, 13, 20, 24 y 25. [VERIFICAR] (V4)
+- Ley 1712 de 2014 (transparencia y acceso a la información pública), arts. 5, 18 y 19, aplicable directamente si [ENTIDAD RESPONSABLE] es sujeto obligado. [VERIFICAR] (V10)
+- Ley 2213 de 2022, arts. 8 y 9 (notificaciones y estados electrónicos). [VERIFICAR] (V9)
+- Ley 1098 de 2006 (Código de la Infancia y la Adolescencia), arts. 33, 75 y 153. [VERIFICAR] (V10)
+- Ley 1564 de 2012 (Código General del Proceso), art. 123. [VERIFICAR] (V10)
+- Constitución Política, art. 15 (intimidad y habeas data). [VERIFICAR] (V0)
