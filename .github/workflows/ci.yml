@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python (ruff y pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+
+      - name: Instalar dependencias
+        run: uv sync --locked
+
+      - name: Ruff
+        run: uv run ruff check
+
+      - name: Pytest
+        run: uv run pytest -q
+
+  web:
+    name: Web (lint y build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Comprobar si existe web/package.json
+        id: existe
+        working-directory: .
+        run: |
+          if [ -f web/package.json ]; then
+            echo "web=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "web=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::web/package.json no existe; se omite el trabajo web."
+          fi
+
+      - uses: actions/setup-node@v7
+        if: steps.existe.outputs.web == 'true'
+        with:
+          node-version: 24
+
+      - name: Activar pnpm con corepack
+        if: steps.existe.outputs.web == 'true'
+        run: corepack enable
+
+      - name: Instalar dependencias
+        if: steps.existe.outputs.web == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        if: steps.existe.outputs.web == 'true'
+        run: pnpm lint
+
+      - name: Build
+        if: steps.existe.outputs.web == 'true'
+        run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+  datos-ficticios:
+    name: Solo datos ficticios
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+
+      - name: Buscar radicados y correos reales
+        run: python scripts/verificar_datos_ficticios.py
