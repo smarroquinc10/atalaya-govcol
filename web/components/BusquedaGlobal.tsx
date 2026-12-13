@@ -1,11 +1,13 @@
 "use client";
 
-import {useRef, useState} from 'react';
+import {useRef, useState, useSyncExternalStore} from 'react';
 import Form from 'next/form';
 import {usePathname} from 'next/navigation';
 import {radicadoBusqueda} from '@/lib/busqueda-global';
 
+const escucharPreparacion = () => () => {};
 export function BusquedaGlobal() {
+  const listo = useSyncExternalStore(escucharPreparacion, () => true, () => false);
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
   const [error, setError] = useState('');
@@ -13,7 +15,7 @@ export function BusquedaGlobal() {
   const boton = useRef<HTMLButtonElement>(null);
   if (["/", "/consulta", "/registrar"].includes(ruta)) return null;
   return <section className="busqueda-global text-texto" aria-label="Búsqueda de procesos">
-    <button ref={boton} type="button" className="busqueda-desplegar min-h-11 items-center gap-2 rounded-sello border border-control bg-hoja px-2 text-ui" aria-expanded={abierto} aria-controls="buscar-proceso-form" onClick={()=>{setAbierto(!abierto);if(!abierto)requestAnimationFrame(()=>campo.current?.focus());}}>
+    <button ref={boton} type="button" disabled={!listo} className="busqueda-desplegar min-h-11 items-center gap-2 rounded-sello border border-control bg-hoja px-2 text-ui" aria-expanded={abierto} aria-controls="buscar-proceso-form" onClick={()=>{setAbierto(!abierto);if(!abierto)requestAnimationFrame(()=>campo.current?.focus());}}>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Buscar proceso
     </button>
     <Form id="buscar-proceso-form" action="/consulta" prefetch={false} role="search" aria-label="Buscar proceso" data-abierto={abierto} className="busqueda-form items-center rounded-sello border border-control bg-hoja" onKeyDown={e=>{if(e.key==='Escape'){setAbierto(false);boton.current?.focus();}}} onSubmit={e=>{

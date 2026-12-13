@@ -16,11 +16,23 @@ function nodos(elemento){return !elemento||typeof elemento!=='object'?[]:[elemen
 test('la búsqueda de cabecera desaparece donde ya hay consulta principal',()=>{
  for(const ruta of ['/','/consulta','/registrar','/fuentes','/bandeja']){
   const {BusquedaGlobal}=componente('components/BusquedaGlobal.tsx',{
-   react:{useRef:()=>({current:null}),useState:()=>[false,()=>{}]},
+   react:{useRef:()=>({current:null}),useState:()=>[false,()=>{}],useSyncExternalStore:()=>false},
    'next/navigation':{usePathname:()=>ruta},'next/form':{default:'form-interno'},
    '@/lib/busqueda-global':cargar(),
   });
   assert.equal(nodos(BusquedaGlobal()).some(n=>n.type==='input'),!['/','/consulta','/registrar'].includes(ruta),ruta);
+ }
+});
+
+test('el botón móvil de búsqueda espera a que pueda abrir el formulario',()=>{
+ for(const listo of [false,true]){
+  const {BusquedaGlobal}=componente('components/BusquedaGlobal.tsx',{
+   react:{useRef:()=>({current:null}),useState:()=>[false,()=>{}],useSyncExternalStore:()=>listo},
+   'next/navigation':{usePathname:()=>'/ayuda'},'next/form':{default:'form-interno'},
+   '@/lib/busqueda-global':cargar(),
+  });
+  const boton=nodos(BusquedaGlobal()).find(n=>n.type==='button'&&n.props['aria-controls']);
+  assert.equal(boton.props.disabled,!listo);
  }
 });
 
@@ -50,7 +62,7 @@ test('consulta abre vacía y el ejemplo se llena únicamente al activarlo',()=>{
 test('la cabecera envía el radicado normalizado y bloquea una entrada inválida',()=>{
  const cancelados=[];const errores=[];const campo={current:{value:'17001-3103005 20260010500',focus(){}}};
  const {BusquedaGlobal}=componente('components/BusquedaGlobal.tsx',{
-  react:{useRef:()=>campo,useState:()=>[false,v=>errores.push(v)]},
+  react:{useRef:()=>campo,useState:()=>[false,v=>errores.push(v)],useSyncExternalStore:()=>true},
   '@/lib/busqueda-global':cargar(),
   'next/form':{default:'form-interno'},
  });
@@ -223,7 +235,7 @@ test('Volver no toma un filtro por navegación interna y en la principal llega a
 test('Buscar proceso cierra el desplegable tras un envío válido y asocia el error',()=>{
  let abierto=true,error='',indice=0;const campo={current:{value:'00000310300020259000100',focus(){}}}; // FICTICIO
  const {BusquedaGlobal}=componente('components/BusquedaGlobal.tsx',{
-  react:{useRef:()=>campo,useState:()=>indice++===0?[abierto,v=>abierto=v]:[error,v=>error=v]},
+  react:{useRef:()=>campo,useState:()=>indice++===0?[abierto,v=>abierto=v]:[error,v=>error=v],useSyncExternalStore:()=>true},
   '@/lib/busqueda-global':cargar(),'next/form':{default:'form-interno'},
  });
  const vista=()=>{indice=0;return nodos(BusquedaGlobal());};

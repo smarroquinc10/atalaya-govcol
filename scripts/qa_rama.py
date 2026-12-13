@@ -273,6 +273,8 @@ class Session:
         label = re.escape(self.profile) + (r"(?: \(Rama Judicial\))?" if self.profile == "Juzgado" else "")
         bar.get_by_role("button", name=re.compile(rf"^(?:Viendo como: )?{label}$")).click()
         expect(bar.get_by_role("button", name=re.compile(rf"^Viendo como: {label}$"))).to_have_attribute("aria-pressed", "true")
+        destino = {"Ciudadano": "consulta", "Abogado": "bandeja", "Entidad": "entidad", "Juzgado": "despacho"}[self.profile]
+        expect(self.page).to_have_url(urljoin(self.base, destino), timeout=45000)
         self.settle()
 
     def crawl(self):
@@ -300,10 +302,19 @@ class Session:
             self.go(target)
 
 
+def contar_campos_consulta(campos):
+    # Filtros locales, audiencias y solicitudes usan radicados, pero no duplican
+    # la consulta del expediente. Identifique la finalidad, no una palabra suelta.
+    return sum(c['consulta'] or any(t.strip().lower() in {'buscar proceso', 'radicados a consultar'}
+               for t in c['etiquetas']) for c in campos)
+
+
 def verificar_campo_unico(page):
-    campos = page.locator('input:not([type="file"]):not([type="search"]):visible, textarea:visible').evaluate_all("""els => els.filter(e =>
-        /radicado|buscar proceso/i.test([e.name, e.getAttribute('aria-label'),
-        ...Array.from(e.labels || [], l => l.textContent)].join(' '))).length""")
+    controles = page.locator('input:not([type="file"]):visible, textarea:visible').evaluate_all("""els => els.map(e => ({
+        consulta: !!e.closest('[role="search"][aria-label="Buscar proceso"], form[action="/consulta"]'),
+        etiquetas: [e.getAttribute('aria-label') || '', ...Array.from(e.labels || [], l => l.textContent)]
+    }))""")
+    campos = contar_campos_consulta(controles)
     assert campos <= 1, f"Hay {campos} campos de radicado visibles"
 
 
@@ -315,6 +326,8 @@ def verificar_busqueda_y_regreso(s):
         expect(page.get_by_role("button", name="Buscar proceso", exact=True)).to_have_count(0)
         return
     abrir = page.get_by_role("button", name="Buscar proceso", exact=True)
+    if s.label.startswith('celular'):
+        expect(abrir).to_be_visible()
     if abrir.is_visible() and abrir.get_attribute("aria-expanded") != "true":
         abrir.click()
     campo = page.get_by_role("search", name="Buscar proceso").get_by_role("textbox", name="Buscar proceso", exact=True)
@@ -492,7 +505,14 @@ def documentos_estado_publico(s):
         if not mas.count():
             break
         mas.click()
-    expect(estado).to_have_count(1, timeout=30000)
+    expect(estado.first).to_be_attached(timeout=30000)
+    # Distintas actuaciones pueden remitir al estado de una misma fecha.
+    # Compruebe cada aparición; no descarte las demás con .first.
+    for nodo in estado.all():
+        verificar_documentos_estado(s, nodo)
+
+
+def verificar_documentos_estado(s, estado):
     detalle = estado.locator('xpath=ancestor::details[1]')
     if detalle.get_attribute('open') is None:
         detalle.locator(':scope > summary').click()
@@ -545,6 +565,7 @@ def click_links(s, selector, menu=False):
             secondary = True
     else:
         expand_cards(s)
+    expect(s.page.locator(selector).first).to_be_visible(timeout=30000)
     links = s.page.locator(selector).evaluate_all("els => els.map(e => ({path:e.getAttribute('href'), href:e.href, text:e.innerText}))")
     s.check(bool(links), "Enlaces de navegación" if menu else "Fichas de primer nivel", f"{len(links)} enlaces encontrados")
     for link in links:
@@ -563,6 +584,7 @@ def click_links(s, selector, menu=False):
             if popup is not None:
                 new_page = popup.value
                 s.page = new_page
+            expect(s.page).to_have_url(re.compile('^' + re.escape(urldefrag(link['href'])[0]) + r'(?:#.*)?$'), timeout=45000)
             s.settle()
             assert urldefrag(s.page.url)[0] == urldefrag(link["href"])[0], f"Destino inesperado: {s.page.url}"
             response = s.context.request.get(s.page.url, max_redirects=0)
@@ -649,6 +671,7 @@ def errores_linea_fases(nodos, por_confirmar):
 
 def verificar_linea_fases(s):
     lineas = s.page.locator('[data-linea-fases]')
+    expect(lineas.first).to_be_visible(timeout=30000)
     s.check(lineas.count() > 0, 'Ficha: línea de fases', 'Debe existir en cada ficha visitada')
     for linea in lineas.all():
         nodos = linea.locator('[data-nodo-fase]').evaluate_all("""els => els.map(e => ({
