@@ -35,11 +35,12 @@ function Dona({ resumen }: { resumen: Resumen }) {
     </div><p className="text-meta">Cada proceso se cuenta una vez, por su fuente principal de consulta.</p><TablaAlternativa titulo="Cantidades por fuente" datos={resumen.fuentes} /></section>;
 }
 function Prioridades({ filas, compacto }: { filas: Resumen['filas']; compacto: boolean }) {
+  const urgente = !!filas[0] && ['vencido', 'rojo', 'amarillo'].includes(filas[0].tono);
   const visibles = compacto ? filas.slice(0, 3) : filas;
   return <section className="resumen-tarjeta resumen-prioridades" aria-label="Qué atender primero"><h2>Qué atender primero</h2>
     {!filas.length && <p>Agregue procesos para ver qué atender primero.</p>}
-    <ol>{visibles.map((f, i) => <li key={f.proceso.radicado} data-primero={i === 0}>
-      {i === 0 && <span className="resumen-primero">Atiende este primero</span>}
+    <ol>{visibles.map((f, i) => <li key={f.proceso.radicado} data-primero={i === 0 && urgente}>
+      {i === 0 && urgente && <span className="resumen-primero">Atiende este primero</span>}
       <div><Link href={'/proceso/' + f.proceso.radicado}>{f.proceso.datos.alias || `${f.tipo} · ${f.proceso.resultado?.despacho || 'Despacho sin dato'}`}</Link><p className="resumen-radicado">{formatoRadicado(f.proceso.radicado)}</p></div>
       <SemaforoPlazo tono={f.tono} />
     </li>)}</ol><p className="text-meta">Vence pronto: hasta dos días calendario. Atención: de tres a cinco. Los días hábiles se muestran en Tiempos.</p></section>;
@@ -64,6 +65,7 @@ function Tiempos({ resumen, compacto }: { resumen: Resumen; compacto: boolean })
 export function PanelResumen({ procesos, hoy, compacto = false }: { procesos: ProcesoLocal[]; hoy: string; compacto?: boolean }) {
   const resumen = calcularResumen(procesos, hoy);
   return <div className="resumen-panel" data-compacto={compacto}>
+    {resumen.reservados > 0 && <p>{resumen.reservados} proceso(s) reservado(s) excluido(s) de los indicadores.</p>}
     {compacto && <h2 className="titular text-titulo-2"><Link href="/resumen">Resumen</Link></h2>}
     <div className="resumen-composicion"><div className="resumen-graficos"><Barras datos={resumen.tipos} /><Dona resumen={resumen} /></div><Prioridades filas={resumen.filas} compacto={compacto} /></div>
     {compacto ? <><Indicadores r={resumen} /><details><summary className="enlace-tactil">Ver tiempos y próximas audiencias</summary><Tiempos resumen={resumen} compacto /></details></> : <Tiempos resumen={resumen} compacto={false} />}<p className="resumen-nota">{NOTA_RESUMEN}</p>

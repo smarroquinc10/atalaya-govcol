@@ -7,15 +7,15 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const require=createRequire(import.meta.url);
 require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
-const radicado='17001310300520260010200'; // Catálogo público
+const radicado='00000310300020269000100'; // FICTICIO
 test('la ficha selecciona tres estados recientes y ambas fechas, sin depender de documentos informados',()=>{
  const {planDocumentos}=require('../lib/documentos-ficha.ts');
- const actos=['01','02','03','04'].map(d=>({tipo:'Fijacion estado',fecha:`2026-05-${d}`,conDocumentos:false}));
- actos[3].inicioTermino='2026-05-05';
+ const actos=['01','02','03','04'].map(d=>({tipo:'Fijacion estado',fecha:`2026-05-${d}`,conDocumentos:false,codigoDespacho:radicado.slice(0,12)}));
+ actos[3].fechaEvento='2026-05-05';
  const plan=planDocumentos(actos,radicado,'CPNU');
  assert.equal(plan.length,3);
  assert.deepEqual(plan[0].fechas,['2026-05-04','2026-05-05']);
- assert.equal(plan[0].despacho,'170013103005');
+ assert.equal(plan[0].despacho,radicado.slice(0,12));
 });
 test('consultas simuladas en serie, deduplicadas y en caché por despacho y fecha',async()=>{
  const {crearConsultaDocumental}=require('../lib/documentos-ficha.ts');
@@ -89,8 +89,8 @@ test('al montar la ficha aparecen nombre, PDF oficial, coincidencia y sello sin 
   const {LineaTiempo}=require('../components/LineaTiempo.tsx');
   const {DocumentosConsulta}=require('../components/DocumentosConsulta.tsx');
   const {pedidoDocumental,verDocumentos,claveDocumental}=require('../lib/documentos-ficha.ts');
-  const actuaciones=Array.from({length:14},(_,i)=>({tipo:'Fijacion estado',fecha:`2026-05-${String(i+7).padStart(2,'0')}`,conDocumentos:false,orden:i}));
-  actuaciones[13].inicioTermino='2026-05-21';
+  const actuaciones=Array.from({length:14},(_,i)=>({tipo:'Fijacion estado',fecha:`2026-05-${String(i+7).padStart(2,'0')}`,conDocumentos:false,codigoDespacho:radicado.slice(0,12),orden:i}));
+  actuaciones[13].fechaEvento='2026-05-21';
   render(React.createElement(LineaTiempo,{proceso:{radicado,datos:{},novedades:[],resultado:{ok:true,fuente:'CPNU',actuaciones}},hoy:'2026-05-21'}));
   efectos.forEach(fn=>fn());
   const ultima=pedidoDocumental(actuaciones[11],radicado,'CPNU');

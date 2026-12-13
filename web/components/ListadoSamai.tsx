@@ -6,7 +6,7 @@ export function ListadoSamai({url,radicado}:{url:string;radicado:string}) {
  const vista=useDocumentos(pedido);
  const documentos=vista.datos.flatMap(d=>d.documentos??[]);
  return <div>
-  {!vista.consultado&&<button className="enlace-tactil" disabled={vista.ocupado} onClick={()=>void cargarDocumentos(pedido)}>Traer documentos de este estado</button>}
+  {!vista.consultado&&<button className="enlace-tactil" disabled={vista.ocupado} onClick={()=>void cargarDocumentos(pedido)}>Traer documentos del expediente</button>}
   <p role="status">{vista.mensaje||(vista.consultado&&!documentos.length?'No encontramos documentos públicos en este expediente. Revise la fuente oficial.':'')}</p>
   <ul>{documentos.map((d,i)=><DocumentoOficial key={`${d.url}-${i}`} d={d}/>)}</ul>
   <a className="enlace-tactil" href={url} target="_blank" rel="noreferrer">Abrir documentos en SAMAI ↗</a>

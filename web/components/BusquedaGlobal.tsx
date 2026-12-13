@@ -1,6 +1,6 @@
 "use client";
 
-import {useRef, useState, useSyncExternalStore} from 'react';
+import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import Form from 'next/form';
 import {usePathname} from 'next/navigation';
 import {radicadoBusqueda} from '@/lib/busqueda-global';
@@ -13,8 +13,15 @@ export function BusquedaGlobal() {
   const [error, setError] = useState('');
   const campo = useRef<HTMLInputElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
+  const contenedor = useRef<HTMLElement>(null);
+  useEffect(()=>{
+    if(!abierto)return;
+    const cerrarFuera=(e:PointerEvent)=>{if(!contenedor.current?.contains(e.target as Node))setAbierto(false);};
+    document.addEventListener('pointerdown',cerrarFuera);
+    return()=>document.removeEventListener('pointerdown',cerrarFuera);
+  },[abierto]);
   if (["/", "/consulta", "/registrar"].includes(ruta)) return null;
-  return <section className="busqueda-global text-texto" aria-label="Búsqueda de procesos">
+  return <section ref={contenedor} className="busqueda-global text-texto" aria-label="Búsqueda de procesos">
     <button ref={boton} type="button" disabled={!listo} className="busqueda-desplegar min-h-11 items-center gap-2 rounded-sello border border-control bg-hoja px-2 text-ui" aria-expanded={abierto} aria-controls="buscar-proceso-form" onClick={()=>{setAbierto(!abierto);if(!abierto)requestAnimationFrame(()=>campo.current?.focus());}}>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Buscar proceso
     </button>

@@ -507,12 +507,12 @@ footer ul { padding-left: 0; list-style: none; }
 .busqueda-desplegar { display: none; }
 .busqueda-form { display: flex; }
 .busqueda-enviar { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.busqueda-error { position: absolute; top: 100%; left: 0; right: 0; box-shadow: var(--shadow-flotante); }
+.busqueda-error { position: absolute; z-index: 30; top: 100%; left: 0; right: 0; box-shadow: var(--shadow-flotante); }
 .busqueda-global :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 @media (max-width: 1199px) {
   .busqueda-global { position: static; flex: 0 0 auto; min-width: 0; margin-left: auto; }
   .busqueda-desplegar { display: flex; }
-  .busqueda-form { display: none; position: absolute; top: 100%; right: .5rem; left: .5rem; padding: .5rem; box-shadow: var(--shadow-flotante); }
+  .busqueda-form { display: none; position: absolute; z-index: 30; top: 100%; right: .5rem; left: .5rem; padding: .5rem; box-shadow: var(--shadow-flotante); }
   .busqueda-form[data-abierto="true"] { display: flex; }
 }
 @media (max-width: 359px) {

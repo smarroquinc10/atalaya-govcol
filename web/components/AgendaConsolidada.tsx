@@ -77,6 +77,8 @@ export function AgendaConsolidada() {
  const eventos=eventosProcesos(propios);const dias=diasSemana(fecha);
  const periodo=eventos.filter(e=>dias.includes(e.fecha)&&(!tipo||tipoEvento(e)===tipo));
  const visibles=periodo.filter(e=>!tono||urgenciaFecha(e.fecha,hoy).tono===tono);
+ const fuera=eventos.filter(e=>!dias.includes(e.fecha)&&(!tipo||tipoEvento(e)===tipo)&&(!tono||urgenciaFecha(e.fecha,hoy).tono===tono)).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+ const proxima=fuera.find(e=>e.fecha>dias[6])??fuera[0];
  const grupos=dias.map(dia=>({dia,eventos:visibles.filter(e=>e.fecha===dia).sort((a,b)=>(a.inicio??a.fecha).localeCompare(b.inicio??b.fecha))}));
  const minimo=grupos.reduce((s,g)=>s+(g.eventos.length?12.5:5),0)+3;
  const {contenedor,elegida,elegir,vista,adaptada}=useVistaAgenda(Math.max(48,minimo));
@@ -95,6 +97,7 @@ export function AgendaConsolidada() {
   <p className="agenda-periodo">{diaVisible(dias[0])} — {diaVisible(dias[6])} de {dias[6].slice(0,4)}</p>
   <ul className="agenda-conteos" aria-label="Eventos por estado">{TONOS.map(t=><li key={t}>{SEMAFORO[t].forma} {SEMAFORO[t].texto}: {periodo.filter(e=>urgenciaFecha(e.fecha,hoy).tono===t).length}</li>)}</ul>
   <p role="status">{adaptada?'Vista en lista por el tamaño de la pantalla':`${visibles.length} eventos en esta semana`}</p>
+  {fuera.length>0&&<p>{fuera.length} eventos en otras semanas con los filtros elegidos. <button onClick={()=>setFecha(proxima.fecha)}>Ir a la próxima fecha con eventos</button></p>}
   {!eventos.length&&<p>No hay fechas publicadas en las actuaciones consultadas. Esto no significa que no haya audiencias programadas. Registre procesos y consulte sus actuaciones.</p>}
   {!visibles.length&&eventos.length>0&&<p>No hay eventos en esta semana con los filtros elegidos.</p>}
   <div className={`agenda-dias agenda-${vista}`} data-vista={vista} style={vista==='semana'?{gridTemplateColumns:grupos.map(g=>g.eventos.length?'minmax(12.5rem, 1fr)':'minmax(5rem, .3fr)').join(' ')}:undefined}>

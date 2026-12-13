@@ -16,7 +16,7 @@ function nodos(elemento){return !elemento||typeof elemento!=='object'?[]:[elemen
 test('la búsqueda de cabecera desaparece donde ya hay consulta principal',()=>{
  for(const ruta of ['/','/consulta','/registrar','/fuentes','/bandeja']){
   const {BusquedaGlobal}=componente('components/BusquedaGlobal.tsx',{
-   react:{useRef:()=>({current:null}),useState:()=>[false,()=>{}],useSyncExternalStore:()=>false},
+   react:{useEffect(){},useRef:()=>({current:null}),useState:()=>[false,()=>{}],useSyncExternalStore:()=>false},
    'next/navigation':{usePathname:()=>ruta},'next/form':{default:'form-interno'},
    '@/lib/busqueda-global':cargar(),
   });
@@ -27,7 +27,7 @@ test('la búsqueda de cabecera desaparece donde ya hay consulta principal',()=>{
 test('el botón móvil de búsqueda espera a que pueda abrir el formulario',()=>{
  for(const listo of [false,true]){
   const {BusquedaGlobal}=componente('components/BusquedaGlobal.tsx',{
-   react:{useRef:()=>({current:null}),useState:()=>[false,()=>{}],useSyncExternalStore:()=>listo},
+   react:{useEffect(){},useRef:()=>({current:null}),useState:()=>[false,()=>{}],useSyncExternalStore:()=>listo},
    'next/navigation':{usePathname:()=>'/ayuda'},'next/form':{default:'form-interno'},
    '@/lib/busqueda-global':cargar(),
   });
@@ -62,7 +62,7 @@ test('consulta abre vacía y el ejemplo se llena únicamente al activarlo',()=>{
 test('la cabecera envía el radicado normalizado y bloquea una entrada inválida',()=>{
  const cancelados=[];const errores=[];const campo={current:{value:'17001-3103005 20260010500',focus(){}}};
  const {BusquedaGlobal}=componente('components/BusquedaGlobal.tsx',{
-  react:{useRef:()=>campo,useState:()=>[false,v=>errores.push(v)],useSyncExternalStore:()=>true},
+  react:{useEffect(){},useRef:()=>campo,useState:()=>[false,v=>errores.push(v)],useSyncExternalStore:()=>true},
   '@/lib/busqueda-global':cargar(),
   'next/form':{default:'form-interno'},
  });
@@ -235,7 +235,7 @@ test('Volver no toma un filtro por navegación interna y en la principal llega a
 test('Buscar proceso cierra el desplegable tras un envío válido y asocia el error',()=>{
  let abierto=true,error='',indice=0;const campo={current:{value:'00000310300020259000100',focus(){}}}; // FICTICIO
  const {BusquedaGlobal}=componente('components/BusquedaGlobal.tsx',{
-  react:{useRef:()=>campo,useState:()=>indice++===0?[abierto,v=>abierto=v]:[error,v=>error=v],useSyncExternalStore:()=>true},
+  react:{useEffect(){},useRef:()=>campo,useState:()=>indice++===0?[abierto,v=>abierto=v]:[error,v=>error=v],useSyncExternalStore:()=>true},
   '@/lib/busqueda-global':cargar(),'next/form':{default:'form-interno'},
  });
  const vista=()=>{indice=0;return nodos(BusquedaGlobal());};
@@ -245,3 +245,14 @@ test('Buscar proceso cierra el desplegable tras un envío válido y asocia el er
  const nodosError=vista();const alerta=nodosError.find(n=>n.props?.role==='alert');
  assert.ok(nodosError.find(n=>n.type==='input').props['aria-describedby'].includes(alerta.props.id));
 });
+
+ test('buscador abierto se cierra al pulsar fuera y retira el oyente al desmontar',()=>{
+  let cursor=0;const estados=[true,''];let escuchar,retirado=false;const dentro={};const fuera={};const efectos=[];
+  const {BusquedaGlobal}=componente('components/BusquedaGlobal.tsx',{
+   react:{useState:v=>{const i=cursor++;return [estados[i]??v,n=>estados[i]=n];},useRef:()=>({current:{contains:n=>n===dentro}}),useSyncExternalStore:()=>true,useEffect:fn=>efectos.push(fn)},
+   '@/lib/busqueda-global':cargar(),'next/form':{default:'form-interno'},
+  },{document:{addEventListener:(nombre,fn)=>{assert.equal(nombre,'pointerdown');escuchar=fn;},removeEventListener:(nombre,fn)=>{retirado=nombre==='pointerdown'&&fn===escuchar;}}});
+  BusquedaGlobal();const limpiar=efectos.map(fn=>fn()).find(fn=>typeof fn==='function');
+  assert.equal(typeof escuchar,'function');escuchar({target:dentro});assert.equal(estados[0],true);
+  escuchar({target:fuera});assert.equal(estados[0],false);limpiar();assert.equal(retirado,true);
+ });

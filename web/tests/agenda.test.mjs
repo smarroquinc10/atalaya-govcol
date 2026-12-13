@@ -8,7 +8,7 @@ const require=createRequire(import.meta.url);
 function cargar(file,deps={},context={}) {const exports={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,Date,Intl,...context,require:id=>deps[id]??require(id)});return exports;}
 function nodos(e){return !e||typeof e!=='object'?[]:[e,...[e.props?.children].flat(Infinity).flatMap(nodos)];}
 const evento={id:'a',radicado:'00000310300020269000100',fecha:'2026-12-02',titulo:'Audiencia inicial',fuente:'CPNU',href:'/proceso/00000310300020269000100'}; // FICTICIO
-function preparar() {
+function preparar(eventos=[evento]) {
  const almacen=new Map();const estados=[];let cursor=0;let ancho=320;const efectos=[];let medir;
  const nodo={get clientWidth(){return ancho;}};
  const react={useState:v=>{const i=cursor++;if(!(i in estados))estados[i]=typeof v==='function'?v():v;return [estados[i],v=>estados[i]=v];},useRef:()=>({current:nodo}),useEffect:f=>efectos.push(f),useSyncExternalStore:(_,snapshot)=>snapshot()};
@@ -17,7 +17,7 @@ function preparar() {
  '@/lib/formato':cargar('lib/formato.ts'),'next/link':{default:'a'},
  '@/lib/cartera':{},'@/lib/integrar-audiencias':{},'./CarteraLocal':{useCartera:()=>({procesos:[]})},
  './SesionCuenta':{useCuenta:()=>null},'@/lib/fechas':{hoyBogota:()=> '2026-12-02'},
- '@/lib/vistas-proceso':{eventosProcesos:()=>[evento],urgenciaFecha:()=>({tono:'verde',forma:'●',texto:'Fecha publicada lejana',color:'verde'})},
+ '@/lib/vistas-proceso':{eventosProcesos:()=>eventos,urgenciaFecha:()=>({tono:'verde',forma:'●',texto:'Fecha publicada lejana',color:'verde'})},
  './AudienciasConsulta':{AudienciasConsulta:()=>null}};
  const mod=cargar('components/AgendaConsolidada.tsx',deps,{
  localStorage:{getItem:k=>almacen.get(k),setItem:(k,v)=>almacen.set(k,v)},document:{documentElement:{}},
@@ -59,3 +59,11 @@ test('tarjeta conserva radicado completo agrupado, hora, despacho y enlace corto
  const css=fs.readFileSync('components/agenda.css','utf8');
  assert.match(css,/\.agenda-radicado\s*\{[^}]*white-space:nowrap/);
 });
+
+ test('agenda avisa eventos fuera de semana y permite llegar a la siguiente fecha',()=>{
+  const h=preparar([{...evento,fecha:'2026-12-23'}]);let tree=h.render();
+  assert.ok(tree.some(n=>n.type==='p'&&(JSON.stringify(n.props.children)??'').includes('eventos en otras semanas')));
+  const boton=tree.find(n=>n.type==='button'&&n.props.children==='Ir a la próxima fecha con eventos');
+  assert.ok(boton);boton.props.onClick();tree=h.render();
+  assert.ok(tree.some(n=>n.props?.e?.fecha==='2026-12-23'));
+ });

@@ -63,7 +63,7 @@ export function calcularResumen(procesos: ProcesoLocal[], hoy: string) {
   const novedades = publicos.flatMap(novedadesVigentes);
   const fuentes = new Map(contar(publicos.map(fuentePrincipal)));
   for (const nombre of ['CPNU', 'SAMAI', 'Publicaciones', 'Audiencias']) if (!fuentes.has(nombre)) fuentes.set(nombre, 0);
-  return { total: filas.length, filas, tipos: contar(filas.map(f => f.tipo)), fuentes: [...fuentes],
+  return { reservados: new Set(procesos.filter(p => p.resultado?.reservado).map(p => p.radicado)).size, total: filas.length, filas, tipos: contar(filas.map(f => f.tipo)), fuentes: [...fuentes],
     hoy: novedades.filter(n => fechaResumen(n.fecha) === hoy).length,
     noRevisados: publicos.filter(p => novedadesVigentes(p).some(n => !n.revisada)).length,
     sin30: filas.filter(f => f.sinMovimiento !== null && f.sinMovimiento > 30).length,

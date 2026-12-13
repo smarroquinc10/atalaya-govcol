@@ -7,22 +7,23 @@ export interface RespuestaDocumental {estados?:EstadoPublicado[];documentos?:Doc
 export interface PedidoDocumental {radicado:string;despacho:string;fechas:string[];url?:string}
 export const esEstado=(a:ActuacionConsulta)=>/estado|edicto|traslado/i.test(a.tipo??'');
 function fechasDocumentales(a:ActuacionConsulta) {
- return [...new Set([a.fecha,a.fechaEvento??a.finTermino??a.inicioTermino].filter((f):f is string=>!!f).map(f=>f.slice(0,10)))];
+ return [...new Set([a.fecha,a.fechaEvento].filter((f):f is string=>!!f).map(f=>f.slice(0,10)))];
 }
-export function despachoDocumental(codigo:string|null|undefined,radicado:string) {
- return /^\d{12}$/.test(codigo??'')?codigo!:radicado.slice(0,12);
+export function despachoDocumental(codigo:string|null|undefined) {
+ return /^\d{12}$/.test(codigo??'')?codigo!:'';
 }
 export function pedidoDocumental(a:ActuacionConsulta,radicado:string,fuente=''):PedidoDocumental|null {
- const samai=/samai|consejo de estado/i.test(fuente);
- const despacho=despachoDocumental(a.codigoDespacho,radicado);
+ const samai=/samai|consejo de estado/i.test(a.fuente??fuente);
+ const despacho=despachoDocumental(a.codigoDespacho);
  if(samai)return a.documentosUrl?{radicado,despacho,fechas:[],url:a.documentosUrl}:null;
  const fechas=fechasDocumentales(a);
- if(!esEstado(a)||!fechas.length)return null;
+ if(!despacho||!esEstado(a)||!fechas.length)return null;
  return {radicado,despacho,fechas};
 }
 export function planDocumentos(actos:ActuacionConsulta[],radicado:string,fuente:string) {
- return [...actos].sort((a,b)=>(b.fecha??'').localeCompare(a.fecha??''))
-  .map(a=>pedidoDocumental(a,radicado,a.fuente??fuente)).filter((p):p is PedidoDocumental=>p!==null).slice(0,3);
+ const pedidos=[...actos].sort((a,b)=>(b.fecha??'').localeCompare(a.fecha??''))
+  .map(a=>pedidoDocumental(a,radicado,a.fuente??fuente)).filter((p):p is PedidoDocumental=>p!==null);
+ return [...new Map(pedidos.map(p=>[claveDocumental(p),p])).values()].slice(0,3);
 }
 type Almacen=Pick<Storage,'getItem'|'setItem'>;
 function validarRespuesta(valor:unknown):RespuestaDocumental {
@@ -35,7 +36,7 @@ function validarRespuesta(valor:unknown):RespuestaDocumental {
  return r;
 }
 function leerCache(almacen:()=>Almacen|undefined,clave:string) {
- try {const texto=almacen()?.getItem(clave);return texto?validarRespuesta(JSON.parse(texto)):undefined;}catch{return undefined;}
+ try {const texto=almacen()?.getItem(clave);const datos=texto?validarRespuesta(JSON.parse(texto)):undefined;return datos?.parcial?undefined:datos;}catch{return undefined;}
 }
 export function crearConsultaDocumental(fetcher:typeof fetch=fetch,almacen:()=>Almacen|undefined=()=>undefined) {
  let cola:Promise<unknown>=Promise.resolve();let cupoHasta=0;
@@ -51,11 +52,11 @@ export function crearConsultaDocumental(fetcher:typeof fetch=fetch,almacen:()=>A
    if(!r.ok)throw Error('El portal no respondió. Puede consultar los documentos en la fuente oficial.');
    const datos=validarRespuesta(await r.json().catch(()=>null));
    // Solo metadatos y enlaces públicos; nunca se descargan los archivos.
-   try{almacen()?.setItem(clave,JSON.stringify(datos));}catch{/* La consulta funciona sin almacenamiento. */}
+   try{if(!datos.parcial)almacen()?.setItem(clave,JSON.stringify(datos));}catch{/* La consulta funciona sin almacenamiento. */}
    return datos;
   });
   pendientes.set(clave,tarea);cola=tarea;
-  void tarea.catch(()=>pendientes.delete(clave));
+  void tarea.then(datos=>{if(datos.parcial)pendientes.delete(clave);},()=>pendientes.delete(clave));
   return tarea;
  };
 }
@@ -76,5 +77,5 @@ export async function cargarDocumentos(p:PedidoDocumental) {
   try{datos.push(await consultaDocumental(p.url?'/api/documentos-samai':'/api/publicaciones',cuerpo));}
   catch(e){avisos.push(e instanceof Error?e.message:'El portal no respondió. Abra la fuente oficial.');}
  }
- publicar(clave,{ocupado:false,datos,mensaje:[...new Set(avisos)].join(' '),consultado:true});
+ publicar(clave,{ocupado:false,datos,mensaje:[...new Set(avisos)].join(' '),consultado:avisos.length===0&&!datos.some(d=>d.parcial)});
 }

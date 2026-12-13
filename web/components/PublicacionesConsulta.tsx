@@ -20,12 +20,13 @@ function DocumentosEstado({e,radicado,despacho}:{e:EstadoPublicado;radicado:stri
  return <section><h4>Documentos del estado {e.numero?`No. ${e.numero}`:''} del {fechaVisible(e.fechaEstado)}</h4><p>{e.titulo}</p><p>Fecha de publicación: {fechaVisible(e.fechaPublicacion)}</p><SelloCaptura sello={e.sello}/>{!e.documentos.some(coincide)&&<p>No encontramos una coincidencia con el radicado en los nombres de los archivos. Revise los documentos del estado en la fuente oficial.</p>}{e.nota?.includes('parcial')&&<p>{e.nota}</p>}{oficial(e.url)&&<a className="enlace-tactil" href={e.url} target="_blank" rel="noreferrer">Abrir estado en fuente oficial</a>}<ul>{e.documentos.map(d=><DocumentoOficial key={d.url} d={d} coincidencia={coincide(d)}/>)}</ul></section>;
 }
 export function PublicacionesConsulta({radicado,fecha,codigoDespacho,fechaPublicada}:{radicado:string;fecha:string;codigoDespacho?:string|null;fechaPublicada?:string|null}) {
- const despacho=despachoDocumental(codigoDespacho,radicado);
+ const despacho=despachoDocumental(codigoDespacho);
  const pedido={radicado,despacho,fechas:[...new Set([fecha,fechaPublicada].filter((f):f is string=>!!f).map(f=>f.slice(0,10)))]};
  const vista=useDocumentos(pedido);
  const estados=[...new Map(vista.datos.flatMap(d=>d.estados??[]).map(e=>[e.url,e])).values()];
  return <div className="mt-3 border-t border-filete pt-3" data-documentos-estado={fecha.slice(0,10)}>
-  {!vista.consultado&&<button className="enlace-tactil" disabled={vista.ocupado} onClick={()=>void cargarDocumentos(pedido)}>Traer documentos de este estado</button>}
+  {despacho&&!vista.consultado&&<button className="enlace-tactil" disabled={vista.ocupado} onClick={()=>void cargarDocumentos(pedido)}>Traer documentos de este estado</button>}
+  {!despacho&&<p>El despacho vigente no está confirmado. Selecciónelo en el portal oficial para consultar el estado.</p>}
   <a className="enlace-tactil" href={enlacePublicaciones(despacho,fecha)} target="_blank" rel="noreferrer">Abrir Publicaciones Procesales · buscar {radicado.slice(12,16)}-{radicado.slice(16,21)}</a>
   <p role="status">{vista.mensaje|| (vista.consultado&&!estados.length?'No encontramos documentos para estas fechas. Revise el estado en la fuente oficial.':'')}</p>
   {vista.datos.map((d,i)=><div key={i}>{d.avisoSello&&<p>{d.avisoSello}</p>}{d.parcial&&<p>{d.mensaje}</p>}</div>)}
