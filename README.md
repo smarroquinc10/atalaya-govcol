@@ -34,6 +34,17 @@ Atalaya GovCol es un prototipo de punto de consulta que reúne, para cada usuari
 | Ingeniería | [@Manusaa0710](https://github.com/Manusaa0710), responsable de la arquitectura, `src` y `alembic` |
 | Licencia | MIT |
 
+
+## Documentos para la revisión
+
+| Documento | Contenido |
+|---|---|
+| [Presentación](docs/presentacion/Atalaya-GovCol-presentacion.pdf) | El problema, la solución y el alcance de Atalaya GovCol |
+| [Arquitectura técnica](docs/arquitectura-una-pagina/Atalaya-arquitectura.pdf) | Una página: usuarios, aplicación, fuentes, datos y despliegue |
+| [Instructivo de uso](docs/instructivo/Atalaya-instructivo.pdf) | Dos páginas: cómo entrar, perfiles, búsqueda, Excel, fases y semáforo |
+
+Sitio en producción: https://atalayagovcol.tech/presentacion
+
 ## El problema
 
 Quien tiene procesos ante la justicia no cuenta con un lugar único para saber qué pasó en ellos. La información existe, pero está repartida en seis lugares que no se comunican entre sí: el correo y cinco plataformas. Hay que revisarlos a diario, proceso por proceso, sin certeza de haberlo visto todo.
