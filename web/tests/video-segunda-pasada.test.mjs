@@ -12,6 +12,17 @@ for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (module, filename) 
 const React = require('react');
 const { renderToStaticMarkup: render } = require('react-dom/server');
 
+test('el selector se identifica como Video de referencia sin incluir sus opciones', () => {
+  const { PresentacionVideo } = require('../components/video/PresentacionVideo.tsx');
+  const { load } = require('cheerio');
+  const $ = load(render(React.createElement(PresentacionVideo)));
+  const selector = $('.v-controles select').first();
+  const id = selector.attr('aria-labelledby');
+  const nombre = id ? $(`[id="${id}"]`).text() : selector.closest('label').text();
+  assert.equal(nombre, 'Video de referencia');
+  assert.deepEqual(selector.find('option').map((_, e) => $(e).attr('value')).get(), ['1', '2']);
+});
+
 test('las tarjetas del video usan expedientes ficticios y cifras rotuladas del guion', () => {
   const { BandejaVideo } = require('../components/video/BandejaVideo.tsx');
   const html = render(React.createElement(BandejaVideo));

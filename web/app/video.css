@@ -209,7 +209,12 @@
 .v-conexiones .v-pulso { stroke:#FACC15; stroke-width:3; stroke-dasharray:15 400; animation:v-pulso 2s linear infinite; }
 .v-fuente::after { display:none; }
 @keyframes v-pulso { to { stroke-dashoffset:-415; } }
-@media(max-width:520px) { .v-conexiones { display:none; } }
+@media(max-width:520px) {
+  .v-fuentes { grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr); gap:10px; }
+  .v-hub { width:60px; height:60px; padding:8px; }
+  .v-fuente { min-height:70px; padding:8px; gap:4px; font-size:12px; overflow-wrap:anywhere; }
+  .v-fuente > span:first-child { min-width:0; }
+}
 
 /* La advertencia permanece dentro de las piezas que pueden recortarse. */
 .video-ui .v-escena-titulo > span { white-space: nowrap; flex-shrink: 0; font-size: 1rem; }
