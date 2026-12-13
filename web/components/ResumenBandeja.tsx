@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {SemaforoPlazo} from './SemaforoPlazo';
+import {SemaforoPlazo, SemaforoProceso} from './SemaforoPlazo';
 import type { ProcesoLocal } from '@/lib/cartera';
 import { fuentesProceso, resumenBandeja, SIN_FILTROS, tipoProceso, type FiltrosBandeja } from '@/lib/bandeja';
 import { filtrarPorPlazo, plazoProceso } from '@/lib/mis-procesos';
@@ -26,6 +26,7 @@ export function EstadisticasBandeja({ procesos, hoy }: { procesos: ProcesoLocal[
   const resumen = resumenBandeja(procesos, hoy);
   const prioridad = filtrarPorPlazo(procesos, '', '', hoy).slice(0, 4);
   return <section className="my-8 grid gap-6 lg:grid-cols-2" aria-label="Resumen de la cartera">
+    {prioridad[0] && <div className="lg:col-span-2"><SemaforoProceso proceso={prioridad[0]} hoy={hoy} /></div>}
     <div><Distribucion titulo="Procesos por tipo" filas={resumen.tipos} /><Distribucion titulo="Procesos por fuente" filas={resumen.fuentes} /><p className="text-meta">Un proceso puede aparecer en más de una fuente.</p></div>
     <div><h2 className="titular text-titulo-2">Qué atender primero</h2><p className="my-3 text-meta">Orden de revisión: fechas publicadas pasadas, fechas dentro de cinco días calendario y actuaciones sin revisar. Los colores son referencia; confirme los términos en el expediente.</p><ol>{prioridad.map(p => <li key={p.radicado} className="border-b border-filete py-3"><Link className="enlace-tactil break-words" href={'/proceso/' + p.radicado}>{p.datos.alias || formatoRadicado(p.radicado)}</Link><SemaforoPlazo tono={plazoProceso(p,hoy).tono} compacto detalle={plazoProceso(p,hoy).texto} /></li>)}</ol>{!prioridad.length && <p>Registre procesos para ver su orden de revisión.</p>}</div>
   </section>;

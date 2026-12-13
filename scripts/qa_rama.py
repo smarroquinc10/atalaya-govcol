@@ -224,7 +224,7 @@ class Session:
         target = urljoin(self.base, path)
         if not self.internal(target):
             raise AssertionError(f"Destino externo excluido: {target}")
-        response = self.page.goto(target, wait_until="domcontentloaded", timeout=45000)
+        response = cargar_con_reintento(lambda: self.page.goto(target, wait_until="domcontentloaded", timeout=45000))
         self.check(response is not None and response.status == 200, "HTTP 200", f"{target}: {response.status if response else 'sin respuesta'}")
         self.settle()
         self.audit()

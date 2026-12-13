@@ -426,6 +426,17 @@ html, body { max-width: 100%; overflow-x: clip; }
 /* Semáforo de vencimientos con color y forma (no depende solo del color). */
 .semaforo-plazo { display: block; width: 100%; margin: 6px 0; padding: 8px 12px; border-radius: 4px; font-size: 14px; line-height: 1.5; font-weight: 500; transition: background-color 250ms ease-in-out, border-color 250ms ease-in-out, color 250ms ease-in-out; }
 .semaforo-plazo strong { font-weight: 700; }
+.plazo-destacado { display:flex; align-items:center; gap:clamp(16px,4vw,48px); margin:24px 0; }
+.plazo-luces { flex:none; display:grid; gap:20px; padding:20px; border:1px solid #334155; border-radius:9999px; background:#1E293B; box-shadow:0 12px 24px #0B1D3A30; }
+.plazo-luz { width:72px; height:72px; border-radius:50%; background:#334155; transition:background-color 250ms ease-in-out,box-shadow 250ms ease-in-out; }
+.plazo-luz.rojo[data-encendida=true] { background:#EF4444; box-shadow:0 0 20px #EF4444,0 0 0 4px #F871714D; }
+.plazo-luz.amarillo[data-encendida=true] { background:#EAB308; box-shadow:0 0 20px #EAB308,0 0 0 4px #FACC154D; }
+.plazo-luz.verde[data-encendida=true] { background:#22C55E; box-shadow:0 0 20px #22C55E,0 0 0 4px #4ADE804D; }
+.plazo-panel { flex:1; min-width:0; padding:clamp(16px,3vw,32px); border-top:4px solid #0F172A; background:white; color:#0F172A; box-shadow:0 12px 24px #0B1D3A20; }
+.plazo-radicado { font-family:ui-monospace,monospace; overflow-wrap:anywhere; }
+.plazo-contador { margin:24px 0; font-size:clamp(24px,4vw,48px); font-weight:800; line-height:1.1; color:#0F172A; }
+@media(max-width:520px) { .plazo-luces { padding:10px; gap:14px; }.plazo-luz { width:32px; height:32px; } }
+@media(prefers-reduced-motion:reduce) { .plazo-luz { transition:none; } }
 .semaforo-plazo[data-compacto=true] { display: inline-flex; flex-wrap: wrap; gap: 4px; width: fit-content; }
 @media (prefers-reduced-motion: reduce) { .semaforo-plazo { transition: none; } }
 

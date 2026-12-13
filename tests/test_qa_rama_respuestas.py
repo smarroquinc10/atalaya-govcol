@@ -5,6 +5,31 @@ from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import urlsplit
 import re
+from urllib.parse import urljoin
+
+
+def test_navegacion_reintenta_un_reset_sin_repetir_la_auditoria():
+    archivo = Path(__file__).resolve().parents[1] / 'scripts/qa_rama.py'
+    modulo = ast.parse(archivo.read_text(encoding='utf-8'))
+    clase = next(n for n in modulo.body if isinstance(n, ast.ClassDef) and n.name == 'Session')
+    metodo = next(n for n in clase.body if isinstance(n, ast.FunctionDef) and n.name == 'go')
+    funcion = next(n for n in modulo.body if isinstance(n, ast.FunctionDef) and n.name == 'cargar_con_reintento')
+    espacio = {'urljoin': urljoin, 'PlaywrightError': RuntimeError}
+    exec(compile(ast.Module(body=[funcion, metodo], type_ignores=[]), str(archivo), 'exec'), espacio)
+    intentos, auditorias = [], []
+    def goto(url, **opciones):
+        intentos.append(url)
+        if len(intentos) == 1:
+            raise RuntimeError('net::ERR_CONNECTION_RESET')
+        return SimpleNamespace(status=200)
+    def check(ok, *detalle):
+        assert ok
+    sesion = SimpleNamespace(base='https://example.org', internal=lambda url: True,
+        page=SimpleNamespace(goto=goto), check=check, settle=lambda: None,
+        audit=lambda: auditorias.append(1))
+    espacio['go'](sesion, '/entidad')
+    assert intentos == ['https://example.org/entidad'] * 2
+    assert auditorias == [1]
 
 
 def test_semaforo_acepta_el_componente_visible_y_rechaza_estados_sin_forma():
