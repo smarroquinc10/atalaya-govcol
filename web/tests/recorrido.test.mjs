@@ -31,3 +31,34 @@ test('respeta carteras vacías y redistribuciones sin perder anotaciones',()=>{
  r.asegurarRecorrido();estado=e.leerEntidades()[0];assert.equal(estado.miembros.length,2);for(const miembro of estado.miembros)assert.ok(estado.asignaciones.some(a=>a.correo===miembro.correo));
  r.cambiarPerfilRecorrido('abogado');assert.equal(cartera.leerCartera().find(p=>p.radicado===proceso.radicado).datos.alias,'Anotación conservada');
 });
+
+test('Entidad se recupera con la marca previa al separar almacenes por cuenta',()=>{
+ const m=navegador();m.set('atalaya.recorrido.sembrado.v2','1');
+ const r=require('../lib/recorrido.ts');const e=require('../lib/entidades.ts');const c=require('../lib/cuentas.ts');
+ assert.equal(r.cambiarPerfilRecorrido('entidad_admin'),'/entidad');
+ assert.equal(c.cuentaDemo().rol,'entidad_admin');
+ const s=e.leerEntidades()[0];assert.ok(s,'Debe crear la entidad en el almacén de la cuenta');
+ assert.equal(s.dependencias.length,2);assert.equal(s.miembros.length,4);
+ const antes=JSON.stringify([...m]);r.cambiarPerfilRecorrido('entidad_admin');assert.equal(JSON.stringify([...m]),antes);
+});
+
+test('la siembra de Entidad se completa después de una escritura interrumpida',()=>{
+ const m=navegador();const r=require('../lib/recorrido.ts');const e=require('../lib/entidades.ts');
+ const c=require('../lib/cuentas.ts');const guardar=localStorage.setItem;
+ let cortar=true;localStorage.setItem=(k,v)=>{if(cortar&&k.includes('entidad-abogado-1')){cortar=false;throw Error('Interrupción');}guardar(k,v);};
+ assert.throws(()=>r.cambiarPerfilRecorrido('entidad_admin'),/Interrupción/);
+ r.cambiarPerfilRecorrido('entidad_admin');const s=e.leerEntidades()[0];
+ for(const miembro of s.miembros){
+  const cuenta={...c.cuentaDemo(),id:miembro.cuentaId,correo:miembro.correo,rol:'abogado'};
+  assert.ok(e.leerEntidades(cuenta)[0]?.asignaciones.length,'Debe completar la proyección del abogado');
+ }
+ const antes=JSON.stringify([...m]);r.cambiarPerfilRecorrido('entidad_admin');assert.equal(JSON.stringify([...m]),antes);
+});
+
+test('migra una Entidad vacía de la versión anterior sin perder su nombre',()=>{
+ const m=navegador();const r=require('../lib/recorrido.ts');const e=require('../lib/entidades.ts');
+ const {USUARIOS_DEMO}=require('../lib/demo-cuentas.ts');const cuenta=USUARIOS_DEMO.find(c=>c.rol==='entidad_admin');
+ e.guardarEntidad({...e.crearEstadoEntidad(cuenta),nombre:'Nombre conservado'},cuenta);
+ m.set('atalaya.recorrido.sembrado.v2','1');r.cambiarPerfilRecorrido('entidad_admin');
+ const s=e.leerEntidades()[0];assert.equal(s.nombre,'Nombre conservado');assert.equal(s.dependencias.length,2);assert.equal(s.miembros.length,4);
+});

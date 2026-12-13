@@ -1,4 +1,6 @@
 "use client";
+import {AVISO_COLORES} from '@/lib/vistas-proceso';
+import {SemaforoPlazo} from './SemaforoPlazo';
 import { fechaHora as fechaVisible } from "@/lib/formato";
 
 import Link from 'next/link';
@@ -47,11 +49,11 @@ export function AvisoTerminos() {
   return ['/', '/como-funciona'].includes(ruta) ? null : <ResumenTerminos />;
 }
 function DetalleTermino({ t, hoy, editar }: { t: Termino; hoy: string; editar?: (t: Termino) => void }) {
-  const r = evaluar(t, hoy); const s = SEMAFORO[r.color];
+  const r = evaluar(t, hoy);
   const total = Date.parse(r.vencimiento) - Date.parse(t.notificacion);
   const progreso = Math.min(100, Math.max(0, (Date.parse(r.referencia) - Date.parse(t.notificacion)) / total * 100));
   return <article className="termino-fila border-t border-filete py-6" data-estado={r.color}>
-    <p className="termino-estado font-semibold"><span aria-hidden="true">{s.forma} </span>{s.texto}</p><h3 className="titular text-titulo-3">{t.alias}</h3><Radicado valor={t.radicado} /><p>{t.despacho}</p><p className="mt-2">Actuación: {t.actuacion}</p>
+    <SemaforoPlazo tono={r.color} /><h3 className="titular text-titulo-3">{t.alias}</h3><Radicado valor={t.radicado} /><p>{t.despacho}</p><p className="mt-2">Actuación: {t.actuacion}</p>
     <p>Notificación: <time>{t.notificacion}</time> · {t.confirmado ? 'Confirmada por usted' : 'Transcrita de la fuente; confírmela'}</p>
     <p>{t.dias} {t.dias === 1 ? 'día' : 'días'} {t.tipo === 'calendario' ? 'calendario' : t.dias === 1 ? 'hábil' : 'hábiles'} · Vacancia {t.vacancia === false ? 'desactivada para este despacho' : 'activada'}</p>
     <p>{t.ejemplo && <strong>Ejemplo; verifique la norma aplicable. </strong>}Norma registrada: {t.norma}</p>
@@ -108,7 +110,7 @@ export function TableroTerminos({ compacto = false, busquedaExterna }: { compact
       setAviso('Avisos activados mientras esta página esté abierta. Se revisa la fecha cada minuto; no se ejecuta en segundo plano.');
     } catch { setAviso('No se pudo enviar el aviso en este navegador.'); }
   }
-  return <section className="mx-auto max-w-pagina px-4 py-6 min-w-0"><div className="my-4"><p>Datos registrados por usted. Confirme las fechas en el expediente.</p></div><h2 className="titular text-titulo-2">Términos · cálculo según datos registrados</h2><p role="note" className="nota-terminos my-4">{NOTA_TERMINOS}</p><p className="text-meta mb-4">Más de 5 días hábiles: A tiempo. De 2 a 5: Atención. 1 día restante o el día del vencimiento: Vence pronto. Fecha pasada: Vencido. Sin fecha confirmada: Sin confirmar.</p>{busquedaExterna === undefined && <Buscar valor={busqueda} cambiar={setBusqueda} />}{error && <p role="alert">{error}</p>}
+  return <section className="mx-auto max-w-pagina px-4 py-6 min-w-0"><div className="my-4"><p>Datos registrados por usted. Confirme las fechas en el expediente.</p></div><h2 className="titular text-titulo-2">Términos · cálculo según datos registrados</h2><p role="note" className="nota-terminos my-4">{NOTA_TERMINOS}</p><p className="text-meta">{AVISO_COLORES}</p><p className="text-meta mb-4">Más de 5 días hábiles: A tiempo. De 2 a 5: Atención. 1 día restante o el día del vencimiento: Vence pronto. Fecha pasada: Vencido. Sin fecha confirmada: Sin confirmar.</p>{busquedaExterna === undefined && <Buscar valor={busqueda} cambiar={setBusqueda} />}{error && <p role="alert">{error}</p>}
     {!compacto && <><FormularioTermino key={edicion?.id ?? "nuevo"} inicial={edicion} guardar={t => { guardar(t); setEdicion(undefined); }} /><button type="button" onClick={notificar} className={BOTON}>Permitir y recibir avisos del navegador</button>{avisosActivos && <button type="button" className={BOTON} onClick={() => { setAvisosActivos(false); setAviso('Avisos desactivados en esta página.'); }}>Desactivar avisos</button>}<p role="status">{aviso}</p></>}
     {!visibles.length && <p role="status">No hay términos que coincidan con su búsqueda.</p>}{visibles.map(t => <DetalleTermino key={t.id} t={t} hoy={hoy} editar={compacto ? undefined : t => { setEdicion(t); document.getElementById("formulario-termino")?.scrollIntoView({block:"start"}); }} />)}
   </section>;

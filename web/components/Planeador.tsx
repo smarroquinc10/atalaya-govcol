@@ -1,6 +1,8 @@
 "use client";
+import {AVISO_COLORES} from '@/lib/vistas-proceso';
+import {SemaforoPlazo} from './SemaforoPlazo';
 import { fechaHora as fechaVisible } from "@/lib/formato";
-import { estado, SEMAFORO } from "@/lib/terminos";
+import { estado } from "@/lib/terminos";
 import { coincideBusqueda } from "@/lib/radicado";
 import { Campo } from "./Campo";
 
@@ -58,6 +60,6 @@ export function MisFechas({ busqueda = "" }: { busqueda?: string }) {
   }
   return <section className="mt-10 border-t border-filete-fuerte pt-5"><h2 className="titular text-titulo-2">Mis fechas</h2><p className="mt-2 text-ui">Fecha registrada por usted. Cálculo de apoyo con los datos que usted confirmó. No reemplaza la verificación en el expediente ni incluye suspensiones que no haya registrado.</p><p className="text-meta text-texto-2">Solo estas fechas cambian de tono al acercarse. La fecha de notificación y los días de una hoja importada no determinan ese cambio de tono.</p>
     <form onSubmit={enviar} className="mt-4 grid gap-3 sm:grid-cols-2"><Campo como="select" etiqueta="Proceso" id={`${id}-proceso`} name="proceso">{opciones.map(p => <option key={p.radicado} value={p.radicado}>{p.alias}</option>)}</Campo><Campo etiqueta="Nombre de su fecha" id={`${id}-nombre`} name="nombre" required maxLength={200} /><Campo etiqueta="Fecha límite que usted registra" id={`${id}-fecha`} name="fecha" type="date" required /><button className={BOTON}>Guardar mi fecha</button></form><p role="status" className="mt-2 text-ui">{mensaje}</p>
-    {lista === null ? <p role="alert">No se pudieron leer sus fechas guardadas.</p> : <ul className="mt-4">{[...lista].filter(f => coincideBusqueda(busqueda,[f.proceso,f.nombre,opciones.find(p => p.radicado === f.proceso)?.alias])).sort((a, b) => a.fecha.localeCompare(b.fecha)).map(f => { const [etiqueta, clase] = hoy ? [`${SEMAFORO[estado(f.fecha, hoy)].forma} ${SEMAFORO[estado(f.fecha, hoy)].texto}`, "text-texto"] : ["", "text-texto"]; return <li key={f.id} className="border-b border-filete py-3"><p className={`font-semibold text-ui ${clase}`}>{etiqueta} · {fechaVisible(f.fecha)} · {f.nombre}</p><p className="text-meta text-texto-2">{opciones.find(p => p.radicado === f.proceso)?.alias ?? f.proceso}. Fecha registrada por usted. Cálculo de apoyo con los datos que usted confirmó. No reemplaza la verificación en el expediente ni incluye suspensiones que no haya registrado.</p></li>; })}</ul>}
+    {lista === null ? <p role="alert">No se pudieron leer sus fechas guardadas.</p> : <ul className="mt-4"><li className="text-meta">{AVISO_COLORES}</li>{[...lista].filter(f => coincideBusqueda(busqueda,[f.proceso,f.nombre,opciones.find(p => p.radicado === f.proceso)?.alias])).sort((a, b) => a.fecha.localeCompare(b.fecha)).map(f => { const clase = "text-texto"; return <li key={f.id} className="border-b border-filete py-3"><p className={`font-semibold text-ui ${clase}`}>{hoy && <SemaforoPlazo tono={estado(f.fecha,hoy)} />} {fechaVisible(f.fecha)} · {f.nombre}</p><p className="text-meta text-texto-2">{opciones.find(p => p.radicado === f.proceso)?.alias ?? f.proceso}. Fecha registrada por usted. Cálculo de apoyo con los datos que usted confirmó. No reemplaza la verificación en el expediente ni incluye suspensiones que no haya registrado.</p></li>; })}</ul>}
   </section>;
 }

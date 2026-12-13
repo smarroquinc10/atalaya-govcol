@@ -1,12 +1,19 @@
+import { type EstadoTermino } from './terminos';
 import { urlSegura } from './cartera';
 import type {ActuacionConsulta,ProcesoLocal} from './cartera';
 export const AVISO_COLORES='Los colores son una referencia visual sobre las fechas publicadas; no constituyen cómputo oficial de términos.';
-export function urgenciaFecha(fecha:string|null|undefined,hoy:string){
- if(!fecha||!Number.isFinite(Date.parse(fecha)))return {color:'verde',forma:'●',texto:'Sin vencimiento próximo publicado'};
+export function tonoFecha(fecha:string|null|undefined,hoy:string):EstadoTermino {
+ if(!fecha||!Number.isFinite(Date.parse(fecha)))return 'gris';
  const dias=(Date.parse(fecha.slice(0,10))-Date.parse(hoy))/86400000;
- if(dias<=0)return {color:'rojo',forma:'■',texto:'Fecha publicada pasada o para hoy'};
- if(dias<=5)return {color:'ambar',forma:'▲',texto:'Fecha publicada próxima'};
- return {color:'verde',forma:'●',texto:'Fecha publicada lejana'};
+ return dias<0?'vencido':dias<=2?'rojo':dias<=5?'amarillo':'verde';
+}
+export function urgenciaFecha(fecha:string|null|undefined,hoy:string){
+ const tono=tonoFecha(fecha,hoy);
+ if(!fecha||!Number.isFinite(Date.parse(fecha)))return {tono,color:'verde',forma:'●',texto:'Sin vencimiento próximo publicado'};
+ const dias=(Date.parse(fecha.slice(0,10))-Date.parse(hoy))/86400000;
+ if(dias<=0)return {tono,color:'rojo',forma:'■',texto:'Fecha publicada pasada o para hoy'};
+ if(dias<=5)return {tono,color:'ambar',forma:'▲',texto:'Fecha publicada próxima'};
+ return {tono,color:'verde',forma:'●',texto:'Fecha publicada lejana'};
 }
 export const idActuacion=(a:ActuacionConsulta,i:number)=>'act-'+encodeURIComponent(a.idExterno??String(a.orden??i));
 export function eventosProcesos(procesos:ProcesoLocal[]){

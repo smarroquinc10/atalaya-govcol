@@ -1,2 +1,4 @@
-import {redirect} from 'next/navigation';
-export default function Pagina(){redirect('/presentacion/proceso/00000310300020990000100');} // FICTICIO: expediente exclusivo del video
+import {notFound} from 'next/navigation';
+
+// La ficha histórica se retiró: no corresponde a un radicado consultable.
+export default function Pagina(){notFound();}

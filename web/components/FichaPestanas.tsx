@@ -4,14 +4,15 @@ import { PestanasExpediente } from "./PestanasExpediente";
 import { EnlacesExpediente, LineaFuente } from "./Planeador";
 import { EstadosPublicados } from "./EstadosPublicados";
 import {FasesProceso} from "./FasesProceso";
-import { CORRIDA, EVENTOS, type Proceso } from "@/data/demo";
+import { type Evento, type Proceso } from "@/data/demo";
+import {hoyBogota} from '@/lib/fechas';
 import { fechaCorta } from "@/lib/formato";
 import { EnlaceDocumento } from "./Actuacion";
-export function FichaPestanas({ proceso: p, children }: { proceso: Proceso; children: ReactNode }) {
+export function FichaPestanas({ proceso: p, children, eventos = [] }: { proceso: Proceso; children: ReactNode; eventos?: Evento[] }) {
   return <PestanasExpediente>{[children,
 <div key="1" className="mx-auto max-w-pagina p-4"><h2 className="titular text-titulo-2">Datos del proceso</h2><dl>{[["Radicado", p.radicado], ["Despacho", p.despacho], ["Especialidad", p.especialidad], ["Clase", p.clase], ["Demandante", p.demandante], ["Demandado", p.demandado]].map(([k,v]) => <div key={k} className="border-b border-filete py-3"><dt className="text-meta">{k}</dt><dd>{v}</dd></div>)}</dl></div>,
 <div key="2" className="mx-auto max-w-pagina p-4"><h2 className="titular text-titulo-2">Documentos y anexos</h2><p className="text-ui">Un toque abre el documento o el portal oficial cuando no hay enlace directo disponible.</p><ul>{p.actuaciones.filter(a => a.documento || a.anexos?.length).map(a => <li className="border-b border-filete py-4" key={a.id}><h3 className="font-semibold">{a.tipo} · {fechaCorta(a.fecha)}</h3><EnlaceDocumento a={a} /></li>)}</ul><EstadosPublicados proceso={p} /><EnlacesExpediente procesoId={p.id} ejemplo /></div>,
-<div key="3" className="mx-auto max-w-pagina p-4"><FasesProceso tipo={p.especialidad.toLowerCase().startsWith("contencioso")?"contencioso":p.especialidad.toLowerCase()} actuaciones={p.actuaciones} etapa={p.faseDemo} hoy={CORRIDA.fecha.slice(0,10)}/><LineaActuaciones proceso={p} /><LineaFuente fechas={EVENTOS.filter(e => e.procesoId === p.id).flatMap(e => [{ fecha: e.inicio ?? e.desdeSegunFuente, nombre: e.titulo }, { fecha: e.venceSegunFuente, nombre: "Fin del término publicado" }]).filter((v): v is { fecha: string; nombre: string } => Boolean(v.fecha))} /></div>
+<div key="3" className="mx-auto max-w-pagina p-4"><FasesProceso tipo={p.especialidad.toLowerCase().startsWith("contencioso")?"contencioso":p.especialidad.toLowerCase()} actuaciones={p.actuaciones} etapa={p.faseDemo} hoy={hoyBogota()}/><LineaActuaciones proceso={p} /><LineaFuente fechas={eventos.filter(e => e.procesoId === p.id).flatMap(e => [{ fecha: e.inicio ?? e.desdeSegunFuente, nombre: e.titulo }, { fecha: e.venceSegunFuente, nombre: "Fin del término publicado" }]).filter((v): v is { fecha: string; nombre: string } => Boolean(v.fecha))} /></div>
   ]}</PestanasExpediente>;
 }
 export function LineaActuaciones({ proceso: p }: { proceso: Proceso }) {

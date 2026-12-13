@@ -1,11 +1,12 @@
 import type { ProcesoLocal, ResultadoConsulta } from './cartera';
+import {tonoFecha} from './vistas-proceso';
 import { normalizarBusqueda, coincideBusqueda } from './radicado';
 import { fechaLarga } from './formato';
 
 // Ventana visual existente: cinco días calendario; no calcula términos legales.
 export const PLAZOS = [
   { id: 'vencidos', nombre: 'Vencidos', forma: '■', color: 'rojo' },
-  { id: 'por_vencerse', nombre: 'Por vencerse', forma: '▲', color: 'ambar' },
+  { id: 'por_vencerse', nombre: 'Por vencerse', forma: '◆', color: 'ambar' },
   { id: 'al_dia', nombre: 'Al día', forma: '●', color: 'verde' },
   { id: 'sin_dato', nombre: 'Sin dato', forma: '—', color: 'gris' },
 ] as const;
@@ -40,11 +41,11 @@ export function plazoProceso(p: ProcesoLocal, hoy: string) {
     .filter(a => a.finTermino && Number.isFinite(Date.parse(a.finTermino)))
     .sort((a, b) => (b.fecha ?? '').localeCompare(a.fecha ?? '') || (b.orden ?? 0) - (a.orden ?? 0))[0];
   const fin = acto?.finTermino;
-  if (!fin) return { ...PLAZOS[3], texto: 'Sin dato de plazo. Confirme en el portal oficial.' };
+  if (!fin) return { ...PLAZOS[3], tono: tonoFecha(null,hoy), texto: 'Sin dato de plazo. Confirme en el portal oficial.' };
   const dias = (Date.parse(diaColombia(fin)) - Date.parse(hoy)) / 86400000;
   const indice = dias < 0 ? 0 : dias <= 5 ? 1 : 2;
   const texto = [ 'Vencido según la fecha publicada', 'Por vencerse según la fecha publicada', 'Al día según la fecha publicada' ][indice];
-  return { ...PLAZOS[indice], texto: `${texto}: ${fechaLarga(fin)}. Confirme en el portal oficial.` };
+  return { ...PLAZOS[indice], tono: tonoFecha(diaColombia(fin),hoy), texto: `${texto}: ${fechaLarga(fin)}. Confirme en el portal oficial.` };
 }
 export function contarPlazos(procesos: ProcesoLocal[], hoy: string) {
   const cuenta = { vencidos: 0, por_vencerse: 0, al_dia: 0, sin_dato: 0 };

@@ -21,9 +21,9 @@ function completarCartera(id:string){
 }
 const VERSION_RECORRIDO='atalaya.recorrido.sembrado.v2';
 export function asegurarRecorrido(){
+ sembrarEntidad();
  if(localStorage.getItem(VERSION_RECORRIDO))return;
  for(const id of ['abogado-ejemplo','despacho-ejemplo'])completarCartera(id);
- sembrarEntidad();
  localStorage.setItem(VERSION_RECORRIDO,'1');
  window.dispatchEvent(new Event('atalaya-cartera'));
 }
@@ -46,6 +46,7 @@ export function reiniciarRecorrido(){
   localStorage.removeItem(clave(c.id)+'.cola');
   localStorage.removeItem(claveEntidad(c,'entidad-ejemplo'));
   localStorage.removeItem(claveEntidad(c,'indice'));
+  localStorage.removeItem(claveEntidad(c,'sembrado.v1'));
   localStorage.removeItem(`atalaya.bienvenida.v2.${c.id}`);
  }
  localStorage.removeItem(VERSION_RECORRIDO);

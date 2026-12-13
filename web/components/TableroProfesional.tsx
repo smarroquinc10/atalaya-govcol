@@ -1,4 +1,5 @@
 "use client";
+import {SemaforoPlazo} from './SemaforoPlazo';
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import {crearOperacionCarga} from '@/lib/operacion-carga';
@@ -15,14 +16,16 @@ import { consultarPublico } from '@/lib/consulta-publica';
 import { MiniFases } from './FeedLocal';
 import { estimarFase, lineaTemporal } from '@/lib/fases';
 import { NotaSirna } from './NotaSirna';
-import { eventosProcesos } from '@/lib/vistas-proceso';
+import { eventosProcesos, AVISO_COLORES } from '@/lib/vistas-proceso';
 import { PLAZOS, conservarConsulta, contarPlazos, filtrarPorPlazo, fuentesConsultadas, lecturaActuacion, plazoProceso, ultimaActuacion, type Plazo } from '@/lib/mis-procesos';
 
 export function TarjetaProfesional({ p, hoy, juez = false }: { p: ProcesoLocal; hoy: string; juez?: boolean }) {
-  return <article className={'tarjeta-profesional linea-evento bg-hoja urgencia-' + plazoProceso(p, hoy).color}>
+  return <article className="tarjeta-profesional linea-evento bg-hoja">
     <PrimerasLineas p={p} hoy={hoy} />
     <p className="text-meta">{tieneActuacionHoy(p, hoy) ? 'Actuación de hoy · ' : ''}{pendientesProceso(p)} actuaciones sin revisar</p>
     <FaseTarjeta p={p} />
+    <SemaforoPlazo tono={plazoProceso(p,hoy).tono} detalle={plazoProceso(p,hoy).texto} />
+    <p className="text-meta">{AVISO_COLORES}</p>
     <PartesTarjeta p={p} />
     <p>{p.resultado?.despacho || 'Aún no consultado. Toque Actualizar.'}</p>
     <TextoDespacho p={p} />
@@ -35,7 +38,7 @@ function PrimerasLineas({ p, hoy }: { p: ProcesoLocal; hoy: string }) {
   const plazo = plazoProceso(p, hoy);
   const ultima = ultimaActuacion(p);
   const lectura = lecturaActuacion(ultima?.tipo ?? 'Aún no hay actuaciones cargadas.');
-  return <><p className="plazo-proceso" data-plazo={plazo.id}>{plazo.forma} {plazo.texto}</p>
+  return <><p className="text-meta">{plazo.texto}</p>
     <h2 className="my-3 text-[18px] font-bold">{fechaLarga(ultima?.fecha)} · {lectura.claro}</h2>
     <p>Qué hacer: {ultima ? lectura.accion : 'Toque Actualizar para consultar las actuaciones.'}</p></>;
 }

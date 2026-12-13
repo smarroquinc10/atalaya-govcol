@@ -4,9 +4,9 @@ uv run --project C:/Users/FGN/lab-bots python scripts/qa_rama.py --url https://a
 
 Requiere playwright, su Chromium y openpyxl. No instala dependencias. Cada perfil
 usa un contexto nuevo: no depende de sesiones anteriores ni modifica su navegador.
-Las capturas y el informe JSON quedan en qa_capturas/<ejecución>/.
+Las capturas y el informe JSON quedan en el directorio temporal del sistema.
 La red del navegador se espacia; la concurrencia interna de la cola del servidor
-no es controlable desde Playwright. No se interceptan ni sustituyen respuestas.
+no es controlable desde Playwright. Las cargas GET se reintentan una vez ante un corte de conexión; se conserva la respuesta real.
 """
 
 from __future__ import annotations
@@ -84,10 +84,20 @@ def excel_file(directory, cases, header):
     return path
 
 
+def cargar_con_reintento(cargar):
+    """Repite una sola vez un corte de conexión; los demás errores se propagan."""
+    try:
+        return cargar()
+    except PlaywrightError as error:
+        if "ERR_CONNECTION_RESET" not in str(error) and "ECONNRESET" not in str(error):
+            raise
+    return cargar()
+
+
 class Report:
     def __init__(self):
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-        self.directory = ROOT / "qa_capturas" / stamp
+        self.directory = Path(tempfile.gettempdir()) / "atalaya-qa-capturas" / stamp
         self.directory.mkdir(parents=True, exist_ok=True)
         self.items = []
 
@@ -104,7 +114,7 @@ class Report:
         target = self.directory / f"falla_{len(self.items) + 1:05d}.png"
         try:
             page.screenshot(path=str(target), full_page=True, timeout=10000)
-            item["captura"] = str(target.relative_to(ROOT))
+            item["captura"] = str(target)
         except Exception as error:
             item["error_captura"] = str(error)
 
@@ -155,6 +165,15 @@ class Session:
         if request.method == "POST" and urlsplit(request.url).path.startswith("/api/consulta"):
             self.pace.wait()
             self.live.append(request.post_data or "")
+        if request.method == "GET" and self.internal(request.url):
+            try:
+                # Se entrega la respuesta real, sin sustituir contenido ni estados HTTP.
+                response = cargar_con_reintento(lambda: route.fetch(max_retries=0, max_redirects=0))
+                route.fulfill(response=response)
+            except PlaywrightError as error:
+                self.errors.append((request.url, str(error)))
+                route.abort()
+            return
         route.continue_()
 
     def attach(self, page):
@@ -250,7 +269,7 @@ class Session:
 
     def crawl_one(self, target):
         # No seguir redirecciones fuera del dominio, ni omitir enlaces a archivos.
-        response = self.context.request.get(target, max_redirects=0, timeout=45000)
+        response = cargar_con_reintento(lambda: self.context.request.get(target, max_redirects=0, timeout=45000))
         status = response.status
         content_type = response.headers.get("content-type", "")
         location = response.headers.get("location")

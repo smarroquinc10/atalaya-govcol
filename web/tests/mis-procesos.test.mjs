@@ -142,9 +142,7 @@ test('sello expone huella completa y alcance sin garantía probatoria',()=>{
  for(const texto of ['Sello de procedencia','SHA-256',huella,'no acredita','CPNU']) assert.ok(html.includes(texto),texto);
 });
 
-test('la URL anterior del video redirige a la presentación y la ficha solo usa datos ficticios',()=>{
- const Pagina=require('../app/proceso/tutela-cartagena-003/page.tsx').default;
- assert.throws(()=>Pagina(),e=>e.digest.includes('/presentacion/proceso/'));
+test('la ficha del video permanece aislada en presentación',()=>{
  const {FichaVideo}=require('../components/video/FichaVideo.tsx');
  const html=render(React.createElement(FichaVideo));
  assert.match(html,/Expediente ficticio/);assert.match(html,/Sello de procedencia/);
@@ -197,4 +195,53 @@ test('portada ofrece los mismos cuatro perfiles y entrada pública Ciudadano',()
  assert.deepEqual([...html.matchAll(/<strong[^>]*>(Ciudadano|Abogado|Entidad|Juzgado)<\/strong>/g)].map(m=>m[1]),['Ciudadano','Abogado','Entidad','Juzgado']);
  assert.match(html,/href="\/consulta"[^>]*><strong[^>]*>Ciudadano</);
  assert.match(html,/Rama Judicial/);
+});
+
+test('semáforo aprobado conserva paleta, forma, texto, aviso y variante compacta',()=>{
+ const {SemaforoPlazo}=require('../components/SemaforoPlazo.tsx');
+ for(const [tono,forma,texto,fondo,borde,tinta] of [
+  ['verde','●','A tiempo','#ECFDF3','#16A34A','#15803D'],
+  ['amarillo','◆','Atención','#FEF9C3','#CA8A04','#854D0E'],
+  ['rojo','▲','Vence pronto','#FEE2E2','#DC2626','#991B1B'],
+  ['vencido','■','Vencido','#3B0808','#DC2626','#FECACA'],
+ ]){
+  const html=render(React.createElement(SemaforoPlazo,{tono,detalle:'Fecha publicada'}));
+  for(const textoEsperado of [forma,texto,fondo,borde,tinta,'Fecha publicada','no constituyen cómputo oficial'])assert.ok(html.includes(textoEsperado),textoEsperado);
+  assert.match(html,/border-left:4px solid/);
+  const compacto=render(React.createElement(SemaforoPlazo,{tono,compacto:true}));assert.match(compacto,/border-left:3px solid/);
+ }
+});
+test('cartera no ofrece enlaces a expedientes ficticios antiguos',()=>{
+ const Pagina=require('../app/cartera/page.tsx').default;
+ const html=render(React.createElement(Pagina));
+ assert.doesNotMatch(html,/tutela-cartagena|Procesos ficticios de ejemplo|civil-manizales/);
+});
+
+test('los controles de perfil esperan la suscripción de sesión antes de aceptar clics',()=>{
+ const {BarraRecorrido}=require('../components/Recorrido.tsx');
+ const {AppRouterContext}=require('next/dist/shared/lib/app-router-context.shared-runtime');
+ const html=render(React.createElement(AppRouterContext.Provider,{value:{push(){}}},React.createElement(BarraRecorrido)));
+ assert.equal((html.match(/disabled=""/g)??[]).length,4);
+});
+
+test('cada fase muestra solo su vencimiento publicado, sin convertir duración en plazo',()=>{
+ const {FasesProceso}=require('../components/FasesProceso.tsx');
+ const html=render(React.createElement(FasesProceso,{tipo:'civil',hoy:'2026-12-12',actuaciones:[
+  {id:'uno',fecha:'2026-12-01',tipo:'Presentación de la demanda',finTermino:'2026-12-11'},
+  {id:'dos',fecha:'2026-12-10',tipo:'Auto admite demanda',finTermino:'2026-12-14'},
+ ]}));
+ assert.match(html,/data-tono="vencido"/);assert.match(html,/data-tono="rojo"/);
+ assert.match(html,/no constituyen cómputo oficial/);
+});
+
+test('las tarjetas aplican los cuatro estados del video debajo de la fase y conservan el aviso',()=>{
+ const {TarjetaProfesional}=require('../components/TableroProfesional.tsx');
+ for(const [fecha,tono,etiqueta] of [['2026-12-11','vencido','■ Vencido'],['2026-12-14','rojo','▲ Vence pronto'],['2026-12-17','amarillo','◆ Atención'],['2026-12-18','verde','● A tiempo']]){
+  const html=render(React.createElement(TarjetaProfesional,{p:p('17001310300520260010500',fecha),hoy:'2026-12-12'}));
+  assert.ok(html.includes(`data-tono="${tono}"`));assert.ok(html.includes(etiqueta));
+  assert.ok(html.indexOf('Fase no cargada')<html.indexOf('semaforo-plazo'));
+  assert.match(html,/no constituyen cómputo oficial/);
+ }
+ const {tonoFecha}=require('../lib/vistas-proceso.ts');
+ assert.equal(tonoFecha(undefined,'2026-12-12'),'gris');assert.equal(tonoFecha('inválida','2026-12-12'),'gris');
 });

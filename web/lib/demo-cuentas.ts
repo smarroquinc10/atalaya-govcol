@@ -2,7 +2,7 @@ import {catalogo} from './catalogo';
 import {activarCuenta,cuentasLocales,cuentaDemo,type Cuenta} from './cuentas';
 import {buscarCuenta} from './acceso';
 import {claveCartera,novedadesResultado,type ResultadoConsulta} from './cartera';
-import {AVISO_ENTIDAD,leerEntidades,guardarEntidad,crearEstadoEntidad,cambiarDependencia,asignarAbogado,asignarProceso,type EstadoEntidad} from './entidades';
+import {AVISO_ENTIDAD,claveEntidad,leerEntidades,guardarEntidad,crearEstadoEntidad,cambiarDependencia,asignarAbogado,asignarProceso,type EstadoEntidad} from './entidades';
 export const USUARIOS_DEMO:(Cuenta&{descripcion:string})[]=[
  {id:'entidad-ejemplo',nombre:'Entidad pública de ejemplo',organizacion:'Entidad pública de ejemplo',organizacionId:'entidad-ejemplo',correo:'entidad@example.com',rol:'entidad_admin',perfiles:['entidad_admin'],autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:AVISO_ENTIDAD},
  {id:'entidad-abogado-1',nombre:'Abogado de ejemplo de Dirección Jurídica',correo:'juridica@example.com',rol:'abogado',autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:AVISO_ENTIDAD},
@@ -53,10 +53,12 @@ function completarAbogadosSinProcesos(estado:EstadoEntidad,cuenta:Cuenta){
 export function sembrarEntidad(){
  const cuenta=USUARIOS_DEMO.find(c=>c.id==='entidad-ejemplo')!;
  const previo=leerEntidades(cuenta).find(e=>e.id===cuenta.organizacionId);
- if(previo)return;
- const equipo=completarEquipo(crearEstadoEntidad(cuenta),cuenta);
+ const marca=claveEntidad(cuenta,'sembrado.v1');
+ if(previo&&localStorage.getItem(marca))return;
+ const equipo=completarEquipo(previo??crearEstadoEntidad(cuenta),cuenta);
  const estado=completarAbogadosSinProcesos(completarAsignaciones(equipo,cuenta),cuenta);
  if(JSON.stringify(previo)!==JSON.stringify(estado))guardarEntidad(estado,cuenta);
+ localStorage.setItem(marca,'1');
 }
 export function iniciarCuenta(cuenta:Cuenta):string{
  activarCuenta(cuenta);sembrarCuenta(cuenta);

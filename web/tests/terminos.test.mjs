@@ -11,7 +11,7 @@ test('historial de la fuente caída coincide con el reintento anunciado', () => 
   assert.deepEqual(fuente.intentos.map(v => v.slice(11,16)), REINTENTOS_DEMO.historial.map(v => v.hora));
 });
 test('seis ejemplos cubren los cinco estados y el resumen 2/1', () => {
-  const { TERMINOS } = require('../data/demo.ts');
+  const { TERMINOS } = require('./fixtures/demo-historico.ts');
   const { calcular, estado } = require('../lib/terminos.ts');
   assert.equal(TERMINOS.length, 6);
   const estados = TERMINOS.map(t => estado(calcular(t).vencimiento, '2026-12-11', t.confirmado, t));
@@ -61,7 +61,7 @@ test('alarmas hábiles cruzan vacancia y suspensiones y el calendario las conser
 
 test('almacenamiento rechaza reglas de tipos inválidos', () => {
   const { parsearTerminos } = require('../lib/terminos.ts');
-  const { TERMINOS } = require('../data/demo.ts');
+  const { TERMINOS } = require('./fixtures/demo-historico.ts');
   assert.throws(() => parsearTerminos(JSON.stringify([{...TERMINOS[0], vacancia:'false'}])));
   assert.throws(() => parsearTerminos(JSON.stringify([{...TERMINOS[0], suspensiones:{}}])));
 });

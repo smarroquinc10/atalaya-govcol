@@ -20,7 +20,7 @@ test('la entrada ofrece tablero y estado vacío sin procesos inventados',()=>{
 
 test('Hoy usa la fecha de consulta y no inventa inicio ni duración', () => {
  const { novedadesHoy, datosProceso } = require('../lib/feed.ts');
- const { PROCESOS } = require('../data/demo.ts');
+ const { PROCESOS } = require('./fixtures/demo-historico.ts');
  assert.equal(novedadesHoy(PROCESOS, '2030-01-01').length, 0);
  assert.ok(novedadesHoy(PROCESOS, '2026-12-11').length > 0);
  const p = {...PROCESOS[0], fechaInicio:undefined, actuaciones: PROCESOS[0].actuaciones.filter(a => a.categoria !== 'demanda')};

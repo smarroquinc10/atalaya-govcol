@@ -79,3 +79,18 @@ test('toda ruta de navegación renderiza contenido con cada perfil del recorrido
   }
  }finally{React.useSyncExternalStore=original;dinamico.Dinamico=anterior;}
 });
+
+test('cambiar a Entidad actualiza el botón activo y muestra dependencias en el primer ingreso',()=>{
+ const m=navegador();m.set('atalaya.recorrido.sembrado.v2','1');
+ require('../lib/recorrido.ts').cambiarPerfilRecorrido('entidad_admin');
+ const original=React.useSyncExternalStore;React.useSyncExternalStore=(_,snapshot)=>snapshot();
+ try{
+  const {BarraRecorrido}=require('../components/Recorrido.tsx');
+  const {Entidad}=require('../components/Entidad.tsx');const {load}=require('cheerio');
+  const $=load(render(contexto(React.createElement(BarraRecorrido),'/entidad')));
+  assert.equal($('button[aria-pressed=true]').text(),'Viendo como: Entidad');
+  assert.equal($('button[disabled]').length,0);
+  const html=render(contexto(React.createElement(Entidad),'/entidad'));
+  for(const texto of ['Dirección Jurídica','Seccional Caldas','juridica@example.com','caldas@example.com'])assert.ok(html.includes(texto),texto);
+ }finally{React.useSyncExternalStore=original;}
+});

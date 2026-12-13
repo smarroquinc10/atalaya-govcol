@@ -52,7 +52,7 @@ function ContenidoEscena({ id, segundo }: { id: string; segundo: number }) {
     marca: <MarcaVideo />, registro: <RegistroEscena />, fuentes: <FuentesVideo />,
     bandeja: <BandejaVideo />, escala: <EscalaVideo cantidad={Math.min(1000, Math.round(566 + Math.max(0, segundo - 44) * 578))} />, filtros: <BandejaVideo key={segundo < 47 ? "hoy" : "pendientes"} filtrosIniciales={segundo < 47} noRevisadosIniciales={segundo >= 47} />,
     documento: segundo < 50 ? <AlertaVideo /> : <DocumentoVideo />, etapas: <EtapasVideo />,
-    semaforo: <SemaforoVideo dias={segundo < 57.5 ? 20 : segundo < 58 ? 7 : segundo < 59 ? 5 : 2} />,
+    semaforo: <SemaforoVideo dias={segundo < 57.5 ? 20 : segundo < 58 ? 7 : segundo < 59 ? 5 : segundo < 59.5 ? 2 : 1} />,
     estadisticas: <EstadisticasVideo />, ficha: segundo >= 67 ? <EstampadoVideo /> : segundo >= 65 ? <SelloVideo /> : <FichaVideo />,
     perfiles: <PerfilesVideo />, sirna: <SirnaVideo verificado={segundo >= 78} />, cierre: <CierreVideo />,
   };
