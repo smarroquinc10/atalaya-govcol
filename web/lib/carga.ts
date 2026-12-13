@@ -39,7 +39,7 @@ export function validarFilas(filas: Record<string, unknown>[], inicio = 1): Fila
 }
 
 export function leerPegados(texto: string): FilaCarga[] {
-  return validarFilas(texto.split(/[\n,;]/).map(radicado => ({ radicado })));
+  return validarFilas(texto.split(/[\n\r,;\t]/).map(r => r.trim()).filter(Boolean).map(radicado => ({ radicado })));
 }
 
 function nombreColumna(v: unknown): string {
@@ -60,7 +60,22 @@ export function leerArchivo(bytes: ArrayBuffer | Uint8Array, csv = false): FilaC
     const filas = matriz.slice(cabecera + 1).map((f, fila) => Object.fromEntries(columnas.map((c, i) => [c, valorCelda(c, f[i], hoja[XLSX.utils.encode_cell({ r: cabecera + 1 + fila, c: i })], libro.Workbook?.WBProps?.date1904)])));
     return validarFilas(filas, cabecera + 2);
   }
-  throw new Error("No encontramos la columna radicado. Use la plantilla o titule esa columna radicado.");
+  // Sin encabezado: se toma la primera columna con números de 23 dígitos.
+  for (const nombre of libro.SheetNames) {
+    const hoja = libro.Sheets[nombre];
+    const matriz = XLSX.utils.sheet_to_json<unknown[]>(hoja, { header: 1, range: 0, defval: "", blankrows: false });
+    const ancho = Math.max(0, ...matriz.map(f => f.length));
+    for (let c = 0; c < ancho; c++) {
+      const celdas = matriz.map(f => String(f[c] ?? "").replace(/[\s.-]/g, ""));
+      if (celdas.some(v => /^\d{23}$/.test(v))) {
+        return validarFilas(matriz.map(f => ({ radicado: String(f[c] ?? "").trim() })).filter(f => f.radicado !== ""), 1);
+      }
+      if (matriz.some(f => typeof f[c] === "number" && Number(f[c]) > 1e20)) {
+        throw new Error("La columna de radicados quedó guardada como número y Excel recortó dígitos. Formatee esa columna como texto y vuelva a pegar los radicados.");
+      }
+    }
+  }
+  throw new Error("No encontramos radicados de 23 dígitos en el archivo. Ponga los radicados en una columna, con o sin el título radicado.");
 }
 
 function valorCelda(columna: string, valor: unknown, celda?: XLSX.CellObject, fecha1904?: boolean): unknown {

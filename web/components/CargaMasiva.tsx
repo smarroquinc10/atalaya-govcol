@@ -26,6 +26,9 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
   const tanda = siguienteTanda(filas, consultados, limite);
   const validas = filas.filter(f => f.estado === "valida");
 
+  const autoConsulta = useRef(false);
+  // Subir el Excel y listo: la consulta arranca sola cuando las filas quedan cargadas.
+  useEffect(() => { if (autoConsulta.current && filas.length) { autoConsulta.current = false; void consultar(); } }, [filas]); // eslint-disable-line react-hooks/exhaustive-deps
   function revisar() { setFilas(leerPegados(texto)); setResultados({}); setMensaje(""); }
   async function subir(archivo?: File) {
     if (!archivo) return;
@@ -35,6 +38,8 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
       if (!/\.(xlsx|xls|csv)$/i.test(archivo.name)) throw new Error("Elija un archivo .xlsx, .xls o .csv.");
       if (archivo.size > 10 * 1024 * 1024) throw new Error("El archivo supera 10 MB. Divídalo en archivos más pequeños.");
       const nuevas = await leerEnSegundoPlano(await archivo.arrayBuffer(), /\.csv$/i.test(archivo.name));
+      try { localStorage.removeItem(claveCartera()+'.cola'); } catch { /* sin almacenamiento local */ }
+      autoConsulta.current = true;
       setFilas(nuevas); setResultados({});
     } catch (e) { setMensaje(e instanceof Error ? e.message : "No se pudo leer el archivo."); }
     finally { setOcupado(false); }
