@@ -1,0 +1,582 @@
+"""Aceptación exigente de la Rama Judicial, sin respuestas simuladas.
+
+uv run --project C:/Users/FGN/lab-bots python scripts/qa_rama.py --url https://atalayagovcol.tech
+
+Requiere playwright, su Chromium y openpyxl. No instala dependencias. Cada perfil
+usa un contexto nuevo: no depende de sesiones anteriores ni modifica su navegador.
+Las capturas y el informe JSON quedan en qa_capturas/<ejecución>/.
+La red del navegador se espacia; la concurrencia interna de la cola del servidor
+no es controlable desde Playwright. No se interceptan ni sustituyen respuestas.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import deque
+from contextlib import nullcontext
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+import time
+from urllib.parse import urldefrag, urljoin, urlsplit
+
+from openpyxl import Workbook, load_workbook
+from playwright.sync_api import sync_playwright, expect
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PROFILES = ("Ciudadano", "Abogado", "Entidad", "Juzgado")
+SIZES = {"escritorio": (1366, 900), "celular": (390, 844)}
+FORBIDDEN = re.compile(
+    r"\bIA\b|inteligencia\s+artificial|\bLorem\b|\bundefined\b|\bNaN\b|"
+    r"\bnull\b|\[object|T00:00|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?Z",
+    re.IGNORECASE,
+)
+UNAVAILABLE = re.compile(
+    r"fuente.{0,100}(?:no disponible|no respon|sin respuesta|no permite|fuera de servicio)|"
+    r"(?:no se pudo|no pudimos) consultar|servicio.{0,50}no disponible|"
+    r"(?:CPNU|SAMAI).{0,70}(?:no disponible|no respon|sin respuesta)", re.I | re.S,
+)
+PENDING = re.compile(r"^(?:En cola|Pendiente|Por consultar|Consultando)(?:\b|…)", re.I)
+
+
+def normalized_cases(values, source):
+    cases = []
+    for index, raw in enumerate(values, 1):
+        value = re.sub(r"[\s.-]", "", str(raw))
+        if not value:
+            continue
+        if not re.fullmatch(r"\d{23}", value):
+            raise ValueError(f"{source}, entrada {index}: radicado inválido")
+        cases.append(value)
+    if not cases:
+        raise ValueError(f"{source}: no contiene radicados")
+    return list(dict.fromkeys(cases))
+
+
+def read_cases():
+    local = ROOT / "casos_aceptacion.local.txt"
+    catalog = ROOT / "web/data/casos-reales.json"
+    public = []
+    if catalog.exists():
+        data = json.loads(catalog.read_text(encoding="utf-8-sig"))
+        public = normalized_cases([item["radicado"] for item in data["casos"]], catalog.name)
+    primary = normalized_cases(local.read_text(encoding="utf-8-sig").splitlines(), local.name) if local.exists() else public
+    if not primary:
+        raise ValueError("No hay radicados reales disponibles")
+    return primary, list(dict.fromkeys(primary + public))
+
+
+def excel_file(directory, cases, header):
+    path = directory / ("con_encabezado.xlsx" if header else "sin_encabezado.xlsx")
+    book = Workbook()
+    sheet = book.active
+    if header:
+        sheet.append(["radicado"])
+    for case in cases:
+        sheet.append([case])
+        sheet.cell(sheet.max_row, 1).number_format = "@"
+    book.save(path)
+    book.close()
+    return path
+
+
+class Report:
+    def __init__(self):
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        self.directory = ROOT / "qa_capturas" / stamp
+        self.directory.mkdir(parents=True, exist_ok=True)
+        self.items = []
+
+    def add(self, ok, name, detail, session=None, url=None):
+        page = session.page if session else None
+        item = {"pasa": bool(ok), "verificacion": name, "pagina": url or (page.url if page else "entrada"),
+                "contexto": session.label if session else "preparación", "detalle": str(detail)}
+        if not ok and page and not page.is_closed():
+            self.capture(page, item)
+        self.items.append(item)
+        print(f"{'PASA' if ok else 'FALLA'} | {item['contexto']} | {name} | {item['pagina']} | {detail}", flush=True)
+
+    def capture(self, page, item):
+        target = self.directory / f"falla_{len(self.items) + 1:05d}.png"
+        try:
+            page.screenshot(path=str(target), full_page=True, timeout=10000)
+            item["captura"] = str(target.relative_to(ROOT))
+        except Exception as error:
+            item["error_captura"] = str(error)
+
+    def finish(self):
+        failed = sum(not item["pasa"] for item in self.items)
+        (self.directory / "informe.json").write_text(json.dumps(self.items, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"\nRESUMEN: {len(self.items) - failed} PASA / {failed} FALLA. Evidencia: {self.directory}", flush=True)
+        return int(failed > 0)
+
+
+class Pace:
+    def __init__(self):
+        self.last = 0.0
+
+    def wait(self):
+        time.sleep(max(0, 2.05 - (time.monotonic() - self.last)))
+        self.last = time.monotonic()
+
+
+class Session:
+    def __init__(self, browser, report, base, size, profile, pace, timeout):
+        width, height = SIZES[size]
+        self.label = f"{size}/{profile}"
+        self.report, self.base, self.profile = report, base, profile
+        self.timeout, self.pace = timeout, pace
+        self.context = browser.new_context(viewport={"width": width, "height": height},
+            user_agent="AtalayaQA/1.0", locale="es-CO", timezone_id="America/Bogota",
+            accept_downloads=True, service_workers="block", permissions=["clipboard-read", "clipboard-write"])
+        self.page = self.context.new_page()
+        self.page.set_default_timeout(15000)
+        self.errors, self.live, self.pending = [], [], deque()
+        self.queue_active = False
+        self.discovered, self.visited = set(), set()
+        self.context.route("**/*", self.route)
+        self.context.on("page", self.attach)
+        self.attach(self.page)
+
+    def internal(self, url):
+        parsed = urlsplit(url)
+        return parsed.scheme in ("http", "https") and parsed.netloc == urlsplit(self.base).netloc
+
+    def route(self, route):
+        request = route.request
+        if request.is_navigation_request() and not self.internal(request.url):
+            route.abort()
+            return
+        if request.method == "POST" and urlsplit(request.url).path.startswith("/api/consulta"):
+            self.pace.wait()
+            self.live.append(request.post_data or "")
+        route.continue_()
+
+    def attach(self, page):
+        page.on("console", lambda msg: self.errors.append((page.url, msg.text)) if msg.type == "error" else None)
+        page.on("pageerror", lambda error: self.errors.append((page.url, str(error))))
+        page.on("response", self.observe_response)
+
+    def observe_response(self, response):
+        if response.request.method == "POST" and urlsplit(response.url).path == "/api/consulta/cola":
+            self.queue_active = response.ok
+
+    def check(self, condition, name, detail):
+        self.report.add(condition, name, detail, self)
+        return condition
+
+    def run(self, name, action):
+        try:
+            action()
+            self.report.add(True, name, "Verificación completada", self)
+        except Exception as error:
+            self.report.add(False, name, str(error), self)
+        finally:
+            try:
+                self.audit()
+            except Exception as error:
+                self.report.add(False, "Auditoría de página", str(error), self)
+
+    def settle(self):
+        self.page.wait_for_load_state("domcontentloaded")
+        self.page.wait_for_timeout(700)
+        loading = self.page.get_by_role("status").filter(has_text=re.compile(r"^Consultando las actuaciones"))
+        if loading.count():
+            expect(loading.first).not_to_be_visible(timeout=self.timeout * 1000)
+
+    def go(self, path):
+        target = urljoin(self.base, path)
+        if not self.internal(target):
+            raise AssertionError(f"Destino externo excluido: {target}")
+        response = self.page.goto(target, wait_until="domcontentloaded", timeout=45000)
+        self.check(response is not None and response.status == 200, "HTTP 200", f"{target}: {response.status if response else 'sin respuesta'}")
+        self.settle()
+        self.audit()
+
+    def discover(self):
+        for href in self.page.locator("a[href]").evaluate_all("els => els.map(e => e.href)"):
+            target = urldefrag(href)[0]
+            if self.internal(target) and target not in self.discovered:
+                self.discovered.add(target)
+                self.pending.append(target)
+
+    def audit(self):
+        text = self.page.locator("body").inner_text()
+        self.check("404" not in text, "Sin texto 404", "Texto visible de la página")
+        found = sorted(set(FORBIDDEN.findall(text)))
+        self.check(not found, "Lenguaje", f"Prohibidos: {found}" if found else "Sin términos prohibidos")
+        main = self.page.locator("main").first
+        content = main.inner_text() if main.count() else ""
+        self.check(len(content.strip()) >= 40, "Contenido no vacío", f"Contenido principal: {len(content.strip())} caracteres")
+        if self.label.startswith("celular"):
+            dims = self.page.evaluate("({scroll: document.documentElement.scrollWidth, width: innerWidth})")
+            self.check(dims["scroll"] == dims["width"], "Sin desplazamiento horizontal", dims)
+        errors, self.errors = self.errors, []
+        self.check(not errors, "Consola y excepciones", json.dumps(errors, ensure_ascii=False) if errors else "Sin errores")
+        self.discover()
+
+    def choose(self):
+        bar = self.page.get_by_role("navigation", name="Recorrido para revisores")
+        expect(bar.get_by_text("Ver la plataforma como:", exact=True)).to_be_visible()
+        label = re.escape(self.profile) + (r"(?: \(Rama Judicial\))?" if self.profile == "Juzgado" else "")
+        bar.get_by_role("button", name=re.compile(rf"^(?:Viendo como: )?{label}$")).click()
+        expect(bar.get_by_role("button", name=re.compile(rf"^Viendo como: {label}$"))).to_have_attribute("aria-pressed", "true")
+        self.settle()
+
+    def crawl(self):
+        while self.pending:
+            target = self.pending.popleft()
+            if target in self.visited:
+                continue
+            self.visited.add(target)
+            self.run("Rastreo interno", lambda target=target: self.crawl_one(target))
+
+    def crawl_one(self, target):
+        # No seguir redirecciones fuera del dominio, ni omitir enlaces a archivos.
+        response = self.context.request.get(target, max_redirects=0, timeout=45000)
+        status = response.status
+        content_type = response.headers.get("content-type", "")
+        location = response.headers.get("location")
+        response.dispose()
+        self.report.add(status == 200, "Enlace interno HTTP 200", f"HTTP {status}", self, target)
+        if location:
+            redirect = urljoin(target, location)
+            if self.internal(redirect) and redirect not in self.discovered:
+                self.discovered.add(redirect)
+                self.pending.append(redirect)
+        if "text/html" in content_type:
+            self.go(target)
+
+
+def portada(s):
+    s.go("/")
+    expect(s.page.get_by_label("Radicados a consultar", exact=True)).to_be_visible()
+    diagram = s.page.locator("figure.convergencia")
+    expect(diagram).to_be_visible()
+    assert diagram.locator("svg path").count() >= 6, "Faltan conexiones del diagrama"
+    for source in ("CPNU", "SAMAI", "SIUGJ", "SGDE", "Correo", "Publicaciones"):
+        assert re.search(source, diagram.inner_text(), re.I), f"Falta fuente {source} en el diagrama"
+    cards = s.page.locator("section").filter(has=s.page.get_by_role("heading", name="¿Con qué perfil quiere trabajar?"))
+    for profile in PROFILES:
+        expect(cards.get_by_text(profile, exact=True).first).to_be_visible()
+    s.check(True, "Portada: consulta, fuentes y cuatro perfiles", "Elementos visibles y seis conexiones")
+
+
+def row_for(s, case):
+    return s.page.locator('tbody tr').filter(has=s.page.locator('[role="status"], [data-columna="Estado"]')).filter(has_text=case).first
+
+
+def row_ready(s, case):
+    row = row_for(s, case)
+    if not row.count():
+        return False
+    status = row.locator('[role="status"], [data-columna="Estado"]')
+    return bool(status.count() and status.first.inner_text().strip() and not PENDING.search(status.first.inner_text().strip()))
+
+
+def reveal_results(s):
+    button = s.page.get_by_role("button", name="Ver 10 resultados más", exact=True)
+    while button.count() and button.is_visible():
+        button.click()
+
+
+def await_rows(s, cases, next_batches=False):
+    deadline = time.monotonic() + s.timeout + len(cases) * 3
+    last_completed = 0
+    while time.monotonic() < deadline:
+        reveal_results(s)
+        completed = sum(row_ready(s, case) for case in cases)
+        if completed == len(cases):
+            return
+        if next_batches and not s.queue_active and completed > last_completed:
+            button = s.page.get_by_role("button", name=re.compile(r"^Consultar (?:los siguientes|tanda|siguiente|[1-9]\d* procesos)" )).first
+            if button.count() and button.is_enabled():
+                button.click()
+                last_completed = completed
+        s.page.wait_for_timeout(500)
+    missing = [case for case in cases if not row_ready(s, case)]
+    s.check(False, "Finalización de consultas", f"Sin resultado final: {missing}")
+
+
+def verify_row(s, case, network_start, bulk=False):
+    row = row_for(s, case)
+    expect(row).to_be_visible()
+    text = row.inner_text()
+    assert any(case in body for body in s.live[network_start:]), f"{case}: no hubo solicitud real de consulta"
+    assert row_ready(s, case), f"{case}: sigue pendiente"
+    if UNAVAILABLE.search(text):
+        s.check(True, "Fuente no disponible", f"{case}: {text}")
+        return
+    if bulk:
+        office = row.locator('[data-columna="Despacho"]').inner_text()
+        count = row.locator('[data-columna="Actuaciones / fuente"]').inner_text()
+    else:
+        cells = row.locator("td")
+        office, count = cells.nth(1).inner_text(), cells.nth(5).inner_text()
+    assert office.strip() and not re.search(r"^(?:—|-|Sin dato|No publicado|Pendiente)$", office.strip(), re.I), f"{case}: despacho ausente ({office})"
+    number = re.match(r"\s*([\d.,]+)", count)
+    assert number and int(re.sub(r"\D", "", number.group(1))) > 0, f"{case}: actuaciones no positivas ({count})"
+    s.check(True, "Despacho y actuaciones reales", f"{case}: {office}; {count}")
+
+
+def citizen_query(s, cases, mode):
+    s.go("/consulta")
+    field = s.page.get_by_label("Radicados a consultar", exact=True)
+    if mode == "Alt+Enter":
+        field.fill(cases[0])
+        field.press("End")
+        for case in cases[1:]:
+            field.press("Alt+Enter")
+            field.press_sequentially(case)
+    elif mode == "pegado":
+        field.fill("")
+        s.page.evaluate("text => navigator.clipboard.writeText(text)", "\n".join(cases))
+        field.focus()
+        field.press("ControlOrMeta+V")
+    else:
+        field.fill(cases[0])
+    expect(field).to_have_value("\n".join(cases))
+    start = len(s.live)
+    field.press("Enter")
+    await_rows(s, cases, next_batches=True)
+    for case in cases:
+        s.run(f"Ciudadano {mode}: {case}", lambda case=case: verify_row(s, case, start))
+
+
+def bulk_upload(s, cases, path):
+    s.go("/registrar")
+    s.queue_active = False
+    expect(s.page.get_by_role("button", name="Viendo como: Abogado", exact=True)).to_be_visible()
+    start = len(s.live)
+    s.page.get_by_label("Subir archivo .xlsx, .xls o .csv", exact=True).set_input_files(str(path))
+    await_rows(s, cases, next_batches=True)
+    for case in cases:
+        s.run(f"Excel {path.name}, fila {case}", lambda case=case: verify_row(s, case, start, bulk=True))
+    n = len(cases)
+    expect(s.page.get_by_role("status").filter(has_text=re.compile(rf"Listo:\s*{n}\s+de\s+{n}\b")).first).to_be_visible()
+    s.check(s.page.locator('tbody tr').filter(has=s.page.locator('[data-columna="Estado"]')).count() == n,
+            "Excel: resultados por fila", f"Se exigen exactamente {n} filas")
+
+
+def open_menu(s):
+    menu = s.page.get_by_role("button", name="Menú", exact=True)
+    if menu.count() and menu.is_visible():
+        menu.click()
+
+
+def click_links(s, selector, menu=False):
+    source = s.page.url
+    if menu:
+        open_menu(s)
+    else:
+        expand_cards(s)
+    links = s.page.locator(selector).evaluate_all("els => els.map((e, i) => ({i, href:e.href, text:e.innerText}))")
+    s.check(bool(links), "Enlaces de navegación" if menu else "Fichas de primer nivel", f"{len(links)} enlaces encontrados")
+    for link in links:
+        if not s.internal(link["href"]):
+            continue
+        def follow(link=link):
+            s.go(source)
+            if menu:
+                open_menu(s)
+            else:
+                expand_cards(s)
+            node = s.page.locator(selector).nth(link["i"])
+            assert node.get_attribute("href"), "Enlace sin destino"
+            with s.context.expect_page(timeout=15000) if node.get_attribute("target") == "_blank" else nullcontext() as popup:
+                node.click()
+            if popup is not None:
+                new_page = popup.value
+                s.page = new_page
+            s.settle()
+            assert urldefrag(s.page.url)[0] == urldefrag(link["href"])[0], f"Destino inesperado: {s.page.url}"
+            response = s.context.request.get(s.page.url, max_redirects=0)
+            try:
+                assert response.status == 200, f"HTTP {response.status}"
+            finally:
+                response.dispose()
+        s.run(f"Clic: {link['text'].strip() or link['href']}", follow)
+    s.go(source)
+
+
+def expand_cards(s):
+    button = s.page.get_by_role("button", name="Ver más procesos", exact=True)
+    while button.count() and button.is_visible():
+        button.click()
+
+
+def real_cards(s, known):
+    expand_cards(s)
+    cards = s.page.locator('article').filter(has=s.page.locator('a[href^="/proceso/"]'))
+    assert cards.count() > 0, "No hay tarjetas de procesos"
+    for card in cards.all():
+        digits = re.sub(r"[\s.-]", "", card.inner_text())
+        assert any(case in digits for case in known), "Tarjeta sin radicado real del catálogo de aceptación"
+        assert re.search(r"Juzgado|Tribunal|Consejo|Corte|Despacho", card.inner_text(), re.I), "Tarjeta sin despacho"
+
+
+def agenda(s):
+    s.go("/agenda")
+    expect(s.page.get_by_role("heading", name="Agenda", exact=True)).to_be_visible()
+    s.page.get_by_role("button", name="Lista", exact=True).click()
+    events = s.page.locator('main a[href*="/proceso/"]')
+    explanation = s.page.get_by_text(re.compile("No hay fechas publicadas en las actuaciones"))
+    assert events.count() or (explanation.count() and explanation.first.is_visible()), "Agenda vacía sin explicación"
+
+
+def timeline(s):
+    link = s.page.locator('main a[href^="/proceso/"]').first
+    expect(link).to_be_visible()
+    link.click()
+    s.settle()
+    tab = s.page.get_by_role("button", name=re.compile(r"^Línea de tiempo$", re.I))
+    if tab.count():
+        tab.click()
+    main = s.page.locator("main")
+    assert re.search(r"línea de tiempo|línea temporal", main.inner_text(), re.I), "Falta línea de tiempo"
+    assert main.locator("ol li, .linea-evento").count() > 0, "Línea de tiempo sin actuaciones"
+
+
+def sirna(s):
+    buttons = s.page.get_by_role("button", name=re.compile("Ver verificación de"))
+    assert buttons.count(), "No hay nota SIRNA accesible"
+    buttons.first.click()
+    expect(s.page.get_by_role("heading", name="Verificación en SIRNA", exact=True)).to_be_visible()
+    expect(s.page.get_by_text("Atalaya no toma correos de SIRNA.", exact=False)).to_be_visible()
+    s.audit()
+    s.page.keyboard.press("Escape")
+
+
+def semaphore(s):
+    cards = s.page.locator('article [data-plazo]')
+    assert cards.count(), "Falta semáforo en los procesos"
+    for state in cards.all():
+        assert state.inner_text().strip(), "Semáforo sin explicación visible"
+    assert re.search(r"Confirme en el expediente|orientativo|no.*términos.*oficial", s.page.locator("main").inner_text(), re.I), "Falta advertencia del cómputo"
+
+
+def professional(s, known):
+    home = s.page.url
+    s.run("Procesos reales del perfil", lambda: real_cards(s, known))
+    s.run("Todas las fichas de primer nivel", lambda: click_links(s, 'main a[href^="/proceso/"]'))
+    s.run("Semáforo de los procesos", lambda: semaphore(s))
+    if s.profile == "Juzgado":
+        s.run("Nota SIRNA", lambda: sirna(s))
+    s.run("Línea de tiempo con actuaciones", lambda: timeline(s))
+    s.go(home)
+    s.run("Agenda del perfil", lambda: agenda(s))
+
+
+def entity(s, known):
+    dependencies = s.page.locator('main article').filter(has=s.page.get_by_role("heading", name="Abogados", exact=True))
+    assert dependencies.count(), "No hay dependencias con abogados"
+    for dep in dependencies.all():
+        assert dep.locator('a[href*="abogado="]').count(), "Dependencia sin abogados enlazados"
+        assert re.search(r"[1-9]\d* procesos", dep.inner_text()), "Dependencia sin procesos"
+    click_links(s, 'main article a[href*="/entidad/procesos"]')
+    s.go("/entidad/procesos")
+    select = s.page.get_by_label("Dependencia", exact=True)
+    options = select.locator("option").evaluate_all("els => els.map(e => e.value).filter(Boolean)")
+    assert options, "No hay dependencias para exportar"
+    for option in options:
+        select.select_option(option)
+        s.settle()
+        real_cards(s, known)
+        click_links(s, 'main a[href^="/proceso/"]')
+        lawyers = s.page.get_by_label("Filtrar por abogado", exact=True)
+        values = lawyers.locator("option").evaluate_all("els => els.map(e => e.value).filter(Boolean)")
+        assert values, "No hay abogados por dependencia"
+        for value in values:
+            lawyers.select_option(value)
+            s.settle()
+            assert s.page.locator('main a[href^="/proceso/"]').count(), f"Abogado sin procesos: {value}"
+            s.audit()
+        lawyers.select_option("")
+        with s.page.expect_download() as download:
+            s.page.get_by_role("button", name="Exportar esta dependencia a Excel", exact=True).click()
+        with tempfile.TemporaryDirectory(prefix="atalaya-export-") as directory:
+            path = Path(directory) / "exportacion.xlsx"
+            download.value.save_as(str(path))
+            book = load_workbook(path, read_only=True, data_only=True)
+            try:
+                rows = list(book.active.values)
+                assert len(rows) > 1, "Excel exportado sin datos"
+                exported = {str(cell) for row in rows[1:] for cell in row if cell is not None}
+                assert exported.intersection(known), "Excel sin procesos reales"
+            finally:
+                book.close()
+        s.check(True, "Entidad: exportación Excel", f"Dependencia {option}: {len(rows) - 1} filas")
+
+
+def exercise(s, primary, all_cases, files):
+    s.run("Portada", lambda: portada(s))
+    s.run(f"Cambiar perfil a {s.profile}", s.choose)
+    s.run("Navegación completa del perfil", lambda: click_links(s, 'nav a[href]:visible', menu=True))
+    if s.profile == "Ciudadano":
+        for case in primary:
+            s.run(f"Consulta individual {case}", lambda case=case: citizen_query(s, [case], "individual"))
+        for mode in ("Alt+Enter", "pegado"):
+            batch = primary if len(primary) > 1 else all_cases
+            s.check(len(batch) >= 2, "Datos para consulta múltiple", f"{len(batch)} radicados distintos disponibles")
+            s.run(f"Consulta múltiple {mode}", lambda mode=mode: citizen_query(s, batch, mode))
+    elif s.profile == "Entidad":
+        s.run("Contenido real de Entidad", lambda: entity(s, all_cases))
+    else:
+        s.run(f"Contenido real de {s.profile}", lambda: professional(s, all_cases))
+    if s.profile == "Abogado":
+        for path in files:
+            s.run(f"Carga masiva {path.name}", lambda path=path: bulk_upload(s, all_cases, path))
+    s.crawl()
+
+
+def validate_arguments(args):
+    parsed = urlsplit(args.url)
+    if parsed.scheme not in ("https", "http") or not parsed.netloc or parsed.username or parsed.password:
+        raise ValueError("--url debe ser una URL http(s) sin credenciales")
+    if args.timeout_consulta <= 0:
+        raise ValueError("--timeout-consulta debe ser positivo")
+    return f"{parsed.scheme}://{parsed.netloc}/"
+
+
+def run_sessions(browser, report, base, cases, files, timeout):
+    primary, all_cases = cases
+    pace = Pace()
+    for size in SIZES:
+        for profile in PROFILES:
+            session = Session(browser, report, base, size, profile, pace, timeout)
+            try:
+                exercise(session, primary, all_cases, files)
+            except Exception as error:
+                report.add(False, "Recorrido interrumpido", str(error), session)
+            finally:
+                session.context.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", required=True)
+    parser.add_argument("--timeout-consulta", type=int, default=180, help="Espera base por lote, en segundos (más 3 s por fila)")
+    args = parser.parse_args()
+    report = Report()
+    try:
+        base = validate_arguments(args)
+        primary, all_cases = read_cases()
+        report.add(True, "Datos de aceptación", f"Ciudadano: {len(primary)}; Excel: {len(all_cases)} radicados únicos (unión del archivo local y catálogo)")
+        with tempfile.TemporaryDirectory(prefix="atalaya-qa-") as directory, sync_playwright() as playwright:
+            files = [excel_file(Path(directory), all_cases, header) for header in (False, True)]
+            browser = playwright.chromium.launch(headless=True)
+            try:
+                run_sessions(browser, report, base, (primary, all_cases), files, args.timeout_consulta)
+            finally:
+                browser.close()
+    except Exception as error:
+        report.add(False, "Preparación o ejecución", str(error))
+    return report.finish()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
