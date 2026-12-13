@@ -19,8 +19,8 @@ import { cerrarSesion } from '@/lib/cuentas';
   Cómo funciona se agrega cuando exista su página (plan-impacto 4.7).
 */
 const PUBLICOS=[{href:'/',texto:'Inicio'},{href:'/consulta',texto:'Consultar'},{href:'/fuentes',texto:'Fuentes'},{href:'/ayuda',texto:'Ayuda'},{href:'/ingresar',texto:'Iniciar sesión'}];
-const ENTIDAD=[{href:'/entidad',texto:'Resumen'},{href:'/entidad/dependencias',texto:'Dependencias'},{href:'/entidad/procesos',texto:'Procesos'},{href:'/consulta',texto:'Consultar'},{href:'/agenda',texto:'Agenda'},{href:'/ayuda',texto:'Ayuda'}];
-const PROFESIONALES=[{href:'/bandeja',texto:'Mis procesos'},{href:'/despacho',texto:'Juzgado'},{href:'/consulta',texto:'Consultar'},{href:'/agenda',texto:'Agenda'},{href:'/terminos',texto:'Términos'},{href:'/ayuda',texto:'Ayuda'}];
+const ENTIDAD=[{href:'/entidad',texto:'Entidad'},{href:'/resumen',texto:'Resumen'},{href:'/entidad/dependencias',texto:'Dependencias'},{href:'/entidad/procesos',texto:'Procesos'},{href:'/consulta',texto:'Consultar'},{href:'/agenda',texto:'Agenda'},{href:'/ayuda',texto:'Ayuda'}];
+const PROFESIONALES=[{href:'/bandeja',texto:'Mis procesos'},{href:'/despacho',texto:'Juzgado'},{href:'/resumen',texto:'Resumen'},{href:'/consulta',texto:'Consultar'},{href:'/agenda',texto:'Agenda'},{href:'/terminos',texto:'Términos'},{href:'/ayuda',texto:'Ayuda'}];
 
 export function Navegacion() {
   const ruta = usePathname();const router=useRouter();

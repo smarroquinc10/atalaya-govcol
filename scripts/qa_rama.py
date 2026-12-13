@@ -30,6 +30,16 @@ from playwright.sync_api import sync_playwright, expect, Error as PlaywrightErro
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ("Ciudadano", "Abogado", "Entidad", "Juzgado")
 SIZES = {"escritorio": (1366, 900), "celular": (390, 844)}
+
+
+def dispositivos(dispositivo='todos'):
+    if dispositivo == 'todos':
+        return tuple(SIZES)
+    if dispositivo not in SIZES:
+        raise ValueError('Dispositivo no reconocido')
+    return (dispositivo,)
+
+
 FORBIDDEN = re.compile(
     r"\bIA\b|inteligencia\s+artificial|\bLorem\b|\bundefined\b|\bNaN\b|"
     r"\bnull\b|\[object|T00:00|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?Z",
@@ -763,6 +773,36 @@ def siembra_recorrido(s):
     validar_siembra_recorrido(texto, tonos)
 
 
+def validar_numeros_resumen(texto, valores):
+    assert not re.search(r'\b(?:NaN|undefined)\b|(?<!\w)[−-]\d+(?:[.,]\d+)?\b', texto), 'Resumen con valores inválidos o negativos'
+    assert valores, 'Faltan indicadores numéricos de Resumen'
+    assert all(re.fullmatch(r'\d+(?:\.\d+)?', v.strip()) for v in valores), 'Indicadores inválidos o negativos'
+
+
+def comprobar_resumen(s):
+    anterior = s.page.url
+    try:
+        s.go('/resumen')
+        for nombre in ('Procesos por tipo', 'Procesos por fuente', 'Qué atender primero', 'Tiempos'):
+            expect(s.page.get_by_role('heading', name=nombre, exact=True)).to_be_visible()
+        panel = s.page.locator('.resumen-panel')
+        expect(panel).to_contain_text('Días hábiles')
+        expect(panel).to_contain_text('última actuación')
+        expect(panel).to_contain_text('fase actual')
+        expect(panel).to_contain_text('Próximas audiencias de los 7 días')
+        expect(panel).to_contain_text('Cálculo según datos registrados; confirme en el expediente')
+        expect(panel.locator('svg[role="img"]')).to_have_count(2)
+        for grafico in panel.locator('svg').all():
+            assert grafico.locator('title').count() and grafico.locator('desc').count(), 'Gráfico sin alternativa accesible'
+        validar_numeros_resumen(s.page.locator('main').inner_text(), s.page.locator('[data-resumen-numero]').all_text_contents())
+        if s.profile == 'Entidad':
+            expect(s.page.get_by_label('Dependencia', exact=True)).to_be_visible()
+            expect(s.page.get_by_role('table').filter(has=s.page.locator('caption', has_text='Resumen por dependencia'))).to_be_visible()
+        s.audit()
+    finally:
+        s.go(anterior)
+
+
 def exercise(s, primary, all_cases, files):
     s.run("Portada", lambda: portada(s))
     s.run(f"Cambiar perfil a {s.profile}", s.choose)
@@ -787,6 +827,8 @@ def exercise(s, primary, all_cases, files):
             s.run(f"Carga masiva {path.name}", lambda path=path: bulk_upload(s, all_cases, path))
     if s.profile == "Ciudadano":
         s.run("Documentos automáticos del estado público", lambda: documentos_estado_publico(s))
+    else:
+        s.run('Resumen: gráficos, prioridades y tiempos', lambda: comprobar_resumen(s))
     s.crawl()
 
 
@@ -925,8 +967,8 @@ def comprobar_video(s):
     paso_video(s, 'Video: SIRNA positivo, edición y negativo', lambda: sirna_video(s))
 
 
-def run_video_sessions(browser, report, base, timeout):
-    for size in SIZES:
+def run_video_sessions(browser, report, base, timeout, dispositivo='todos'):
+    for size in dispositivos(dispositivo):
         session = Session(browser, report, base, size, 'Ciudadano', Pace(), timeout)
         try:
             comprobar_video(session)
@@ -934,10 +976,10 @@ def run_video_sessions(browser, report, base, timeout):
             session.context.close()
 
 
-def run_sessions(browser, report, base, cases, files, timeout):
+def run_sessions(browser, report, base, cases, files, timeout, dispositivo='todos'):
     primary, all_cases = cases
     pace = Pace()
-    for size in SIZES:
+    for size in dispositivos(dispositivo):
         for profile in PROFILES:
             session = Session(browser, report, base, size, profile, pace, timeout)
             try:
@@ -955,6 +997,7 @@ def main():
     sys.stderr.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True)
+    parser.add_argument('--dispositivo', choices=('escritorio', 'celular', 'todos'), default='todos', help='Permite ejecutar escritorio y celular en procesos separados; por omisión comprueba ambos')
     parser.add_argument('--solo-video', action='store_true', help='Comprueba presentación en escritorio y celular sin consultar expedientes')
     parser.add_argument("--timeout-consulta", type=int, default=180, help="Espera base por lote, en segundos (más 3 s por fila)")
     args = parser.parse_args()
@@ -964,12 +1007,12 @@ def main():
         with tempfile.TemporaryDirectory(prefix="atalaya-qa-") as directory, sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
             try:
-                run_video_sessions(browser, report, base, args.timeout_consulta)
+                run_video_sessions(browser, report, base, args.timeout_consulta, args.dispositivo)
                 if not args.solo_video:
                     primary, all_cases = read_cases()
                     report.add(True, 'Datos de aceptación', f'Ciudadano: {len(primary)}; Excel: {len(all_cases)} radicados únicos')
                     files = [excel_file(Path(directory), all_cases, header) for header in (False, True)]
-                    run_sessions(browser, report, base, (primary, all_cases), files, args.timeout_consulta)
+                    run_sessions(browser, report, base, (primary, all_cases), files, args.timeout_consulta, args.dispositivo)
             finally:
                 browser.close()
     except Exception as error:

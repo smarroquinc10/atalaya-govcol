@@ -1,5 +1,6 @@
 "use client";
 import {SemaforoPlazo} from './SemaforoPlazo';
+import {PanelResumen} from './PanelResumen';
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import {crearOperacionCarga} from '@/lib/operacion-carga';
@@ -137,6 +138,7 @@ export function TableroProfesional() {
     <p className="my-3">{propios.length} procesos. Última consulta: {textoUltimaConsulta(ultima)}</p>
     <div className="acciones-proceso"><button disabled={ocupado || !propios.length} onClick={() => void actualizar()}>{ocupado ? 'Consultando…' : 'Actualizar'}</button><Link href="/registrar">Agregar radicado</Link></div>
     <ResumenDelDia procesos={propios} hoy={hoy} />
+    <PanelResumen procesos={propios} hoy={hoy} compacto />
     <Link className="enlace-tactil" href="/registrar#varios">Cargar varios procesos (Excel o CSV)</Link>
     <p className="my-4 border border-filete p-3">La frase en claro es una ayuda. Vale el texto del despacho. Confirme en el portal oficial.</p>
     <p role="status">{mensaje}</p><ErrorCartera error={error} />
