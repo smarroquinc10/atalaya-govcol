@@ -455,3 +455,6 @@ html, body { max-width: 100%; overflow-x: clip; }
 .plazo-proceso[data-plazo="sin_dato"] { color: #35404b; background: #eef0f2; }
 .urgencia-gris { border-left-color: #687586; }
 @media (max-width: 640px) { .acciones-proceso { flex-direction: column; } .tablero-profesional button { width: 100%; } }
+
+/* Deja visibles las anclas bajo la cabecera y las barras de sesión. */
+.linea-evento, #documentos-proceso, #sirna { scroll-margin-top: 18rem; }

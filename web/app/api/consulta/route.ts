@@ -7,7 +7,7 @@ import { oficial, ipCliente, leerCuerpoLimitado } from "../../../lib/seguridad-c
 import { cupoDisponibleConfigurado, reservarCupoConfigurado } from "../../../lib/consulta-configurada";
 /*
   Consulta en vivo de un radicado contra la API de Croma (Rama Judicial).
-  - Reutiliza resultados públicos completos por IP durante cinco minutos en memoria.
+  - Reutiliza resultados públicos completos por sesión del navegador durante cinco minutos en memoria.
   - Conserva los datos públicos de la fuente; excluye estrictamente la reserva de origen.
   - La clave vive en CROMA_API_KEY (variable de entorno) y nunca se envía al navegador.
 */
@@ -23,6 +23,7 @@ export async function GET(request: Request) {
       : 'La consulta en vivo no está habilitada. Las filas pendientes se conservan.';
     return Response.json({ disponible, mensaje: disponible ? '' : mensaje }, { headers });
   } catch {
+    console.error('[api/consulta] No se pudo leer el cupo configurado.');
     return Response.json({ disponible: 0, mensaje: 'No se pudo verificar el cupo. Las filas pendientes se conservan; intente más tarde.' }, { headers });
   }
 }
@@ -157,17 +158,23 @@ export async function POST(request: Request) {
     return error(422, `El radicado debe tener 23 dígitos. Recibimos ${radicado.length}.`);
   }
 
-  return consultaReciente(`${ipCliente(request.headers)}:${radicado}`, () => consultarRadicado(request, radicado));
+  const sesion=sesionConsulta(request);
+  return sesion?consultaReciente(`${sesion}:${radicado}`, () => consultarRadicado(request, radicado)):consultarRadicado(request,radicado);
+}
+
+function sesionConsulta(request:Request){
+ const token=request.headers.get('x-consulta-sesion');
+ return token&&/^[a-f0-9-]{36}$/.test(token)?token:null;
 }
 
 async function prepararCarga(request: Request, radicados: unknown) {
   if (!Array.isArray(radicados) || radicados.length > 300 || !radicados.every(r => typeof r === 'string' && /^\d{23}$/.test(r))) {
     return error(422, 'Envíe hasta 300 radicados de 23 dígitos.');
   }
-  const ip = ipCliente(request.headers);
+  const sesion = sesionConsulta(request);
   const resultados: Record<string, unknown> = {};
   for (const radicado of new Set(radicados)) {
-    const reciente = await consultaReciente.recuperar(`${ip}:${radicado}`);
+    const reciente = sesion?await consultaReciente.recuperar(`${sesion}:${radicado}`):undefined;
     if (reciente) resultados[radicado] = await reciente.json();
   }
   const capacidad = await GET(request);
@@ -182,7 +189,7 @@ async function consultarRadicado(request: Request, radicado: string) {
 
   try {
     if (!await reservarCupoConfigurado(ipCliente(request.headers), 1)) return error(429, "Se alcanzó el cupo de consultas en vivo de esta demostración. Explore los procesos de ejemplo o intente mañana.");
-  } catch { return error(503, "No se pudo verificar el cupo de consultas. No se realizó la consulta; intente más tarde."); }
+  } catch { console.error('[api/consulta] No se pudo reservar el cupo configurado.'); return error(503, "No se pudo verificar el cupo de consultas. No se realizó la consulta; intente más tarde."); }
 
   // Supuesto: entidad de origen en posiciones 6–7 (base uno).
   // Croma resuelve la corporación actual; esto no acredita cobertura del caso.

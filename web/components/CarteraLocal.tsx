@@ -6,7 +6,7 @@ import { ProcedenciaConsulta } from "./ProcedenciaConsulta";
 import { DatosPublicos } from "./DatosPublicos";
 import { procesosDelModo } from "@/lib/modo";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { textoCartera, estadoResultado, marcarLeida, parsearCartera, PORTAL_CPNU, urlSegura, type NovedadLocal, type ProcesoLocal } from "@/lib/cartera";
+import { estadoCartera, estadoResultado, marcarLeida, parsearCartera, PORTAL_CPNU, urlSegura, type NovedadLocal, type ProcesoLocal } from "@/lib/cartera";
 import { PestanasExpediente } from "./PestanasExpediente";
 import { LineaFechas } from "./FichaPestanas";
 import { DocumentosConsulta } from "./DocumentosConsulta";
@@ -21,11 +21,11 @@ function suscribir(callback: () => void) {
   window.addEventListener("storage", callback); window.addEventListener("atalaya-cartera", callback);
   return () => { window.removeEventListener("storage", callback); window.removeEventListener("atalaya-cartera", callback); };
 }
-function snapshot() { try { return textoCartera(); } catch { return "error"; } }
+function snapshot() { try { return JSON.stringify(estadoCartera()); } catch { return "error"; } }
 export function useCartera() {
-  const texto = useSyncExternalStore(suscribir, snapshot, () => "[]");
+  const texto = useSyncExternalStore(suscribir, snapshot, () => '{"procesos":[],"error":""}');
   return useMemo(() => {
-    try { return { procesos: procesosDelModo(parsearCartera(texto)), error: "" }; }
+    try { const estado=JSON.parse(texto); return { procesos: procesosDelModo(parsearCartera(JSON.stringify(estado.procesos))), error: String(estado.error) }; }
     catch { return { procesos: [] as ProcesoLocal[], error: "No se pudo leer su cartera local. El almacenamiento puede estar bloqueado o dañado." }; }
   }, [texto]);
 }

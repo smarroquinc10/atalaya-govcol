@@ -4,27 +4,30 @@ import {useSearchParams,useRouter} from 'next/navigation';
 import {useId,useMemo,useState,useSyncExternalStore} from 'react';
 import {useCuenta} from './SesionCuenta';
 import {TarjetaProfesional} from './TableroProfesional';
-import {AVISO_ENTIDAD,parsearEntidades,CLAVE_ENTIDADES,crearEstadoEntidad,dependenciasVisibles,esAdministrador,leerEntidades,guardarEntidad,cambiarDependencia,eliminarDependencia,asignarAbogado,asignarProceso,type EstadoEntidad} from '@/lib/entidades';
+import {AVISO_ENTIDAD,AVISO_ALMACENAMIENTO,parsearEntidades,crearEstadoEntidad,dependenciasVisibles,esAdministrador,leerEntidades,guardarEntidad,cambiarDependencia,eliminarDependencia,asignarAbogado,asignarProceso,type EstadoEntidad} from '@/lib/entidades';
+import {USUARIOS_DEMO} from '@/lib/demo-cuentas';
 import {CLAVE_CUENTAS,cuentasLocales,type Cuenta} from '@/lib/cuentas';
 import {PLAZOS,contarPlazos,plazoProceso} from '@/lib/mis-procesos';
 import {hoyBogota} from '@/lib/fechas';
 import {fechaHora} from '@/lib/formato';
 import {useCartera} from './CarteraLocal';
 function escuchar(fn:()=>void){window.addEventListener('storage',fn);window.addEventListener('atalaya-cartera',fn);return()=>{window.removeEventListener('storage',fn);window.removeEventListener('atalaya-cartera',fn);};}
-function snapshot(){return localStorage.getItem(CLAVE_ENTIDADES)??'[]';}
+function snapshot(){try{return JSON.stringify(leerEntidades());}catch{return 'error';}}
 function useEntidades(){const texto=useSyncExternalStore(escuchar,snapshot,()=> '[]');return useMemo(()=>{try{return {estados:parsearEntidades(texto),error:''};}catch{return {estados:[] as EstadoEntidad[],error:'No se pudieron leer las entidades guardadas.'};}},[texto]);}
 export function RotuloDependencia(){const c=useCuenta();const {estados}=useEntidades();if(c?.rol!=='abogado')return null;return estados.flatMap(s=>dependenciasVisibles(s,c)).map(d=><p key={d.id}>Dependencia: {d.nombre}</p>);}
 type Cambiar=(operacion:(s:EstadoEntidad)=>EstadoEntidad)=>void;
 export function Entidad({vista='resumen'}:{vista?:'resumen'|'dependencias'|'procesos'}){
  const c=useCuenta();const {estados,error}=useEntidades();const [mensaje,setMensaje]=useState('');
- if(c?.rol!=='entidad_admin')return null;
+ if(c?.rol!=='entidad_admin')return <section className="p-6"><h1>Acceso no autorizado</h1><p>Este tablero corresponde al administrador de una entidad.</p><Link href={c?.rol==='abogado'?'/bandeja':c?.rol==='despacho_judicial'?'/despacho':'/consulta'}>Volver a mi inicio</Link></section>;
+ if(!c.ficticio)return <p>El perfil Entidad está disponible solo en el modo demostración de este prototipo.</p>;
+ if(!c.organizacionId)return <p>Complete el nombre de la entidad en su registro.</p>;
  const s=estados.find(e=>esAdministrador(e,c))??crearEstadoEntidad(c);
  const cambiar:Cambiar=operacion=>{try{const actual=leerEntidades().find(e=>esAdministrador(e,c))??crearEstadoEntidad(c);guardarEntidad(operacion(actual),c);setMensaje('Cambios guardados.');}catch(e){setMensaje(e instanceof Error?e.message:'No se pudo guardar.');}};
- return <main className="mx-auto max-w-pagina px-4 py-8"><h1 className="titular text-titulo-1">{s.nombre}</h1><p className="my-3">Qué está viendo: una entidad pública de ejemplo, organizada por dependencias y abogados con procesos públicos asignados para este recorrido.</p><p className="my-4">{AVISO_ENTIDAD}</p><p role="status">{error||mensaje}</p>
+ return <section className="mx-auto max-w-pagina px-4 py-8"><h1 className="titular text-titulo-1">{s.nombre}</h1><p className="my-3">Qué está viendo: una entidad pública de ejemplo, organizada por dependencias y abogados con procesos públicos asignados para este recorrido.</p><p className="my-4">{AVISO_ENTIDAD}</p><p className="my-4">{AVISO_ALMACENAMIENTO}</p><p role="status">{error||mensaje}</p>
  {vista==='resumen'&&<ResumenEntidad s={s}/>}
  {vista==='dependencias'&&<><Dependencias s={s} c={c} cambiar={cambiar}/><Abogados s={s} c={c} cambiar={cambiar}/></>}
  {vista==='procesos'&&<><Asignar s={s} c={c} cambiar={cambiar}/><ProcesosEntidad s={s}/></>}
- </main>;
+ </section>;
 }
 function ResumenEntidad({s}:{s:EstadoEntidad}){
  const hoy=hoyBogota();return <section><h2 className="titular text-titulo-2">Resumen por dependencia</h2>{!s.dependencias.length&&<p>Cree una dependencia para empezar. <Link href="/entidad/dependencias">Crear dependencia</Link></p>}
@@ -36,7 +39,7 @@ function Dependencias({s,c,cambiar}:{s:EstadoEntidad;c:Cuenta;cambiar:Cambiar}){
 }
 function OpcionesDependencia({s}:{s:EstadoEntidad}){return <><option value="">Elija una dependencia</option>{s.dependencias.map(d=><option key={d.id} value={d.id}>{d.nombre}</option>)}</>;}
 function Abogados({s,c,cambiar}:{s:EstadoEntidad;c:Cuenta;cambiar:Cambiar}){
- return <section id="abogados"><h2 className="titular text-titulo-2">Asigne abogados</h2><p>Un abogado pertenece a una dependencia. Si lo cambia, sus procesos asignados pasan con él.</p><form className="my-4 grid gap-3" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const correo=String(f.get('correo')).trim().toLowerCase();cambiar(s=>{const siguiente=asignarAbogado(s,c,String(f.get('dependencia')),correo);const cuentas=cuentasLocales();const existente=cuentas.find(a=>a.correo===correo);if(existente&&existente.rol!=='abogado')throw Error('Este correo pertenece a otro perfil.');if(!existente)localStorage.setItem(CLAVE_CUENTAS,JSON.stringify([...cuentas,{id:correo,correo,nombre:correo,rol:'abogado',ficticio:true,autorizadoEn:new Date().toISOString()}]));return siguiente;});}}><label>Correo del abogado<input required type="email" name="correo" placeholder="abogado@example.com" className="block w-full border p-3"/></label><label>Dependencia<select required name="dependencia" className="block w-full border p-3"><OpcionesDependencia s={s}/></select></label><button className="enlace-tactil">Asignar abogado</button></form><ul>{s.miembros.map(m=><li key={m.correo}>{m.correo} · {s.dependencias.find(d=>d.id===m.dependenciaId)?.nombre}</li>)}</ul></section>;
+ return <section id="abogados"><h2 className="titular text-titulo-2">Asigne abogados</h2><p>Un abogado pertenece a una dependencia. Si lo cambia, sus procesos asignados pasan con él.</p><form className="my-4 grid gap-3" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const correo=String(f.get('correo')).trim().toLowerCase();cambiar(s=>{const cuentas=cuentasLocales();const existente=[...cuentas,...USUARIOS_DEMO].find(a=>a.correo===correo);const siguiente=asignarAbogado(s,c,String(f.get('dependencia')),correo,existente?.id);if(existente&&existente.rol!=='abogado')throw Error('Este correo pertenece a otro perfil.');if(!existente)localStorage.setItem(CLAVE_CUENTAS,JSON.stringify([...cuentas,{id:correo,correo,nombre:correo,rol:'abogado',ficticio:true,autorizadoEn:new Date().toISOString()}]));return siguiente;});}}><label>Correo del abogado<input required type="email" name="correo" placeholder="abogado@example.com" className="block w-full border p-3"/></label><label>Dependencia<select required name="dependencia" className="block w-full border p-3"><OpcionesDependencia s={s}/></select></label><button className="enlace-tactil">Asignar abogado</button></form><ul>{s.miembros.map(m=><li key={m.correo}>{m.correo} · {s.dependencias.find(d=>d.id===m.dependenciaId)?.nombre}</li>)}</ul></section>;
 }
 function Asignar({s,c,cambiar}:{s:EstadoEntidad;c:Cuenta;cambiar:Cambiar}){
  const [dep,setDep]=useState('');const {procesos}=useCartera();

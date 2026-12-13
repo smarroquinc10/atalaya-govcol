@@ -90,8 +90,8 @@ test('los perfiles retirados no acceden al espacio privado',()=>{
 test('14: acceso vence al cambiar el día civil de Bogotá',t=>{
   t.mock.timers.enable({apis:['Date'],now:new Date('2026-12-13T04:59:59Z')});
   const {permite}=require('../lib/cuentas.ts');
-  assert.equal(permite('abogado','ver',{propio:true,vence:'2026-12-12'}),true);
-  t.mock.timers.tick(1000);assert.equal(permite('abogado','ver',{propio:true,vence:'2026-12-12'}),false);
+  assert.equal(permite('abogado','ver',{propio:true,misma_organizacion:true,vence:'2026-12-12'}),true);
+  t.mock.timers.tick(1000);assert.equal(permite('abogado','ver',{propio:true,misma_organizacion:true,vence:'2026-12-12'}),false);
 });
 test('verificación pública rechaza documento y reserva el cupo de la IP antes del proveedor',async t=>{
   const configurada=require('../lib/consulta-configurada.ts');const profesional=require('../lib/verificacion-profesional.ts');

@@ -78,3 +78,10 @@ export function conservarConsulta(anterior: ResultadoConsulta | undefined, nueva
   if (nueva.ok || nueva.reservado || !anterior) return nueva;
   return { ...anterior, ok: false, parcial: true, mensaje: nueva.mensaje, ultimoIntento: nueva.ultimoIntento ?? intento };
 }
+
+/** Una ayuda solo se muestra si el texto publicado confirma un tipo conocido. */
+export function explicaActuacion(tipo:string,anotacion?:string|null){
+ const normal=(s:string)=>normalizarBusqueda(s).trim().replace(/\s+/g,' ');
+ const clave=normal(tipo);
+ return !!anotacion&&!!FRASES[clave]&&normal(anotacion).includes(clave);
+}

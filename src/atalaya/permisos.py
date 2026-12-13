@@ -1,7 +1,8 @@
 """Permisos de trabajo privado; los datos públicos se rigen por reserva de origen."""
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 MATRIZ = {
     "entidad_admin": dict.fromkeys(("ver", "exportar", "dependencias", "asignar"), "entidad"),
@@ -19,7 +20,7 @@ class Contexto:
     propio: bool = False
     asignado: bool = False
     equipo: bool = False
-    misma_organizacion: bool = True
+    misma_organizacion: bool = False
     reservado: bool = False
     reserva_fuente: bool = False
     revocado: bool = False
@@ -31,9 +32,9 @@ def permite(rol: str, accion: str, contexto: Contexto, *, hoy: date | None = Non
     c = contexto
     if rol == "despacho_judicial" and c.entidad_recurso:
         return False
-    if c.dependencia_recurso and c.dependencia_id != c.dependencia_recurso and rol != "entidad_admin":
+    if c.dependencia_recurso and (not c.entidad_id or c.entidad_id != c.entidad_recurso or (c.dependencia_id != c.dependencia_recurso and rol != "entidad_admin")):
         return False
-    if c.revocado or c.reserva_fuente or (c.vence is not None and c.vence < (hoy or date.today())):
+    if c.revocado or c.reserva_fuente or (c.vence is not None and c.vence < (hoy or datetime.now(ZoneInfo("America/Bogota")).date())):
         return False
     if not c.misma_organizacion:
         return False

@@ -1,6 +1,7 @@
 "use client";
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import {crearOperacionCarga} from '@/lib/operacion-carga';
 import { filtrarBandeja, SIN_FILTROS, tieneActuacionHoy, pendientesProceso } from '@/lib/bandeja';
 import { FiltrosDeBandeja, ResumenDelDia, EstadisticasBandeja } from './ResumenBandeja';
 import {RotuloDependencia} from './Entidad';
@@ -14,7 +15,6 @@ import { consultarPublico } from '@/lib/consulta-publica';
 import { MiniFases } from './FeedLocal';
 import { estimarFase, lineaTemporal } from '@/lib/fases';
 import { NotaSirna } from './NotaSirna';
-import { RevisionSirna } from './RevisionSirna';
 import { eventosProcesos } from '@/lib/vistas-proceso';
 import { PLAZOS, conservarConsulta, contarPlazos, filtrarPorPlazo, fuentesConsultadas, lecturaActuacion, plazoProceso, ultimaActuacion, type Plazo } from '@/lib/mis-procesos';
 
@@ -87,6 +87,8 @@ function AccionesTarjeta({ p }: { p: ProcesoLocal }) {
 }
 
 export function TableroProfesional() {
+  const cancelacion=useRef(new AbortController());
+  useEffect(()=>{cancelacion.current=new AbortController();return()=>cancelacion.current.abort();},[]);
   const { procesos, error } = useCartera();
   const cuenta = useCuenta();
   const juez = cuenta?.rol === 'despacho_judicial';
@@ -105,11 +107,13 @@ export function TableroProfesional() {
   const fallidos = propios.filter(p => p.resultado && (!p.resultado.ok || p.resultado.parcial));
   async function actualizar() {
     if (ocupado) return;
+    const operacion=crearOperacionCarga(cancelacion.current.signal);
     setOcupado(true);
     setMensaje('Consultando los procesos…');
     try {
       for (let inicio = 0; inicio < propios.length; inicio += 20) {
-        await consultarTanda(propios.slice(inicio, inicio + 20).map(p => p.radicado), consultarPublico, (r, estado, resultado) => {
+        await consultarTanda(propios.slice(inicio, inicio + 20).map(p => p.radicado), rad=>consultarPublico(rad,operacion.pedir), (r, estado, resultado) => {
+          operacion.comprobar();
           setMensaje(formatoRadicado(r) + ' · ' + estado);
           if (resultado) {
             const p = propios.find(p => p.radicado === r)!;
@@ -138,7 +142,7 @@ export function TableroProfesional() {
     <FiltrosDeBandeja procesos={propios} filtros={filtros} cambiar={f => { setFiltros(f); setLimite(10); }} />
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Filtrar por plazo">{PLAZOS.map(f => <button key={f.id} className="plazo-proceso" data-plazo={f.id} aria-pressed={plazo === f.id} onClick={() => { setPlazo(plazo === f.id ? '' : f.id); setLimite(10); }}>{f.forma} {f.nombre} · {cuentas[f.id]}</button>)}</div>
     <p className="my-3">Según el último vencimiento publicado. Por vencerse: hoy o dentro de cinco días calendario. Confirme en el expediente si el plazo sigue vigente.</p>
-    {[plazo, buscar].some(Boolean) && <button onClick={() => { setPlazo(''); setBuscar(''); setLimite(10); }}>Mostrar todos los procesos</button>}
+    {[plazo, buscar, ...Object.values(filtros)].some(Boolean) && <button onClick={() => { setPlazo(''); setBuscar(''); setFiltros(SIN_FILTROS); setLimite(10); }}>Mostrar todos los procesos</button>}
     <VacioProfesional propios={propios} visibles={visibles} error={error} />
     <div className="grid gap-4 lg:grid-cols-2">{visibles.slice(0, limite).map(p => <TarjetaProfesional key={p.radicado} p={p} hoy={hoy} juez={juez} />)}</div>
     {visibles.length > limite && <button onClick={() => setLimite(n => n + 10)}>Ver más procesos</button>}
@@ -146,7 +150,6 @@ export function TableroProfesional() {
     {juez && <details className="my-6"><summary>Tiempos observados por fase</summary><p>Días calendario entre actuaciones; no son términos legales.</p>{visibles.slice(0, limite).map(p => <TiemposProceso key={p.radicado} p={p} hoy={hoy} />)}</details>}
     <EstadisticasBandeja procesos={propios} hoy={hoy} />
     <FuentesProfesionales procesos={propios} />
-    {juez && <RevisionSirna />}
   </div>;
 }
 function TiemposProceso({ p, hoy }: { p: ProcesoLocal; hoy: string }) {

@@ -12,13 +12,13 @@ for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (module, filename) 
 const React = require('react');
 const { renderToStaticMarkup: render } = require('react-dom/server');
 
-test('las tarjetas del video muestran el catálogo real y separan los indicadores ilustrativos', () => {
+test('las tarjetas del video usan expedientes ficticios y contadores calculados', () => {
   const { BandejaVideo } = require('../components/video/BandejaVideo.tsx');
   const html = render(React.createElement(BandejaVideo));
   assert.match(html, /Mi bandeja/);
-  assert.match(html, /82 para revisar/);
+  assert.match(html, /11 para revisar/);
   assert.match(html, /Ejemplo ilustrativo/);
-  assert.match(html, /Juzgado 005 Civil del Circuito de Manizales/);
+  assert.match(html, /Despacho ficticio 1/);
   assert.doesNotMatch(html, /Marta Demo|EPS Ficticia/);
   for (const texto of ['No revisados', 'Especialidad', 'Fuente', '06:15', 'Cambió hoy']) assert.ok(html.includes(texto), texto);
 });
@@ -67,15 +67,14 @@ test('el relato renderiza las 17 escenas en orden y las cifras siempre incluyen 
   const { PresentacionVideo } = require('../components/video/PresentacionVideo.tsx');
   const html = render(React.createElement(PresentacionVideo));
   assert.deepEqual([...html.matchAll(/data-escena="(\d+)"/g)].map(m => Number(m[1])), Array.from({length:17},(_,i)=>i+1));
-  for (const texto of ['1.000 procesos','Ningún plazo perdido.','Proceso reservado','Ciudadano','Entidad','Juzgado','Público, sin cuenta']) assert.ok(html.includes(texto),texto);
+  for (const texto of ['1.000 procesos','Revise sus fechas.','Proceso reservado','Ciudadano','Entidad','Juzgado','Público, sin cuenta']) assert.ok(html.includes(texto),texto);
   assert.doesNotMatch(html, /\bIA\b|inteligencia artificial|[«»]/i);
 });
-test('las tarjetas conservan las fases literales como ejemplos, sin atribuírselas al caso real', () => {
-  const { FaseVideo } = require('../components/video/FaseVideo.tsx');
-  const inicial = render(React.createElement(FaseVideo,{indice:0}));
-  assert.match(inicial,/Fase 6 de 8: Audiencia de instrucción y juzgamiento/);
-  assert.match(inicial,/no corresponden al caso real/);
-  const vencida = render(React.createElement(FaseVideo,{indice:2,filtrada:true}));
-  assert.match(vencida,/data-color="vencido"/);
-  assert.match(vencida,/8 sin revisar/);
+test('la fase de un expediente ficticio es estable al filtrar', () => {
+ const {FaseVideo,faseVideo}=require('../components/video/FaseVideo.tsx');
+ const {procesosVideo}=require('../lib/video.ts');const p=procesosVideo()[0];
+ const a=render(React.createElement(FaseVideo,{radicado:p.radicado}));
+ const b=render(React.createElement(FaseVideo,{radicado:p.radicado,filtrada:true}));
+ assert.ok(a.includes(faseVideo(p.radicado).titulo));assert.ok(b.includes(faseVideo(p.radicado).titulo));
+ assert.match(a,/expediente ficticio/);assert.ok(!a.includes('caso real'));
 });

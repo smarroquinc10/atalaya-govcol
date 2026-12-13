@@ -28,7 +28,7 @@ function cargar(respuesta, limite = '20', limiteIp = 3) {
 
 function solicitud(radicado, ip = 'ficticia', origen = 'https://example.org') {
   return new Request('https://example.org/api/consulta', {
-    method: 'POST', headers: { origin: origen, host: 'example.org', 'x-forwarded-for': ip },
+    method: 'POST', headers: { origin: origen, host: 'example.org', 'x-consulta-sesion':'00000000-0000-4000-8000-000000000001', 'x-forwarded-for': ip },
     body: JSON.stringify({ radicado }),
   });
 }
@@ -39,7 +39,7 @@ test('la carga recupera consultas recientes antes de gastar el cupo restante y p
  const radicados=['17001310300520260010500','17001400300820260092700','11001310300120260000100']; // FICTICIO
  const previo=await(await post(solicitud(radicados[0]))).json();
  await post(solicitud(radicados[1]));
- const pedir=async(url,op)=>(op?.method==='POST'?post:get)(new Request('https://example.org'+url,{...op,headers:{...op?.headers,origin:'https://example.org',host:'example.org','x-forwarded-for':'ficticia'}}));
+ const pedir=async(url,op)=>(op?.method==='POST'?post:get)(new Request('https://example.org'+url,{...op,headers:{...op?.headers,origin:'https://example.org',host:'example.org','x-consulta-sesion':'00000000-0000-4000-8000-000000000001','x-forwarded-for':'ficticia'}}));
  const primera=await consultarCargaDirecta(radicados,{},()=>{},pedir);
  assert.match(primera.mensaje,/Listo: 3 de 3/);
  assert.deepEqual(primera.resultados[radicados[0]],{...previo,pendiente:false});
@@ -64,7 +64,7 @@ test('diez filas terminan con cuatro cupos restantes y seis copias recientes',as
  const {consultarCargaDirecta}=require('../lib/carga-directa.ts');
  const radicados=Array.from({length:10},(_,i)=>`17001310300520260010${i}00`);
  for(const r of radicados.slice(0,6))await post(solicitud(r));
- const pedir=async(url,op)=>post(new Request('https://example.org'+url,{...op,headers:{origin:'https://example.org',host:'example.org','x-forwarded-for':'ficticia'}}));
+ const pedir=async(url,op)=>post(new Request('https://example.org'+url,{...op,headers:{origin:'https://example.org',host:'example.org','x-consulta-sesion':'00000000-0000-4000-8000-000000000001','x-forwarded-for':'ficticia'}}));
  const carga=await consultarCargaDirecta(radicados,{},()=>{},pedir);
  assert.match(carga.mensaje,/Listo: 10 de 10/);
  assert.equal(Object.values(carga.resultados).filter(r=>r.ok&&!r.pendiente).length,10);
@@ -74,8 +74,8 @@ test('diez filas terminan con cuatro cupos restantes y seis copias recientes',as
 test('preparar valida el lote, exige mismo origen y no comparte copias entre clientes',async()=>{
  const {post,llamadas}=cargar({found:true,primary_case:{court:'Juzgado de prueba'},actions:[]});
  const radicado='17001310300520260010500';await post(solicitud(radicado));
- const preparar=(radicados,ip='otra',origin='https://example.org')=>post(new Request('https://example.org/api/consulta',{method:'POST',headers:{origin,host:'example.org','x-forwarded-for':ip},body:JSON.stringify({operacion:'preparar',radicados})}));
- const r=await preparar([radicado]);assert.equal(r.headers.get('cache-control'),'no-store');
+ const preparar=(radicados,ip='otra',origin='https://example.org')=>post(new Request('https://example.org/api/consulta',{method:'POST',headers:{origin,host:'example.org','x-consulta-sesion':'00000000-0000-4000-8000-000000000002','x-forwarded-for':ip},body:JSON.stringify({operacion:'preparar',radicados})}));
+ const r=await preparar([radicado],'ficticia');assert.equal(r.headers.get('cache-control'),'no-store');
  assert.deepEqual((await r.json()).resultados,{});
  assert.equal((await preparar([radicado],'ficticia','https://otro.example')).status,403);
  assert.equal((await preparar(['incorrecto'])).status,422);

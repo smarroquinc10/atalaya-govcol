@@ -22,7 +22,7 @@ function leerRecientes(dato: unknown, radicados: string[]): Resultados {
   const resultados: Resultados = {};
   for (const [radicado, resultado] of Object.entries(dato)) {
     if (!radicados.includes(radicado)) continue;
-    resultados[radicado] = leerReciente(resultado, radicado);
+    try{resultados[radicado] = leerReciente(resultado, radicado);}catch{ /* Esta fila se consultará de nuevo, sin bloquear las demás. */ }
   }
   return resultados;
 }
@@ -34,14 +34,14 @@ function leerReciente(resultado: unknown, radicado: string): ResultadoConsulta {
   return { ...dato, ok: true, radicado, pendiente: false };
 }
 
-async function consultarFila(radicado: string, pedir: typeof fetch): Promise<ResultadoConsulta> {
+async function consultarFila(radicado: string, pedir: typeof fetch, signal:AbortSignal): Promise<ResultadoConsulta> {
   try {
-    const r = await pedir('/api/consulta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ radicado }), signal: AbortSignal.timeout(90000) });
+    const r = await pedir('/api/consulta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ radicado }), signal: AbortSignal.any([signal,AbortSignal.timeout(90000)]) });
     const dato: unknown = await r.json();
     if (!dato || typeof dato !== 'object' || !('ok' in dato) || typeof dato.ok !== 'boolean') throw Error('Respuesta inválida');
-    return { ...dato, radicado, ok: r.ok && dato.ok, pendiente: r.status === 429 };
+    return { ...dato, radicado, ok: r.ok && dato.ok, pendiente: r.status === 429 || r.status >= 500 || r.status === 408, ...(r.status===429?{cupoAgotado:true}:{}) };
   } catch {
-    return { ok: false, radicado, mensaje: 'No se pudo consultar la fuente. Revise su conexión o consulte el portal oficial.' };
+    return { ok: false, pendiente:true, radicado, mensaje: 'No se pudo consultar la fuente. Revise su conexión o consulte el portal oficial.' };
   }
 }
 
@@ -57,7 +57,7 @@ function mensajeCarga(resumen: string, pausa: boolean, motivo: string, hayMas: b
 }
 
 /** Una tanda conserva sus resultados; el cupo limita las solicitudes, no las filas importadas. */
-export async function consultarCargaDirecta(radicados: string[], previos: Resultados, progreso: Progreso, pedir: typeof fetch = fetch, limite = 20) {
+export async function consultarCargaDirecta(radicados: string[], previos: Resultados, progreso: Progreso, pedir: typeof fetch = fetch, limite = 20, signal:AbortSignal = new AbortController().signal) {
   const resultados: Resultados = Object.fromEntries(radicados.filter(r => previos[r]).map(r => [r, previos[r]]));
   let pendientes = radicados.filter(r => !resultados[r] || resultados[r].pendiente);
   if (!pendientes.length) return { resultados, mensaje: `Listo: ${resumenCarga(radicados, resultados)}` };
@@ -69,13 +69,15 @@ export async function consultarCargaDirecta(radicados: string[], previos: Result
   pendientes = pendientes.filter(r => !resultados[r] || resultados[r].pendiente);
   const tanda = pendientes.slice(0, Math.min(limite, capacidad.disponible));
   let indice = 0, suspendido = false;
+  const cancelacion=new AbortController();
+  const combinado=AbortSignal.any([signal,cancelacion.signal]);
   async function trabajador() {
-    while (indice < tanda.length && !suspendido) {
+    while (indice < tanda.length && !suspendido && !combinado.aborted) {
       const radicado = tanda[indice++];
       progreso(radicado, { ok: false, pendiente: true, radicado, mensaje: 'Consultando la Rama Judicial' });
-      const resultado = await consultarFila(radicado, pedir);
+      const resultado = await consultarFila(radicado, pedir, combinado);
       resultados[radicado] = resultado;
-      if (resultado.pendiente) suspendido = true;
+      if (resultado.cupoAgotado){suspendido = true;cancelacion.abort();}
       progreso(radicado, resultado);
     }
   }

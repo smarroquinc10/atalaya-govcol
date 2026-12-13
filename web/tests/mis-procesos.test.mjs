@@ -131,7 +131,7 @@ test('bandeja combina hoy, pendientes, especialidad y fuente sin confundir consu
 test('ficha muestra metadatos, procedencia y regreso; nunca inventa especialidad civil',()=>{
  const {CabeceraFicha}=require('../components/CabeceraFicha.tsx');
  const html=render(React.createElement(CabeceraFicha,{proceso:p('11001310301220259045600')}));
- for(const texto of ['Volver a la bandeja','Copiar radicado','Clase de proceso','Especialidad','Sin dato en la fuente','Fuentes de este proceso']) assert.ok(html.includes(texto),texto);
+ for(const texto of ['Volver a Consultar','Copiar radicado','Clase de proceso','Especialidad','Sin dato en la fuente','Fuentes de este proceso']) assert.ok(html.includes(texto),texto);
  assert.doesNotMatch(html,/>civil</);
 });
 
@@ -142,13 +142,13 @@ test('sello expone huella completa y alcance sin garantía probatoria',()=>{
  for(const texto of ['Sello de procedencia','SHA-256',huella,'no acredita','CPNU']) assert.ok(html.includes(texto),texto);
 });
 
-test('URL del video reproduce la ficha y distingue el caso real de la actuación ilustrativa',()=>{
+test('la URL anterior del video redirige a la presentación y la ficha solo usa datos ficticios',()=>{
  const Pagina=require('../app/proceso/tutela-cartagena-003/page.tsx').default;
- const html=render(React.createElement(Pagina));
- assert.match(html,/Ejemplo ilustrativo/);
- assert.match(html,/Abrir ficha real completa/);
- assert.match(html,/Sello de procedencia/);
- assert.doesNotMatch(html,/Marta Demo|90021|EPS Ficticia/);
+ assert.throws(()=>Pagina(),e=>e.digest.includes('/presentacion/proceso/'));
+ const {FichaVideo}=require('../components/video/FichaVideo.tsx');
+ const html=render(React.createElement(FichaVideo));
+ assert.match(html,/Expediente ficticio/);assert.match(html,/Sello de procedencia/);
+ assert.doesNotMatch(html,/href="\/proceso\/|Manizales|76fa1be/);
 });
 
 test('despacho ofrece revisión manual, sin fingir verificación del correo',()=>{
@@ -164,7 +164,10 @@ test('actuación conserva texto literal, ayuda de lectura y documentos de todas 
  const proceso=p('11001310301220259045600');
  proceso.resultado.actuaciones=[{orden:1,tipo:'Sentencia',fecha:'2026-12-12',anotacion:'Decisión literal publicada',conDocumentos:false}];
  const html=render(React.createElement(LineaTiempo,{proceso}));
- for(const texto of ['Texto del despacho','Decisión literal publicada','Explicación en lenguaje claro','El despacho publicó una sentencia.','Documentos y anexos']) assert.ok(html.includes(texto),texto);
+ for(const texto of ['Texto del despacho','Decisión literal publicada','Documentos y anexos']) assert.ok(html.includes(texto),texto);
+ assert.ok(!html.includes('Explicación en lenguaje claro'));
+ proceso.resultado.actuaciones[0].anotacion='Sentencia publicada por el despacho';
+ assert.match(render(React.createElement(LineaTiempo,{proceso})),/Explicación en lenguaje claro/);
 });
 
 

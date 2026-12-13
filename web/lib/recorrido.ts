@@ -1,7 +1,7 @@
-import {activarCuenta,cerrarSesion,type Rol} from './cuentas';
+import {activarCuenta,cerrarSesion,cuentaDemo,type Rol} from './cuentas';
 import {USUARIOS_DEMO,procesosDemo,sembrarEntidad} from './demo-cuentas';
 import {CLAVE_CARTERA,parsearCartera} from './cartera';
-import {CLAVE_ENTIDADES,leerEntidades} from './entidades';
+import {claveEntidad} from './entidades';
 import {rutaInicial} from './acceso';
 
 export const PERFILES_RECORRIDO = [
@@ -19,9 +19,12 @@ function completarCartera(id:string){
  const faltantes=procesosDemo(id).filter(p=>!guardados.some(g=>g.radicado===p.radicado));
  if(faltantes.length)localStorage.setItem(clave(id),JSON.stringify([...guardados,...faltantes]));
 }
+const VERSION_RECORRIDO='atalaya.recorrido.sembrado.v2';
 export function asegurarRecorrido(){
+ if(localStorage.getItem(VERSION_RECORRIDO))return;
  for(const id of ['abogado-ejemplo','despacho-ejemplo'])completarCartera(id);
  sembrarEntidad();
+ localStorage.setItem(VERSION_RECORRIDO,'1');
  window.dispatchEvent(new Event('atalaya-cartera'));
 }
 export function cambiarPerfilRecorrido(rol:PerfilRecorrido):string{
@@ -35,13 +38,19 @@ export function cambiarPerfilRecorrido(rol:PerfilRecorrido):string{
 export function reiniciarRecorrido(){
  const privadas=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i));
  for(const k of privadas){
-  if(k?.startsWith('atalaya.')&&USUARIOS_DEMO.some(c=>k.endsWith(`.cuenta.${c.id}`)))localStorage.removeItem(k);
+  if(k?.startsWith('atalaya.entidades.v2.recorrido.')&&k.endsWith('.entidad-ejemplo'))localStorage.removeItem(k);
+  if(k?.startsWith('atalaya.')&&USUARIOS_DEMO.some(c=>k.endsWith(`.demo.cuenta.${c.id}`)))localStorage.removeItem(k);
  }
  for(const c of USUARIOS_DEMO){
   localStorage.removeItem(clave(c.id));
+  localStorage.removeItem(clave(c.id)+'.cola');
+  localStorage.removeItem(claveEntidad(c,'entidad-ejemplo'));
+  localStorage.removeItem(claveEntidad(c,'indice'));
   localStorage.removeItem(`atalaya.bienvenida.v2.${c.id}`);
  }
- localStorage.setItem(CLAVE_ENTIDADES,JSON.stringify(leerEntidades().filter(e=>e.id!=='entidad-ejemplo')));
- cerrarSesion();asegurarRecorrido();
+ localStorage.removeItem(VERSION_RECORRIDO);
+ const actual=cuentaDemo();
+ if(actual?.ficticio&&USUARIOS_DEMO.some(c=>c.id===actual.id))cerrarSesion();
+ asegurarRecorrido();
  return '/consulta';
 }

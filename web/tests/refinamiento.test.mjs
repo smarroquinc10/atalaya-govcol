@@ -74,8 +74,8 @@ test('registro profesional requiere tarjeta, nombre, correo y autorización', ()
   assert.equal(validarRegistro(datos).length,0);
   assert.ok(validarRegistro({...datos,nombre:''}).length);
   assert.ok(validarRegistro({...datos,autoriza:false}).length);
-  assert.equal(permite('ciudadano','revisar',{propio:true}),false);
-  assert.equal(permite('abogado','revisar',{propio:true}),true);
+  assert.equal(permite('ciudadano','revisar',{propio:true,misma_organizacion:true}),false);
+  assert.equal(permite('abogado','revisar',{propio:true,misma_organizacion:true}),true);
   assert.equal(permite('abogado','revisar',{}),false);
 });
 

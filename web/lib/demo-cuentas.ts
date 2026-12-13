@@ -1,4 +1,4 @@
-import * as catalogo from '../data/casos-reales.json';
+import {catalogo} from './catalogo';
 import {activarCuenta,cuentasLocales,cuentaDemo,type Cuenta} from './cuentas';
 import {buscarCuenta} from './acceso';
 import {claveCartera,novedadesResultado,type ResultadoConsulta} from './cartera';
@@ -30,7 +30,7 @@ const MIEMBROS_DEMO=DEPENDENCIAS_DEMO.flatMap(([id,,correos])=>correos.map(corre
 function completarEquipo(estado:EstadoEntidad,cuenta:Cuenta){
  for(const [id,nombre,correos] of DEPENDENCIAS_DEMO){
   if(!estado.dependencias.some(d=>d.id===id))estado=cambiarDependencia(estado,cuenta,id,nombre);
-  for(const correo of correos)if(!estado.miembros.some(m=>m.correo===correo))estado=asignarAbogado(estado,cuenta,id,correo);
+  for(const correo of correos)if(!estado.miembros.some(m=>m.correo===correo))estado=asignarAbogado(estado,cuenta,id,correo,USUARIOS_DEMO.find(c=>c.correo===correo)?.id);
  }
  return estado;
 }
@@ -52,8 +52,9 @@ function completarAbogadosSinProcesos(estado:EstadoEntidad,cuenta:Cuenta){
 }
 export function sembrarEntidad(){
  const cuenta=USUARIOS_DEMO.find(c=>c.id==='entidad-ejemplo')!;
- const previo=leerEntidades().find(e=>e.id===cuenta.organizacionId);
- const equipo=completarEquipo(previo??crearEstadoEntidad(cuenta),cuenta);
+ const previo=leerEntidades(cuenta).find(e=>e.id===cuenta.organizacionId);
+ if(previo)return;
+ const equipo=completarEquipo(crearEstadoEntidad(cuenta),cuenta);
  const estado=completarAbogadosSinProcesos(completarAsignaciones(equipo,cuenta),cuenta);
  if(JSON.stringify(previo)!==JSON.stringify(estado))guardarEntidad(estado,cuenta);
 }

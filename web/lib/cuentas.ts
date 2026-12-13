@@ -7,9 +7,9 @@ export type Rol = 'abogado' | 'despacho_judicial' | 'entidad_admin';
 export interface Contexto { entidad_id?:string; entidad_recurso?:string; dependencia_id?:string; dependencia_recurso?:string; propio?: boolean; asignado?: boolean; equipo?: boolean; misma_organizacion?: boolean; reservado?: boolean; reserva_fuente?: boolean; revocado?: boolean; vence?: string }
 export function permite(rol: string, accion: string, c: Contexto, hoy = hoyBogota()): boolean {
   if(rol==='despacho_judicial' && c.entidad_recurso) return false;
-  if(c.dependencia_recurso && c.dependencia_id!==c.dependencia_recurso && rol!=='entidad_admin') return false;
+  if(c.dependencia_recurso && (!c.entidad_id || c.entidad_id!==c.entidad_recurso || (c.dependencia_id!==c.dependencia_recurso && rol!=='entidad_admin'))) return false;
   if(c.revocado || c.reserva_fuente || (c.vence && c.vence < hoy)) return false;
-  if(c.misma_organizacion === false) return false;
+  if(c.misma_organizacion !== true) return false;
   if(c.reservado && !c.asignado && !c.propio) return false;
   const alcance = (matriz as Record<string,Record<string,string>>)[rol]?.[accion];
   return ({propios:!!c.propio,asignados:!!c.asignado,equipo:!!c.equipo,organizacion:true,entidad:!!c.entidad_id && c.entidad_id===c.entidad_recurso} as Record<string,boolean>)[alcance] ?? false;
@@ -67,7 +67,7 @@ export function repositorio(usuario:string, almacen:Storage):RepositorioCuentas 
 }
 export const CLAVE_CUENTA='atalaya.demo.cuenta';
 export function cuentaDemo():Cuenta|null { return parsearCuenta(localStorage.getItem(CLAVE_CUENTA)); }
-export function clavePrivada(base:string,cuenta:Cuenta|null=cuentaDemo()):string {return cuenta?`${base}.cuenta.${cuenta.id}`:base;}
+export function clavePrivada(base:string,cuenta:Cuenta|null=cuentaDemo()):string {return cuenta?`${base}${cuenta.ficticio?'.demo':''}.cuenta.${cuenta.id}`:base;}
 export function parsearCuenta(texto:string|null):Cuenta|null {
   try {const c=JSON.parse(texto??'null');return c && typeof c.id==='string' && typeof c.correo==='string' && Object.hasOwn(matriz,c.rol)?c:null;} catch {return null;}
 }

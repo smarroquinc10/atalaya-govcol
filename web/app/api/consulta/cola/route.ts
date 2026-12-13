@@ -20,6 +20,7 @@ export async function POST(request:Request) {
   } catch (e) {if(e instanceof LimiteLotesError)return Response.json({mensaje:e.message},{status:429});if(e instanceof RangeError)return Response.json({mensaje:e.message},{status:413});return Response.json({mensaje:'No se pudo preparar la cola persistente; su cartera local se conserva'},{status:503});}
 }
 export async function GET(request:Request) {
+  try{identidad(request);}catch{return Response.json({mensaje:'Identifique su sesión de carga.'},{status:401,headers:{'Cache-Control':'no-store'}});}
   if(new URL(request.url).searchParams.has('capacidades'))return Response.json({disponible:colaDisponible()},{headers:{'Cache-Control':'no-store'}});
   try {
     const {id}=identidad(request);const cola=colaConfigurada();let trabajos;

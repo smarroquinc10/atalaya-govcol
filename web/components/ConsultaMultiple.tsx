@@ -1,5 +1,4 @@
 "use client";
-import * as catalogo from '@/data/casos-reales.json';
 import { fechaHora as fechaVisible } from "@/lib/formato";
 import {flushSync} from 'react-dom';
 import Link from 'next/link';
@@ -13,7 +12,7 @@ import {consultarPublico,recordarConsulta} from '@/lib/consulta-publica';
 const boton='min-h-fila rounded-sello border border-control bg-hoja px-4 py-2 text-texto';
 export function ConsultaMultiple(){
  const id=useId();const cuenta=useCuenta();const campo=useRef<HTMLTextAreaElement>(null);const archivo=useRef<HTMLInputElement>(null);const bloqueo=useRef(false);
- const [texto,setTexto]=useState(catalogo.casos[0].radicado);const [importadas,setImportadas]=useState<FilaCarga[]|null>(null);
+ const [texto,setTexto]=useState('');const [importadas,setImportadas]=useState<FilaCarga[]|null>(null);
  const [resultados,setResultados]=useState<Record<string,{estado:string;resultado?:ResultadoConsulta}>>({});
  const [ocupado,setOcupado]=useState(false);const [mensaje,setMensaje]=useState('');const [limite,setLimite]=useState(10);const [limiteResultados,setLimiteResultados]=useState(10);
  const filas=importadas??leerEntrada(texto);const validas=filas.filter(f=>f.estado==='valida');

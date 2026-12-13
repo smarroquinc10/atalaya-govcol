@@ -1,4 +1,3 @@
-import { TableroProfesional } from '@/components/TableroProfesional';
-import { Dinamico } from '@/components/Dinamico';
-import { BandejaVideo } from '@/components/video/BandejaVideo';
-export default function Pagina() { return <div className="video-route"><p className="mx-auto max-w-pagina px-4 py-4">Qué está viendo: una cartera de procesos públicos de ejemplo, con actuaciones, estado de plazos y agenda; no acredita representación.</p><BandejaVideo completa /><details className="v-cartera-real" open><summary>Mi cartera guardada · consultas y seguimiento</summary><p>Los controles siguientes trabajan con sus procesos guardados. Los ejemplos del video permanecen separados.</p><Dinamico><TableroProfesional /></Dinamico></details></div>; }
+import {TableroProfesional} from '@/components/TableroProfesional';
+import {Dinamico} from '@/components/Dinamico';
+export default function Pagina(){return <section className="mx-auto max-w-pagina px-4 py-8"><h1 className="titular text-titulo-1">Mi bandeja</h1><p>Qué está viendo: su cartera de procesos públicos, con actuaciones, fechas y agenda según la última consulta.</p><Dinamico><TableroProfesional/></Dinamico></section>;}

@@ -1,4 +1,4 @@
-import * as catalogo from '../data/casos-reales.json';
+
 
 export const FUENTES_VIDEO = ['CPNU', 'SAMAI', 'Publicaciones Procesales', 'SIUGJ', 'SGDE', 'Correo'];
 export function radicadoVideo(valor: string) {
@@ -11,7 +11,7 @@ export const ESCENAS = [
   { id: 'marca', inicio: 24, fin: 34, titulo: 'Atalaya GovCol' },
   { id: 'registro', inicio: 34, fin: 36, titulo: 'Registrar varios procesos' },
   { id: 'fuentes', inicio: 36, fin: 40, titulo: 'Seis fuentes, una sola bandeja' },
-  { id: 'bandeja', inicio: 40, fin: 44, titulo: 'Cada mañana, solo lo que cambió' },
+  { id: 'bandeja', inicio: 40, fin: 44, titulo: 'Consulte y revise los cambios' },
   { id: 'escala', inicio: 44, fin: 45, titulo: '1.000 procesos' },
   { id: 'filtros', inicio: 45, fin: 49, titulo: 'Hoy · No revisados' },
   { id: 'documento', inicio: 49, fin: 54, titulo: 'Auto que fija fecha de audiencia' },
@@ -33,11 +33,14 @@ export function verificarSirnaIlustrativo(correo: string, radicado: string) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim()) || !/^\d{23}$/.test(radicado)) return 'invalido';
   return correo.trim().toLowerCase() === 'abogado1@example.com' ? 'vigente' : 'no_figura';
 }
+// Identificadores sintéticos, estables y sin municipio real (00000).
 export function procesosVideo() {
-  return catalogo.casos.filter(c => c.resultado?.encontrado).map((c, i) => ({
-    radicado: c.radicado, resultado: c.resultado!,
-    especialidad: /administrativ/i.test(c.resultado?.despacho ?? '') ? 'contencioso' : 'civil',
-    cambio: i === 1 || i === 2, revisado: i === 0,
+  return Array.from({length:12},(_,i)=>({
+    radicado:`0000031030002099${String(i+1).padStart(5,'0')}00`,
+    resultado:{ok:true,encontrado:true,demostracion:true,despacho:`Despacho ficticio ${i+1}`,
+      fuente:i%2?'SAMAI (simulado)':'CPNU (simulado)',consultado:'2026-12-11T11:15:00Z',
+      actuaciones:[{tipo:'Auto de ejemplo',fecha:'2026-12-11'}]},
+    especialidad:i%2?'contencioso':'civil',cambio:i===1||i===2,revisado:i===0,
   }));
 }
 export type ProcesoVideo = ReturnType<typeof procesosVideo>[number];

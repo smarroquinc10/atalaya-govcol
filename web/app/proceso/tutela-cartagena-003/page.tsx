@@ -1,3 +1,2 @@
-import { FichaVideo } from '@/components/video/FichaVideo';
-export const metadata = { title: 'Proceso del video · ficha y procedencia', robots: { index: false, follow: false } };
-export default function Pagina() { return <div className="video-route"><FichaVideo /></div>; }
+import {redirect} from 'next/navigation';
+export default function Pagina(){redirect('/presentacion/proceso/00000310300020990000100');} // FICTICIO: expediente exclusivo del video

@@ -29,3 +29,12 @@ export function restaurarCarga(texto: string | null): { filas: FilaCarga[]; resu
   }
   return { filas, resultados };
 }
+
+export function fusionarResultados(previos:Record<string,ResultadoConsulta>,nuevos:Record<string,ResultadoConsulta>){
+ const fusion={...previos};
+ for(const [radicado,resultado] of Object.entries(nuevos)){
+  if(resultado.pendiente&&fusion[radicado]?.ok&&!fusion[radicado].pendiente)continue;
+  fusion[radicado]=resultado;
+ }
+ return fusion;
+}

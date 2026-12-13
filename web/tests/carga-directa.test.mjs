@@ -36,7 +36,7 @@ test('no confunde fallas de fuente con éxito y rechaza capacidades mal formadas
  const {consultarCargaDirecta}=require('../lib/carga-directa.ts');
  await assert.rejects(()=>consultarCargaDirecta(['a'],{},()=>{},async()=>Response.json({disponible:-1})),/formato/);
  const r=await consultarCargaDirecta(['a'],{},()=>{},async(url,op)=>JSON.parse(op.body).operacion==='preparar'?Response.json({disponible:1}):Response.json({ok:false,mensaje:'Fuente sin respuesta'},{status:502}));
- assert.match(r.mensaje,/0 consultas respondidas y 1 sin respuesta/);assert.equal(r.resultados.a.ok,false);
+ assert.equal(r.resultados.a.pendiente,true);assert.equal(r.resultados.a.ok,false);
 });
 
 test('restaurar una carga valida los datos y excluye resultados reservados o ajenos',()=>{

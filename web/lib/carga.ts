@@ -93,10 +93,11 @@ export function plantilla(): DatosFila[] {
   }));
 }
 
+const textoSeguro=(valor:string)=>/^[\s]*[=+@\-]/.test(valor)?`'${valor}`:valor;
 export function crearLibro(filas: DatosFila[]) {
   const libro = XLSX.utils.book_new();
   const corte = new Date().toISOString();
-  const seguras = filas.map(f => Object.fromEntries(Object.entries({ ...f, "fecha de corte": corte, "estado de las fuentes": f.estado || "Sin consultar" }).map(([k, v]) => [k, /^[\s]*[=+@\-]/.test(v) ? `'${v}` : v])));
+  const seguras = filas.map(f => Object.fromEntries(Object.entries({ ...f, "fecha de corte": corte, "estado de las fuentes": f.estado || "Sin consultar" }).map(([k, v]) => [textoSeguro(k), textoSeguro(v)])));
   const hoja = XLSX.utils.json_to_sheet(seguras, { header: [...COLUMNAS] });
   hoja["!cols"] = COLUMNAS.map(c => ({ wch: c === "radicado" ? 28 : 26 }));
   XLSX.utils.book_append_sheet(libro, hoja, "Procesos");

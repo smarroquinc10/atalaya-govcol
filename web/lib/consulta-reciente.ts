@@ -7,10 +7,10 @@ function reutilizable(respuesta: Response, dato: Record<string, unknown>) {
  * El límite acota la memoria de cada instancia del servidor.
  */
 export function crearConsultasRecientes(ahora = Date.now, vigencia = 300_000) {
-  const entradas = new Map<string, { vence: number; respuesta: Promise<Response> }>();
+  const entradas = new Map<string, { vence: number; respuesta: Promise<Response>; completa?: boolean }>();
   async function recuperar(clave: string): Promise<Response | undefined> {
     const entrada = entradas.get(clave);
-    if (!entrada || entrada.vence <= ahora()) return;
+    if (!entrada || !entrada.completa || entrada.vence <= ahora()) return;
     try {
       const respuesta = await entrada.respuesta;
       const dato = await respuesta.clone().json();
@@ -20,13 +20,17 @@ export function crearConsultasRecientes(ahora = Date.now, vigencia = 300_000) {
   async function consultar(clave: string, cargar: () => Promise<Response>): Promise<Response> {
     for (const [id, entrada] of entradas) if (entrada.vence <= ahora()) entradas.delete(id);
     const previa = entradas.get(clave);
-    if (previa) return (await previa.respuesta).clone();
+    if (previa) {
+      const respuesta=await previa.respuesta;
+      if(reutilizable(respuesta,await respuesta.clone().json()))return respuesta.clone();
+    }
     if (entradas.size >= 100) entradas.delete(entradas.keys().next().value!);
-    const entrada = { vence: ahora() + vigencia, respuesta: Promise.resolve().then(cargar) };
+    const entrada: {vence:number;respuesta:Promise<Response>;completa?:boolean} = { vence: ahora() + vigencia, respuesta: Promise.resolve().then(cargar) };
     entradas.set(clave, entrada);
     try {
       const respuesta = await entrada.respuesta;
       const dato = await respuesta.clone().json();
+      entrada.completa=true;
       if (!reutilizable(respuesta, dato)) {
         if (entradas.get(clave) === entrada) entradas.delete(clave);
       }

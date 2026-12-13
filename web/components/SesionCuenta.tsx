@@ -1,5 +1,5 @@
 "use client";
-import {useMemo,useSyncExternalStore,type ReactNode} from 'react';
+import {Fragment,useMemo,useSyncExternalStore,type ReactNode} from 'react';
 import {usePathname} from 'next/navigation';
 import Link from 'next/link';
 import {CLAVE_CUENTA,parsearCuenta} from '@/lib/cuentas';
@@ -10,5 +10,5 @@ export function useCuenta(){const texto=useSyncExternalStore(escuchar,snapshot,(
 export function SesionCuenta({children}:{children:ReactNode}){
  const ruta=usePathname();const cuenta=useCuenta();
  const contenido=esRutaInterna(ruta)&&!puedeRuta(cuenta?.rol??null,ruta)?<section className="mx-auto max-w-lectura p-6"><h1 className="titular text-titulo-1">Inicie sesión para continuar</h1><p>Esta vista requiere un perfil profesional habilitado.</p><Link className="enlace-tactil" href="/ingresar">Iniciar sesión</Link></section>:children;
- return <>{cuenta&&<div className="border-b border-filete bg-hoja-2 px-4 py-2 text-meta"><div className="mx-auto max-w-pagina">Está viendo como {nombreRol(cuenta.rol)} · <Link href="/seleccionar-perfil">Cambiar de perfil</Link> · <Link href="/mi-cuenta">Mi cuenta</Link></div></div>}{contenido}</>;
+ return <>{cuenta&&<div className="border-b border-filete bg-hoja-2 px-4 py-2 text-meta"><div className="mx-auto max-w-pagina">Está viendo como {nombreRol(cuenta.rol)} · <Link href="/seleccionar-perfil">Cambiar de perfil</Link> · <Link href="/mi-cuenta">Mi cuenta</Link></div></div>}<Fragment key={`${cuenta?.ficticio?'recorrido':'cuenta'}:${cuenta?.id}:${cuenta?.rol}`}>{contenido}</Fragment></>;
 }

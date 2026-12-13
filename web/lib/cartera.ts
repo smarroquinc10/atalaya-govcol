@@ -15,6 +15,7 @@ export interface ActuacionConsulta {
   conDocumentos: boolean; anexos?: Anexo[]; documentosUrl?: string | null;
 }
 export interface ResultadoConsulta {
+  cupoAgotado?:boolean;
   avisoSello?: string;
   tipo?: string | null; clase?: string | null; subclase?: string | null; ubicacion?: string | null; departamento?: string | null;
   parcial?: boolean; ultimoIntento?: string; ultimaConsultaExitosa?: string;
@@ -38,14 +39,15 @@ export interface NovedadLocal {
   conDocumentos: boolean; leida: boolean; lectura?: string; documentosUrl?: string | null;
 }
 export interface ProcesoLocal {
+  origenEntidad?:string;
   historialDespachos?: {nombre:string;observado:string}[];
   bitacora?: import('./revisiones').EventoRevision[];
   radicado: string; datos: Record<string, string>; resultado?: ResultadoConsulta; novedades: NovedadLocal[];
 }
 export const CLAVE_CARTERA = "atalaya.cartera.v1";
 export function claveCartera() {
-  const cuenta = JSON.parse(localStorage.getItem('atalaya.demo.cuenta') ?? 'null');
-  return cuenta?.id ? `${CLAVE_CARTERA}.demo.${cuenta.id}` : CLAVE_CARTERA;
+  const cuenta = cuentaDemo();
+  return cuenta?.id ? `${CLAVE_CARTERA}.${cuenta.ficticio?'demo':'cuenta'}.${cuenta.id}` : CLAVE_CARTERA;
 }
 export const PORTAL_CPNU = "https://consultaprocesos.ramajudicial.gov.co/Procesos/NumeroRadicacion";
 export const PORTAL_PUBLICACIONES = "https://publicacionesprocesales.ramajudicial.gov.co/";
@@ -93,16 +95,17 @@ export function unirNovedades(previas: NovedadLocal[], nuevas: NovedadLocal[]): 
 }
 
 export function unirCartera(previa: ProcesoLocal[], entradas: ProcesoLocal[]): ProcesoLocal[] {
-  const mapa = new Map(previa.map(p => [p.radicado, p]));
+  const clave=(p:ProcesoLocal)=>JSON.stringify([p.origenEntidad??null,p.radicado]);
+  const mapa = new Map(previa.map(p => [clave(p), p]));
   for (const p of entradas) {
-    const anterior = mapa.get(p.radicado);
+    const anterior = mapa.get(clave(p));
     const novedades=unirNovedades(anterior?.novedades??[],p.novedades);
     const r=p.resultado;
     const completa=r?.ok && !r.parcial && r.encontrado && r.totalActuaciones === r.actuaciones?.length;
     const recibidas=new Set(p.novedades.map(n=>n.id));
     const bitacora=[...new Map([...(anterior?.bitacora??[]),...(p.bitacora??[])].map(e=>[JSON.stringify(e),e])).values()];
     const resultado = r ? {...r,ultimaConsultaExitosa:r.ultimaConsultaExitosa ?? (r.fuente===anterior?.resultado?.fuente?anterior?.resultado?.ultimaConsultaExitosa:undefined)} : anterior?.resultado;
-    mapa.set(p.radicado, { ...anterior, ...p, bitacora, historialDespachos:historialDespachos(anterior,p), resultado, novedades: completa?novedades.map(n=>n.fuente===r.fuente&&!recibidas.has(n.id)&&n.estadoPublicacion!=='ya_no_publicada'?{...n,estadoPublicacion:'ya_no_publicada',revisada:false}:n):novedades });
+    mapa.set(clave(p), { ...anterior, ...p, bitacora, historialDespachos:historialDespachos(anterior,p), resultado, novedades: completa?novedades.map(n=>n.fuente===r.fuente&&!recibidas.has(n.id)&&n.estadoPublicacion!=='ya_no_publicada'?{...n,estadoPublicacion:'ya_no_publicada',revisada:false}:n):novedades });
   }
   return [...mapa.values()];
 }
@@ -131,15 +134,20 @@ export function parsearCartera(texto: string): ProcesoLocal[] {
   if (!Array.isArray(valor) || !valor.every(esProceso)) throw new Error("No se pudo leer la cartera guardada. No se sobrescribieron sus datos.");
   return valor.filter(p=>!p.resultado?.reservado);
 }
-export function textoCartera():string {
- const propios=parsearCartera(localStorage.getItem(claveCartera())??"[]");
- return JSON.stringify([...new Map([...propios,...procesosEntidad(cuentaDemo())].map(p=>[p.radicado,p])).values()]);
+export function estadoCartera(){
+ const propios=parsearCartera(localStorage.getItem(claveCartera())??'[]');
+ try {
+  const personales=new Set(propios.map(p=>p.radicado));
+  return {procesos:[...propios,...procesosEntidad(cuentaDemo()).filter(p=>!personales.has(p.radicado))],error:''};
+ }catch{return {procesos:propios,error:'No se pudieron leer las asignaciones de entidad. Su cartera personal sigue disponible; los datos dañados no se sobrescribieron.'};}
 }
+export function textoCartera():string {return JSON.stringify(estadoCartera().procesos);}
 export function leerCartera(): ProcesoLocal[] {return parsearCartera(textoCartera());}
 function persistirCartera(cartera:ProcesoLocal[]){
- const c=cuentaDemo();const compartidos=new Set(procesosEntidad(c).map(p=>p.radicado));
- if(c)guardarProcesosEntidad(c,cartera);
- localStorage.setItem(claveCartera(),JSON.stringify(cartera.filter(p=>!compartidos.has(p.radicado))));
+ const c=cuentaDemo();
+ const privados=cartera.filter(p=>!p.origenEntidad);
+ localStorage.setItem(claveCartera(),JSON.stringify(privados));
+ if(c)guardarProcesosEntidad(c,cartera.filter(p=>!!p.origenEntidad));
 }
 
 export function guardarCartera(entradas: ProcesoLocal[]) {
@@ -160,7 +168,7 @@ function exigirEscritura() {if(!cuentaDemo()) throw new Error('Inicie sesión pa
 
 export function revisarSeleccion(seleccion:Record<string,string[]>, deshacer?:Record<string,EventoRevision[]>) {
   const cuenta=JSON.parse(localStorage.getItem('atalaya.demo.cuenta')??'null');
-  if(cuenta && !permite(cuenta.rol,'revisar',{propio:true,asignado:true})) throw new Error('Su rol no permite marcar revisiones.');
+  if(cuenta && !permite(cuenta.rol,'revisar',{propio:true,asignado:true,misma_organizacion:true})) throw new Error('Su rol no permite marcar revisiones.');
   const autor=cuenta?.id??'demostracion';
   const fecha=new Date().toISOString(); const eventos:Record<string,EventoRevision[]>={};
   const cartera=leerCartera().map(p=>{
