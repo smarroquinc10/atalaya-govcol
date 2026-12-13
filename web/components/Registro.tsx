@@ -9,6 +9,7 @@ import { DatosPublicos } from "./DatosPublicos";
 import { DocumentosConsulta } from "./DocumentosConsulta";
 import { estadoResultado, guardarCartera, novedadesResultado, PORTAL_CPNU, urlSegura, type ResultadoConsulta } from "@/lib/cartera";
 import { esRadicadoValido, formatoRadicado } from "@/lib/formato";
+import { useCuenta } from './SesionCuenta';
 
 export function ConsultaEnVivo() {
   const [radicado, setRadicado] = useState("");
@@ -61,6 +62,7 @@ export function ConsultaEnVivo() {
 }
 
 function ResultadoIndividual({ res, guardar }: { res: ResultadoConsulta; guardar: () => void }) {
+  const cuenta=useCuenta();
   if(res.reservado) return <p role="status" className="my-4 text-ui">Reservado en la fuente oficial. No se muestran datos ni se agrega a la cartera.</p>;
   return <article className="mt-5 min-w-0 border-t-2 border-filete-fuerte py-5">
     <h3 className="text-cuerpo font-semibold">{estadoResultado(res)}</h3>
@@ -72,7 +74,7 @@ function ResultadoIndividual({ res, guardar }: { res: ResultadoConsulta; guardar
     <ProcedenciaConsulta fuente={res.fuente} consultado={res.ok ? res.consultado : undefined} enlace={res.enlace} />
     <div className="mt-3 flex flex-wrap gap-4">
       <PortalIndividual res={res} />
-      <button onClick={guardar} className="min-h-fila border border-control bg-hoja px-4 text-ui">Guardar en mi cartera</button>
+      {cuenta?.rol!=='auditor'?<button onClick={guardar} className="min-h-fila border border-control bg-hoja px-4 text-ui">Guardar en mi cartera</button>:<p>Su perfil permite consultar, sin modificar la cartera.</p>}
     </div>
   </article>;
 }

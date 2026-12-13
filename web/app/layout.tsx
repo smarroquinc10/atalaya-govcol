@@ -8,6 +8,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import { BarraGovco } from "@/components/BarraGovco";
 import { Navegacion } from "@/components/Navegacion";
 import { Pie } from "@/components/Pie";
+import { SesionCuenta } from '@/components/SesionCuenta';
 import "./globals.css";
 
 /*
@@ -63,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={<div className="h-14" aria-label="Cargando navegación" />}><Navegacion /></Suspense>
         <main id="contenido" className="flex-1">
           <PrimerRecorrido />
-          {children}
+          <SesionCuenta>{children}</SesionCuenta>
         </main>
         <Pie />
         <BarraAccesibilidad />

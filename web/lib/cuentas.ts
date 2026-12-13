@@ -1,5 +1,6 @@
 import * as matriz from "../data/permisos.json";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { EstadoVerificacion } from './verificacion-profesional';
 
 export type Rol = keyof typeof matriz;
 export interface Contexto { propio?: boolean; asignado?: boolean; equipo?: boolean; misma_organizacion?: boolean; reservado?: boolean; reserva_fuente?: boolean; revocado?: boolean; vence?: string }
@@ -11,6 +12,7 @@ export function permite(rol: string, accion: string, c: Contexto, hoy = new Date
   return ({propios:!!c.propio,asignados:!!c.asignado,equipo:!!c.equipo,organizacion:c.misma_organizacion !== false} as Record<string,boolean>)[alcance] ?? false;
 }
 export const PERFILES = {
+  despacho_judicial: ['Despacho judicial','Consulte el consolidado y las solicitudes de acceso.'],
   ciudadano: ['Ciudadano','Consulte sus procesos y siga sus movimientos.'],
   abogado_independiente: ['Abogado independiente','Organice su cartera y revise las novedades.'],
   firma: ['Firma de abogados','Asigne procesos y coordine a su equipo.'],
@@ -18,18 +20,27 @@ export const PERFILES = {
   empresa: ['Empresa','Reúna el seguimiento de su equipo jurídico.'],
   consultorio: ['Consultorio jurídico','Supervise la cartera y el relevo de estudiantes.'],
 } as const;
-export interface Registro { nombre:string; correo:string; perfil:keyof typeof PERFILES; organizacion?:string; ciudad?:string; participacion?:string; autoriza:boolean }
-export interface Cuenta { id:string; nombre:string; correo:string; rol:Rol; organizacion?:string; organizacionId?:string; autorizadoEn:string }
+export interface Registro { nombre:string; correo:string; perfil:keyof typeof PERFILES; organizacion?:string; ciudad?:string; participacion?:string; autoriza:boolean; rolOrganizacion?:Rol; tarjeta?:string; codigoDespacho?:string }
+export interface Cuenta { id:string; nombre:string; correo:string; rol:Rol; organizacion?:string; organizacionId?:string; autorizadoEn:string; verificacion?:EstadoVerificacion; ficticio?:boolean; tarjeta?:string; codigoDespacho?:string }
+export const ROLES_ORGANIZACION:Record<string,Rol[]>={firma:['socio','asociado','dependiente_judicial','auditor'],entidad_publica:['jefe_juridico','abogado_planta','contratista','auditor']};
 export interface Miembro { id:string; correo:string; rol:Rol; suplente?:string; vence?:string; revocado?:boolean }
 export function validarRegistro(d: Registro): string[] {
   const errores: string[] = [];
   if(!d.nombre.trim()) errores.push('Escriba su nombre.');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)) errores.push('Revise su correo.');
   if(!(d.perfil in PERFILES)) errores.push('Elija un perfil.');
-  if(!['ciudadano','abogado_independiente'].includes(d.perfil) && !d.organizacion?.trim()) errores.push('Escriba el nombre de la organización.');
+  if(!['ciudadano','abogado_independiente','despacho_judicial'].includes(d.perfil) && !d.organizacion?.trim()) errores.push('Escriba el nombre de la organización.');
+  errores.push(...validarProfesional(d));
   if(d.perfil==='ciudadano' && (!d.ciudad || !d.participacion)) errores.push('Elija su ubicación y cómo participa.');
   if(!d.autoriza) errores.push('Autorice el tratamiento de datos para continuar.');
   return errores;
+}
+function validarProfesional(d:Registro):string[] {
+  if(d.perfil==='abogado_independiente' && !d.tarjeta?.trim()) return ['Escriba su tarjeta profesional ficticia.'];
+  if(d.perfil==='despacho_judicial' && !/^\d{12}$/.test(d.codigoDespacho??'')) return ['Escriba el código de despacho de 12 dígitos.'];
+  const roles=ROLES_ORGANIZACION[d.perfil];
+  if(roles && !roles.includes(d.rolOrganizacion as Rol)) return ['Elija su rol en la organización.'];
+  return [];
 }
 export type TablaPrivada = 'carteras' | 'terminos_usuario' | 'revisiones_usuario';
 export interface RepositorioCuentas {
@@ -65,17 +76,35 @@ export function repositorio(usuario:string, almacen:Storage):RepositorioCuentas 
   return url && clave ? new RepositorioSupabase(createClient(url,clave,{auth:{persistSession:false}})) : new RepositorioLocal(usuario,almacen);
 }
 export const CLAVE_CUENTA='atalaya.demo.cuenta';
-export function cuentaDemo():Cuenta|null { return JSON.parse(localStorage.getItem(CLAVE_CUENTA) ?? 'null'); }
+export function cuentaDemo():Cuenta|null { return parsearCuenta(localStorage.getItem(CLAVE_CUENTA)); }
+export function clavePrivada(base:string,cuenta:Cuenta|null=cuentaDemo()):string {return cuenta?`${base}.cuenta.${cuenta.id}`:base;}
+export function parsearCuenta(texto:string|null):Cuenta|null {
+  try {const c=JSON.parse(texto??'null');return c && typeof c.id==='string' && typeof c.correo==='string' && Object.hasOwn(matriz,c.rol)?c:null;} catch {return null;}
+}
+export const CLAVE_CUENTAS='atalaya.demo.cuentas';
+export function cuentasLocales():Cuenta[] {
+  const lista:unknown=JSON.parse(localStorage.getItem(CLAVE_CUENTAS)??'[]');
+  if(!Array.isArray(lista)) throw new Error('No se pudieron leer las cuentas guardadas.');
+  return lista.map(c=>parsearCuenta(JSON.stringify(c))).filter((c):c is Cuenta=>c!==null);
+}
+export function activarCuenta(cuenta:Cuenta) {
+  localStorage.setItem(CLAVE_CUENTA,JSON.stringify(cuenta));
+  window.dispatchEvent(new Event('atalaya-cuentas')); window.dispatchEvent(new Event('atalaya-cartera'));
+}
+export function cerrarSesion() {localStorage.removeItem(CLAVE_CUENTA);window.dispatchEvent(new Event('atalaya-cuentas'));window.dispatchEvent(new Event('atalaya-cartera'));}
 export function claveMiembros(cuenta:Cuenta):string { return `atalaya.demo.miembros.${cuenta.organizacionId}`; }
 export function guardarMiembros(cuenta:Cuenta, miembros:Miembro[]) {
   if(!cuenta.organizacionId || !permite(cuenta.rol,'administrar_miembros',{})) throw new Error('Su rol no permite administrar miembros.');
   if(miembros.some(m=>!m.correo.endsWith('@example.com') || !(m.rol in matriz))) throw new Error('Revise el correo ficticio y el rol.');
   localStorage.setItem(claveMiembros(cuenta),JSON.stringify(miembros));window.dispatchEvent(new Event('atalaya-cuentas'));
 }
-export function registrarDemo(d:Registro):Cuenta {
+export function registrarDemo(d:Registro,verificacion:EstadoVerificacion='pendiente'):Cuenta {
   const errores=validarRegistro(d); if(errores.length) throw new Error(errores.join(' '));
   if(!d.correo.endsWith('@example.com')) throw new Error('Use un correo @example.com en la demostración.');
   const roles:Record<string,Rol>={firma:'socio',entidad_publica:'jefe_juridico',empresa:'director_legal',consultorio:'docente_supervisor'};
-  const cuenta:Cuenta={id:d.correo.toLowerCase(),nombre:d.nombre.trim(),correo:d.correo.toLowerCase(),rol:roles[d.perfil] ?? d.perfil as Rol,organizacion:d.organizacion,organizacionId:d.organizacion ? crypto.randomUUID():undefined,autorizadoEn:new Date().toISOString()};
-  localStorage.setItem(CLAVE_CUENTA,JSON.stringify(cuenta)); return cuenta;
+  const correo=d.correo.trim().toLowerCase();
+  const guardadas=cuentasLocales();
+  if(guardadas.some(c=>c.correo===correo)) throw new Error('Este correo ya tiene cuenta. Ingrese con él.');
+  const cuenta:Cuenta={id:correo,nombre:d.nombre.trim(),correo,rol:(ROLES_ORGANIZACION[d.perfil] ? d.rolOrganizacion! : roles[d.perfil] ?? d.perfil as Rol),organizacion:d.organizacion,organizacionId:d.organizacion ? `organizacion:${correo}`:undefined,autorizadoEn:new Date().toISOString(),verificacion,ficticio:true,tarjeta:d.tarjeta,codigoDespacho:d.codigoDespacho};
+  localStorage.setItem(CLAVE_CUENTAS,JSON.stringify([...guardadas,cuenta]));activarCuenta(cuenta); return cuenta;
 }

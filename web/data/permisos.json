@@ -88,7 +88,11 @@
   "cliente_invitado": {
     "ver": "asignados"
   },
-  "despacho_judicial": {},
+  "despacho_judicial": {
+    "consolidado": "propios",
+    "verificar_remitentes": "propios",
+    "solicitudes_acceso": "propios"
+  },
   "abogado_planta": {
     "ver": "asignados",
     "revisar": "asignados",

@@ -11,6 +11,7 @@ import { Campo, CampoRadicado } from './Campo';
 import { Buscar } from './Buscar';
 import { BotonIcs } from './BotonIcs';
 import { Radicado } from './Radicado';
+import { clavePrivada } from '@/lib/cuentas';
 
 const CLAVE = 'atalaya.terminos.v1';
 const BOTON = 'enlace-tactil border border-control px-4';
@@ -19,7 +20,7 @@ function suscribir(fn: () => void) {
   const reloj = window.setInterval(fn, 60000);
   return () => { window.removeEventListener('storage', fn); window.removeEventListener('atalaya-terminos', fn); window.clearInterval(reloj); };
 }
-function snapshot() { try { return localStorage.getItem(CLAVE) ?? '[]'; } catch { return '!'; } }
+function snapshot() { try { return localStorage.getItem(clavePrivada(CLAVE)) ?? '[]'; } catch { return '!'; } }
 function useTerminos() {
   const [modoDemo, setModoDemo] = useState(false);
   const texto = useSyncExternalStore(suscribir, snapshot, () => '[]');
@@ -29,7 +30,7 @@ function useTerminos() {
     if (datos.error) throw new Error(datos.error);
     const lista = [...datos.propios.filter(x => x.id !== t.id), t];
     parsearTerminos(JSON.stringify(lista));
-    localStorage.setItem(CLAVE, JSON.stringify(lista)); window.dispatchEvent(new Event('atalaya-terminos'));
+    localStorage.setItem(clavePrivada(CLAVE), JSON.stringify(lista)); window.dispatchEvent(new Event('atalaya-terminos'));
   }
   return { ...datos, hoy, guardar, modoDemo, setModoDemo, lista: modoDemo ? TERMINOS : datos.propios };
 }

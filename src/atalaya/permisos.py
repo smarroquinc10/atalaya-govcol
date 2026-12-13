@@ -21,7 +21,11 @@ MATRIZ = {
     "auditor": {"ver": "organizacion", "exportar": "organizacion"},
     "secretario_tecnico": {"ver": "organizacion", "exportar": "organizacion"},
     "cliente_invitado": {"ver": "asignados"},
-    "despacho_judicial": {},
+    "despacho_judicial": {
+        "consolidado": "propios",
+        "verificar_remitentes": "propios",
+        "solicitudes_acceso": "propios",
+    },
 }
 for _rol in ("abogado_planta", "contratista", "abogado_interno", "firma_externa"):
     MATRIZ[_rol] = dict(MATRIZ["asociado"])

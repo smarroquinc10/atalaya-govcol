@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { MarcaCompacta, MarcaGovcol } from "./marca/Marca";
 
 import { useCartera } from "./CarteraLocal";
+import { useCuenta } from './SesionCuenta';
+import { puedeRuta } from '@/lib/acceso';
 
 /*
   Cabecera de la aplicación.
@@ -15,10 +17,14 @@ import { useCartera } from "./CarteraLocal";
   Cómo funciona se agrega cuando exista su página (plan-impacto 4.7).
 */
 const ENLACES = [
+  { href: "/ingresar", texto: "Ingresar" },
+  { href: "/consulta", texto: "Consulta" },
   { href: "/ayuda", texto: "Ayuda" },
   { href: "/bandeja", texto: "Bandeja" },
   { href: "/cartera", texto: "Mi cartera" },
-  { href: "/crear-cuenta", texto: "Mi cuenta" },
+  { href: "/mi-cuenta", texto: "Mi cuenta" },
+  { href: "/despacho", texto: "Despacho" },
+  { href: "/organizacion", texto: "Equipo" },
   { href: "/agenda", texto: "Agenda" },
   { href: "/terminos", texto: "Términos" },
   { href: "/fuentes", texto: "Fuentes" },
@@ -28,6 +34,8 @@ const ENLACES = [
 
 export function Navegacion() {
   const ruta = usePathname();
+  const cuenta=useCuenta();
+  const enlaces=ENLACES.filter(e=>puedeRuta(cuenta?.rol??null,e.href));
   const tapa = ruta === "/" || ruta === "/como-funciona";
   const [abierto, setAbierto] = useState(false);
   const boton = useRef<HTMLButtonElement>(null);
@@ -75,16 +83,16 @@ export function Navegacion() {
 
   return (
     <header className={`cabecera-app border-b ${fondo}`}>
-      <div className="mx-auto flex h-14 max-w-pagina items-center justify-between gap-6 px-4 sm:px-6 lg:h-18 lg:px-8">
+      <div className="mx-auto flex min-h-14 max-w-pagina items-center justify-between gap-6 px-4 py-2 sm:px-6 lg:min-h-18 lg:px-8">
         <Link href="/" className="inline-flex min-h-11 items-center no-underline" aria-label="Atalaya GovCol, ir a la portada">
           {/* Celular: compacta (DESIGN.md 11.2). Escritorio: marca completa con el descriptor GOVCOL de la lámina. */}
           <MarcaCompacta tono={tapa ? "negativo" : "claro"} decorativa className="block h-6 w-auto lg:hidden" />
           <MarcaGovcol tono={tapa ? "negativo" : "claro"} decorativa className="hidden h-12 w-auto lg:block" />
         </Link>
 
-        <nav aria-label="Principal" className="hidden md:block">
-          <ul className="flex items-stretch gap-1">
-            {ENLACES.map((e) => {
+        <nav aria-label="Principal" className="hidden min-w-0 md:block">
+          <ul className="flex flex-wrap items-stretch justify-end gap-1">
+            {enlaces.map((e) => {
               const a = activo(e.href);
               return (
                 <li key={e.href}>
@@ -147,7 +155,7 @@ export function Navegacion() {
           </div>
           <nav aria-label="Principal" className="menu-lista px-4">
             <ul>
-              {ENLACES.map((e) => (
+              {enlaces.map((e) => (
                 <li key={e.href} className="border-b border-noche-filete">
                   <Link
                     href={e.href}
@@ -169,7 +177,7 @@ export function Navegacion() {
         </div>
       ) : null}
       {ruta !== "/" ? <nav aria-label="Accesos de audiencia" className="barra-inferior sobre-noche">
-        {["/bandeja", "/terminos", "/agenda"].flatMap(href => ENLACES.filter(e => e.href === href)).map(e => <Link key={e.href} href={e.href} aria-current={activo(e.href) ? "page" : undefined}><span aria-hidden="true">{e.href === "/bandeja" ? "▤" : e.href === "/agenda" ? "▦" : "+"}</span><span>{e.texto}{e.href === "/bandeja" ? ` ${pendientes}` : ""}</span></Link>)}
+        {enlaces.filter(e=>['/ingresar','/mi-cuenta',cuenta?.rol==='despacho_judicial'?'/despacho':cuenta?.rol==='ciudadano'?'/consulta':'/bandeja'].includes(e.href)).map(e => <Link key={e.href} href={e.href} aria-current={activo(e.href) ? "page" : undefined}><span aria-hidden="true">{e.href === "/bandeja" ? "▤" : "+"}</span><span>{e.texto}</span></Link>)}
         <button type="button" aria-expanded={abierto} aria-controls="menu-principal" onClick={e => { origen.current = e.currentTarget; setAbierto(true); }}><span aria-hidden="true">···</span><span>Más</span></button>
       </nav> : null}
     </header>

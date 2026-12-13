@@ -54,14 +54,14 @@ test('la semilla muestra inicio, fase, duración, fin ilustrativo y cuatro color
 });
 
 
-test('barra móvil conserva Bandeja, Términos, Agenda y Más', () => {
+test('barra móvil sin sesión ofrece Ingresar y Más sin rutas privadas', () => {
  const cargar = Module._load;
  Module._load = function(id, ...args) { return id === 'next/navigation' ? { usePathname: () => '/bandeja' } : cargar.call(this, id, ...args); };
  try {
   const { Navegacion } = require('../components/Navegacion.tsx');
   const html = renderToStaticMarkup(React.createElement(Navegacion));
   const barra = html.match(/<nav aria-label="Accesos de audiencia"[\s\S]*?<\/nav>/)[0];
-  assert.deepEqual([...barra.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['/bandeja', '/terminos', '/agenda']);
+  assert.deepEqual([...barra.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['/ingresar']);
   assert.match(barra, />Más</);
  } finally { Module._load = cargar; }
 });

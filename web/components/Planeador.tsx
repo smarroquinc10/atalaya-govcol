@@ -7,10 +7,13 @@ import { useId, useMemo, useState, useSyncExternalStore } from "react";
 import { fechaValida, hoyBogota } from "@/lib/fechas";
 import { urlSegura } from "@/lib/cartera";
 import { useCartera } from "./CarteraLocal";
+import { useCuenta } from './SesionCuenta';
+import { clavePrivada } from '@/lib/cuentas';
 
 const BOTON = "inline-flex min-h-fila items-center border border-control bg-hoja px-4 text-ui text-texto hover:bg-hoja-2";
 function suscribir(callback: () => void) { window.addEventListener("storage", callback); window.addEventListener("atalaya-local", callback); return () => { window.removeEventListener("storage", callback); window.removeEventListener("atalaya-local", callback); }; }
-function useLista<T>(clave: string, inicial: T[] = []) {
+function useLista<T>(base: string, inicial: T[] = []) {
+  const cuenta=useCuenta();const clave=clavePrivada(base,cuenta);
   const texto = useSyncExternalStore(suscribir, () => { try { return localStorage.getItem(clave) ?? ""; } catch { return "!"; } }, () => "");
   const lista = useMemo(() => { if (!texto) return inicial; try { const v = JSON.parse(texto); return Array.isArray(v) ? v as T[] : null; } catch { return null; } }, [texto, inicial]);
   function guardar(datos: T[]) { if (lista === null) throw new Error(); localStorage.setItem(clave, JSON.stringify(datos)); window.dispatchEvent(new Event("atalaya-local")); }
