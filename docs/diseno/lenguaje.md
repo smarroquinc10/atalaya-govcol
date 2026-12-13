@@ -445,3 +445,18 @@ oficial se encuentra en Publicaciones Procesales de la Rama Judicial, publicacio
 del 13 de noviembre de 2026 sobre el acuerdo PCSJA26-12615.
 Los ejemplos permanecen rotulados como ficticios y usan el 11 de diciembre de
 2026 como referencia; los términos propios usan la fecha actual en Bogotá.
+
+
+## Versión de entrada y perfiles · 12 de diciembre de 2026, 20:12
+
+Solo Abogado y Juez/Despacho son perfiles. La consulta pública no requiere cuenta.
+Se conservan los nombres de las seis fuentes y el diagrama de convergencia.
+Subir Excel inicia la consulta. Enter consulta todos; Alt+Enter o Shift+Enter
+agrega un renglón. Las tandas son de veinte y las listas se muestran de diez en diez.
+
+El catálogo público sustituye los ejemplos de procesos en las vistas nuevas.
+Cuenta de ejemplo describe únicamente la cuenta @example.com, nunca la identidad
+de una persona real. No atribuir representación a esa cuenta sin respaldo.
+Las fechas publicadas se transcriben; las estimadas llevan el rótulo
+Estimación de Atalaya, no es plazo legal. Fuente sin respuesta nunca equivale a
+sin novedades. Estados pendientes de SIRNA y correo se comunican por separado.

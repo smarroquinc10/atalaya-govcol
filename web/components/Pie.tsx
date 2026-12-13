@@ -47,7 +47,7 @@ export function Pie() {
       </div>
       <div className="border-t border-noche-filete">
         <p className="mx-auto max-w-pagina px-4 py-4 font-mono text-micro text-noche-texto-2 sm:px-6 lg:px-8">
-          Proyecto independiente. Los ejemplos se identifican con el aviso de modo demostración. Diciembre de 2026.
+          Propuesta para el reto de la Rama Judicial. No reemplaza las plataformas oficiales ni la notificación del despacho.
         </p>
       </div>
     </footer>

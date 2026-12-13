@@ -37,7 +37,7 @@ export function validarSolicitudVerificacion(v:unknown):SolicitudVerificacion {
   const d=objeto(v);
   if(typeof d.correo!=='string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)) throw new Error('Revise el correo.');
   if(d.perfil==='despacho_judicial') return validarDespacho(d,d.correo);
-  if(d.perfil!=='abogado_independiente') throw new Error('Perfil no válido.');
+  if(d.perfil!=='abogado') throw new Error('Perfil no válido.');
   if(typeof d.tarjeta!=='string' || !/^[\w.-]{1,40}$/.test(d.tarjeta)) throw new Error('Revise la tarjeta profesional.');
   const documento=validarDocumento(d.documento);
   return {perfil:d.perfil,correo:d.correo,tarjeta:d.tarjeta,documento};

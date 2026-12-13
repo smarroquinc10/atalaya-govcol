@@ -62,3 +62,25 @@ do $$ begin
  if not exists(select 1 from public.carteras where id='equipo' and suplente_id is null) then raise exception 'Asignación activa perdida'; end if;
 end $$;
 reset role;
+
+-- El propietario es inmutable incluso para quien puede modificar ambos espacios.
+reset role;
+do $$
+declare rechazado boolean;
+begin
+ rechazado := false;
+ begin
+  update public.carteras set usuario_id='00000000-0000-0000-0000-000000000003', organizacion_id=null where id='equipo';
+ exception when raise_exception then rechazado := true;
+ end;
+ if not rechazado then raise exception 'Se permitió reasignar usuario_id'; end if;
+ rechazado := false;
+ begin
+  update public.carteras set organizacion_id='org-ajena' where id='equipo';
+ exception when raise_exception then rechazado := true;
+ end;
+ if not rechazado then raise exception 'Se permitió reasignar organizacion_id'; end if;
+ if not exists(select 1 from public.carteras where id='equipo' and usuario_id is null and organizacion_id='org-propia') then
+  raise exception 'El propietario original no se conservó';
+ end if;
+end $$;

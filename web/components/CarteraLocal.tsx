@@ -31,7 +31,7 @@ export function useCartera() {
 
 export function NovedadGuardada({ n, radicado, contexto = "bandeja" }: { n: NovedadLocal; radicado: string; contexto?: "bandeja" | "ficha" }) {
   const [error, setError] = useState("");
-  function abrir() { if(cuentaDemo()?.rol==='auditor') return; try { marcarLeida(radicado, n.id); } catch { setError("No se pudo guardar la marca de lectura."); } }
+  function abrir() { if(!cuentaDemo()) return; try { marcarLeida(radicado, n.id); } catch { setError("No se pudo guardar la marca de lectura."); } }
   return <li className="border-t border-filete py-4" data-contexto={contexto} onClickCapture={e => { if ((e.target as HTMLElement).closest("a")) abrir(); }}>
     <p className="text-meta">{n.leida ? "Leída" : "● No leída"} · {n.fecha} · {n.fuente}</p>
     <h3 className="text-cuerpo font-semibold">{n.tipo}</h3><ProcedenciaConsulta demostracion={n.demostracion} fuente={n.fuente} consultado={n.consultado} enlace={n.enlace} />
@@ -50,6 +50,7 @@ export function NovedadGuardada({ n, radicado, contexto = "bandeja" }: { n: Nove
 export function CarteraLocal({ bandeja = false }: { bandeja?: boolean }) {
   const { procesos, error } = useCartera();
   const [mensaje, setMensaje] = useState("");
+  const [limite,setLimite]=useState(10);
   const noLeidos = procesos.filter(p => p.novedades.some(n => !n.leida)).length;
   const visibles = bandeja ? procesos.filter(p => p.novedades.length) : procesos;
   async function exportar(formato: "xlsx" | "csv") {
@@ -62,12 +63,12 @@ export function CarteraLocal({ bandeja = false }: { bandeja?: boolean }) {
     {error ? <p role="alert">{error}</p> : null}
     <div className="mt-3 flex flex-wrap gap-3"><button className="min-h-fila border border-control bg-hoja px-3 text-ui" disabled={!procesos.length} onClick={() => void exportar("xlsx")}>Exportar mi cartera a Excel</button><button className="min-h-fila border border-control bg-hoja px-3 text-ui" disabled={!procesos.length} onClick={() => void exportar("csv")}>Exportar mi cartera a CSV</button></div><p role="status" className="text-ui">{mensaje}</p>
     {!visibles.length ? <p className="mt-3 text-ui">{bandeja ? "Aún no hay novedades guardadas de consultas en vivo." : "No hay procesos guardados."} <Link className="inline-flex min-h-fila items-center" href="/registrar">Consultar y agregar procesos</Link></p> : null}
-    <div className="mt-4 grid gap-6">{visibles.map(p => <article key={p.radicado} className="min-w-0 border border-filete bg-hoja p-4">
-      <h3 className="titular text-titulo-3"><Link className="inline-flex min-h-fila items-center" href={`/proceso/local#${p.radicado}`}>{p.datos.alias || "Proceso guardado"}</Link></h3><p className="break-all font-mono text-meta">{p.radicado}</p><p className="text-ui">{p.resultado?.despacho} · {estadoResultado(p.resultado)}</p>
+    <div className="mt-4 grid gap-6">{visibles.slice(0,limite).map(p => <article key={p.radicado} className="min-w-0 border border-filete bg-hoja p-4">
+      <h3 className="titular text-titulo-3"><Link className="inline-flex min-h-fila items-center" href={`/proceso/${p.radicado}`}>{p.datos.alias || "Proceso guardado"}</Link></h3><p className="break-all font-mono text-meta">{p.radicado}</p><p className="text-ui">{p.resultado?.despacho} · {estadoResultado(p.resultado)}</p>
       <p className="text-meta">{estimarFase(p.datos['tipo de proceso'],p.novedades,p.resultado?.etapa) ?? 'Fase no determinada'}</p>
       <RetiroProceso radicado={p.radicado}/>
       {bandeja ? <ul>{p.novedades.map(n => <NovedadGuardada key={n.id} n={n} radicado={p.radicado} />)}</ul> : null}
-    </article>)}</div>
+    </article>)}</div>{visibles.length>limite&&<button className="enlace-tactil" onClick={()=>setLimite(n=>n+10)}>Ver más · 10 procesos</button>}
   </section>;
 }
 

@@ -4,6 +4,7 @@ import { bytesToHex } from '@noble/hashes/utils.js';
 import { permite, cuentaDemo } from './cuentas';
 export interface Anexo { nombre: string; url: string; fecha?: string | null; lectura?: string }
 export interface ActuacionConsulta {
+  fechaEvento?:string|null; tipoEvento?:string|null; fuente?:string; consultado?:string; enlace?:string;
   sello?: {huella:string;capturado:string;anterior:string|null;fuente:string;url:string;version:string;contenido:string};
   decisiones?: {idExterno?:string|null;tipo:string|null;fecha:string|null}[]; vinculoEstimado?:boolean;
   codigoDespacho?: string | null; documentos?: number | null;
@@ -134,8 +135,6 @@ export function leerCartera(): ProcesoLocal[] { return parsearCartera(localStora
 export function guardarCartera(entradas: ProcesoLocal[]) {
   exigirEscritura();
   const cartera = unirCartera(leerCartera(), entradas);
-  const cuenta=JSON.parse(localStorage.getItem('atalaya.demo.cuenta')??'null');
-  if(cuenta?.rol==='ciudadano' && cartera.length>5) throw new Error('Puede seguir hasta cinco procesos con su cuenta ciudadana.');
   localStorage.setItem(claveCartera(), JSON.stringify(cartera));
   window.dispatchEvent(new Event("atalaya-cartera"));
 }
@@ -147,7 +146,7 @@ export function marcarLeida(radicado: string, id: string) {
   window.dispatchEvent(new Event("atalaya-cartera"));
 }
 
-function exigirEscritura() {if(cuentaDemo()?.rol==='auditor') throw new Error('Su cuenta es de solo lectura.');}
+function exigirEscritura() {if(!cuentaDemo()) throw new Error('Inicie sesión para guardar en su cartera.');}
 
 export function revisarSeleccion(seleccion:Record<string,string[]>, deshacer?:Record<string,EventoRevision[]>) {
   const cuenta=JSON.parse(localStorage.getItem('atalaya.demo.cuenta')??'null');

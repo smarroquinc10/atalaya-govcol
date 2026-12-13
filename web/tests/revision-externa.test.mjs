@@ -82,21 +82,16 @@ test('9,13: sellos distinguen proceso y explican almacenamiento ausente',t=>{
   const anterior=process.env.ATALAYA_SELLOS_DB;delete process.env.ATALAYA_SELLOS_DB;t.after(()=>{if(anterior!==undefined)process.env.ATALAYA_SELLOS_DB=anterior;});
   assert.equal(sellarColeccion([{}],()=>({proceso:rad,fuente:'fuente',url:base}))[0].avisoSello,'sin sello: almacenamiento no configurado');
 });
-test('11,15: miembros solo admiten roles de su organización y directores entran',()=>{
-  const memoria=new Map();globalThis.localStorage={setItem:(k,v)=>memoria.set(k,v)};globalThis.window={dispatchEvent:()=>{}};
-  const {guardarMiembros}=require('../lib/cuentas.ts');const {puedeRuta}=require('../lib/acceso.ts');
-  for(const [rol,valido,invalido] of [['socio','asociado','jefe_juridico'],['jefe_juridico','abogado_planta','socio'],['director_legal','abogado_interno','estudiante'],['docente_supervisor','estudiante','director_legal']]) {
-    const cuenta={rol,organizacionId:'ficticia'};
-    assert.equal(puedeRuta(rol,'/organizacion'),true);
-    assert.throws(()=>guardarMiembros(cuenta,[{id:'a',correo:'a@example.com',rol:invalido}]),/rol/);
-    guardarMiembros(cuenta,[{id:'a',correo:'a@example.com',rol:valido}]);assert.equal(JSON.parse([...memoria.values()].at(-1))[0].rol,valido);
-  }
+test('los perfiles retirados no acceden al espacio privado',()=>{
+ const {puedeRuta}=require('../lib/acceso.ts');
+ for(const rol of ['socio','jefe_juridico','director_legal','docente_supervisor'])assert.equal(puedeRuta(rol,'/mi-cuenta'),false);
 });
+
 test('14: acceso vence al cambiar el día civil de Bogotá',t=>{
   t.mock.timers.enable({apis:['Date'],now:new Date('2026-12-13T04:59:59Z')});
   const {permite}=require('../lib/cuentas.ts');
-  assert.equal(permite('asociado','ver',{asignado:true,vence:'2026-12-12'}),true);
-  t.mock.timers.tick(1000);assert.equal(permite('asociado','ver',{asignado:true,vence:'2026-12-12'}),false);
+  assert.equal(permite('abogado','ver',{propio:true,vence:'2026-12-12'}),true);
+  t.mock.timers.tick(1000);assert.equal(permite('abogado','ver',{propio:true,vence:'2026-12-12'}),false);
 });
 test('verificación pública rechaza documento y reserva el cupo de la IP antes del proveedor',async t=>{
   const configurada=require('../lib/consulta-configurada.ts');const profesional=require('../lib/verificacion-profesional.ts');
@@ -104,7 +99,7 @@ test('verificación pública rechaza documento y reserva el cupo de la IP antes 
   t.mock.method(configurada,'reservarCupoConfigurado',async(ip,n)=>{eventos.push([ip,n]);return permitir;});
   t.mock.method(profesional,'verificarProfesional',async()=>{eventos.push('proveedor');return {estado:'pendiente'};});
   const {POST}=require('../app/api/cuentas/verificar/route.ts');
-  const datos={perfil:'abogado_independiente',tarjeta:'FICTICIA-1',correo:'persona@example.com'};
+  const datos={perfil:'abogado',tarjeta:'FICTICIA-1',correo:'persona@example.com'};
   assert.equal((await POST(request('cuentas/verificar',{...datos,documento:'000000'}))).status,422);
   assert.equal(eventos.length,0);
   assert.equal((await POST(request('cuentas/verificar',datos))).status,429);assert.deepEqual(eventos,[['192.0.2.10',1]]);

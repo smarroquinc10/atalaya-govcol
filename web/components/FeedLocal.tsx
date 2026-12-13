@@ -58,7 +58,7 @@ function TarjetaLocal({ p, hoy }: { p: ProcesoLocal; hoy: string }) {
 
 function ActualizacionesLocales({ items }: { items: { p: ProcesoLocal; n: NovedadLocal; i: number }[] }) { return <ul>{items.map(({ p, n, i }) => <li key={`${p.radicado}-${i}`}><Link className="hoy-actualizacion" href={`${fichaLocal(p)}#a-local-${i}`}><span>{tipoLocal(p)} · <Radicado valor={p.radicado} /><strong className="block">{n.tipo}</strong><span className="text-meta">{n.fuente} · consulta {p.resultado?.consultado || "sin hora informada"}</span></span><span>Ver actualización →</span></Link></li>)}</ul>; }
 
-function MiniFases({ tipo, fase }: { tipo: string; fase: string | null }) {
+export function MiniFases({ tipo, fase }: { tipo: string; fase: string | null }) {
   const lista = [...(NORMATIVA[tipo.toLowerCase()] ?? [])].sort((a, b) => a.orden - b.orden);
   if (!lista.length) return <p className="text-meta">Fases de este tipo de proceso por definir</p>;
   let i = lista.findIndex(f => f.fase === fase);

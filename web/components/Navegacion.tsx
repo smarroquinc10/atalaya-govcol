@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MarcaCompacta, MarcaGovcol } from "./marca/Marca";
 
@@ -17,27 +17,14 @@ import { cerrarSesion } from '@/lib/cuentas';
   - Celular: botón Menú que abre la navegación a pantalla completa y anuncia su estado.
   Cómo funciona se agrega cuando exista su página (plan-impacto 4.7).
 */
-const ENLACES = [
-  { href: "/ingresar", texto: "Ingresar" },
-  { href: "/consulta", texto: "Consulta" },
-  { href: "/ayuda", texto: "Ayuda" },
-  { href: "/bandeja", texto: "Bandeja" },
-  { href: "/cartera", texto: "Mi cartera" },
-  { href: "/mi-cuenta", texto: "Mi cuenta" },
-  { href: "/despacho", texto: "Despacho" },
-  { href: "/organizacion", texto: "Equipo" },
-  { href: "/agenda", texto: "Agenda" },
-  { href: "/terminos", texto: "Términos" },
-  { href: "/fuentes", texto: "Fuentes" },
-  { href: "/registrar", texto: "Registrar" },
-  { href: "/como-funciona", texto: "Cómo funciona" },
-];
+const PUBLICOS=[{href:'/',texto:'Inicio'},{href:'/consulta',texto:'Consultar'},{href:'/fuentes',texto:'Fuentes'},{href:'/ayuda',texto:'Ayuda'},{href:'/ingresar',texto:'Iniciar sesión'}];
+const PROFESIONALES=[{href:'/bandeja',texto:'Mis procesos'},{href:'/despacho',texto:'Despacho'},{href:'/consulta',texto:'Consultar'},{href:'/agenda',texto:'Agenda'},{href:'/terminos',texto:'Términos'}];
 
 export function Navegacion() {
-  const ruta = usePathname();
+  const ruta = usePathname();const router=useRouter();
   const cuenta=useCuenta();
-  const enlaces=ENLACES.filter(e=>puedeRuta(cuenta?.rol??null,e.href) && !(cuenta && e.href==='/ingresar'));
-  const salir=()=>{cerrarSesion();setAbierto(false);window.location.assign('/');};
+  const enlaces=(cuenta?PROFESIONALES:PUBLICOS).filter(e=>puedeRuta(cuenta?.rol??null,e.href) && !(cuenta && e.href==='/ingresar'));
+  const salir=()=>{cerrarSesion();setAbierto(false);router.push('/');};
   const tapa = ruta === "/" || ruta === "/como-funciona";
   const [abierto, setAbierto] = useState(false);
   const boton = useRef<HTMLButtonElement>(null);
@@ -45,7 +32,7 @@ export function Navegacion() {
   const cartera = useCartera();
   const pendientes = cartera.procesos.reduce((n, p) => n + p.novedades.filter(a => !a.revisada).length, 0);
   const fallas = cartera.procesos.length ? new Set(cartera.procesos.filter(p => !p.resultado?.ok).map(p => p.resultado?.fuente ?? "Sin identificar")).size : 0;
-  const contador = (href: string) => href === "/bandeja" ? ` · ${pendientes}` : href === "/fuentes" ? ` · ${fallas} sin respuesta` : "";
+  const contador = (href: string) => href === "/bandeja" ? ` · ${pendientes}` : href === "/fuentes" && fallas ? ` · ${fallas} sin respuesta` : "";
   const panel = useRef<HTMLDivElement>(null);
   const activo = (href: string) => ruta === href || (href === "/bandeja" && ruta.startsWith("/proceso"));
 
@@ -171,17 +158,16 @@ export function Navegacion() {
                   </Link>
                 </li>
               ))}
-              <li><Link href="/" aria-current={ruta === "/" ? "page" : undefined} onClick={() => setAbierto(false)} className="menu-enlace flex min-h-11 items-center justify-between text-titulo-3 text-noche-texto no-underline">Portada {ruta === "/" ? <span className="text-meta">Está aquí</span> : null}</Link></li>
               {cuenta ? <li><button type="button" onClick={salir} className="menu-enlace flex min-h-11 w-full items-center text-left text-titulo-3 text-noche-texto">Cerrar sesión</button></li> : null}
             </ul>
           </nav>
           <p className="border-t border-noche-filete px-4 py-4 text-meta text-noche-texto-2">
-            Propuesta para el reto de la Rama Judicial. Prototipo con datos ficticios.
+            No reemplaza las plataformas oficiales ni la notificación del despacho.
           </p>
         </div>
       ) : null}
       {ruta !== "/" ? <nav aria-label="Accesos de audiencia" className="barra-inferior sobre-noche">
-        {enlaces.filter(e=>['/ingresar','/mi-cuenta',cuenta?.rol==='despacho_judicial'?'/despacho':cuenta?.rol==='ciudadano'?'/consulta':'/bandeja'].includes(e.href)).map(e => <Link key={e.href} href={e.href} aria-current={activo(e.href) ? "page" : undefined}><span aria-hidden="true">{e.href === "/bandeja" ? "▤" : "+"}</span><span>{e.texto}</span></Link>)}
+        {enlaces.filter(e=>['/ingresar','/mi-cuenta',cuenta?.rol==='despacho_judicial'?'/despacho':'/bandeja'].includes(e.href)).map(e => <Link key={e.href} href={e.href} aria-current={activo(e.href) ? "page" : undefined}><span aria-hidden="true">{e.href === "/bandeja" ? "▤" : "+"}</span><span>{e.texto}</span></Link>)}
         <button type="button" aria-expanded={abierto} aria-controls="menu-principal" onClick={e => { origen.current = e.currentTarget; setAbierto(true); }}><span aria-hidden="true">···</span><span>Más</span></button>
       </nav> : null}
     </header>

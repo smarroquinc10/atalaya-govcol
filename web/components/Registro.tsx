@@ -74,7 +74,7 @@ function ResultadoIndividual({ res, guardar }: { res: ResultadoConsulta; guardar
     <ProcedenciaConsulta fuente={res.fuente} consultado={res.ok ? res.consultado : undefined} enlace={res.enlace} />
     <div className="mt-3 flex flex-wrap gap-4">
       <PortalIndividual res={res} />
-      {cuenta?.rol!=='auditor'?<button onClick={guardar} className="min-h-fila border border-control bg-hoja px-4 text-ui">Guardar en mi cartera</button>:<p>Su perfil permite consultar, sin modificar la cartera.</p>}
+      {!!cuenta?<button onClick={guardar} className="min-h-fila border border-control bg-hoja px-4 text-ui">Guardar en mi cartera</button>:<p>Su perfil permite consultar, sin modificar la cartera.</p>}
     </div>
   </article>;
 }

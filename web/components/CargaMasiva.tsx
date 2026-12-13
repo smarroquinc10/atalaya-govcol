@@ -48,20 +48,21 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
   useEffect(() => {
     const clave=claveCartera()+'.cola';
     const restaurar=setTimeout(()=>{try{const c=JSON.parse(localStorage.getItem(clave)??'null');if(c?.filas)setFilas(c.filas);}catch{setMensaje('No se pudo restaurar la cola local.');}},0);
-    let sinCola=false;
+    let sinCola=false;let intentos=0;let consultando=false;
     async function refrescar() {
-      if(sinCola)return;
+      if(sinCola||consultando||intentos>=24)return;
       try {
         const c=JSON.parse(localStorage.getItem(clave)??'null');if(!c?.token)return;
-        const r=await fetch('/api/consulta/cola',{headers:{'x-cola-token':c.token}});if(r.status===503||r.status===404){sinCola=true;return;}if(!r.ok)return;
+        consultando=true;intentos++;const r=await fetch('/api/consulta/cola',{headers:{'x-cola-token':c.token},signal:AbortSignal.timeout(15000)});if(r.status===503||r.status===404){sinCola=true;return;}if(!r.ok)return;
         const d=await r.json();const nuevas:Record<string,ResultadoConsulta>={};
         const actuales=new Set(c.filas.map((f:FilaCarga)=>f.radicado));
         for(const t of d.trabajos??[]) if(actuales.has(t.radicado))nuevas[t.radicado]=t.resultado??{ok:false,pendiente:true,mensaje:t.estado==='consultando'?'Consultando la Rama Judicial, puede tardar hasta un minuto':'En cola'};
-        setResultados(nuevas);
+        setResultados(nuevas);if(Object.keys(nuevas).length&&Object.values(nuevas).every(r=>!r.pendiente))sinCola=true;
         guardarCartera(c.filas.filter((f:FilaCarga)=>f.estado==='valida'&&!nuevas[f.radicado]?.reservado).map((f:FilaCarga)=>({radicado:f.radicado,datos:f.datos,resultado:nuevas[f.radicado],novedades:nuevas[f.radicado]?novedadesResultado(nuevas[f.radicado]):[]})));
-      }catch{setMensaje('No se pudo actualizar el progreso; la cola del servidor se conserva.');}
+      }catch{sinCola=true;setMensaje('No se pudo actualizar el progreso; la cola del servidor se conserva.');}finally{consultando=false;if(intentos>=24)setMensaje('Se pausó la consulta del progreso. La cola se conserva; recargue esta vista para revisarla.');}
     }
-    const timer=setInterval(()=>void refrescar(),2500);return()=>{clearTimeout(restaurar);clearInterval(timer);};
+    const reiniciar=()=>{sinCola=false;intentos=0;void refrescar();};window.addEventListener('atalaya-cola-iniciada',reiniciar);
+    const timer=setInterval(()=>void refrescar(),2500);return()=>{sinCola=true;clearTimeout(restaurar);clearInterval(timer);window.removeEventListener('atalaya-cola-iniciada',reiniciar);};
   },[]);
 
   async function consultar() {
@@ -74,7 +75,7 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
       localStorage.setItem(clave,JSON.stringify({token,filas}));
       const r=await fetch('/api/consulta/cola',{method:'POST',headers:{'Content-Type':'application/json','x-cola-token':token},body:JSON.stringify({radicados:validas.map(f=>f.radicado)})});
       if(r.status===503||r.status===404){ localStorage.setItem(clave,JSON.stringify({filas})); await consultarDirecto(); return; }
-      const d=await r.json();if(!r.ok)throw Error(d.mensaje);
+      const d=await r.json();if(!r.ok)throw Error(d.mensaje);window.dispatchEvent(new Event('atalaya-cola-iniciada'));
       setMensaje('Procesos guardados. Se consultan hasta 20; los demás quedan En cola. La cola conserva el progreso. Su continuación con el navegador cerrado requiere el trabajador del servidor en ejecución.');
     }catch(e){setMensaje(mensajeError(e));}finally{bloqueo.current=false;setOcupado(false);}
   }

@@ -1,148 +1,19 @@
 {
-  "ciudadano": {
-    "ver": "propios"
-  },
-  "abogado_independiente": {
+  "abogado": {
     "ver": "propios",
     "revisar": "propios",
     "comentar": "propios",
-    "asignar": "propios",
     "exportar": "propios",
-    "administrar_miembros": "propios",
     "cargar_procesos": "propios",
-    "solicitar_baja": "propios"
-  },
-  "administrador": {
-    "ver": "organizacion",
-    "revisar": "organizacion",
-    "comentar": "organizacion",
-    "asignar": "organizacion",
-    "exportar": "organizacion",
-    "administrar_miembros": "organizacion",
-    "cargar_procesos": "organizacion",
-    "solicitar_baja": "organizacion"
-  },
-  "socio": {
-    "ver": "organizacion",
-    "revisar": "organizacion",
-    "comentar": "organizacion",
-    "asignar": "organizacion",
-    "exportar": "organizacion",
-    "administrar_miembros": "organizacion",
-    "cargar_procesos": "organizacion",
-    "solicitar_baja": "organizacion",
-    "aprobar_baja": "organizacion"
-  },
-  "jefe_juridico": {
-    "ver": "organizacion",
-    "revisar": "organizacion",
-    "comentar": "organizacion",
-    "asignar": "organizacion",
-    "exportar": "organizacion",
-    "administrar_miembros": "organizacion",
-    "cargar_procesos": "organizacion",
-    "solicitar_baja": "organizacion",
-    "aprobar_baja": "organizacion"
-  },
-  "director_legal": {
-    "ver": "organizacion",
-    "revisar": "organizacion",
-    "comentar": "organizacion",
-    "asignar": "organizacion",
-    "exportar": "organizacion",
-    "administrar_miembros": "organizacion",
-    "cargar_procesos": "organizacion",
-    "solicitar_baja": "organizacion"
-  },
-  "docente_supervisor": {
-    "ver": "organizacion",
-    "revisar": "organizacion",
-    "comentar": "organizacion",
-    "asignar": "organizacion",
-    "exportar": "organizacion",
-    "administrar_miembros": "organizacion",
-    "cargar_procesos": "organizacion",
-    "solicitar_baja": "organizacion"
-  },
-  "asociado": {
-    "ver": "asignados",
-    "revisar": "asignados",
-    "comentar": "asignados",
-    "exportar": "asignados",
-    "solicitar_baja": "asignados",
-    "cargar_procesos": "asignados"
-  },
-  "practicante": {
-    "ver": "asignados",
-    "comentar": "asignados",
-    "solicitar_baja": "asignados"
-  },
-  "auditor": {
-    "ver": "organizacion",
-    "exportar": "organizacion"
-  },
-  "secretario_tecnico": {
-    "ver": "organizacion",
-    "exportar": "organizacion"
-  },
-  "cliente_invitado": {
-    "ver": "asignados"
+    "solicitar_baja": "propios",
+    "aprobar_baja": "propios"
   },
   "despacho_judicial": {
+    "ver": "propios",
+    "revisar": "propios",
+    "exportar": "propios",
+    "cargar_procesos": "propios",
     "consolidado": "propios",
-    "verificar_remitentes": "propios",
-    "solicitudes_acceso": "propios"
-  },
-  "abogado_planta": {
-    "ver": "asignados",
-    "revisar": "asignados",
-    "comentar": "asignados",
-    "exportar": "asignados",
-    "solicitar_baja": "asignados",
-    "cargar_procesos": "asignados"
-  },
-  "contratista": {
-    "ver": "asignados",
-    "revisar": "asignados",
-    "comentar": "asignados",
-    "exportar": "asignados",
-    "solicitar_baja": "asignados",
-    "cargar_procesos": "asignados"
-  },
-  "abogado_interno": {
-    "ver": "asignados",
-    "revisar": "asignados",
-    "comentar": "asignados",
-    "exportar": "asignados",
-    "solicitar_baja": "asignados",
-    "cargar_procesos": "asignados"
-  },
-  "firma_externa": {
-    "ver": "asignados",
-    "revisar": "asignados",
-    "comentar": "asignados",
-    "exportar": "asignados",
-    "solicitar_baja": "asignados",
-    "cargar_procesos": "asignados"
-  },
-  "administrador_entidad": {
-    "ver": "organizacion",
-    "revisar": "organizacion",
-    "comentar": "organizacion",
-    "asignar": "organizacion",
-    "exportar": "organizacion",
-    "administrar_miembros": "organizacion",
-    "cargar_procesos": "organizacion",
-    "solicitar_baja": "organizacion"
-  },
-  "dependiente_judicial": {
-    "ver": "asignados",
-    "comentar": "asignados",
-    "solicitar_baja": "asignados"
-  },
-  "estudiante": {
-    "ver": "asignados",
-    "comentar": "asignados",
-    "solicitar_baja": "asignados"
+    "verificar_remitentes": "propios"
   }
 }

@@ -1,4 +1,2 @@
-import type { Metadata } from "next";
-import AgendaVista from "@/components/AgendaVista";
-export const metadata: Metadata = { title: "Agenda" };
-export default function Agenda() { return <AgendaVista />; }
+import {AgendaConsolidada} from '@/components/AgendaConsolidada';
+export default function Pagina(){return <AgendaConsolidada/>;}

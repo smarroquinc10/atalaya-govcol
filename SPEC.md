@@ -2,7 +2,7 @@
 
 Este documento fija qué debe hacer Atalaya y cómo se comprueba que lo hace. Está escrito para que cada requisito tenga un criterio de aceptación verificable (sección 8). Parte de lo documentado en [docs/producto.md](docs/producto.md), [docs/arquitectura.md](docs/arquitectura.md), [docs/fuentes/matriz.md](docs/fuentes/matriz.md) y [docs/roles/](docs/roles/README.md). Donde esos documentos no coinciden, la sección 9 lo registra como decisión abierta.
 
-**Estado.** El proyecto es un prototipo con datos ficticios, presentado como propuesta independiente al reto de la Rama Judicial (GovTech Hackathon 2026). Entidad responsable: [ENTIDAD RESPONSABLE]. El estado de implementación de cada componente está en el [README](README.md#estado-actual); esta especificación describe el comportamiento esperado.
+**Estado.** El proyecto consulta procesos públicos y usa cuentas de ejemplo sin identidad acreditada, presentado como propuesta independiente al reto de la Rama Judicial (GovTech Hackathon 2026). Entidad responsable: [ENTIDAD RESPONSABLE]. El estado de implementación de cada componente está en el [README](README.md#estado-actual); esta especificación describe el comportamiento esperado.
 
 **Convenciones.** “Debe” indica requisito obligatorio. **[D]** es una decisión del equipo; **[S]** es un supuesto pendiente de verificar. Los marcadores V, R y P de la matriz de fuentes significan verificado, reportado sin respaldo y pendiente.
 
@@ -17,7 +17,7 @@ Atalaya GovCol es un punto de consulta que reúne, para cada usuario, lo que pas
 | N.º | Capacidad |
 |---|---|
 | A1 | Registro de radicados (pegar, o subir Excel o CSV) con validación estructural y confirmación contra la fuente |
-| A2 | Consulta de fuentes solo para radicados registrados por usuarios |
+| A2 | Consulta de fuentes para radicados escritos o subidos por el visitante o usuario |
 | A3 | Detección de novedades por comparación con la última consulta exitosa |
 | A4 | Presentación con procedencia: fuente, fecha de consulta y enlace al original |
 | A5 | Estado público de cada fuente, incluidas las fallas |
@@ -50,24 +50,54 @@ Según [docs/roles/priorizacion.md](docs/roles/priorizacion.md) y [docs/arquitec
 - Se ponen en revisión los casos con indicadores de reserva en cualquier especialidad.
 - La Fase 1b se activa cuando la Fase 1a demuestre cobertura confiable y exista acuerdo de tratamiento.
 
-## 3. Actores
+## 3. Acceso público y perfiles profesionales · versión del 12 de diciembre de 2026
 
-Resumen de [docs/roles](docs/roles/README.md): 45 roles en seis segmentos. Atalaya sirve a cuatro perfiles generales: abogados litigantes y firmas, entidades públicas, ciudadanos en causa propia y demás intervinientes.
+La decisión del operador de las 20:12 sustituye los perfiles históricos. Solo existen
+`abogado` y `despacho_judicial`. Ciudadano es acceso público sin cuenta, no un perfil.
 
-| Actor | Rol | Fase |
+| Acceso | Navegación | Alcance |
 |---|---|---|
-| Abogado litigante independiente | R1 | 1a |
-| Abogado dependiente | R2 | 1a |
-| Firma mediana | R8 | 1a |
-| Consultorio jurídico (cohorte asistida) | R25 | 1a |
-| Ciudadano en causa propia | R26, vía consultorio | 1a |
-| Oficina jurídica pública; recepción y cumplimiento | R17, R18 | 1b |
-| Veedurías y academia; fuentes y operador | R37, R38 | Base desde el primer día |
-| Personas con discapacidad (accesibilidad) | R32 | Base desde el primer día |
-| Penalistas, defensores públicos, comisarías y defensores de familia, víctimas, SRPA, privados de la libertad, medidas de protección, notarías y registro | R6, R23, R40, R28 a R30, R36, R45 | Fuera del piloto |
-| Resto de roles | Ver `docs/roles/fichas.md` | Segunda ola |
+| Público | Inicio, Consultar, Fuentes, Ayuda, Iniciar sesión | Consulta de uno o varios radicados y carga de Excel sin cuenta |
+| Abogado | Mis procesos, Consultar, Agenda, Términos, Cerrar sesión | Procesos registrados y vínculos acreditados como apoderado |
+| Juez/Despacho | Despacho, Consultar, Agenda, Cerrar sesión | Procesos del despacho autorizado |
 
-Además, existen actores internos del proyecto: el operador del servicio, responsable del tratamiento y de la relación con las fuentes (R38, por definir; ver sección 9), y el equipo de ingeniería y de diseño, que mantiene el repositorio.
+El selector posterior al ingreso ofrece únicamente perfiles habilitados. Con uno
+solo se entra directamente. Mi cuenta y el aviso Está viendo como permiten cambiar.
+Las cuentas locales @example.com no acreditan identidad ni representación real.
+La autenticación por correo y la acreditación profesional real son condiciones del
+servicio autenticado; un rol en almacenamiento local no las sustituye.
+
+### Consulta pública múltiple
+
+Portada y `/consulta` comparten el mismo componente. Enter consulta; Alt+Enter y
+Shift+Enter agregan renglón. Se aceptan tabuladores, saltos de línea, comas y punto
+y coma. Contador y validación por renglón; tandas de 20, tres peticiones simultáneas,
+continuación explícita y estado por fila. Subir o soltar .xlsx, .xls o .csv inicia
+la consulta sin paso adicional. Se detecta el encabezado radicado o la primera
+columna de 23 dígitos. Las celdas numéricas imprecisas se rechazan. No se envían las
+otras columnas del archivo. Los profesionales pueden guardar la tanda en cartera.
+
+### Vistas sincronizadas
+
+Tablero, ficha y agenda usan el modelo ProcesoLocal/ResultadoConsulta. Las listas
+muestran diez elementos y Ver más. Las fechas publicadas conservan fuente, hora y
+enlace; las estimadas llevan Estimación de Atalaya, no es plazo legal.
+
+La línea de tiempo reutiliza las fases normativas. Verde indica fecha lejana o
+sin vencimiento próximo publicado; ámbar, dentro de cinco días calendario; rojo,
+fecha pasada o para hoy. Siempre se añade forma y texto. Aviso fijo:
+Los colores son una referencia visual sobre las fechas publicadas; no constituyen cómputo oficial de términos.
+El cálculo asistido de Términos conserva sus propias reglas aprobadas.
+
+La nota profesional presenta primero Verificación en SIRNA y debajo Correo
+electrónico del abogado verificado. No se afirma vigencia ni correo confirmado sin
+evidencia. No se construye un directorio de correos desde SIRNA. El popover se
+cierra con Esc, clic fuera o Cerrar y devuelve el foco al activador.
+
+La agenda ofrece mes, semana, lista y exportación .ics, con enlaces a actuaciones.
+El conector existente del Sistema de Audiencias incorpora sus resultados a ese
+modelo. Los autos pendientes y la representación como apoderado requieren datos
+acreditados; no se deducen de una cuenta de ejemplo ni se inventan para llenar una vista.
 
 ## 4. Fuentes y modo de acceso
 
@@ -163,7 +193,7 @@ Los estados se muestran con texto e ícono, nunca solo con color, y no se mezcla
 | Regla | Detalle |
 |---|---|
 | Identificación veraz | Cada petición lleva un User-Agent con el contacto del proyecto |
-| Concurrencia | Una petición a la vez por fuente, con límite agregado diario por fuente |
+| Concurrencia | Hasta tres consultas públicas simultáneas por tanda, conservando los cupos y límites agregados del servidor |
 | Respeto de señales | Se respeta `Retry-After`; suspensión automática ante 401, 403, 429, captcha nuevo o cambio de acceso |
 | Alcance | Solo radicados registrados, con frecuencia conservadora y configurable; solo días hábiles, en la madrugada (piloto) |
 | Prohibido | Rotar identidad o IP, usar cookies o credenciales ajenas, suprimir validaciones de cliente, llamar funciones internas distintas de las revisadas |
@@ -181,7 +211,7 @@ Ley 1581 de 2012. Estos requisitos orientan el diseño; un abogado de protecció
 - **Autorización.** Casilla no premarcada, con versión del texto y fecha; cubre los datos del usuario, no los de terceros.
 - **Derechos del titular.** Canal de atención sin necesidad de cuenta, con verificación proporcional de identidad y registro desde el inicio.
 - **Aislamiento.** Los aportes privados se separan de los datos de la fuente; ninguna organización puede leer ni escribir los datos privados de otra.
-- **Datos de prueba.** Solo ficticios. Ningún radicado, nombre o correo real entra al repositorio; `scripts/verificar_datos_ficticios.py` lo comprueba.
+- **Datos públicos autorizados.** Se permiten los radicados declarados en `web/data/casos-reales.json` y `tests/fixtures/aceptacion`. El catálogo conserva metadatos y enlaces públicos; no identidades, correos personales, documentos ni datos reservados. Las cuentas usan @example.com. `scripts/verificar_datos_ficticios.py` controla estas excepciones.
 - **Secretos.** Fuera del código; toda llave expuesta se revoca de inmediato.
 - **Reserva de la fuente.** Se respeta la marca de reserva publicada por la fuente; no se infiere una restricción general por perfil o especialidad.
 

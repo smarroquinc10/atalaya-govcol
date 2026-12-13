@@ -11,15 +11,11 @@ Module._resolveFilename = function(id, ...args) { return resolver.call(this, id.
 for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { jsx:ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, filename);
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
-test('la entrada presenta Hoy, procesos enlazados y resumen después de los procesos', () => {
- const Bandeja = require('../app/bandeja/page.tsx').default;
- const html = renderToStaticMarkup(React.createElement(Bandeja));
- assert.match(html,/>Hoy</);
- assert.match(html,/Mis procesos/);
- assert.match(html,/Resumen de mi cartera/);
- assert.ok(html.indexOf('Mis procesos') < html.indexOf('Resumen de mi cartera'));
- assert.match(html,/href="\/proceso\/[^"#]+#a-/);
- assert.match(html,/Fin estimado de demostración/);
+test('la entrada ofrece tablero y estado vacío sin procesos inventados',()=>{
+ const Bandeja=require('../app/bandeja/page.tsx').default;
+ const html=renderToStaticMarkup(React.createElement(Bandeja));
+ assert.match(html,/Mis procesos/);assert.match(html,/No hay procesos para estos filtros/);
+ assert.match(html,/Disponibilidad de las fuentes/);assert.doesNotMatch(html,/Fin estimado de demostración/);
 });
 
 test('Hoy usa la fecha de consulta y no inventa inicio ni duración', () => {
@@ -42,21 +38,15 @@ test('la cartera guardada ofrece enlaces directos y no afirma calma si falló la
  assert.match(html,/Fin sin estimar/);
 });
 
-test('la semilla muestra inicio, fase, duración, fin ilustrativo y cuatro colores', () => {
- const { FeedLocal } = require('../components/FeedLocal.tsx');
- const { procesosDemo } = require('../lib/demo-cuentas.ts');
- const procesos = procesosDemo('abogado-demo-1');
- const html = renderToStaticMarkup(React.createElement(FeedLocal,{procesos}));
- assert.doesNotMatch(html,/Fase actual: sin informar|Inicio: fecha de radicación sin informar|Duración sin datos/);
- assert.match(html,/Fin estimado de demostración/);
- assert.match(html,/Por verificar con la norma/);
- for (const color of ['verde','amarillo','rojo','vencido']) assert.ok(html.includes(`data-tono="${color}"`), color);
+test('el catálogo del despacho tiene ocho procesos reales sin tiempos inventados',()=>{
+ const {procesosDemo}=require('../lib/demo-cuentas.ts');const procesos=procesosDemo('despacho-ejemplo');
+ assert.ok(procesos.length>=8);assert.ok(procesos.every(p=>p.radicado.startsWith('170013103005')));
+ assert.ok(procesos.every(p=>!p.resultado.demostracion&&!p.datos['fin estimado']));
 });
-
 
 test('barra móvil sin sesión ofrece Ingresar y Más sin rutas privadas', () => {
  const cargar = Module._load;
- Module._load = function(id, ...args) { return id === 'next/navigation' ? { usePathname: () => '/bandeja' } : cargar.call(this, id, ...args); };
+ Module._load = function(id, ...args) { return id === 'next/navigation' ? { usePathname: () => '/bandeja',useRouter:()=>({push:()=>{}}) } : cargar.call(this, id, ...args); };
  try {
   const { Navegacion } = require('../components/Navegacion.tsx');
   const html = renderToStaticMarkup(React.createElement(Navegacion));

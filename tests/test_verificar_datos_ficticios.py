@@ -64,3 +64,20 @@ def test_excluye_archivos_de_entorno_sin_leerlos(monkeypatch, tmp_path):
         )(),
     )
     assert vdf.listar_archivos(tmp_path) == [Path("normal.txt")]
+def test_catalogo_publico_no_autoriza_correos_ni_documentos(tmp_path):
+    import importlib.util
+    import json
+    from pathlib import Path
+
+    ruta = Path(__file__).resolve().parents[1] / 'scripts/verificar_datos_ficticios.py'
+    spec = importlib.util.spec_from_file_location('verificador_catalogo', ruta)
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    carpeta = tmp_path / 'web/data'
+    carpeta.mkdir(parents=True)
+    radicado = '170013103005' + '2026' + '00105' + '00'
+    (carpeta / 'casos-reales.json').write_text(json.dumps({'casos': [{'radicado': radicado}]}))
+    assert radicado in modulo.radicados_publicos(tmp_path)
+    assert modulo.revisar_linea(radicado, frozenset({radicado})) == []
+    assert modulo.revisar_linea('correo: persona@' + 'correo-real.co', frozenset({radicado}))
+    assert modulo.revisar_linea('"document_number": "' + '123456789' + '"', frozenset({radicado}))

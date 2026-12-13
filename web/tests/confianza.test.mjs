@@ -28,5 +28,5 @@ test('la cartera presenta un solo modo y conserva los ejemplos por separado',()=
  const demo={radicado:'ejemplo',resultado:{demostracion:true}};
  const real={radicado:'consulta',resultado:{ok:true}};
  assert.deepEqual(procesosDelModo([demo,real]),[real]);
- assert.deepEqual(procesosDelModo([demo]),[demo]);
+ assert.deepEqual(procesosDelModo([demo]),[]);
 });

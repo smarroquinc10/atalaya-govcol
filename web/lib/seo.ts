@@ -12,10 +12,10 @@ const pages = {
   "/": {
     "indexable": true,
     "title": "Atalaya GovCol: seis fuentes judiciales, una sola bandeja",
-    "description": "Prototipo para el reto de la Rama Judicial que reúne en una sola bandeja las novedades de procesos judiciales de seis fuentes. Usa datos ficticios.",
+    "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
     "openGraph": {
       "title": "Atalaya GovCol: seis fuentes judiciales, una sola bandeja",
-      "description": "Propuesta para el reto de la Rama Judicial: una bandeja única con las novedades de procesos judiciales que hoy están en el correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y el Gestor SIUGJ. Prototipo con datos ficticios."
+      "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho."
     }
   },
   "/como-funciona": {
@@ -24,61 +24,61 @@ const pages = {
     "description": "Atalaya GovCol paso a paso: registro de radicados, consulta solicitada de las fuentes, cotejo de actuaciones repetidas e informe de lo que cambió.",
     "openGraph": {
       "title": "Cómo funciona Atalaya GovCol",
-      "description": "Usted registra sus radicados una vez. Atalaya consulta las fuentes cuando usted lo solicita, muestra una sola vez la actuación que aparece en dos fuentes y le informa qué cambió, con la fuente, la hora de consulta y el enlace al original. Prototipo con datos ficticios."
+      "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho."
     }
   },
   "/fuentes": {
     "indexable": true,
     "title": "Las seis fuentes de Atalaya GovCol: aportes y límites",
-    "description": "Qué aporta y qué límite tiene cada fuente: correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ. El estado mostrado es un ejemplo ficticio.",
+    "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
     "openGraph": {
       "title": "Las seis fuentes que reúne Atalaya GovCol",
-      "description": "Qué aporta y qué límite tiene cada fuente: correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ. Sin novedades significa que la fuente respondió y no hubo cambios; si una fuente no responde, Atalaya lo dice aparte. El estado que se muestra es un ejemplo con datos ficticios."
+      "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho."
     }
   },
   "/transparencia": {
     "indexable": false,
     "title": "Transparencia de Atalaya GovCol: datos, fuentes y límites",
-    "description": "Qué consulta Atalaya GovCol y qué no, por qué los datos del prototipo son ficticios y cómo se verifica cada novedad en su fuente original.",
+    "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
     "openGraph": {
       "title": "Transparencia de Atalaya GovCol",
-      "description": "Qué consulta Atalaya GovCol y qué no, por qué los datos del prototipo son ficticios y cómo se verifica cada novedad en su fuente original."
+      "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho."
     }
   },
   "/bandeja": {
     "indexable": false,
-    "title": "Bandeja de demostración (datos ficticios) | Atalaya GovCol",
-    "description": "Pantalla de demostración de la bandeja de novedades. Los procesos, radicados y personas que muestra son ficticios y no deben citarse como reales.",
+    "title": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
+    "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
     "openGraph": {
-      "title": "Bandeja de demostración de Atalaya GovCol",
-      "description": "Demostración con datos ficticios. Ningún proceso, radicado ni persona de esta pantalla es real. Aviso informativo; no reemplaza la notificación del despacho."
+      "title": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
+      "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho."
     }
   },
   "/proceso/[id]": {
     "indexable": false,
-    "title": "Ficha de proceso ficticio (demostración) | Atalaya GovCol",
-    "description": "Ficha de demostración. El proceso, el radicado y las actuaciones que muestra son ficticios y no deben citarse como información de un proceso real.",
+    "title": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
+    "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
     "openGraph": {
-      "title": "Ficha de proceso ficticio de Atalaya GovCol",
-      "description": "Demostración con datos ficticios. El proceso, el radicado y las actuaciones de esta ficha no son reales."
+      "title": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
+      "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho."
     }
   },
   "/agenda": {
     "indexable": false,
-    "title": "Agenda de demostración (datos ficticios) | Atalaya GovCol",
-    "description": "Pantalla de demostración de la agenda de audiencias y diligencias. Usa datos ficticios. Incluye cálculo de apoyo con datos confirmados y verificación en el expediente.",
+    "title": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
+    "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
     "openGraph": {
-      "title": "Agenda de demostración de Atalaya GovCol",
-      "description": "Demostración con datos ficticios de la agenda de audiencias y diligencias. Incluye cálculo de apoyo con datos confirmados y verificación en el expediente."
+      "title": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
+      "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho."
     }
   },
   "/registrar": {
     "indexable": false,
-    "title": "Registrar un proceso (demostración) | Atalaya GovCol",
-    "description": "Pantalla de demostración del registro de radicados de 23 dígitos. Forma parte de un prototipo con datos ficticios; no es un servicio en operación.",
+    "title": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
+    "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
     "openGraph": {
-      "title": "Registro de demostración de Atalaya GovCol",
-      "description": "Demostración del registro de radicados de 23 dígitos. Forma parte de un prototipo con datos ficticios y no es un servicio en operación."
+      "title": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
+      "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho."
     }
   },
   "/api/*": {
@@ -131,7 +131,7 @@ const homeGraph: JsonValue = {
       "name": "Atalaya GovCol",
       "url": "https://atalayagovcol.tech/",
       "inLanguage": "es-CO",
-      "description": "Sitio de Atalaya GovCol, una propuesta para el reto de la Rama Judicial: una bandeja única con las novedades de procesos judiciales que hoy están en el correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y el Gestor SIUGJ. Prototipo con datos ficticios."
+      "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho."
     },
     {
       "@context": "https://schema.org",
@@ -142,8 +142,8 @@ const homeGraph: JsonValue = {
       "applicationCategory": "GovernmentApplication",
       "operatingSystem": "Cualquiera, con navegador web",
       "inLanguage": "es-CO",
-      "creativeWorkStatus": "Prototipo con datos ficticios",
-      "description": "Prototipo que reúne en una sola bandeja las novedades de procesos judiciales de seis fuentes: correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ. Cada novedad lleva su fuente, la fecha y hora de consulta y un enlace al original. Usa datos ficticios, no reemplaza la notificación judicial.",
+      "creativeWorkStatus": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
+      "description": "Consulta pública con fuente, hora de consulta y enlace al original. No reemplaza la notificación del despacho.",
       "featureList": [
         "Registro de radicados de 23 dígitos",
         "Consulta solicitada de las fuentes, sin evadir controles de acceso",

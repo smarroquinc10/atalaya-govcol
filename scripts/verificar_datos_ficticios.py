@@ -1,4 +1,4 @@
-"""Verifica que el repositorio solo contenga datos ficticios.
+"""Verifica datos de prueba y el catálogo público autorizado por el operador.
 
 Falla (código de salida 1) si encuentra:
 
@@ -17,6 +17,7 @@ Uso: ``python scripts/verificar_datos_ficticios.py [raíz]``
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -85,18 +86,43 @@ def dominio_permitido(dominio: str) -> bool:
     return any(dominio == d or dominio.endswith("." + d) for d in DOMINIOS_PERMITIDOS)
 
 
-def revisar_linea(linea: str) -> list[str]:
+def revisar_linea(linea: str, publicos: frozenset[str] = frozenset()) -> list[str]:
     """Devuelve la descripción de cada hallazgo en una línea de texto."""
     hallazgos: list[str] = []
     if not RE_MARCA.search(linea):
         for m in RE_RADICADO.finditer(linea):
             digitos = re.sub(r"\D", "", m.group(0))
-            if digitos not in RADICADOS_FICTICIOS:
+            if digitos not in RADICADOS_FICTICIOS and digitos not in publicos:
                 hallazgos.append(f"radicado no declarado como ficticio: {m.group(0)}")
     for m in RE_CORREO.finditer(linea):
         if not dominio_permitido(m.group(1)):
             hallazgos.append(f"correo con dominio no permitido: {m.group(0)}")
+    if re.search(r'"(?:cedula|cédula|document_number)"\s*:\s*"?[1-9]\d{5,}', linea, re.I):
+        hallazgos.append('documento personal no permitido')
     return hallazgos
+
+
+def radicados_publicos(raiz: Path) -> frozenset[str]:
+    """Excepción acotada a radicados; nunca autoriza identidades ni correos."""
+    rutas = [raiz / 'web/data/casos-reales.json']
+    rutas.extend((raiz / 'tests/fixtures/aceptacion').glob('*.json'))
+    numeros: set[str] = set()
+
+    def recorrer(valor: object) -> None:
+        if isinstance(valor, dict):
+            for clave, dato in valor.items():
+                if clave in {'radicado', 'registration_number'} and isinstance(dato, str) and re.fullmatch(r'\d{23}', dato):
+                    numeros.add(dato)
+                elif isinstance(dato, (dict, list)):
+                    recorrer(dato)
+        elif isinstance(valor, list):
+            for dato in valor:
+                recorrer(dato)
+
+    for ruta in rutas:
+        if ruta.is_file():
+            recorrer(json.loads(ruta.read_text(encoding='utf-8-sig')))
+    return frozenset(numeros)
 
 
 def _omitido(ruta: Path) -> bool:
@@ -129,6 +155,7 @@ def es_binario(contenido: bytes) -> bool:
 
 def revisar(raiz: Path) -> list[str]:
     hallazgos: list[str] = []
+    publicos = radicados_publicos(raiz)
     for relativa in listar_archivos(raiz):
         if relativa.suffix.lower() in EXTENSIONES_BINARIAS:
             continue
@@ -140,7 +167,7 @@ def revisar(raiz: Path) -> list[str]:
             continue
         texto = contenido.decode("utf-8", errors="replace")
         for numero, linea in enumerate(texto.splitlines(), start=1):
-            for h in revisar_linea(linea):
+            for h in revisar_linea(linea, publicos):
                 hallazgos.append(f"{relativa.as_posix()}:{numero}: {h}")
     return hallazgos
 
@@ -159,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
             "Para correos use example.com, example.org o users.noreply.github.com."
         )
         return 1
-    print("Sin radicados ni correos reales.")
+    print("Sin datos no autorizados; los radicados del catálogo público están permitidos.")
     return 0
 
 

@@ -429,3 +429,10 @@ html, body { max-width: 100%; overflow-x: clip; }
 .semaforo-tarjeta[data-tono="rojo"] { background: #fde7e6; color: #8a1c13; border-color: #d93025; }
 .semaforo-tarjeta[data-tono="vencido"] { background: #3b0d0a; color: #fff; border-color: #000; }
 .semaforo-tarjeta[data-tono="gris"] { background: #eef0f2; color: #3c4650; border-color: #8a94a0; }
+
+/* Fechas publicadas: forma y texto acompañan siempre el color. */
+.linea-evento {margin:1rem 0;padding:1rem;border:1px solid var(--color-filete,#ccc);border-left-width:5px;scroll-margin-top:7rem;overflow-wrap:anywhere;}
+.urgencia-verde {border-left-color:#236449;}
+.urgencia-ambar {border-left-color:#946200;}
+.urgencia-rojo {border-left-color:#a32d28;}
+.nota-sirna {margin:auto;width:min(28rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow-y:auto;}

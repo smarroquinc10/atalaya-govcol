@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "nota": "Metadatos públicos consultados en las fuentes enlazadas. Historial parcial; sin partes, documentos ni correos. Los radicados de aceptación sin resultado requieren consulta en vivo.",
+  "casos": [
+    {
+      "radicado": "17001310300520260010500",
+      "codigoDespacho": "170013103005",
+      "resultado": {
+        "ok": true,
+        "encontrado": true,
+        "radicado": "17001310300520260010500",
+        "fuente": "Publicaciones Procesales",
+        "despacho": "Juzgado 005 Civil del Circuito de Manizales",
+        "enlace": "https://publicacionesprocesales.ramajudicial.gov.co/c/document_library/get_file?groupId=6098902&uuid=ffaeef92-f51a-92c9-947c-c0ca1eaac567",
+        "consultado": "2026-12-13T01:20:44Z",
+        "parcial": true,
+        "ultimaActuacion": "2026-12-01",
+        "actuaciones": [
+          {
+            "idExterno": "publicacion-1",
+            "orden": 1,
+            "tipo": "Auto de trámite",
+            "fecha": "2026-12-01",
+            "conDocumentos": true
+          }
+        ]
+      }
+    },
+    {
+      "radicado": "17001310300520260010200",
+      "codigoDespacho": "170013103005",
+      "resultado": {
+        "ok": true,
+        "encontrado": true,
+        "radicado": "17001310300520260010200",
+        "fuente": "Publicaciones Procesales",
+        "despacho": "Juzgado 005 Civil del Circuito de Manizales",
+        "enlace": "https://publicacionesprocesales.ramajudicial.gov.co/c/document_library/get_file?groupId=6098902&uuid=e7efd6fe-4bed-0cbf-9d5a-66f4df1fb619",
+        "consultado": "2026-12-13T01:20:44Z",
+        "parcial": true,
+        "ultimaActuacion": "2026-12-01",
+        "actuaciones": [
+          {
+            "idExterno": "publicacion-1",
+            "orden": 1,
+            "tipo": "Auto requiere parte",
+            "fecha": "2026-12-01",
+            "conDocumentos": true
+          }
+        ]
+      }
+    },
+    {
+      "radicado": "17001310300520260002500",
+      "codigoDespacho": "170013103005",
+      "resultado": {
+        "ok": true,
+        "encontrado": true,
+        "radicado": "17001310300520260002500",
+        "fuente": "Publicaciones Procesales",
+        "despacho": "Juzgado 005 Civil del Circuito de Manizales",
+        "enlace": "https://publicacionesprocesales.ramajudicial.gov.co/c/document_library/get_file?groupId=6098902&uuid=0607609f-4dfc-5c54-ccf2-f2d611891078",
+        "consultado": "2026-12-13T01:20:44Z",
+        "parcial": true,
+        "ultimaActuacion": null,
+        "actuaciones": []
+      }
+    },
+    {
+      "radicado": "17001310300520260016100",
+      "codigoDespacho": "170013103005",
+      "resultado": {
+        "ok": true,
+        "encontrado": true,
+        "radicado": "17001310300520260016100",
+        "fuente": "Publicaciones Procesales",
+        "despacho": "Juzgado 005 Civil del Circuito de Manizales",
+        "enlace": "https://publicacionesprocesales.ramajudicial.gov.co/c/document_library/get_file?groupId=6098902&uuid=62611cd8-7c63-8ebe-334e-8306efc9eac2",
+        "consultado": "2026-12-13T01:20:44Z",
+        "parcial": true,
+        "ultimaActuacion": "2026-12-09",
+        "actuaciones": [
+          {
+            "idExterno": "publicacion-1",
+            "orden": 1,
+            "tipo": "Auto agrega y pone en conocimiento oficio",
+            "fecha": "2026-12-09",
+            "conDocumentos": true
+          }
+        ]
+      }
+    },
+    {
+      "radicado": "17001310300520260030100",
+      "codigoDespacho": "170013103005",
+      "resultado": {
+        "ok": true,
+        "encontrado": true,
+        "radicado": "17001310300520260030100",
+        "fuente": "Publicaciones Procesales",
+        "despacho": "Juzgado 005 Civil del Circuito de Manizales",
+        "enlace": "https://publicacionesprocesales.ramajudicial.gov.co/c/document_library/get_file?groupId=6098902&uuid=46f4f17f-c9c1-ae87-6a18-55304c007cd8",
+        "consultado": "2026-12-13T01:20:44Z",
+        "parcial": true,
+        "ultimaActuacion": "2026-12-02",
+        "actuaciones": [
+          {
+            "idExterno": "publicacion-1",
+            "orden": 1,
+            "tipo": "Auto rechaza demanda",
+            "fecha": "2026-12-02",
+            "conDocumentos": true
+          }
+        ]
+      }
+    },
+    {
+      "radicado": "17001310300520200012700",
+      "codigoDespacho": "170013103005",
+      "resultado": {
+        "ok": true,
+        "encontrado": true,
+        "radicado": "17001310300520200012700",
+        "fuente": "Publicaciones Procesales",
+        "despacho": "Juzgado 005 Civil del Circuito de Manizales",
+        "enlace": "https://publicacionesprocesales.ramajudicial.gov.co/c/document_library/get_file?groupId=6098902&uuid=d3a19243-68a5-fa27-856e-b27af4c83cd3",
+        "consultado": "2026-12-13T01:20:44Z",
+        "parcial": true,
+        "ultimaActuacion": null,
+        "actuaciones": [
+          {
+            "idExterno": "publicacion-1",
+            "orden": 1,
+            "tipo": "Diligencia de remate",
+            "fecha": null,
+            "conDocumentos": true,
+            
+            "fechaEvento": "2027-01-28T09:00:00-05:00",
+            "tipoEvento": "Diligencia"
+          }
+        ]
+      }
+    },
+    {
+      "radicado": "17001310300520180021800",
+      "codigoDespacho": "170013103005",
+      "resultado": {
+        "ok": true,
+        "encontrado": true,
+        "radicado": "17001310300520180021800",
+        "fuente": "Rama Judicial",
+        "despacho": "Juzgado 005 Civil del Circuito de Manizales",
+        "enlace": "https://www.ramajudicial.gov.co/novedades/-/categories/15703414",
+        "consultado": "2026-12-13T01:20:44Z",
+        "parcial": true,
+        "ultimaActuacion": null,
+        "actuaciones": []
+      }
+    },
+    {
+      "radicado": "17001310300520160039000",
+      "codigoDespacho": "170013103005",
+      "resultado": {
+        "ok": true,
+        "encontrado": true,
+        "radicado": "17001310300520160039000",
+        "fuente": "Rama Judicial",
+        "despacho": "Juzgado 005 Civil del Circuito de Manizales",
+        "enlace": "https://www.ramajudicial.gov.co/web/guest/novedades/-/categories/11967371?p_r_p_categoryId=11967371",
+        "consultado": "2026-12-13T01:20:44Z",
+        "parcial": true,
+        "ultimaActuacion": null,
+        "actuaciones": []
+      }
+    },
+    {
+      "radicado": "17001400300820260092700",
+      "codigoDespacho": "170014003008",
+      "resultado": null
+    },
+    {
+      "radicado": "17001333300420240008400",
+      "codigoDespacho": "170013333004",
+      "resultado": null
+    }
+  ]
+}

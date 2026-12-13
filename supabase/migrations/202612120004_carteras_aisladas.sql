@@ -28,7 +28,7 @@ create policy cartera_insertar on public.carteras for insert to authenticated wi
 drop policy if exists cartera_actualizar on public.carteras;
 create policy cartera_actualizar on public.carteras for update to authenticated
  using (public.rol_organizacion(organizacion_id) in ('socio','jefe_juridico'))
- with check (public.rol_organizacion(organizacion_id) in ('socio','jefe_juridico')
+ with check (usuario_id is null and public.rol_organizacion(organizacion_id) in ('socio','jefe_juridico')
   and public.caso_asociable(caso_id)
   and public.asignacion_valida(responsable_id,organizacion_id)
   and public.asignacion_valida(suplente_id,organizacion_id));
@@ -37,4 +37,17 @@ create policy caso_visible on public.casos for select to authenticated using (
  exists(select 1 from public.carteras c where c.caso_id=casos.id
   and (c.usuario_id=auth.uid()::text or public.rol_organizacion(c.organizacion_id) is not null))
 );
+create or replace function public.conservar_propietario_cartera() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+ if new.usuario_id is distinct from old.usuario_id
+    or new.organizacion_id is distinct from old.organizacion_id then
+  raise exception 'No se puede cambiar el propietario de una cartera';
+ end if;
+ return new;
+end;
+$$;
+drop trigger if exists conservar_propietario on public.carteras;
+create trigger conservar_propietario before update on public.carteras
+ for each row execute function public.conservar_propietario_cartera();
 commit;

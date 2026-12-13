@@ -68,15 +68,15 @@ test('fases y percentiles solo usan observaciones suficientes', () => {
   assert.equal(lineaTemporal('civil',[{id:'a',fecha:'2026-01-01',tipo:'Demanda'},{id:'b',fecha:'2026-01-05',tipo:'Auto admite'}],'2026-01-15')[0].dias,4);
 });
 
-test('registro ciudadano no requiere cédula, sí nombre, correo y autorización', () => {
+test('registro profesional requiere tarjeta, nombre, correo y autorización', () => {
   const { validarRegistro, permite } = require('../lib/cuentas.ts');
-  const datos = {nombre:'Ciudadano Ficticio',correo:'ciudadano@example.com',perfil:'ciudadano',ciudad:'Bogotá D. C.',participacion:'otro',autoriza:true};
+  const datos = {nombre:'Ciudadano Ficticio',correo:'ciudadano@example.com',perfil:'abogado',tarjeta:'FICTICIA-1',autoriza:true};
   assert.equal(validarRegistro(datos).length,0);
   assert.ok(validarRegistro({...datos,nombre:''}).length);
   assert.ok(validarRegistro({...datos,autoriza:false}).length);
   assert.equal(permite('ciudadano','revisar',{propio:true}),false);
-  assert.equal(permite('asociado','revisar',{asignado:true}),true);
-  assert.equal(permite('asociado','revisar',{}),false);
+  assert.equal(permite('abogado','revisar',{propio:true}),true);
+  assert.equal(permite('abogado','revisar',{}),false);
 });
 
 test('línea base conserva historial y revisión masiva permite deshacer', () => {
