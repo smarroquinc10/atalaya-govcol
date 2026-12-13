@@ -73,7 +73,7 @@ export function Bienvenida() {
       className="mx-auto my-6 w-full max-w-lectura border border-filete bg-hoja px-4 py-5 sm:px-6"
       onKeyDown={(e) => { if (e.key === "Escape") cerrar(); }}
     >
-      <h2 id="titulo-bienvenida" ref={titulo} tabIndex={-1} className="titular text-[1.5rem] leading-tight">
+      <h2 id="titulo-bienvenida" ref={titulo} tabIndex={-1} className="titular text-[1.5rem] leading-tight focus:outline-none">
         Le damos la bienvenida
       </h2>
       {texto.map((t) => (
