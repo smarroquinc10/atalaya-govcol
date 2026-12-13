@@ -59,3 +59,16 @@ La nota siguiente se conserva como antecedente; la decisión operativa vigente e
   - estabilidad de `articleId` y `uuid`;
   - términos de uso.
 - **Lección de cumplimiento:** la sesión con Playwright disparó Analytics de terceros y superó las 20 peticiones. El conector va con HTTP directo.
+
+## Conector HTTP v2 · 12 de diciembre de 2026
+
+El reconocimiento anterior queda como antecedente. La implementación actual
+consulta por HTTP el portlet público con despacho vigente y fecha, recorre el
+listado y extrae los enlaces de documentos del estado. No requiere navegador
+ni automatiza controles de acceso. Si un detalle no se puede leer conserva el
+estado y su enlace oficial. Una coincidencia de nombre es una ayuda de búsqueda,
+no una certificación del contenido. Sin coincidencia se muestran todos los PDF.
+
+Se distinguen fecha del estado, publicación e incorporación del anexo cuando
+la página las informa. Cada captura puede registrarse con su huella y hora UTC;
+el sello cubre los metadatos recibidos, no afirma haber descargado el PDF.

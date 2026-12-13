@@ -33,8 +33,11 @@
       "radicado": "00000310300020259000100",
       "tipo": "civil",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-10",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "CPNU",
-      "fase": "audiencia inicial",
+      "fase": "audiencia de instrucción y juzgamiento",
       "actuaciones": [
         {
           "id": "demo-0-0",
@@ -48,8 +51,8 @@
         {
           "id": "demo-0-1",
           "fecha": "2025-01-30",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-01-30",
           "inicioTermino": null,
           "finTermino": null
@@ -57,8 +60,8 @@
         {
           "id": "demo-0-2",
           "fecha": "2025-02-19",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-02-19",
           "inicioTermino": null,
           "finTermino": null
@@ -66,8 +69,8 @@
         {
           "id": "demo-0-3",
           "fecha": "2025-03-11",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-03-11",
           "inicioTermino": null,
           "finTermino": null
@@ -75,8 +78,8 @@
         {
           "id": "demo-0-4",
           "fecha": "2025-03-31",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-03-31",
           "inicioTermino": null,
           "finTermino": null
@@ -84,11 +87,11 @@
         {
           "id": "demo-0-5",
           "fecha": "2025-04-20",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-04-20",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2027-01-20"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 1",
@@ -99,9 +102,12 @@
       "usuario_id": "abogado-demo-1",
       "radicado": "00000310300020259000200",
       "tipo": "civil",
-      "fecha_cierre": "2025-09-01",
+      "fecha_cierre": "2025-06-30",
+      "fecha_inicio": "2025-01-13",
+      "fin_estimado": "2025-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "CPNU",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-1-0",
@@ -115,8 +121,8 @@
         {
           "id": "demo-1-1",
           "fecha": "2025-02-03",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-03",
           "inicioTermino": null,
           "finTermino": null
@@ -124,8 +130,8 @@
         {
           "id": "demo-1-2",
           "fecha": "2025-02-24",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-02-24",
           "inicioTermino": null,
           "finTermino": null
@@ -133,8 +139,8 @@
         {
           "id": "demo-1-3",
           "fecha": "2025-03-17",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-03-17",
           "inicioTermino": null,
           "finTermino": null
@@ -142,8 +148,8 @@
         {
           "id": "demo-1-4",
           "fecha": "2025-04-07",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-04-07",
           "inicioTermino": null,
           "finTermino": null
@@ -151,8 +157,8 @@
         {
           "id": "demo-1-5",
           "fecha": "2025-04-28",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-04-28",
           "inicioTermino": null,
           "finTermino": null
@@ -160,8 +166,8 @@
         {
           "id": "demo-1-6",
           "fecha": "2025-05-19",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-05-19",
           "inicioTermino": null,
           "finTermino": null
@@ -169,38 +175,11 @@
         {
           "id": "demo-1-7",
           "fecha": "2025-06-09",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-06-09",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-1-8",
-          "fecha": "2025-06-30",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-06-30",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-1-9",
-          "fecha": "2025-07-21",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-07-21",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-1-10",
-          "fecha": "2025-08-11",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-08-11",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-06-09",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-18"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 2",
@@ -211,9 +190,12 @@
       "usuario_id": "abogado-demo-1",
       "radicado": "00000310300020259000300",
       "tipo": "civil",
-      "fecha_cierre": "2025-09-15",
+      "fecha_cierre": "2025-07-11",
+      "fecha_inicio": "2025-01-16",
+      "fin_estimado": "2025-07-11",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "CPNU",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-2-0",
@@ -227,8 +209,8 @@
         {
           "id": "demo-2-1",
           "fecha": "2025-02-07",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-07",
           "inicioTermino": null,
           "finTermino": null
@@ -236,8 +218,8 @@
         {
           "id": "demo-2-2",
           "fecha": "2025-03-01",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-01",
           "inicioTermino": null,
           "finTermino": null
@@ -245,8 +227,8 @@
         {
           "id": "demo-2-3",
           "fecha": "2025-03-23",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-03-23",
           "inicioTermino": null,
           "finTermino": null
@@ -254,8 +236,8 @@
         {
           "id": "demo-2-4",
           "fecha": "2025-04-14",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-04-14",
           "inicioTermino": null,
           "finTermino": null
@@ -263,8 +245,8 @@
         {
           "id": "demo-2-5",
           "fecha": "2025-05-06",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-05-06",
           "inicioTermino": null,
           "finTermino": null
@@ -272,8 +254,8 @@
         {
           "id": "demo-2-6",
           "fecha": "2025-05-28",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-05-28",
           "inicioTermino": null,
           "finTermino": null
@@ -281,38 +263,11 @@
         {
           "id": "demo-2-7",
           "fecha": "2025-06-19",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-06-19",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-2-8",
-          "fecha": "2025-07-11",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-07-11",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-2-9",
-          "fecha": "2025-08-02",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-08-02",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-2-10",
-          "fecha": "2025-08-24",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-08-24",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-06-19",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-14"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 3",
@@ -324,14 +279,17 @@
       "radicado": "00000330300020259000400",
       "tipo": "contencioso",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-19",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "SAMAI",
       "fase": "admisión",
       "actuaciones": [
         {
           "id": "demo-3-0",
           "fecha": "2025-01-19",
-          "tipo": "demanda",
-          "anotacion": "Actuación ficticia de ejemplo: demanda.",
+          "tipo": "conciliación extrajudicial",
+          "anotacion": "Actuación ficticia de ejemplo: conciliación extrajudicial.",
           "registrada": "2025-01-19",
           "inicioTermino": null,
           "finTermino": null
@@ -339,8 +297,8 @@
         {
           "id": "demo-3-1",
           "fecha": "2025-02-11",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "demanda",
+          "anotacion": "Actuación ficticia de ejemplo: demanda.",
           "registrada": "2025-02-11",
           "inicioTermino": null,
           "finTermino": null
@@ -351,8 +309,8 @@
           "tipo": "admisión",
           "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-03-06",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-11"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 4",
@@ -364,14 +322,17 @@
       "radicado": "00000330300020259000500",
       "tipo": "contencioso",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-22",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "SAMAI",
-      "fase": "audiencia inicial",
+      "fase": "pruebas",
       "actuaciones": [
         {
           "id": "demo-4-0",
           "fecha": "2025-01-22",
-          "tipo": "demanda",
-          "anotacion": "Actuación ficticia de ejemplo: demanda.",
+          "tipo": "conciliación extrajudicial",
+          "anotacion": "Actuación ficticia de ejemplo: conciliación extrajudicial.",
           "registrada": "2025-01-22",
           "inicioTermino": null,
           "finTermino": null
@@ -379,8 +340,8 @@
         {
           "id": "demo-4-1",
           "fecha": "2025-02-15",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "demanda",
+          "anotacion": "Actuación ficticia de ejemplo: demanda.",
           "registrada": "2025-02-15",
           "inicioTermino": null,
           "finTermino": null
@@ -397,8 +358,8 @@
         {
           "id": "demo-4-3",
           "fecha": "2025-04-04",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "traslado y contestación",
+          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
           "registrada": "2025-04-04",
           "inicioTermino": null,
           "finTermino": null
@@ -406,8 +367,8 @@
         {
           "id": "demo-4-4",
           "fecha": "2025-04-28",
-          "tipo": "traslado y contestación",
-          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-04-28",
           "inicioTermino": null,
           "finTermino": null
@@ -415,11 +376,11 @@
         {
           "id": "demo-4-5",
           "fecha": "2025-05-22",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "pruebas",
+          "anotacion": "Actuación ficticia de ejemplo: pruebas.",
           "registrada": "2025-05-22",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2027-01-20"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 5",
@@ -431,14 +392,17 @@
       "radicado": "00000330300020259000600",
       "tipo": "contencioso",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-25",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "SAMAI",
-      "fase": "sentencia",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-5-0",
           "fecha": "2025-01-25",
-          "tipo": "demanda",
-          "anotacion": "Actuación ficticia de ejemplo: demanda.",
+          "tipo": "conciliación extrajudicial",
+          "anotacion": "Actuación ficticia de ejemplo: conciliación extrajudicial.",
           "registrada": "2025-01-25",
           "inicioTermino": null,
           "finTermino": null
@@ -446,8 +410,8 @@
         {
           "id": "demo-5-1",
           "fecha": "2025-02-19",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "demanda",
+          "anotacion": "Actuación ficticia de ejemplo: demanda.",
           "registrada": "2025-02-19",
           "inicioTermino": null,
           "finTermino": null
@@ -464,8 +428,8 @@
         {
           "id": "demo-5-3",
           "fecha": "2025-04-10",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "traslado y contestación",
+          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
           "registrada": "2025-04-10",
           "inicioTermino": null,
           "finTermino": null
@@ -473,8 +437,8 @@
         {
           "id": "demo-5-4",
           "fecha": "2025-05-05",
-          "tipo": "traslado y contestación",
-          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-05",
           "inicioTermino": null,
           "finTermino": null
@@ -482,8 +446,8 @@
         {
           "id": "demo-5-5",
           "fecha": "2025-05-30",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "pruebas",
+          "anotacion": "Actuación ficticia de ejemplo: pruebas.",
           "registrada": "2025-05-30",
           "inicioTermino": null,
           "finTermino": null
@@ -491,8 +455,8 @@
         {
           "id": "demo-5-6",
           "fecha": "2025-06-24",
-          "tipo": "pruebas",
-          "anotacion": "Actuación ficticia de ejemplo: pruebas.",
+          "tipo": "alegatos",
+          "anotacion": "Actuación ficticia de ejemplo: alegatos.",
           "registrada": "2025-06-24",
           "inicioTermino": null,
           "finTermino": null
@@ -500,8 +464,8 @@
         {
           "id": "demo-5-7",
           "fecha": "2025-07-19",
-          "tipo": "alegatos",
-          "anotacion": "Actuación ficticia de ejemplo: alegatos.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-19",
           "inicioTermino": null,
           "finTermino": null
@@ -509,11 +473,11 @@
         {
           "id": "demo-5-8",
           "fecha": "2025-08-13",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
+          "tipo": "recursos",
+          "anotacion": "Actuación ficticia de ejemplo: recursos.",
           "registrada": "2025-08-13",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-18"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 6",
@@ -524,9 +488,12 @@
       "usuario_id": "abogado-demo-1",
       "radicado": "00000310300020259000700",
       "tipo": "civil",
-      "fecha_cierre": "2025-11-10",
+      "fecha_cierre": "2025-08-24",
+      "fecha_inicio": "2025-01-28",
+      "fin_estimado": "2025-08-24",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Publicaciones Procesales",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-6-0",
@@ -540,8 +507,8 @@
         {
           "id": "demo-6-1",
           "fecha": "2025-02-23",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-23",
           "inicioTermino": null,
           "finTermino": null
@@ -549,8 +516,8 @@
         {
           "id": "demo-6-2",
           "fecha": "2025-03-21",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-21",
           "inicioTermino": null,
           "finTermino": null
@@ -558,8 +525,8 @@
         {
           "id": "demo-6-3",
           "fecha": "2025-04-16",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-04-16",
           "inicioTermino": null,
           "finTermino": null
@@ -567,8 +534,8 @@
         {
           "id": "demo-6-4",
           "fecha": "2025-05-12",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-12",
           "inicioTermino": null,
           "finTermino": null
@@ -576,8 +543,8 @@
         {
           "id": "demo-6-5",
           "fecha": "2025-06-07",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-06-07",
           "inicioTermino": null,
           "finTermino": null
@@ -585,8 +552,8 @@
         {
           "id": "demo-6-6",
           "fecha": "2025-07-03",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-03",
           "inicioTermino": null,
           "finTermino": null
@@ -594,38 +561,11 @@
         {
           "id": "demo-6-7",
           "fecha": "2025-07-29",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-07-29",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-6-8",
-          "fecha": "2025-08-24",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-08-24",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-6-9",
-          "fecha": "2025-09-19",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-09-19",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-6-10",
-          "fecha": "2025-10-15",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-10-15",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-07-29",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-14"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 7",
@@ -636,9 +576,12 @@
       "usuario_id": "abogado-demo-1",
       "radicado": "00000310300020259000800",
       "tipo": "civil",
-      "fecha_cierre": "2025-11-24",
+      "fecha_cierre": "2025-09-04",
+      "fecha_inicio": "2025-01-31",
+      "fin_estimado": "2025-09-04",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Publicaciones Procesales",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-7-0",
@@ -652,8 +595,8 @@
         {
           "id": "demo-7-1",
           "fecha": "2025-02-27",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-27",
           "inicioTermino": null,
           "finTermino": null
@@ -661,8 +604,8 @@
         {
           "id": "demo-7-2",
           "fecha": "2025-03-26",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-26",
           "inicioTermino": null,
           "finTermino": null
@@ -670,8 +613,8 @@
         {
           "id": "demo-7-3",
           "fecha": "2025-04-22",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-04-22",
           "inicioTermino": null,
           "finTermino": null
@@ -679,8 +622,8 @@
         {
           "id": "demo-7-4",
           "fecha": "2025-05-19",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-19",
           "inicioTermino": null,
           "finTermino": null
@@ -688,8 +631,8 @@
         {
           "id": "demo-7-5",
           "fecha": "2025-06-15",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-06-15",
           "inicioTermino": null,
           "finTermino": null
@@ -697,8 +640,8 @@
         {
           "id": "demo-7-6",
           "fecha": "2025-07-12",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-12",
           "inicioTermino": null,
           "finTermino": null
@@ -706,38 +649,11 @@
         {
           "id": "demo-7-7",
           "fecha": "2025-08-08",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-08-08",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-7-8",
-          "fecha": "2025-09-04",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-09-04",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-7-9",
-          "fecha": "2025-10-01",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-10-01",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-7-10",
-          "fecha": "2025-10-28",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-10-28",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-08-08",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-11"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 8",
@@ -748,9 +664,12 @@
       "usuario_id": "abogado-demo-1",
       "radicado": "00000310300020259000900",
       "tipo": "civil",
-      "fecha_cierre": "2025-12-08",
+      "fecha_cierre": "2025-09-15",
+      "fecha_inicio": "2025-02-03",
+      "fin_estimado": "2025-09-15",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Publicaciones Procesales",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-8-0",
@@ -764,8 +683,8 @@
         {
           "id": "demo-8-1",
           "fecha": "2025-03-03",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-03-03",
           "inicioTermino": null,
           "finTermino": null
@@ -773,8 +692,8 @@
         {
           "id": "demo-8-2",
           "fecha": "2025-03-31",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-31",
           "inicioTermino": null,
           "finTermino": null
@@ -782,8 +701,8 @@
         {
           "id": "demo-8-3",
           "fecha": "2025-04-28",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-04-28",
           "inicioTermino": null,
           "finTermino": null
@@ -791,8 +710,8 @@
         {
           "id": "demo-8-4",
           "fecha": "2025-05-26",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-26",
           "inicioTermino": null,
           "finTermino": null
@@ -800,8 +719,8 @@
         {
           "id": "demo-8-5",
           "fecha": "2025-06-23",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-06-23",
           "inicioTermino": null,
           "finTermino": null
@@ -809,8 +728,8 @@
         {
           "id": "demo-8-6",
           "fecha": "2025-07-21",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-21",
           "inicioTermino": null,
           "finTermino": null
@@ -818,38 +737,11 @@
         {
           "id": "demo-8-7",
           "fecha": "2025-08-18",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-08-18",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-8-8",
-          "fecha": "2025-09-15",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-09-15",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-8-9",
-          "fecha": "2025-10-13",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-10-13",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-8-10",
-          "fecha": "2025-11-10",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-11-10",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-08-18",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2027-01-20"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 9",
@@ -861,6 +753,9 @@
       "radicado": "00000310300020259001000",
       "tipo": "laboral",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-02-06",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Sistema de Audiencias",
       "fase": "audiencia de trámite y juzgamiento",
       "actuaciones": [
@@ -915,8 +810,8 @@
           "tipo": "audiencia de trámite y juzgamiento",
           "anotacion": "Actuación ficticia de ejemplo: audiencia de trámite y juzgamiento.",
           "registrada": "2025-07-01",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-18"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 10",
@@ -928,6 +823,9 @@
       "radicado": "00000310300020259001100",
       "tipo": "familia",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-02-09",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Sistema de Audiencias",
       "fase": "recursos",
       "actuaciones": [
@@ -943,8 +841,8 @@
         {
           "id": "demo-10-1",
           "fecha": "2025-03-11",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-03-11",
           "inicioTermino": null,
           "finTermino": null
@@ -952,8 +850,8 @@
         {
           "id": "demo-10-2",
           "fecha": "2025-04-10",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-04-10",
           "inicioTermino": null,
           "finTermino": null
@@ -961,8 +859,8 @@
         {
           "id": "demo-10-3",
           "fecha": "2025-05-10",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-05-10",
           "inicioTermino": null,
           "finTermino": null
@@ -970,8 +868,8 @@
         {
           "id": "demo-10-4",
           "fecha": "2025-06-09",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-06-09",
           "inicioTermino": null,
           "finTermino": null
@@ -979,8 +877,8 @@
         {
           "id": "demo-10-5",
           "fecha": "2025-07-09",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-07-09",
           "inicioTermino": null,
           "finTermino": null
@@ -988,8 +886,8 @@
         {
           "id": "demo-10-6",
           "fecha": "2025-08-08",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-08-08",
           "inicioTermino": null,
           "finTermino": null
@@ -997,20 +895,11 @@
         {
           "id": "demo-10-7",
           "fecha": "2025-09-07",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-09-07",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-10-8",
-          "fecha": "2025-10-07",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-10-07",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-09-07",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-14"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 11",
@@ -1022,8 +911,11 @@
       "radicado": "00000310300020259001200",
       "tipo": "tutela",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-02-12",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Sistema de Audiencias",
-      "fase": "fallo",
+      "fase": "impugnación",
       "actuaciones": [
         {
           "id": "demo-11-0",
@@ -1046,8 +938,8 @@
         {
           "id": "demo-11-2",
           "fecha": "2025-04-15",
-          "tipo": "traslado",
-          "anotacion": "Actuación ficticia de ejemplo: traslado.",
+          "tipo": "fallo",
+          "anotacion": "Actuación ficticia de ejemplo: fallo.",
           "registrada": "2025-04-15",
           "inicioTermino": null,
           "finTermino": null
@@ -1055,11 +947,11 @@
         {
           "id": "demo-11-3",
           "fecha": "2025-05-16",
-          "tipo": "fallo",
-          "anotacion": "Actuación ficticia de ejemplo: fallo.",
+          "tipo": "impugnación",
+          "anotacion": "Actuación ficticia de ejemplo: impugnación.",
           "registrada": "2025-05-16",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-11"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 12",
@@ -1071,8 +963,11 @@
       "radicado": "00000310300020259000100",
       "tipo": "civil",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-10",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "CPNU",
-      "fase": "audiencia inicial",
+      "fase": "audiencia de instrucción y juzgamiento",
       "actuaciones": [
         {
           "id": "demo-0-0",
@@ -1086,8 +981,8 @@
         {
           "id": "demo-0-1",
           "fecha": "2025-01-30",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-01-30",
           "inicioTermino": null,
           "finTermino": null
@@ -1095,8 +990,8 @@
         {
           "id": "demo-0-2",
           "fecha": "2025-02-19",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-02-19",
           "inicioTermino": null,
           "finTermino": null
@@ -1104,8 +999,8 @@
         {
           "id": "demo-0-3",
           "fecha": "2025-03-11",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-03-11",
           "inicioTermino": null,
           "finTermino": null
@@ -1113,8 +1008,8 @@
         {
           "id": "demo-0-4",
           "fecha": "2025-03-31",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-03-31",
           "inicioTermino": null,
           "finTermino": null
@@ -1122,11 +1017,11 @@
         {
           "id": "demo-0-5",
           "fecha": "2025-04-20",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-04-20",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2027-01-20"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 1",
@@ -1137,9 +1032,12 @@
       "usuario_id": "abogado-demo-2",
       "radicado": "00000310300020259000200",
       "tipo": "civil",
-      "fecha_cierre": "2025-09-01",
+      "fecha_cierre": "2025-06-30",
+      "fecha_inicio": "2025-01-13",
+      "fin_estimado": "2025-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "CPNU",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-1-0",
@@ -1153,8 +1051,8 @@
         {
           "id": "demo-1-1",
           "fecha": "2025-02-03",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-03",
           "inicioTermino": null,
           "finTermino": null
@@ -1162,8 +1060,8 @@
         {
           "id": "demo-1-2",
           "fecha": "2025-02-24",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-02-24",
           "inicioTermino": null,
           "finTermino": null
@@ -1171,8 +1069,8 @@
         {
           "id": "demo-1-3",
           "fecha": "2025-03-17",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-03-17",
           "inicioTermino": null,
           "finTermino": null
@@ -1180,8 +1078,8 @@
         {
           "id": "demo-1-4",
           "fecha": "2025-04-07",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-04-07",
           "inicioTermino": null,
           "finTermino": null
@@ -1189,8 +1087,8 @@
         {
           "id": "demo-1-5",
           "fecha": "2025-04-28",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-04-28",
           "inicioTermino": null,
           "finTermino": null
@@ -1198,8 +1096,8 @@
         {
           "id": "demo-1-6",
           "fecha": "2025-05-19",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-05-19",
           "inicioTermino": null,
           "finTermino": null
@@ -1207,38 +1105,11 @@
         {
           "id": "demo-1-7",
           "fecha": "2025-06-09",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-06-09",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-1-8",
-          "fecha": "2025-06-30",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-06-30",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-1-9",
-          "fecha": "2025-07-21",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-07-21",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-1-10",
-          "fecha": "2025-08-11",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-08-11",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-06-09",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-18"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 2",
@@ -1249,9 +1120,12 @@
       "usuario_id": "abogado-demo-2",
       "radicado": "00000310300020259000300",
       "tipo": "civil",
-      "fecha_cierre": "2025-09-15",
+      "fecha_cierre": "2025-07-11",
+      "fecha_inicio": "2025-01-16",
+      "fin_estimado": "2025-07-11",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "CPNU",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-2-0",
@@ -1265,8 +1139,8 @@
         {
           "id": "demo-2-1",
           "fecha": "2025-02-07",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-07",
           "inicioTermino": null,
           "finTermino": null
@@ -1274,8 +1148,8 @@
         {
           "id": "demo-2-2",
           "fecha": "2025-03-01",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-01",
           "inicioTermino": null,
           "finTermino": null
@@ -1283,8 +1157,8 @@
         {
           "id": "demo-2-3",
           "fecha": "2025-03-23",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-03-23",
           "inicioTermino": null,
           "finTermino": null
@@ -1292,8 +1166,8 @@
         {
           "id": "demo-2-4",
           "fecha": "2025-04-14",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-04-14",
           "inicioTermino": null,
           "finTermino": null
@@ -1301,8 +1175,8 @@
         {
           "id": "demo-2-5",
           "fecha": "2025-05-06",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-05-06",
           "inicioTermino": null,
           "finTermino": null
@@ -1310,8 +1184,8 @@
         {
           "id": "demo-2-6",
           "fecha": "2025-05-28",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-05-28",
           "inicioTermino": null,
           "finTermino": null
@@ -1319,38 +1193,11 @@
         {
           "id": "demo-2-7",
           "fecha": "2025-06-19",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-06-19",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-2-8",
-          "fecha": "2025-07-11",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-07-11",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-2-9",
-          "fecha": "2025-08-02",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-08-02",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-2-10",
-          "fecha": "2025-08-24",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-08-24",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-06-19",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-14"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 3",
@@ -1362,14 +1209,17 @@
       "radicado": "00000330300020259000400",
       "tipo": "contencioso",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-19",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "SAMAI",
       "fase": "admisión",
       "actuaciones": [
         {
           "id": "demo-3-0",
           "fecha": "2025-01-19",
-          "tipo": "demanda",
-          "anotacion": "Actuación ficticia de ejemplo: demanda.",
+          "tipo": "conciliación extrajudicial",
+          "anotacion": "Actuación ficticia de ejemplo: conciliación extrajudicial.",
           "registrada": "2025-01-19",
           "inicioTermino": null,
           "finTermino": null
@@ -1377,8 +1227,8 @@
         {
           "id": "demo-3-1",
           "fecha": "2025-02-11",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "demanda",
+          "anotacion": "Actuación ficticia de ejemplo: demanda.",
           "registrada": "2025-02-11",
           "inicioTermino": null,
           "finTermino": null
@@ -1389,8 +1239,8 @@
           "tipo": "admisión",
           "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-03-06",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-11"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 4",
@@ -1402,14 +1252,17 @@
       "radicado": "00000330300020259000500",
       "tipo": "contencioso",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-22",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "SAMAI",
-      "fase": "audiencia inicial",
+      "fase": "pruebas",
       "actuaciones": [
         {
           "id": "demo-4-0",
           "fecha": "2025-01-22",
-          "tipo": "demanda",
-          "anotacion": "Actuación ficticia de ejemplo: demanda.",
+          "tipo": "conciliación extrajudicial",
+          "anotacion": "Actuación ficticia de ejemplo: conciliación extrajudicial.",
           "registrada": "2025-01-22",
           "inicioTermino": null,
           "finTermino": null
@@ -1417,8 +1270,8 @@
         {
           "id": "demo-4-1",
           "fecha": "2025-02-15",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "demanda",
+          "anotacion": "Actuación ficticia de ejemplo: demanda.",
           "registrada": "2025-02-15",
           "inicioTermino": null,
           "finTermino": null
@@ -1435,8 +1288,8 @@
         {
           "id": "demo-4-3",
           "fecha": "2025-04-04",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "traslado y contestación",
+          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
           "registrada": "2025-04-04",
           "inicioTermino": null,
           "finTermino": null
@@ -1444,8 +1297,8 @@
         {
           "id": "demo-4-4",
           "fecha": "2025-04-28",
-          "tipo": "traslado y contestación",
-          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-04-28",
           "inicioTermino": null,
           "finTermino": null
@@ -1453,11 +1306,11 @@
         {
           "id": "demo-4-5",
           "fecha": "2025-05-22",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "pruebas",
+          "anotacion": "Actuación ficticia de ejemplo: pruebas.",
           "registrada": "2025-05-22",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2027-01-20"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 5",
@@ -1469,14 +1322,17 @@
       "radicado": "00000330300020259000600",
       "tipo": "contencioso",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-25",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "SAMAI",
-      "fase": "sentencia",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-5-0",
           "fecha": "2025-01-25",
-          "tipo": "demanda",
-          "anotacion": "Actuación ficticia de ejemplo: demanda.",
+          "tipo": "conciliación extrajudicial",
+          "anotacion": "Actuación ficticia de ejemplo: conciliación extrajudicial.",
           "registrada": "2025-01-25",
           "inicioTermino": null,
           "finTermino": null
@@ -1484,8 +1340,8 @@
         {
           "id": "demo-5-1",
           "fecha": "2025-02-19",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "demanda",
+          "anotacion": "Actuación ficticia de ejemplo: demanda.",
           "registrada": "2025-02-19",
           "inicioTermino": null,
           "finTermino": null
@@ -1502,8 +1358,8 @@
         {
           "id": "demo-5-3",
           "fecha": "2025-04-10",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "traslado y contestación",
+          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
           "registrada": "2025-04-10",
           "inicioTermino": null,
           "finTermino": null
@@ -1511,8 +1367,8 @@
         {
           "id": "demo-5-4",
           "fecha": "2025-05-05",
-          "tipo": "traslado y contestación",
-          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-05",
           "inicioTermino": null,
           "finTermino": null
@@ -1520,8 +1376,8 @@
         {
           "id": "demo-5-5",
           "fecha": "2025-05-30",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "pruebas",
+          "anotacion": "Actuación ficticia de ejemplo: pruebas.",
           "registrada": "2025-05-30",
           "inicioTermino": null,
           "finTermino": null
@@ -1529,8 +1385,8 @@
         {
           "id": "demo-5-6",
           "fecha": "2025-06-24",
-          "tipo": "pruebas",
-          "anotacion": "Actuación ficticia de ejemplo: pruebas.",
+          "tipo": "alegatos",
+          "anotacion": "Actuación ficticia de ejemplo: alegatos.",
           "registrada": "2025-06-24",
           "inicioTermino": null,
           "finTermino": null
@@ -1538,8 +1394,8 @@
         {
           "id": "demo-5-7",
           "fecha": "2025-07-19",
-          "tipo": "alegatos",
-          "anotacion": "Actuación ficticia de ejemplo: alegatos.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-19",
           "inicioTermino": null,
           "finTermino": null
@@ -1547,11 +1403,11 @@
         {
           "id": "demo-5-8",
           "fecha": "2025-08-13",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
+          "tipo": "recursos",
+          "anotacion": "Actuación ficticia de ejemplo: recursos.",
           "registrada": "2025-08-13",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-18"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 6",
@@ -1562,9 +1418,12 @@
       "usuario_id": "abogado-demo-2",
       "radicado": "00000310300020259000700",
       "tipo": "civil",
-      "fecha_cierre": "2025-11-10",
+      "fecha_cierre": "2025-08-24",
+      "fecha_inicio": "2025-01-28",
+      "fin_estimado": "2025-08-24",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Publicaciones Procesales",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-6-0",
@@ -1578,8 +1437,8 @@
         {
           "id": "demo-6-1",
           "fecha": "2025-02-23",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-23",
           "inicioTermino": null,
           "finTermino": null
@@ -1587,8 +1446,8 @@
         {
           "id": "demo-6-2",
           "fecha": "2025-03-21",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-21",
           "inicioTermino": null,
           "finTermino": null
@@ -1596,8 +1455,8 @@
         {
           "id": "demo-6-3",
           "fecha": "2025-04-16",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-04-16",
           "inicioTermino": null,
           "finTermino": null
@@ -1605,8 +1464,8 @@
         {
           "id": "demo-6-4",
           "fecha": "2025-05-12",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-12",
           "inicioTermino": null,
           "finTermino": null
@@ -1614,8 +1473,8 @@
         {
           "id": "demo-6-5",
           "fecha": "2025-06-07",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-06-07",
           "inicioTermino": null,
           "finTermino": null
@@ -1623,8 +1482,8 @@
         {
           "id": "demo-6-6",
           "fecha": "2025-07-03",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-03",
           "inicioTermino": null,
           "finTermino": null
@@ -1632,38 +1491,11 @@
         {
           "id": "demo-6-7",
           "fecha": "2025-07-29",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-07-29",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-6-8",
-          "fecha": "2025-08-24",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-08-24",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-6-9",
-          "fecha": "2025-09-19",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-09-19",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-6-10",
-          "fecha": "2025-10-15",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-10-15",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-07-29",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-14"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 7",
@@ -1674,9 +1506,12 @@
       "usuario_id": "abogado-demo-2",
       "radicado": "00000310300020259000800",
       "tipo": "civil",
-      "fecha_cierre": "2025-11-24",
+      "fecha_cierre": "2025-09-04",
+      "fecha_inicio": "2025-01-31",
+      "fin_estimado": "2025-09-04",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Publicaciones Procesales",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-7-0",
@@ -1690,8 +1525,8 @@
         {
           "id": "demo-7-1",
           "fecha": "2025-02-27",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-27",
           "inicioTermino": null,
           "finTermino": null
@@ -1699,8 +1534,8 @@
         {
           "id": "demo-7-2",
           "fecha": "2025-03-26",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-26",
           "inicioTermino": null,
           "finTermino": null
@@ -1708,8 +1543,8 @@
         {
           "id": "demo-7-3",
           "fecha": "2025-04-22",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-04-22",
           "inicioTermino": null,
           "finTermino": null
@@ -1717,8 +1552,8 @@
         {
           "id": "demo-7-4",
           "fecha": "2025-05-19",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-19",
           "inicioTermino": null,
           "finTermino": null
@@ -1726,8 +1561,8 @@
         {
           "id": "demo-7-5",
           "fecha": "2025-06-15",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-06-15",
           "inicioTermino": null,
           "finTermino": null
@@ -1735,8 +1570,8 @@
         {
           "id": "demo-7-6",
           "fecha": "2025-07-12",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-12",
           "inicioTermino": null,
           "finTermino": null
@@ -1744,38 +1579,11 @@
         {
           "id": "demo-7-7",
           "fecha": "2025-08-08",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-08-08",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-7-8",
-          "fecha": "2025-09-04",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-09-04",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-7-9",
-          "fecha": "2025-10-01",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-10-01",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-7-10",
-          "fecha": "2025-10-28",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-10-28",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-08-08",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-11"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 8",
@@ -1786,9 +1594,12 @@
       "usuario_id": "abogado-demo-2",
       "radicado": "00000310300020259000900",
       "tipo": "civil",
-      "fecha_cierre": "2025-12-08",
+      "fecha_cierre": "2025-09-15",
+      "fecha_inicio": "2025-02-03",
+      "fin_estimado": "2025-09-15",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Publicaciones Procesales",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-8-0",
@@ -1802,8 +1613,8 @@
         {
           "id": "demo-8-1",
           "fecha": "2025-03-03",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-03-03",
           "inicioTermino": null,
           "finTermino": null
@@ -1811,8 +1622,8 @@
         {
           "id": "demo-8-2",
           "fecha": "2025-03-31",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-31",
           "inicioTermino": null,
           "finTermino": null
@@ -1820,8 +1631,8 @@
         {
           "id": "demo-8-3",
           "fecha": "2025-04-28",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-04-28",
           "inicioTermino": null,
           "finTermino": null
@@ -1829,8 +1640,8 @@
         {
           "id": "demo-8-4",
           "fecha": "2025-05-26",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-26",
           "inicioTermino": null,
           "finTermino": null
@@ -1838,8 +1649,8 @@
         {
           "id": "demo-8-5",
           "fecha": "2025-06-23",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-06-23",
           "inicioTermino": null,
           "finTermino": null
@@ -1847,8 +1658,8 @@
         {
           "id": "demo-8-6",
           "fecha": "2025-07-21",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-21",
           "inicioTermino": null,
           "finTermino": null
@@ -1856,38 +1667,11 @@
         {
           "id": "demo-8-7",
           "fecha": "2025-08-18",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-08-18",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-8-8",
-          "fecha": "2025-09-15",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-09-15",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-8-9",
-          "fecha": "2025-10-13",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-10-13",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-8-10",
-          "fecha": "2025-11-10",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-11-10",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-08-18",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2027-01-20"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 9",
@@ -1899,6 +1683,9 @@
       "radicado": "00000310300020259001000",
       "tipo": "laboral",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-02-06",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Sistema de Audiencias",
       "fase": "audiencia de trámite y juzgamiento",
       "actuaciones": [
@@ -1953,8 +1740,8 @@
           "tipo": "audiencia de trámite y juzgamiento",
           "anotacion": "Actuación ficticia de ejemplo: audiencia de trámite y juzgamiento.",
           "registrada": "2025-07-01",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-18"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 10",
@@ -1966,6 +1753,9 @@
       "radicado": "00000310300020259001100",
       "tipo": "familia",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-02-09",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Sistema de Audiencias",
       "fase": "recursos",
       "actuaciones": [
@@ -1981,8 +1771,8 @@
         {
           "id": "demo-10-1",
           "fecha": "2025-03-11",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-03-11",
           "inicioTermino": null,
           "finTermino": null
@@ -1990,8 +1780,8 @@
         {
           "id": "demo-10-2",
           "fecha": "2025-04-10",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-04-10",
           "inicioTermino": null,
           "finTermino": null
@@ -1999,8 +1789,8 @@
         {
           "id": "demo-10-3",
           "fecha": "2025-05-10",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-05-10",
           "inicioTermino": null,
           "finTermino": null
@@ -2008,8 +1798,8 @@
         {
           "id": "demo-10-4",
           "fecha": "2025-06-09",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-06-09",
           "inicioTermino": null,
           "finTermino": null
@@ -2017,8 +1807,8 @@
         {
           "id": "demo-10-5",
           "fecha": "2025-07-09",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-07-09",
           "inicioTermino": null,
           "finTermino": null
@@ -2026,8 +1816,8 @@
         {
           "id": "demo-10-6",
           "fecha": "2025-08-08",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-08-08",
           "inicioTermino": null,
           "finTermino": null
@@ -2035,20 +1825,11 @@
         {
           "id": "demo-10-7",
           "fecha": "2025-09-07",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-09-07",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-10-8",
-          "fecha": "2025-10-07",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-10-07",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-09-07",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-14"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 11",
@@ -2060,8 +1841,11 @@
       "radicado": "00000310300020259001200",
       "tipo": "tutela",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-02-12",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Sistema de Audiencias",
-      "fase": "fallo",
+      "fase": "impugnación",
       "actuaciones": [
         {
           "id": "demo-11-0",
@@ -2084,8 +1868,8 @@
         {
           "id": "demo-11-2",
           "fecha": "2025-04-15",
-          "tipo": "traslado",
-          "anotacion": "Actuación ficticia de ejemplo: traslado.",
+          "tipo": "fallo",
+          "anotacion": "Actuación ficticia de ejemplo: fallo.",
           "registrada": "2025-04-15",
           "inicioTermino": null,
           "finTermino": null
@@ -2093,11 +1877,11 @@
         {
           "id": "demo-11-3",
           "fecha": "2025-05-16",
-          "tipo": "fallo",
-          "anotacion": "Actuación ficticia de ejemplo: fallo.",
+          "tipo": "impugnación",
+          "anotacion": "Actuación ficticia de ejemplo: impugnación.",
           "registrada": "2025-05-16",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-11"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 12",
@@ -2109,8 +1893,11 @@
       "radicado": "00000310300020259000100",
       "tipo": "civil",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-10",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "CPNU",
-      "fase": "audiencia inicial",
+      "fase": "audiencia de instrucción y juzgamiento",
       "actuaciones": [
         {
           "id": "demo-0-0",
@@ -2124,8 +1911,8 @@
         {
           "id": "demo-0-1",
           "fecha": "2025-01-30",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-01-30",
           "inicioTermino": null,
           "finTermino": null
@@ -2133,8 +1920,8 @@
         {
           "id": "demo-0-2",
           "fecha": "2025-02-19",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-02-19",
           "inicioTermino": null,
           "finTermino": null
@@ -2142,8 +1929,8 @@
         {
           "id": "demo-0-3",
           "fecha": "2025-03-11",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-03-11",
           "inicioTermino": null,
           "finTermino": null
@@ -2151,8 +1938,8 @@
         {
           "id": "demo-0-4",
           "fecha": "2025-03-31",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-03-31",
           "inicioTermino": null,
           "finTermino": null
@@ -2160,11 +1947,11 @@
         {
           "id": "demo-0-5",
           "fecha": "2025-04-20",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-04-20",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2027-01-20"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 1",
@@ -2175,9 +1962,12 @@
       "usuario_id": "abogado-demo-3",
       "radicado": "00000310300020259000200",
       "tipo": "civil",
-      "fecha_cierre": "2025-09-01",
+      "fecha_cierre": "2025-06-30",
+      "fecha_inicio": "2025-01-13",
+      "fin_estimado": "2025-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "CPNU",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-1-0",
@@ -2191,8 +1981,8 @@
         {
           "id": "demo-1-1",
           "fecha": "2025-02-03",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-03",
           "inicioTermino": null,
           "finTermino": null
@@ -2200,8 +1990,8 @@
         {
           "id": "demo-1-2",
           "fecha": "2025-02-24",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-02-24",
           "inicioTermino": null,
           "finTermino": null
@@ -2209,8 +1999,8 @@
         {
           "id": "demo-1-3",
           "fecha": "2025-03-17",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-03-17",
           "inicioTermino": null,
           "finTermino": null
@@ -2218,8 +2008,8 @@
         {
           "id": "demo-1-4",
           "fecha": "2025-04-07",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-04-07",
           "inicioTermino": null,
           "finTermino": null
@@ -2227,8 +2017,8 @@
         {
           "id": "demo-1-5",
           "fecha": "2025-04-28",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-04-28",
           "inicioTermino": null,
           "finTermino": null
@@ -2236,8 +2026,8 @@
         {
           "id": "demo-1-6",
           "fecha": "2025-05-19",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-05-19",
           "inicioTermino": null,
           "finTermino": null
@@ -2245,38 +2035,11 @@
         {
           "id": "demo-1-7",
           "fecha": "2025-06-09",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-06-09",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-1-8",
-          "fecha": "2025-06-30",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-06-30",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-1-9",
-          "fecha": "2025-07-21",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-07-21",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-1-10",
-          "fecha": "2025-08-11",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-08-11",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-06-09",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-18"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 2",
@@ -2287,9 +2050,12 @@
       "usuario_id": "abogado-demo-3",
       "radicado": "00000310300020259000300",
       "tipo": "civil",
-      "fecha_cierre": "2025-09-15",
+      "fecha_cierre": "2025-07-11",
+      "fecha_inicio": "2025-01-16",
+      "fin_estimado": "2025-07-11",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "CPNU",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-2-0",
@@ -2303,8 +2069,8 @@
         {
           "id": "demo-2-1",
           "fecha": "2025-02-07",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-07",
           "inicioTermino": null,
           "finTermino": null
@@ -2312,8 +2078,8 @@
         {
           "id": "demo-2-2",
           "fecha": "2025-03-01",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-01",
           "inicioTermino": null,
           "finTermino": null
@@ -2321,8 +2087,8 @@
         {
           "id": "demo-2-3",
           "fecha": "2025-03-23",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-03-23",
           "inicioTermino": null,
           "finTermino": null
@@ -2330,8 +2096,8 @@
         {
           "id": "demo-2-4",
           "fecha": "2025-04-14",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-04-14",
           "inicioTermino": null,
           "finTermino": null
@@ -2339,8 +2105,8 @@
         {
           "id": "demo-2-5",
           "fecha": "2025-05-06",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-05-06",
           "inicioTermino": null,
           "finTermino": null
@@ -2348,8 +2114,8 @@
         {
           "id": "demo-2-6",
           "fecha": "2025-05-28",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-05-28",
           "inicioTermino": null,
           "finTermino": null
@@ -2357,38 +2123,11 @@
         {
           "id": "demo-2-7",
           "fecha": "2025-06-19",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-06-19",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-2-8",
-          "fecha": "2025-07-11",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-07-11",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-2-9",
-          "fecha": "2025-08-02",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-08-02",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-2-10",
-          "fecha": "2025-08-24",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-08-24",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-06-19",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-14"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 3",
@@ -2400,14 +2139,17 @@
       "radicado": "00000330300020259000400",
       "tipo": "contencioso",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-19",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "SAMAI",
       "fase": "admisión",
       "actuaciones": [
         {
           "id": "demo-3-0",
           "fecha": "2025-01-19",
-          "tipo": "demanda",
-          "anotacion": "Actuación ficticia de ejemplo: demanda.",
+          "tipo": "conciliación extrajudicial",
+          "anotacion": "Actuación ficticia de ejemplo: conciliación extrajudicial.",
           "registrada": "2025-01-19",
           "inicioTermino": null,
           "finTermino": null
@@ -2415,8 +2157,8 @@
         {
           "id": "demo-3-1",
           "fecha": "2025-02-11",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "demanda",
+          "anotacion": "Actuación ficticia de ejemplo: demanda.",
           "registrada": "2025-02-11",
           "inicioTermino": null,
           "finTermino": null
@@ -2427,8 +2169,8 @@
           "tipo": "admisión",
           "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-03-06",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-11"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 4",
@@ -2440,14 +2182,17 @@
       "radicado": "00000330300020259000500",
       "tipo": "contencioso",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-22",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "SAMAI",
-      "fase": "audiencia inicial",
+      "fase": "pruebas",
       "actuaciones": [
         {
           "id": "demo-4-0",
           "fecha": "2025-01-22",
-          "tipo": "demanda",
-          "anotacion": "Actuación ficticia de ejemplo: demanda.",
+          "tipo": "conciliación extrajudicial",
+          "anotacion": "Actuación ficticia de ejemplo: conciliación extrajudicial.",
           "registrada": "2025-01-22",
           "inicioTermino": null,
           "finTermino": null
@@ -2455,8 +2200,8 @@
         {
           "id": "demo-4-1",
           "fecha": "2025-02-15",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "demanda",
+          "anotacion": "Actuación ficticia de ejemplo: demanda.",
           "registrada": "2025-02-15",
           "inicioTermino": null,
           "finTermino": null
@@ -2473,8 +2218,8 @@
         {
           "id": "demo-4-3",
           "fecha": "2025-04-04",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "traslado y contestación",
+          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
           "registrada": "2025-04-04",
           "inicioTermino": null,
           "finTermino": null
@@ -2482,8 +2227,8 @@
         {
           "id": "demo-4-4",
           "fecha": "2025-04-28",
-          "tipo": "traslado y contestación",
-          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-04-28",
           "inicioTermino": null,
           "finTermino": null
@@ -2491,11 +2236,11 @@
         {
           "id": "demo-4-5",
           "fecha": "2025-05-22",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "pruebas",
+          "anotacion": "Actuación ficticia de ejemplo: pruebas.",
           "registrada": "2025-05-22",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2027-01-20"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 5",
@@ -2507,14 +2252,17 @@
       "radicado": "00000330300020259000600",
       "tipo": "contencioso",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-25",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "SAMAI",
-      "fase": "sentencia",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-5-0",
           "fecha": "2025-01-25",
-          "tipo": "demanda",
-          "anotacion": "Actuación ficticia de ejemplo: demanda.",
+          "tipo": "conciliación extrajudicial",
+          "anotacion": "Actuación ficticia de ejemplo: conciliación extrajudicial.",
           "registrada": "2025-01-25",
           "inicioTermino": null,
           "finTermino": null
@@ -2522,8 +2270,8 @@
         {
           "id": "demo-5-1",
           "fecha": "2025-02-19",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "demanda",
+          "anotacion": "Actuación ficticia de ejemplo: demanda.",
           "registrada": "2025-02-19",
           "inicioTermino": null,
           "finTermino": null
@@ -2540,8 +2288,8 @@
         {
           "id": "demo-5-3",
           "fecha": "2025-04-10",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "traslado y contestación",
+          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
           "registrada": "2025-04-10",
           "inicioTermino": null,
           "finTermino": null
@@ -2549,8 +2297,8 @@
         {
           "id": "demo-5-4",
           "fecha": "2025-05-05",
-          "tipo": "traslado y contestación",
-          "anotacion": "Actuación ficticia de ejemplo: traslado y contestación.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-05",
           "inicioTermino": null,
           "finTermino": null
@@ -2558,8 +2306,8 @@
         {
           "id": "demo-5-5",
           "fecha": "2025-05-30",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "pruebas",
+          "anotacion": "Actuación ficticia de ejemplo: pruebas.",
           "registrada": "2025-05-30",
           "inicioTermino": null,
           "finTermino": null
@@ -2567,8 +2315,8 @@
         {
           "id": "demo-5-6",
           "fecha": "2025-06-24",
-          "tipo": "pruebas",
-          "anotacion": "Actuación ficticia de ejemplo: pruebas.",
+          "tipo": "alegatos",
+          "anotacion": "Actuación ficticia de ejemplo: alegatos.",
           "registrada": "2025-06-24",
           "inicioTermino": null,
           "finTermino": null
@@ -2576,8 +2324,8 @@
         {
           "id": "demo-5-7",
           "fecha": "2025-07-19",
-          "tipo": "alegatos",
-          "anotacion": "Actuación ficticia de ejemplo: alegatos.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-19",
           "inicioTermino": null,
           "finTermino": null
@@ -2585,11 +2333,11 @@
         {
           "id": "demo-5-8",
           "fecha": "2025-08-13",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
+          "tipo": "recursos",
+          "anotacion": "Actuación ficticia de ejemplo: recursos.",
           "registrada": "2025-08-13",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-18"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 6",
@@ -2600,9 +2348,12 @@
       "usuario_id": "abogado-demo-3",
       "radicado": "00000310300020259000700",
       "tipo": "civil",
-      "fecha_cierre": "2025-11-10",
+      "fecha_cierre": "2025-08-24",
+      "fecha_inicio": "2025-01-28",
+      "fin_estimado": "2025-08-24",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Publicaciones Procesales",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-6-0",
@@ -2616,8 +2367,8 @@
         {
           "id": "demo-6-1",
           "fecha": "2025-02-23",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-23",
           "inicioTermino": null,
           "finTermino": null
@@ -2625,8 +2376,8 @@
         {
           "id": "demo-6-2",
           "fecha": "2025-03-21",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-21",
           "inicioTermino": null,
           "finTermino": null
@@ -2634,8 +2385,8 @@
         {
           "id": "demo-6-3",
           "fecha": "2025-04-16",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-04-16",
           "inicioTermino": null,
           "finTermino": null
@@ -2643,8 +2394,8 @@
         {
           "id": "demo-6-4",
           "fecha": "2025-05-12",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-12",
           "inicioTermino": null,
           "finTermino": null
@@ -2652,8 +2403,8 @@
         {
           "id": "demo-6-5",
           "fecha": "2025-06-07",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-06-07",
           "inicioTermino": null,
           "finTermino": null
@@ -2661,8 +2412,8 @@
         {
           "id": "demo-6-6",
           "fecha": "2025-07-03",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-03",
           "inicioTermino": null,
           "finTermino": null
@@ -2670,38 +2421,11 @@
         {
           "id": "demo-6-7",
           "fecha": "2025-07-29",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-07-29",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-6-8",
-          "fecha": "2025-08-24",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-08-24",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-6-9",
-          "fecha": "2025-09-19",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-09-19",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-6-10",
-          "fecha": "2025-10-15",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-10-15",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-07-29",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-14"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 7",
@@ -2712,9 +2436,12 @@
       "usuario_id": "abogado-demo-3",
       "radicado": "00000310300020259000800",
       "tipo": "civil",
-      "fecha_cierre": "2025-11-24",
+      "fecha_cierre": "2025-09-04",
+      "fecha_inicio": "2025-01-31",
+      "fin_estimado": "2025-09-04",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Publicaciones Procesales",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-7-0",
@@ -2728,8 +2455,8 @@
         {
           "id": "demo-7-1",
           "fecha": "2025-02-27",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-02-27",
           "inicioTermino": null,
           "finTermino": null
@@ -2737,8 +2464,8 @@
         {
           "id": "demo-7-2",
           "fecha": "2025-03-26",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-26",
           "inicioTermino": null,
           "finTermino": null
@@ -2746,8 +2473,8 @@
         {
           "id": "demo-7-3",
           "fecha": "2025-04-22",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-04-22",
           "inicioTermino": null,
           "finTermino": null
@@ -2755,8 +2482,8 @@
         {
           "id": "demo-7-4",
           "fecha": "2025-05-19",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-19",
           "inicioTermino": null,
           "finTermino": null
@@ -2764,8 +2491,8 @@
         {
           "id": "demo-7-5",
           "fecha": "2025-06-15",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-06-15",
           "inicioTermino": null,
           "finTermino": null
@@ -2773,8 +2500,8 @@
         {
           "id": "demo-7-6",
           "fecha": "2025-07-12",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-12",
           "inicioTermino": null,
           "finTermino": null
@@ -2782,38 +2509,11 @@
         {
           "id": "demo-7-7",
           "fecha": "2025-08-08",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-08-08",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-7-8",
-          "fecha": "2025-09-04",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-09-04",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-7-9",
-          "fecha": "2025-10-01",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-10-01",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-7-10",
-          "fecha": "2025-10-28",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-10-28",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-08-08",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-11"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 8",
@@ -2824,9 +2524,12 @@
       "usuario_id": "abogado-demo-3",
       "radicado": "00000310300020259000900",
       "tipo": "civil",
-      "fecha_cierre": "2025-12-08",
+      "fecha_cierre": "2025-09-15",
+      "fecha_inicio": "2025-02-03",
+      "fin_estimado": "2025-09-15",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Publicaciones Procesales",
-      "fase": "ejecución",
+      "fase": "recursos",
       "actuaciones": [
         {
           "id": "demo-8-0",
@@ -2840,8 +2543,8 @@
         {
           "id": "demo-8-1",
           "fecha": "2025-03-03",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-03-03",
           "inicioTermino": null,
           "finTermino": null
@@ -2849,8 +2552,8 @@
         {
           "id": "demo-8-2",
           "fecha": "2025-03-31",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-03-31",
           "inicioTermino": null,
           "finTermino": null
@@ -2858,8 +2561,8 @@
         {
           "id": "demo-8-3",
           "fecha": "2025-04-28",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-04-28",
           "inicioTermino": null,
           "finTermino": null
@@ -2867,8 +2570,8 @@
         {
           "id": "demo-8-4",
           "fecha": "2025-05-26",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-05-26",
           "inicioTermino": null,
           "finTermino": null
@@ -2876,8 +2579,8 @@
         {
           "id": "demo-8-5",
           "fecha": "2025-06-23",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-06-23",
           "inicioTermino": null,
           "finTermino": null
@@ -2885,8 +2588,8 @@
         {
           "id": "demo-8-6",
           "fecha": "2025-07-21",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-07-21",
           "inicioTermino": null,
           "finTermino": null
@@ -2894,38 +2597,11 @@
         {
           "id": "demo-8-7",
           "fecha": "2025-08-18",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-08-18",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-8-8",
-          "fecha": "2025-09-15",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-09-15",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-8-9",
-          "fecha": "2025-10-13",
-          "tipo": "segunda instancia",
-          "anotacion": "Actuación ficticia de ejemplo: segunda instancia.",
-          "registrada": "2025-10-13",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-8-10",
-          "fecha": "2025-11-10",
-          "tipo": "ejecución",
-          "anotacion": "Actuación ficticia de ejemplo: ejecución.",
-          "registrada": "2025-11-10",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-08-18",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2027-01-20"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 9",
@@ -2937,6 +2613,9 @@
       "radicado": "00000310300020259001000",
       "tipo": "laboral",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-02-06",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Sistema de Audiencias",
       "fase": "audiencia de trámite y juzgamiento",
       "actuaciones": [
@@ -2991,8 +2670,8 @@
           "tipo": "audiencia de trámite y juzgamiento",
           "anotacion": "Actuación ficticia de ejemplo: audiencia de trámite y juzgamiento.",
           "registrada": "2025-07-01",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-18"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 10",
@@ -3004,6 +2683,9 @@
       "radicado": "00000310300020259001100",
       "tipo": "familia",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-02-09",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Sistema de Audiencias",
       "fase": "recursos",
       "actuaciones": [
@@ -3019,8 +2701,8 @@
         {
           "id": "demo-10-1",
           "fecha": "2025-03-11",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "admisión",
+          "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-03-11",
           "inicioTermino": null,
           "finTermino": null
@@ -3028,8 +2710,8 @@
         {
           "id": "demo-10-2",
           "fecha": "2025-04-10",
-          "tipo": "admisión",
-          "anotacion": "Actuación ficticia de ejemplo: admisión.",
+          "tipo": "notificación",
+          "anotacion": "Actuación ficticia de ejemplo: notificación.",
           "registrada": "2025-04-10",
           "inicioTermino": null,
           "finTermino": null
@@ -3037,8 +2719,8 @@
         {
           "id": "demo-10-3",
           "fecha": "2025-05-10",
-          "tipo": "notificación",
-          "anotacion": "Actuación ficticia de ejemplo: notificación.",
+          "tipo": "contestación y excepciones",
+          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
           "registrada": "2025-05-10",
           "inicioTermino": null,
           "finTermino": null
@@ -3046,8 +2728,8 @@
         {
           "id": "demo-10-4",
           "fecha": "2025-06-09",
-          "tipo": "contestación y excepciones",
-          "anotacion": "Actuación ficticia de ejemplo: contestación y excepciones.",
+          "tipo": "audiencia inicial",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
           "registrada": "2025-06-09",
           "inicioTermino": null,
           "finTermino": null
@@ -3055,8 +2737,8 @@
         {
           "id": "demo-10-5",
           "fecha": "2025-07-09",
-          "tipo": "audiencia inicial",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia inicial.",
+          "tipo": "audiencia de instrucción y juzgamiento",
+          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
           "registrada": "2025-07-09",
           "inicioTermino": null,
           "finTermino": null
@@ -3064,8 +2746,8 @@
         {
           "id": "demo-10-6",
           "fecha": "2025-08-08",
-          "tipo": "audiencia de instrucción y juzgamiento",
-          "anotacion": "Actuación ficticia de ejemplo: audiencia de instrucción y juzgamiento.",
+          "tipo": "sentencia",
+          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
           "registrada": "2025-08-08",
           "inicioTermino": null,
           "finTermino": null
@@ -3073,20 +2755,11 @@
         {
           "id": "demo-10-7",
           "fecha": "2025-09-07",
-          "tipo": "sentencia",
-          "anotacion": "Actuación ficticia de ejemplo: sentencia.",
-          "registrada": "2025-09-07",
-          "inicioTermino": null,
-          "finTermino": null
-        },
-        {
-          "id": "demo-10-8",
-          "fecha": "2025-10-07",
           "tipo": "recursos",
           "anotacion": "Actuación ficticia de ejemplo: recursos.",
-          "registrada": "2025-10-07",
-          "inicioTermino": null,
-          "finTermino": null
+          "registrada": "2025-09-07",
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-14"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 11",
@@ -3098,8 +2771,11 @@
       "radicado": "00000310300020259001200",
       "tipo": "tutela",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-02-12",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Sistema de Audiencias",
-      "fase": "fallo",
+      "fase": "impugnación",
       "actuaciones": [
         {
           "id": "demo-11-0",
@@ -3122,8 +2798,8 @@
         {
           "id": "demo-11-2",
           "fecha": "2025-04-15",
-          "tipo": "traslado",
-          "anotacion": "Actuación ficticia de ejemplo: traslado.",
+          "tipo": "fallo",
+          "anotacion": "Actuación ficticia de ejemplo: fallo.",
           "registrada": "2025-04-15",
           "inicioTermino": null,
           "finTermino": null
@@ -3131,11 +2807,11 @@
         {
           "id": "demo-11-3",
           "fecha": "2025-05-16",
-          "tipo": "fallo",
-          "anotacion": "Actuación ficticia de ejemplo: fallo.",
+          "tipo": "impugnación",
+          "anotacion": "Actuación ficticia de ejemplo: impugnación.",
           "registrada": "2025-05-16",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-11"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 12",
@@ -3147,14 +2823,17 @@
       "radicado": "00000330300020259000400",
       "tipo": "contencioso",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-01-19",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "SAMAI",
       "fase": "admisión",
       "actuaciones": [
         {
           "id": "demo-3-0",
           "fecha": "2025-01-19",
-          "tipo": "demanda",
-          "anotacion": "Actuación ficticia de ejemplo: demanda.",
+          "tipo": "conciliación extrajudicial",
+          "anotacion": "Actuación ficticia de ejemplo: conciliación extrajudicial.",
           "registrada": "2025-01-19",
           "inicioTermino": null,
           "finTermino": null
@@ -3162,8 +2841,8 @@
         {
           "id": "demo-3-1",
           "fecha": "2025-02-11",
-          "tipo": "reparto",
-          "anotacion": "Actuación ficticia de ejemplo: reparto.",
+          "tipo": "demanda",
+          "anotacion": "Actuación ficticia de ejemplo: demanda.",
           "registrada": "2025-02-11",
           "inicioTermino": null,
           "finTermino": null
@@ -3174,8 +2853,8 @@
           "tipo": "admisión",
           "anotacion": "Actuación ficticia de ejemplo: admisión.",
           "registrada": "2025-03-06",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-11"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 4",
@@ -3187,8 +2866,11 @@
       "radicado": "00000310300020259001200",
       "tipo": "tutela",
       "fecha_cierre": "",
+      "fecha_inicio": "2025-02-12",
+      "fin_estimado": "2027-06-30",
+      "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
       "fuente": "Sistema de Audiencias",
-      "fase": "fallo",
+      "fase": "impugnación",
       "actuaciones": [
         {
           "id": "demo-11-0",
@@ -3211,8 +2893,8 @@
         {
           "id": "demo-11-2",
           "fecha": "2025-04-15",
-          "tipo": "traslado",
-          "anotacion": "Actuación ficticia de ejemplo: traslado.",
+          "tipo": "fallo",
+          "anotacion": "Actuación ficticia de ejemplo: fallo.",
           "registrada": "2025-04-15",
           "inicioTermino": null,
           "finTermino": null
@@ -3220,11 +2902,11 @@
         {
           "id": "demo-11-3",
           "fecha": "2025-05-16",
-          "tipo": "fallo",
-          "anotacion": "Actuación ficticia de ejemplo: fallo.",
+          "tipo": "impugnación",
+          "anotacion": "Actuación ficticia de ejemplo: impugnación.",
           "registrada": "2025-05-16",
-          "inicioTermino": null,
-          "finTermino": null
+          "inicioTermino": "2026-12-10",
+          "finTermino": "2026-12-11"
         }
       ],
       "despacho": "Despacho Ficticio de Ejemplo 12",

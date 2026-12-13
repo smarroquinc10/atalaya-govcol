@@ -19,7 +19,7 @@ test('la entrada presenta Hoy, procesos enlazados y resumen después de los proc
  assert.match(html,/Resumen de mi cartera/);
  assert.ok(html.indexOf('Mis procesos') < html.indexOf('Resumen de mi cartera'));
  assert.match(html,/href="\/proceso\/[^"#]+#a-/);
- assert.match(html,/Fin sin estimar/);
+ assert.match(html,/Fin estimado de demostración/);
 });
 
 test('Hoy usa la fecha de consulta y no inventa inicio ni duración', () => {
@@ -27,7 +27,7 @@ test('Hoy usa la fecha de consulta y no inventa inicio ni duración', () => {
  const { PROCESOS } = require('../data/demo.ts');
  assert.equal(novedadesHoy(PROCESOS, '2030-01-01').length, 0);
  assert.ok(novedadesHoy(PROCESOS, '2026-12-11').length > 0);
- const p = {...PROCESOS[0], actuaciones: PROCESOS[0].actuaciones.filter(a => a.categoria !== 'demanda')};
+ const p = {...PROCESOS[0], fechaInicio:undefined, actuaciones: PROCESOS[0].actuaciones.filter(a => a.categoria !== 'demanda')};
  assert.equal(datosProceso(p).inicio, undefined);
  assert.equal(datosProceso(p).meses, null);
 });
@@ -42,6 +42,17 @@ test('la cartera guardada ofrece enlaces directos y no afirma calma si falló la
  assert.match(html,/Fin sin estimar/);
 });
 
+test('la semilla muestra inicio, fase, duración, fin ilustrativo y cuatro colores', () => {
+ const { FeedLocal } = require('../components/FeedLocal.tsx');
+ const { procesosDemo } = require('../lib/demo-cuentas.ts');
+ const procesos = procesosDemo('abogado-demo-1');
+ const html = renderToStaticMarkup(React.createElement(FeedLocal,{procesos}));
+ assert.doesNotMatch(html,/Fase actual: sin informar|Inicio: fecha de radicación sin informar|Duración sin datos/);
+ assert.match(html,/Fin estimado de demostración/);
+ assert.match(html,/Por verificar con la norma/);
+ for (const color of ['verde','amarillo','rojo','vencido']) assert.ok(html.includes(`data-tono="${color}"`), color);
+});
+
 
 test('barra móvil conserva Bandeja, Términos, Agenda y Más', () => {
  const cargar = Module._load;
@@ -53,4 +64,13 @@ test('barra móvil conserva Bandeja, Términos, Agenda y Más', () => {
   assert.deepEqual([...barra.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['/bandeja', '/terminos', '/agenda']);
   assert.match(barra, />Más</);
  } finally { Module._load = cargar; }
+});
+
+test('reprogramar y cancelar conserva UID y aumenta secuencia del calendario',()=>{
+ const {construirIcs}=require('../components/BotonIcs.tsx');
+ const e={id:'audiencia-ficticia',titulo:'Audiencia',descripcion:'Ejemplo',inicio:'2026-12-14T08:00:00-05:00'};
+ const inicial=construirIcs([e]);const nueva=construirIcs([{...e,inicio:'2026-12-15T08:00:00-05:00',secuencia:1}]);
+ assert.equal(inicial.match(/UID:.*/)[0],nueva.match(/UID:.*/)[0]);
+ assert.match(nueva,/SEQUENCE:1/);
+ assert.match(construirIcs([{...e,secuencia:2,cancelado:true}]),/STATUS:CANCELLED/);
 });

@@ -29,7 +29,7 @@ Propuesta técnica para centralizar el seguimiento de procesos de las seis fuent
 
 **Cómo se construye.** En el piloto, un solo PostgreSQL con respaldos probados; la réplica de lectura entra cuando la demanda la justifique. Colas dentro de la misma base (`for update skip locked`), sin bus de mensajes aparte. Un proceso de trabajo por fuente, con concurrencia uno y un presupuesto de cortesía que vive en una tabla. Respuestas crudas minimizadas, comprimidas y guardadas por su huella SHA-256 (en el piloto basta un directorio con respaldo; el almacenamiento de objetos llega con el volumen), de modo que el índice se reconstruye sin volver a tocar las fuentes dentro de la ventana de retención. Particionado por fecha para mantenimiento y retención, no por capacidad.
 
-**Qué no se negocia.** No se evade ningún captcha ni control de acceso. Se respeta robots.txt (SAMAI veda las páginas de detalle). User-Agent institucional, IP fija declarada y ritmo moderado. Mínimo dato personal: no se guardan nombres de partes y no hay búsqueda por persona. Cada dato lleva fuente, fecha de consulta y enlace. “Sin novedades” nunca se confunde con “no se pudo consultar”.
+**Qué no se negocia.** No se evade ningún captcha ni control de acceso. Se respeta robots.txt (SAMAI veda las páginas de detalle). User-Agent institucional, IP fija declarada y ritmo moderado. Mínimo dato personal: se conservan datos públicos y se excluye la reserva declarada por la fuente; no hay búsqueda por persona. Cada dato lleva fuente, fecha de consulta y enlace. “Sin novedades” nunca se confunde con “no se pudo consultar”.
 
 **Qué decide el paso a escala.** Un dato que hoy no existe: cuántas peticiones por radicado y por día cuesta de verdad el mantenimiento. El piloto lo mide; con ese dato, el techo de 2 pet/s se traduce en un número de radicados.
 
@@ -324,7 +324,7 @@ Los resultados técnicos amplían los de `docs/arquitectura.md` 2.4 (`ok_con_cam
 - **Sin inanición.** El orden por clase no es absoluto: el mantenimiento y el relleno tienen un cupo mínimo diario y la prioridad sube con la antigüedad.
 - **Crudo.** Se identifica por su SHA-256. La misma respuesta se guarda una sola vez.
 - **Actuación: identidad separada de versión** (corregido tras la revisión adversarial). Si la fuente corrige la fecha o el texto de una actuación, una huella que los incluya la convertiría en una actuación nueva. Por eso:
-  - **Identidad.** Si la fuente entrega un identificador estable, `clave = SHA-256(registro_fuente_id | id_actuacion_fuente)`. Si no lo entrega, `clave = SHA-256(registro_fuente_id | fecha | texto normalizado | ordinal entre idénticas del mismo día)` y la fila queda con `identidad_debil = true`.
+  - **Identidad.** Si la fuente entrega un identificador estable, `clave = SHA-256(registro_fuente_id | id_actuacion_fuente)`. Si no lo entrega, `clave = SHA-256(registro_fuente_id | fecha | tipo normalizado | ordinal entre idénticas del mismo día)` y la fila queda con `identidad_debil = true`.
   - **Versión.** `huella_version = SHA-256(contenido normalizado)`. Una clave conocida con otra versión no crea fila: actualiza la actuación y guarda la versión anterior en `indice.actuacion_version`.
   - **Identidad débil.** Sin identificador, una corrección es indistinguible de una actuación nueva más un retiro, y el ordinal no es estable entre ventanas parciales. Esas claves solo se concilian contra un conjunto completo (reconciliación), nunca contra una página aislada, y el caso se marca como ambiguo en lugar de afirmar identidad.
   - No se usa la posición en la lista, porque cada actuación nueva la desplazaría.
@@ -353,7 +353,7 @@ Un PostgreSQL primario; la réplica de lectura se agrega cuando la demanda la ju
 | `indice.crudo` | `sha256` | No | Solo metadatos; el cuerpo va fuera |
 | `operacion.tarea` | Único (`fuente`, `tipo`, `objetivo`, `ventana`) | No | Parcial sobre pendientes |
 | `privado.aporte` | `aporte_id`; único (`inquilino_id`, `huella_mensaje`) | No | RLS por inquilino |
-| `indice.identidad_evento`, `operacion.acceso_auditoria` | Solo inserción | Rango mensual | BRIN por fecha |
+| `indice.identidad_evento`, `operacion.acceso_auditoria` | Solo inserción | Rango mensual | Árbol B por fecha de la clave primaria |
 
 **Particionado de `actuacion`.** Se propone rango anual por fecha, que facilita retención y archivo. Particionar por hash del radicado agruparía el expediente completo en una sola partición; solo se evalúa si el piloto muestra que la lectura del expediente completo pesa más que la purga por fecha.
 
@@ -449,7 +449,8 @@ create table indice.despacho_codigo_fuente (
   codigo       text not null,
   vigencia     daterange not null,
   despacho_id  bigint not null references indice.despacho,
-  primary key (fuente, codigo, vigencia)
+  primary key (fuente, codigo, vigencia),
+  exclude using gist (fuente with =, codigo with =, vigencia with &&)
 );
 
 -- Identidad ---------------------------------------------------------------
@@ -457,7 +458,7 @@ create table indice.despacho_codigo_fuente (
 create table indice.proceso (
   proceso_id          bigint generated always as identity primary key,
   radicado_base       char(21) not null unique check (radicado_base ~ '^[0-9]{21}$'),
-  despacho_origen_id  bigint references indice.despacho,
+  despacho_origen_id  bigint not null references indice.despacho,
   anio                smallint generated always as (substr(radicado_base, 13, 4)::smallint) stored,
   especialidad        char(2)  generated always as (substr(radicado_base, 8, 2)) stored,  -- [S]
   es_reservado        boolean not null default false,
@@ -541,7 +542,7 @@ create table indice.actuacion (
   registro_fuente_id     bigint not null references indice.registro_fuente,
   fecha                  date not null,
   -- Identidad (sección 4.5): con id estable, SHA-256(registro_fuente_id | id_actuacion_fuente);
-  -- sin él, SHA-256(registro_fuente_id | fecha | texto normalizado | ordinal) e identidad_debil.
+  -- sin él, SHA-256(registro_fuente_id | fecha | tipo normalizado | ordinal) e identidad_debil.
   huella                 bytea not null check (octet_length(huella) = 32),
   identidad_debil        boolean not null,
   huella_version         bytea not null check (octet_length(huella_version) = 32),
@@ -587,7 +588,8 @@ create table indice.actuacion_version (
 
 create table indice.observacion (
   observacion_id       bigint generated always as identity,
-  registro_fuente_id   bigint not null,
+  registro_fuente_id   bigint references indice.registro_fuente,
+  despacho_id          bigint references indice.despacho,
   fuente               text not null,
   solicitada_en        timestamptz not null,
   observada_en         timestamptz not null,
@@ -606,16 +608,18 @@ create table indice.observacion (
   registros_recibidos  integer,
   detalle              text,
   enlace_consultado    text not null,
-  crudo_sha256         bytea,
+  crudo_sha256         bytea references indice.crudo,
   version_normalizador text not null,
   -- Una respuesta válida siempre deja evidencia.
   check (resultado not in ('ok_con_cambios','ok_sin_cambios') or crudo_sha256 is not null),
+  check (num_nonnulls(registro_fuente_id, despacho_id) = 1),
+  check (solicitada_en <= observada_en),
   primary key (observada_en, observacion_id)
 ) partition by range (observada_en);
 
 create table indice.observacion_resto partition of indice.observacion default;
 create index on indice.observacion (registro_fuente_id, observada_en desc);
-create index on indice.observacion using brin (observada_en);
+-- El árbol B de la clave primaria cubre rangos; no duplicar con BRIN.
 
 -- Colas -------------------------------------------------------------------
 
@@ -664,17 +668,20 @@ create table privado.aporte (
   unique (inquilino_id, huella_mensaje)
 );
 alter table privado.aporte enable row level security;
+alter table privado.aporte force row level security;
 create policy aporte_por_inquilino on privado.aporte
-  using (inquilino_id = current_setting('atalaya.inquilino_id')::bigint);
+  using (inquilino_id = nullif(current_setting('atalaya.inquilino_id', true), '')::bigint)
+  with check (inquilino_id = nullif(current_setting('atalaya.inquilino_id', true), '')::bigint);
 
 -- Auditoría de acceso -----------------------------------------------------
 
 create table operacion.acceso_auditoria (
-  ocurrido_en  timestamptz not null default now(),
+  auditoria_id bigint generated always as identity,
+  ocurrido_en  timestamptz not null default clock_timestamp(),
   actor        text not null,
   accion       text not null,
   objeto       text not null,     -- referencia interna
-  primary key (ocurrido_en, actor, objeto)
+  primary key (ocurrido_en, auditoria_id)
 ) partition by range (ocurrido_en);
 create table operacion.acceso_auditoria_resto partition of operacion.acceso_auditoria default;
 -- Sin partición, toda inserción en una tabla particionada falla. Las particiones mensuales las
@@ -685,7 +692,7 @@ create table operacion.acceso_auditoria_resto partition of operacion.acceso_audi
 
 ### 5.2 Crudos con huella
 
-- **Minimización antes de guardar.** El adaptador quita los campos de partes (`sujetosProcesales` en la CPNU) y la anotación cuando la finalidad no la cubre, y solo después calcula la huella y guarda. Así el crudo sirve para reprocesar sin conservar datos que no se deben tener.
+- **Reserva antes de publicar.** El adaptador conserva partes y anotaciones públicas, conforme a la decisión del operador. Los campos reservados por la fuente no se publican. Los aportes privados y contactos requieren cifrado y aislamiento por propietario.
 - **Dónde.** Comprimido con zstd en almacenamiento de objetos, con ruta direccionada por contenido: `{fuente}/{hex[0:2]}/{hex[2:4]}/{hex}.zst`. En PostgreSQL quedan los metadatos y la referencia desde `observacion` y `actuacion`. La misma respuesta repetida durante semanas existe una sola vez.
 - **Retención propuesta.** Se conserva siempre el último crudo de una **reconciliación completa** de cada registro (no basta el último crudo, que puede traer solo una página reciente). Los que produjeron un cambio se conservan un año hábil (240 días hábiles, la misma retención de `observacion`). Después queda la huella y la fila de `indice.crudo` con `cuerpo_borrado_en`, de modo que ninguna referencia apunta a un objeto inexistente sin decirlo. La reconstrucción se promete solo dentro de esta ventana y se prueba después de ejecutar la purga.
 - **Divergencia que decide el operador.** `docs/arquitectura.md` 2.4 dice que la respuesta cruda no se guarda por omisión. Este diseño propone guardarla minimizada porque es lo que permite rehacer el índice sin volver a consultar las fuentes. El cálculo de capacidad no dice si los crudos entran en los 251,7 a 810,8 GB; hay que agregarlos al script.
@@ -900,3 +907,105 @@ La bandeja y Fuentes muestran un historial ficticio coherente al corte de las
 06:40: fallo inicial 06:00, reintento 1 fallido 06:20, siguiente 06:50 (intento 2
 de 5). Es una ilustración redondeada del calendario, no evidencia de una corrida
 real. La integración del ejecutor persistente queda fuera de esta función pura.
+
+
+## Adenda de implementación v2 · 12 de diciembre de 2026
+
+Esta adenda reemplaza las instrucciones de identidad, inserción y operación del
+borrador SQL anterior. El borrador no es una migración ejecutada en PostgreSQL.
+
+### Identidad y huellas
+
+Cada actuación tiene un identificador interno inmutable. La tabla no particionada
+`actuacion_identidad` conserva ese identificador; `actuacion_alias` tiene una
+restricción única sobre `(registro_fuente_id, id_actuacion_fuente)` y referencia
+la identidad. Cambiar un alias no cambia la identidad ni elimina las versiones.
+Fecha, texto y posición nunca integran una identidad fuerte. La identidad débil
+usa fecha, tipo y ordinal, y exige conciliación antes de anunciar una actuación
+nueva. No se acepta que la unicidad global dependa solo del normalizador.
+
+La huella de versión usa JSON canónico con claves ordenadas, UTF-8, NFC,
+`version_normalizador`, tipo, fecha, anotación, fechas de término y enlace.
+Se unifican saltos de línea, se colapsan espacios y se eliminan controles y
+caracteres de ancho cero. No se quitan tildes ni se modifica el original guardado.
+Una nueva versión del normalizador exige reprocesamiento identificado, no una
+alerta por supuesto cambio de la fuente. Identidad y versión son huellas distintas.
+
+La ingesta bloquea la identidad, inserta la versión anterior y actualiza la actual
+en una transacción. El antiguo `ON CONFLICT DO NOTHING` no es suficiente: oculta
+correcciones. El contenido histórico puede particionarse; la identidad permanece
+fuera de las particiones. La observación guarda última consulta exitosa y último
+intento por proceso/fuente. Una página incompleta es `parcial`.
+
+### Correcciones SQL de operación
+
+1. Crear particiones explícitas antes de ingerir: años históricos requeridos y
+   mes vigente más meses futuros en observaciones, identidad y auditoría. Las
+   particiones por omisión son cuarentena con alarma de conteo no nulo, nunca
+   almacenamiento ordinario. Antes de adjuntar un rango ocupado, desacoplar la
+   partición por omisión, mover filas en transacción y volver a adjuntarla. La
+   retención elimina solo particiones explícitas cuyo rango expiró.
+2. La aplicación no usa el dueño de tablas ni un rol `BYPASSRLS`. El inquilino se
+   establece por transacción con `set_config(..., true)`. La política revisada
+   incluye `FORCE ROW LEVEL SECURITY`, `USING` y `WITH CHECK`, y deniega cuando
+   falta el identificador. La aplicación no acepta ese identificador del cliente.
+3. Auditoría usa identidad propia y `clock_timestamp()`; dos accesos en la misma
+   transacción no colisionan. Se revocan `UPDATE`, `DELETE` y `TRUNCATE` a todos
+   los roles de aplicación sobre auditoría e identidad_evento; solo ingesta
+   dispone de `INSERT` y la consulta autorizada de `SELECT`.
+4. `despacho_codigo_fuente` excluye vigencias solapadas por fuente/código.
+   `radicacion_despacho` requiere clave interna propia y referencia al crudo
+   permanente, además de fuente con llave foránea; `observacion_ref` se retira.
+   Crear la tabla de crudos antes de declarar esa llave foránea. La retención
+   borra el cuerpo del crudo y registra cuándo, pero conserva su fila.
+5. `observacion` admite registro o despacho, exactamente uno, con llaves foráneas
+   y control `solicitada_en <= observada_en`. Crear índice parcial por despacho
+   y fecha. Agregar índices en despacho_codigo_fuente.despacho_id,
+   radicacion_despacho.despacho_id, proceso_vinculo.proceso_b y aporte.radicado.
+6. Exigir `proceso_a < proceso_b`; `identidad_debil` debe corresponder a ausencia
+   de alias estable. Despacho de origen ausente pasa a cuarentena, no a proceso.
+7. Instalar extensiones en esquema dedicado no escribible por usuarios,
+   calificar funciones y clases de operadores; fijar `search_path` sin esquemas
+   escribibles para funciones privilegiadas. Verificar compatibilidad con la
+   versión PostgreSQL objetivo antes de ejecutar el borrador.
+8. Insertar siempre por la tabla padre particionada; verificar generación de
+   identidades y `ATTACH PARTITION` en PostgreSQL 16. El índice BRIN redundante
+   de observación se elimina; la tabla de almacenamiento usa el árbol B de la
+   clave primaria. La unicidad de tarea es parcial sobre tareas vivas.
+9. Un disparador valida que el ritmo de una fuente no supere su autorización
+   vigente y no revocada. El trabajador vuelve a validarlo antes de cada petición.
+
+Reclamo atómico y recuperación de tareas:
+
+```sql
+alter table operacion.tarea
+  add check (estado <> 'en_curso' or tomada_hasta is not null);
+create index on operacion.tarea (tomada_hasta) where estado = 'en_curso';
+with candidata as (
+  select tarea_id from operacion.tarea
+  where fuente = $1 and estado = 'pendiente' and ejecutar_desde <= now()
+  order by clase, prioridad desc, ejecutar_desde
+  limit 1 for update skip locked
+)
+update operacion.tarea t
+set estado = 'en_curso', tomada_en = now(), tomada_hasta = now() + $2::interval
+from candidata c where t.tarea_id = c.tarea_id returning t.*;
+
+update operacion.tarea
+set estado = 'pendiente', tomada_en = null, tomada_hasta = null, intentos = intentos + 1
+where estado = 'en_curso' and tomada_hasta < now();
+```
+
+No se reembolsa automáticamente una reserva de crédito después de una respuesta
+perdida: primero se concilia el identificador idempotente de trabajo. Un arriendo
+vencido permite reanudar almacenamiento, pero no autoriza gastar otra vez el mismo
+crédito sin conocer el resultado anterior.
+
+## Alcance de operación de la versión local
+
+La implementación local de cupo, cola y sellos usa SQLite en disco persistente.
+No ejecuta todavía el esquema distribuido de este diseño ni reserva por separado
+cada página en el contador local: ese contador mide procesos consultados. El
+costo efectivo de páginas y reintentos debe limitarse en la cuenta del
+intermediario. No confundir el diseño de reservas por petición de esta sección
+con una garantía de créditos monetarios ya aplicada por el prototipo.

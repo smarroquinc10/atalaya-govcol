@@ -32,6 +32,13 @@ jobs:
       - name: Ruff
         run: uv run ruff check
 
+      - name: Migraciones e importación de términos
+        run: |
+          uv run alembic upgrade head
+          uv run python -c "import atalaya.terminos"
+        env:
+          ATALAYA_DB_URL: sqlite:///verificacion.sqlite
+
       - name: Pytest
         run: uv run pytest -q
 
@@ -73,6 +80,10 @@ jobs:
       - name: Lint
         if: steps.existe.outputs.web == 'true'
         run: pnpm lint
+
+      - name: Pruebas web
+        if: steps.existe.outputs.web == 'true'
+        run: pnpm test
 
       - name: Build
         if: steps.existe.outputs.web == 'true'

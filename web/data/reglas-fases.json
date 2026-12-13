@@ -2,22 +2,18 @@
   "plantillas": {
     "civil": [
       "demanda",
-      "reparto",
       "admisión",
       "notificación",
       "contestación y excepciones",
       "audiencia inicial",
       "audiencia de instrucción y juzgamiento",
       "sentencia",
-      "recursos",
-      "segunda instancia",
-      "ejecución"
+      "recursos"
     ],
     "contencioso": [
+      "conciliación extrajudicial",
       "demanda",
-      "reparto",
       "admisión",
-      "notificación",
       "traslado y contestación",
       "audiencia inicial",
       "pruebas",
@@ -37,24 +33,23 @@
     "tutela": [
       "solicitud",
       "admisión",
-      "traslado",
       "fallo",
       "impugnación",
+      "remisión al superior",
       "segunda instancia",
-      "cumplimiento o desacato"
+      "revisión constitucional",
+      "cumplimiento o desacato",
+      "desacato"
     ],
     "familia": [
       "demanda",
-      "reparto",
       "admisión",
       "notificación",
       "contestación y excepciones",
       "audiencia inicial",
       "audiencia de instrucción y juzgamiento",
       "sentencia",
-      "recursos",
-      "segunda instancia",
-      "ejecución"
+      "recursos"
     ]
   },
   "reglas": {

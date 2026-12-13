@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { metadataForRoute, jsonLdForRoute, serializeJsonLd } from "@/lib/seo";
+export const metadata = metadataForRoute("/como-funciona");
 import Link from "next/link";
 import { FUENTES } from "@/data/demo";
 import { SIGLA } from "@/components/portada/siglas";
@@ -11,10 +12,7 @@ import { FiguraComoFunciona } from "@/components/figura/Figura";
   Todos los textos de las fuentes salen de data/demo.ts.
 */
 
-export const metadata: Metadata = {
-  title: "Cómo funciona",
-  description: "Seis fuentes en una bandeja que dice de dónde salió cada dato. Ejemplos ficticios y consultas en vivo a petición del usuario.",
-};
+
 
 const PASOS = [
   {
@@ -45,7 +43,7 @@ const PASOS = [
 
 export default function ComoFunciona() {
   return (
-    <div>
+    <div><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLdForRoute("/como-funciona"))}} />
       {/* C1 · Tapa con la figura */}
       <section aria-labelledby="titulo-como" className="sobre-noche bg-noche text-noche-texto">
         <div className="mx-auto max-w-pagina px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pb-24 lg:pt-16">

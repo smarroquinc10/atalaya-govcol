@@ -1,7 +1,6 @@
 """SAMAI por la API patrocinadora de Croma; sin acceso directo al portal.
 
-Una petición por consulta (10 créditos según la guía), sin reintentos ni
-paginación automática. FALLO es el estado de error del contrato compartido.
+Paginación completa con 55 segundos por petición y sin reintentos automáticos. FALLO es el estado de error del contrato compartido.
 La página recibida no demuestra ausencia de novedades en el expediente entero.
 """
 
@@ -18,6 +17,7 @@ from atalaya.conectores.base import (
     Parte,
     ProcesoResumen,
     ResultadoConsulta,
+    url_oficial,
     validar_radicado,
 )
 
@@ -40,6 +40,7 @@ class ResultadoSamai(ResultadoConsulta):
 
 
 class _Accion(BaseModel):
+    is_private: bool = False
     sequence: int | None = Field(default=None, strict=True, ge=0)
     action_date: date | datetime | None = None
     registered_at: datetime | None = None
@@ -49,20 +50,27 @@ class _Accion(BaseModel):
 
 
 class _Detalle(BaseModel):
+    is_private: bool = False
     court: str | None = None
+    office: str | None = None
     documents_url: str | None = None
 
 
 class _Parte(BaseModel):
+    is_private: bool = False
     name: str
     role: str | None = None
 
 
 class _Sobre(BaseModel):
+    is_private: bool = False
+    process: dict | None = None
     found: StrictBool
     actions: list[_Accion]
     details: _Detalle | None = None
     parties: list[_Parte] | None = None
+    total_pages: int = Field(default=1, ge=1, le=1000)
+    total: int | None = None
 
 
 def _actuacion(a: _Accion, radicado: str, instante: datetime, enlace: str | None):
@@ -83,13 +91,11 @@ def _actuacion(a: _Accion, radicado: str, instante: datetime, enlace: str | None
 
 def _normalizar(datos: _Sobre, radicado: str, instante: datetime, incluir_partes: bool):
     detalle = datos.details or _Detalle()
-    enlace = detalle.documents_url
-    if enlace and not enlace.startswith(("https://", "http://")):
-        enlace = None
+    enlace = url_oficial(detalle.documents_url)
     proceso = ProcesoResumen(
         radicado=radicado,
-        despacho=detalle.court,
-        partes=tuple(Parte(nombre=p.name, rol=p.role) for p in datos.parties or [])
+        despacho=detalle.office or detalle.court,
+        partes=tuple(Parte(nombre=p.name, rol=p.role) for p in datos.parties or [] if not p.is_private)
         if incluir_partes
         else None,
     )
@@ -97,9 +103,9 @@ def _normalizar(datos: _Sobre, radicado: str, instante: datetime, incluir_partes
         "estado": EstadoConsulta.CON_DATOS,
         "proceso_principal": proceso,
         "actuaciones": tuple(
-            _actuacion(a, radicado, instante, enlace) for a in datos.actions
+            _actuacion(a, radicado, instante, enlace) for a in datos.actions if not a.is_private
         ),
-        "detalle": "Página de actuaciones recibida; no representa el historial completo.",
+        "detalle": "Historial de actuaciones recibido.",
     }
 
 
@@ -115,7 +121,7 @@ class ConectorSamaiCroma:
             clave if clave is not None else os.environ.get("CROMA_API_KEY", "")
         )
         self._cliente = (
-            cliente if cliente is not None else httpx.AsyncClient(timeout=25)
+            cliente if cliente is not None else httpx.AsyncClient(timeout=55)
         )
         self._cliente_propio = cliente is None
 
@@ -129,11 +135,12 @@ class ConectorSamaiCroma:
         if self._cliente_propio:
             await self._cliente.aclose()
 
-    async def _pedir(self, radicado: str) -> _Sobre:
+    async def _pedir(self, radicado: str, pagina: int = 1) -> _Sobre:
         respuesta = await self._cliente.post(
             URL,
-            json={"registration_number": radicado},
+            json={"registration_number": radicado, **({"page": pagina} if pagina > 1 else {})},
             headers={"Authorization": f"Bearer {self._clave.get_secret_value()}"},
+            timeout=55,
         )
         respuesta.raise_for_status()
         datos = respuesta.json()
@@ -172,10 +179,25 @@ class ConectorSamaiCroma:
                 "estado": EstadoConsulta.NO_CUBIERTA,
                 "detalle": "La corporación no reportó el caso.",
             }
-        return _normalizar(datos, radicado, instante, incluir_partes)
+        if datos.is_private or (datos.details and datos.details.is_private) or (datos.process or {}).get("is_private") is True:
+            return {"estado": EstadoConsulta.BLOQUEADA, "detalle": "Reservado en la fuente oficial"}
+        parcial = False
+        for pagina in range(2, datos.total_pages + 1):
+            try:
+                siguiente = await self._pedir(radicado, pagina)
+                if not siguiente.found or not siguiente.actions:
+                    raise ValueError("Página incompleta")
+                datos.actions.extend(siguiente.actions)
+            except (httpx.HTTPError, ValueError):
+                parcial = True
+                break
+        resultado = _normalizar(datos, radicado, instante, incluir_partes)
+        if parcial or (datos.total is not None and len(datos.actions) < datos.total):
+            resultado.update(estado=EstadoConsulta.PARCIAL, detalle="Consulta parcial / SAMAI no respondió por completo")
+        return resultado
 
     async def consultar_por_radicado(
-        self, radicado: str, *, incluir_partes: bool = False
+        self, radicado: str, *, incluir_partes: bool = True
     ) -> ResultadoConsulta:
         radicado = validar_radicado(radicado)
         instante = datetime.now(UTC)

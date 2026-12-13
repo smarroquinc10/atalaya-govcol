@@ -1,0 +1,135 @@
+{
+  "data": {
+    "found": true,
+    "registration_number": "17001400300820999000100",
+    "case_ids": [
+      175648063
+    ],
+    "cases": [
+      {
+        "id": 175648063,
+        "connection_id": 323,
+        "registration_number": "17001400300820999000100",
+        "start_date": "2026-09-17",
+        "last_action_date": "2026-10-07",
+        "court": "JUZGADO 008 CIVIL MUNICIPAL DE MANIZALES ",
+        "department": "CALDAS",
+        "parties_text": "Demandante: PARTE FICTICIA 1 | Demandado: PARTE FICTICIA 2",
+        "is_private": false,
+        "court_code": "170014003008",
+        "reporting_judge": "PARTE FICTICIA 1",
+        "proceeding_type": "Declarativo",
+        "proceeding_class": "Verbal (Oralidad)",
+        "proceeding_subclass": "Responsabilidad Civil Extracontractual",
+        "appeal_type": null,
+        "file_location": "Secretaria",
+        "subject": "PARTE FICTICIA 1",
+        "parties": [
+          {
+            "role": "Demandante",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandado",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandado",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandado",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          }
+        ]
+      }
+    ],
+    "primary_case": {
+      "id": 175648063,
+      "connection_id": 323,
+      "registration_number": "17001400300820999000100",
+      "start_date": "2026-09-17",
+      "last_action_date": "2026-10-07",
+      "court": "JUZGADO 008 CIVIL MUNICIPAL DE MANIZALES ",
+      "department": "CALDAS",
+      "parties_text": "Demandante: PARTE FICTICIA 1 | Demandado: PARTE FICTICIA 2",
+      "is_private": false
+    },
+    "actions": [
+      {
+        "id": 2451129003,
+        "registration_number": "17001400300820999000100",
+        "sequence": 5,
+        "action_date": "2026-10-07",
+        "action_type": "Fijacion estado",
+        "note": "Anotación ficticia de la actuación.",
+        "start_date": "2026-10-08",
+        "end_date": "2026-10-08",
+        "registered_date": "2026-10-07",
+        "has_documents": false
+      },
+      {
+        "id": 2451128993,
+        "registration_number": "17001400300820999000100",
+        "sequence": 4,
+        "action_date": "2026-10-07",
+        "action_type": "Auto admite demanda",
+        "note": null,
+        "start_date": null,
+        "end_date": null,
+        "registered_date": "2026-10-07",
+        "has_documents": false
+      },
+      {
+        "id": 2448888353,
+        "registration_number": "17001400300820999000100",
+        "sequence": 3,
+        "action_date": "2026-09-24",
+        "action_type": "Fijacion estado",
+        "note": "Anotación ficticia de la actuación.",
+        "start_date": "2026-09-25",
+        "end_date": "2026-09-25",
+        "registered_date": "2026-09-24",
+        "has_documents": false
+      },
+      {
+        "id": 2448888343,
+        "registration_number": "17001400300820999000100",
+        "sequence": 2,
+        "action_date": "2026-09-24",
+        "action_type": "Auto inadmite demanda",
+        "note": null,
+        "start_date": null,
+        "end_date": null,
+        "registered_date": "2026-09-24",
+        "has_documents": false
+      },
+      {
+        "id": 2447539903,
+        "registration_number": "17001400300820999000100",
+        "sequence": 1,
+        "action_date": "2026-09-17",
+        "action_type": "Reparto y Radicación",
+        "note": "Anotación ficticia de la actuación.",
+        "start_date": "2026-09-17",
+        "end_date": "2026-09-17",
+        "registered_date": "2026-09-17",
+        "has_documents": false
+      }
+    ],
+    "pagination": {
+      "total": 5,
+      "page_size": 40,
+      "total_pages": 1,
+      "page": 1
+    }
+  }
+}

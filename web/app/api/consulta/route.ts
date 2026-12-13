@@ -1,3 +1,8 @@
+import { sellarResultado } from "../../../lib/sellos-servidor";
+import { emparejarEstados } from "../../../lib/publicaciones";
+import { completarPaginas, radicadoCoincide } from "../../../lib/paginacion-consulta";
+import { oficial, ipCliente, leerCuerpoLimitado } from "../../../lib/seguridad-consulta";
+import { reservarCupoConfigurado } from "../../../lib/consulta-configurada";
 /*
   Consulta en vivo de un radicado contra la API de Croma (Rama Judicial).
   - No guarda nada: ni el radicado ni la respuesta.
@@ -22,27 +27,11 @@ function objeto(v: unknown): v is Json {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
-function enlaceSeguro(v: unknown): string | null {
-  const url = texto(v);
-  return url && /^https?:\/\//.test(url) ? url : null;
-}
+const enlaceSeguro = oficial;
 
 function error(status: number, mensaje: string) {
   return Response.json({ ok: false, mensaje }, { status, headers: { "Cache-Control": "no-store" } });
 }
-
-/*
-  Protección del cupo de Croma (cada consulta en vivo cuesta créditos):
-  - solo se aceptan llamadas desde la propia página (mismo origen);
-  - máximo LIMITE_IP consultas por IP y LIMITE_DIA por instancia cada 24 horas.
-  Los contadores viven en memoria de la instancia: es una barrera para la demostración,
-  no un control definitivo. En el piloto se reemplaza por un limitador persistente.
-*/
-const LIMITE_IP = Number(process.env.ATALAYA_LIMITE_IP ?? 20);
-const LIMITE_DIA = Number(process.env.ATALAYA_LIMITE_DIA ?? 150);
-const VENTANA_MS = 24 * 60 * 60 * 1000;
-const porIp = new Map<string, { n: number; desde: number }>();
-let global = { n: 0, desde: Date.now() };
 
 function mismoOrigen(request: Request): boolean {
   const sitio = request.headers.get("sec-fetch-site");
@@ -56,19 +45,6 @@ function mismoOrigen(request: Request): boolean {
     return false;
   }
 }
-
-function dentroDelCupo(ip: string): boolean {
-  const ahora = Date.now();
-  if (ahora - global.desde > VENTANA_MS) global = { n: 0, desde: ahora };
-  const reg = porIp.get(ip);
-  const actual = !reg || ahora - reg.desde > VENTANA_MS ? { n: 0, desde: ahora } : reg;
-  if (global.n >= LIMITE_DIA || actual.n >= LIMITE_IP) return false;
-  actual.n += 1;
-  global.n += 1;
-  porIp.set(ip, actual);
-  return true;
-}
-
 
 // Respaldo: API pública de la Consulta de Procesos Nacional Unificada (CPNU).
 // Se usa solo si el intermediario no encuentra el proceso o falla. Devuelve la forma de Croma.
@@ -84,19 +60,31 @@ async function cpnuJson(ruta: string, ms: number): Promise<Json | null> {
 }
 const fechaIso = (v: unknown) => (typeof v === "string" && v ? v.slice(0, 10) : null);
 async function cpnuDirecto(radicado: string, ms: number): Promise<Json | null> {
-  const lista = await cpnuJson(`/Procesos/Consulta/NumeroRadicacion?numero=${radicado}&SoloActivos=false&pagina=1`, ms);
+  const fin = Date.now() + ms;
+  const restante = () => Math.max(1, fin-Date.now());
+  const lista = await cpnuJson(`/Procesos/Consulta/NumeroRadicacion?numero=${radicado}&SoloActivos=false&pagina=1`, restante());
   const procesos = lista && Array.isArray(lista.procesos) ? lista.procesos.filter(objeto) : [];
   if (!procesos.length) return lista ? { found: false } : null;
   const p = procesos[0];
   const id = p.idProceso;
   if (typeof id !== "number") return null;
   const [det, act, suj] = await Promise.all([
-    cpnuJson(`/Proceso/Detalle/${id}`, ms),
-    cpnuJson(`/Proceso/Actuaciones/${id}?pagina=1`, ms),
-    cpnuJson(`/Proceso/Sujetos/${id}?pagina=1`, ms),
+    cpnuJson(`/Proceso/Detalle/${id}`, restante()),
+    cpnuJson(`/Proceso/Actuaciones/${id}?pagina=1`, restante()),
+    cpnuJson(`/Proceso/Sujetos/${id}?pagina=1`, restante()),
   ]);
   const d = det ?? {};
   const acciones = act && Array.isArray(act.actuaciones) ? act.actuaciones.filter(objeto) : [];
+  const paginacion = act && objeto(act.paginacion) ? act.paginacion : {};
+  const total = Number(paginacion.cantidadRegistros ?? acciones[0]?.cant ?? acciones.length);
+  const paginas = Number(paginacion.cantidadPaginas ?? (acciones.length ? Math.ceil(total/acciones.length) : 1));
+  let parcial = !act || !det;
+  for(let pagina=2; pagina<=paginas && pagina<=1000; pagina++) {
+    if(Date.now()>=fin) {parcial=true;break;}
+    const siguiente=await cpnuJson(`/Proceso/Actuaciones/${id}?pagina=${pagina}`,restante());
+    if(!siguiente||!Array.isArray(siguiente.actuaciones)||!siguiente.actuaciones.length){parcial=true;break;}
+    acciones.push(...siguiente.actuaciones.filter(objeto));
+  }
   const sujetos = suj && Array.isArray(suj.sujetos) ? suj.sujetos.filter(objeto) : [];
   const partes = sujetos.length
     ? sujetos.map((x) => `${texto(x.tipoSujeto) ?? "Sujeto"}: ${texto(x.nombreRazonSocial) ?? ""}`).join(" | ")
@@ -117,6 +105,7 @@ async function cpnuDirecto(radicado: string, ms: number): Promise<Json | null> {
   };
   return {
     found: true,
+    parcial: parcial || acciones.length < total,
     cases: [caso],
     primary_case: caso,
     actions: acciones.map((a) => ({
@@ -130,7 +119,7 @@ async function cpnuDirecto(radicado: string, ms: number): Promise<Json | null> {
       registered_date: fechaIso(a.fechaRegistro),
       has_documents: a.conDocumentos === true,
     })),
-    pagination: { total: acciones.length && typeof acciones[0].cant === "number" ? acciones[0].cant : acciones.length },
+    pagination: { total },
   };
 }
 
@@ -140,8 +129,9 @@ export async function POST(request: Request) {
   }
   let cuerpo: Json;
   try {
-    cuerpo = (await request.json()) as Json;
-  } catch {
+    cuerpo = JSON.parse(await leerCuerpoLimitado(request)) as Json;
+  } catch (e) {
+    if (e instanceof RangeError) return error(413, "La solicitud supera el tamaño permitido.");
     return error(400, "La solicitud no es válida. Envíe el radicado en el campo radicado.");
   }
 
@@ -156,10 +146,9 @@ export async function POST(request: Request) {
     return error(503, "La consulta en vivo no está habilitada en esta demostración.");
   }
 
-  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "desconocida";
-  if (!dentroDelCupo(ip)) {
-    return error(429, "Se alcanzó el cupo de consultas en vivo de esta demostración. Explore los procesos de ejemplo o intente mañana.");
-  }
+  try {
+    if (!await reservarCupoConfigurado(ipCliente(request.headers), 1)) return error(429, "Se alcanzó el cupo de consultas en vivo de esta demostración. Explore los procesos de ejemplo o intente mañana.");
+  } catch { return error(503, "No se pudo verificar el cupo de consultas. No se realizó la consulta; intente más tarde."); }
 
   // Supuesto: entidad de origen en posiciones 6–7 (base uno).
   // Croma resuelve la corporación actual; esto no acredita cobertura del caso.
@@ -178,11 +167,11 @@ export async function POST(request: Request) {
   let r: Response | null = null;
   let fallaRed: string | null = null;
   try {
-    r = await consultar(samai ? 52_000 : 30_000);
+    r = await consultar(52_000);
     // La fuente a veces falla de forma pasajera: un reintento si queda tiempo.
     if (!samai && r.status >= 500 && Date.now() - inicio < 15_000) {
       console.error(`[api/consulta] la fuente respondió ${r.status}; se reintenta una vez`);
-      r = await consultar(Math.max(8_000, 30_000 - (Date.now() - inicio)));
+      r = await consultar(Math.max(8_000, 55_000 - (Date.now() - inicio)));
     }
   } catch (e) {
     const nombre = e instanceof Error ? e.name : "Error";
@@ -216,6 +205,14 @@ export async function POST(request: Request) {
     return error(502, "La fuente devolvió un error. Consulte directamente en la Consulta de Procesos de la Rama Judicial.");
   }
 
+  if (!radicadoCoincide(data,radicado)) return error(502, "La fuente devolvió un proceso que no corresponde al radicado consultado.");
+  data = await completarPaginas(data, async page => {
+    const restante = 55_000 - (Date.now() - inicio);
+    if (restante <= 0) throw Error("Tiempo agotado");
+    const pagina = await fetch(samai ? SAMAI_URL : CROMA_URL, {method:"POST",headers:{Authorization:`Bearer ${clave}`,"Content-Type":"application/json"},body:JSON.stringify({registration_number:radicado,page,per_page:200}),cache:"no-store",signal:AbortSignal.timeout(restante)});
+    if (!pagina.ok) throw Error("Página no disponible");
+    const j = await pagina.json(); return j.data ?? j;
+  },radicado);
   const consultado = new Date().toISOString();
   const casosReserva = Array.isArray(data.cases) ? data.cases : [];
   if ([data, data.process, data.details, data.primary_case, ...casosReserva].some(v => objeto(v) && v.is_private === true)) {
@@ -241,6 +238,9 @@ export async function POST(request: Request) {
   const resultado = {
     ok: true,
     encontrado: true,
+    parcial: data.parcial === true,
+    ultimoIntento: consultado,
+    ultimaConsultaExitosa: data.parcial === true ? undefined : consultado,
     radicado,
     consultado,
     fuente,
@@ -261,8 +261,9 @@ export async function POST(request: Request) {
     clase: texto(samai ? proceso.clase : casos[0]?.proceeding_class),
     fechaRadicacion: texto(samai ? detalles.filing_date : principal.start_date),
     ultimaActuacion: texto(samai ? data.last_action_date : principal.last_action_date),
-    totalActuaciones: samai && typeof data.total === "number" ? data.total : typeof (data.pagination as Json | undefined)?.total === "number" ? (data.pagination as Json).total : acciones.length,
-    actuaciones: acciones.map((a) => ({
+    totalActuaciones: samai && typeof data.total === "number" ? data.total : typeof (data.pagination as Json | undefined)?.total === "number" ? Number((data.pagination as Json).total) : acciones.length,
+    actuaciones: emparejarEstados(acciones.map((a) => ({
+      codigoDespacho: texto(principal.office_code ?? principal.court_code ?? casos[0]?.court_code),
       idExterno: a.id == null ? null : String(a.id),
       orden: typeof a.sequence === "number" ? a.sequence : null,
       fecha: texto(a.action_date),
@@ -271,13 +272,14 @@ export async function POST(request: Request) {
       inicioTermino: texto(a.start_date),
       finTermino: texto(a.end_date),
       registrada: texto(samai ? a.registered_at : a.registered_date),
+      documentosUrl: samai ? enlaceSeguro(detalles.documents_url) : null,
       conDocumentos: samai ? typeof a.attachments === "number" && a.attachments > 0 : a.has_documents === true,
       documentos: samai && typeof a.attachments === "number" ? a.attachments : null,
-      anexos: Array.isArray(a.attachments) ? a.attachments.filter(objeto).filter(a => a.is_private !== true && enlaceSeguro(a.url ?? a.document_url)).map(a => ({ nombre: texto(a.name ?? a.title) ?? "Documento publicado", url: enlaceSeguro(a.url ?? a.document_url) })) : [],
-    })),
+      anexos: Array.isArray(a.attachments) ? a.attachments.filter(objeto).flatMap(a => { const url=enlaceSeguro(a.url ?? a.document_url); return a.is_private !== true && url ? [{ nombre: texto(a.name ?? a.title) ?? "Documento publicado", url }] : []; }) : [],
+    }))),
   };
 
   if (acciones.length < data.actions.length) resultado.totalActuaciones = acciones.length;
 
-  return Response.json(resultado, { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
+  return Response.json(sellarResultado(resultado), { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
 }

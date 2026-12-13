@@ -1,27 +1,32 @@
 import { plantillas, reglas } from "../data/reglas-fases.json";
 import { normalizarBusqueda } from "./radicado";
+import { tipos } from "../data/fases-normativas.json";
 
 export const PLANTILLAS: Record<string, string[]> = plantillas;
-const REGLAS: Record<string, string[]> = reglas;
-export interface ActoFase { id?: string; fecha?: string | null; tipo?: string | null }
+void reglas;
+interface FaseNormativa { id:string; nombre:string; orden:number; norma:string|null; duracion_tipica:string|null; senales:string[]; fase:string; por_verificar:boolean; aviso:string }
+export const NORMATIVA: Record<string, FaseNormativa[]> = tipos;
+export function normaFase(tipo: string, fase: string | null) { return NORMATIVA[tipo]?.find(f => f.fase === fase); }
+export interface ActoFase { id?: string; fecha?: string | null; tipo?: string | null; anotacion?: string | null }
 export interface Segmento { fase: string; inicio: string; fin: string; dias: number; actuacion?: string }
 export interface Muestra { proceso: string; tipo: string; fase: string; dias: number }
 export const AVISO_FASE = "Fase estimada a partir de las actuaciones; verifíquela en el expediente";
 export function reconocer(tipo: string, texto: string): string | null {
   const normal = normalizarBusqueda(texto);
-  return [...(PLANTILLAS[tipo] ?? [])].reverse().find(f => (REGLAS[f] ?? [normalizarBusqueda(f)]).some(p => normal.includes(p))) ?? null;
+  const candidatas = (NORMATIVA[tipo] ?? []).flatMap(f => f.senales.flatMap(p => { const m = normal.match(new RegExp(p)); return m ? [{fase:f.fase, largo:m[0].length}] : []; }));
+  return candidatas.sort((a,b) => b.largo-a.largo)[0]?.fase ?? (PLANTILLAS[tipo] ?? []).find(f => normalizarBusqueda(f) === normal) ?? null;
 }
 export function estimarFase(tipo: string, actuaciones: ActoFase[], etapa?: string | null): string | null {
   if (etapa) return reconocer(tipo, etapa);
   for (const a of [...actuaciones].sort((a,b) => (b.fecha ?? "").localeCompare(a.fecha ?? ""))) {
-    const fase = reconocer(tipo, a.tipo ?? ""); if (fase) return fase;
+    const fase = reconocer(tipo, `${a.tipo ?? ""} ${a.anotacion ?? ""}`.trim()); if (fase) return fase;
   }
   return null;
 }
 export function lineaTemporal(tipo: string, actuaciones: ActoFase[], hoy: string): Segmento[] {
   const hitos: Segmento[] = [];
   for (const a of [...actuaciones].sort((a,b)=>(a.fecha ?? "").localeCompare(b.fecha ?? ""))) {
-    const fase = reconocer(tipo,a.tipo ?? "");
+    const fase = reconocer(tipo,`${a.tipo ?? ''} ${a.anotacion ?? ''}`.trim());
     if (fase && a.fecha && a.fecha <= hoy && hitos.at(-1)?.fase !== fase) hitos.push({fase,inicio:a.fecha,fin:hoy,dias:0,actuacion:a.id});
   }
   return hitos.map((h,i)=>{const fin = hitos[i+1]?.inicio ?? hoy; return {...h,fin,dias:Math.max(0,(Date.parse(fin)-Date.parse(h.inicio))/86400000)};});

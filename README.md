@@ -184,3 +184,21 @@ Antes de empezar:
 ## Licencia
 
 [MIT](LICENSE).
+
+
+### Estado técnico actualizado · 12 de diciembre de 2026
+
+El modelo común, las migraciones Alembic y el motor de novedades están
+implementados y tienen pruebas locales. CPNU y SAMAI disponen de conectores
+mediante Croma; la ruta individual conserva además el respaldo público de CPNU.
+Croma es intermediario, no una fuente judicial adicional. Sus límites comerciales
+y el alcance contractual deben verificarse por escrito antes de ampliar el piloto.
+
+La [arquitectura del servicio](docs/arquitectura.md) y el diseño de indexación
+explican identidad, procedencia, paginación y respuesta parcial. No se afirma un
+aval institucional que no esté documentado. Se mantiene el nombre público
+Atalaya GovCol y el aviso de proyecto independiente.
+
+El análisis de perfiles y responsabilidades está en
+[roles](docs/roles/README.md). El [registro de esta continuación](docs/implementacion/cierre-pendientes-2026-12-12.md)
+distingue lo probado localmente de las integraciones aún no operativas.

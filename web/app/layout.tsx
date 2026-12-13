@@ -1,6 +1,9 @@
+import { PrimerRecorrido } from "@/components/Recorrido";
 import { BarraAccesibilidad } from "@/components/BarraAccesibilidad";
 import { INICIO_ACCESIBILIDAD } from "@/lib/accesibilidad";
-import type { Metadata, Viewport } from "next";
+import { rootMetadata } from "@/lib/seo";
+import { Suspense } from "react";
+import type { Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import { BarraGovco } from "@/components/BarraGovco";
 import { Navegacion } from "@/components/Navegacion";
@@ -32,14 +35,7 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "Atalaya GovCol: seis plataformas judiciales, una sola bandeja",
-    template: "%s | Atalaya GovCol",
-  },
-  description:
-    "Propuesta para el reto de la Rama Judicial. Atalaya reúne las consultas que usted solicita, con su procedencia y un enlace para verificarlas. Incluye ejemplos ficticios identificados como demostración.",
-};
+export const metadata = rootMetadata;
 
 export const viewport: Viewport = {
   themeColor: "#1B2A49",
@@ -64,8 +60,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Atalaya es un proyecto independiente. No es un sitio oficial del Estado ni de la Rama Judicial.
           </span>
         </p>
-        <Navegacion />
+        <Suspense fallback={<div className="h-14" aria-label="Cargando navegación" />}><Navegacion /></Suspense>
         <main id="contenido" className="flex-1">
+          <PrimerRecorrido />
           {children}
         </main>
         <Pie />

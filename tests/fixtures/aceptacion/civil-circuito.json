@@ -1,0 +1,207 @@
+{
+  "data": {
+    "found": true,
+    "registration_number": "17001310300520999000100",
+    "case_ids": [
+      153422323
+    ],
+    "cases": [
+      {
+        "id": 153422323,
+        "connection_id": 323,
+        "registration_number": "17001310300520999000100",
+        "start_date": "2026-04-20",
+        "last_action_date": "2026-12-01",
+        "court": "JUZGADO 005 CIVIL DEL CIRCUITO DE MANIZALES ",
+        "department": "CALDAS",
+        "parties_text": "Demandante: PARTE FICTICIA 1 | Demandado: PARTE FICTICIA 2",
+        "is_private": false,
+        "court_code": "170013103005",
+        "reporting_judge": "PARTE FICTICIA 1",
+        "proceeding_type": "Declarativo",
+        "proceeding_class": "Verbal (Oralidad)",
+        "proceeding_subclass": "Responsabilidad Civil Extracontractual",
+        "appeal_type": null,
+        "file_location": "Secretaria",
+        "subject": "PARTE FICTICIA 1",
+        "parties": [
+          {
+            "role": "Demandante",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandante",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandante",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandante",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandante",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandante",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandante",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandante",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandado",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandado",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandado",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          },
+          {
+            "role": "Demandado",
+            "name": "PARTE FICTICIA 1",
+            "document_number": null,
+            "summoned_by_edict": false
+          }
+        ]
+      }
+    ],
+    "primary_case": {
+      "id": 153422323,
+      "connection_id": 323,
+      "registration_number": "17001310300520999000100",
+      "start_date": "2026-04-20",
+      "last_action_date": "2026-12-01",
+      "court": "JUZGADO 005 CIVIL DEL CIRCUITO DE MANIZALES ",
+      "department": "CALDAS",
+      "parties_text": "Demandante: PARTE FICTICIA 1 | Demandado: PARTE FICTICIA 2",
+      "is_private": false
+    },
+    "actions": [
+      {
+        "id": 2460688113,
+        "registration_number": "17001310300520999000100",
+        "sequence": 7,
+        "action_date": "2026-12-01",
+        "action_type": "Fijacion estado",
+        "note": "Anotación ficticia de la actuación.",
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
+        "registered_date": "2026-12-01",
+        "has_documents": false
+      },
+      {
+        "id": 2460688103,
+        "registration_number": "17001310300520999000100",
+        "sequence": 6,
+        "action_date": "2026-12-01",
+        "action_type": "Auto de trámite",
+        "note": "TIENE CONTESTADA DEMANDA OTROS",
+        "start_date": null,
+        "end_date": null,
+        "registered_date": "2026-12-01",
+        "has_documents": false
+      },
+      {
+        "id": 2318550093,
+        "registration_number": "17001310300520999000100",
+        "sequence": 5,
+        "action_date": "2026-05-19",
+        "action_type": "Fijacion estado",
+        "note": "Anotación ficticia de la actuación.",
+        "start_date": "2026-05-21",
+        "end_date": "2026-05-21",
+        "registered_date": "2026-05-20",
+        "has_documents": false
+      },
+      {
+        "id": 2318550083,
+        "registration_number": "17001310300520999000100",
+        "sequence": 4,
+        "action_date": "2026-05-19",
+        "action_type": "Auto admite demanda",
+        "note": null,
+        "start_date": null,
+        "end_date": null,
+        "registered_date": "2026-05-20",
+        "has_documents": false
+      },
+      {
+        "id": 2315975233,
+        "registration_number": "17001310300520999000100",
+        "sequence": 3,
+        "action_date": "2026-05-05",
+        "action_type": "Fijacion estado",
+        "note": "Anotación ficticia de la actuación.",
+        "start_date": "2026-05-06",
+        "end_date": "2026-05-06",
+        "registered_date": "2026-05-05",
+        "has_documents": false
+      },
+      {
+        "id": 2315975223,
+        "registration_number": "17001310300520999000100",
+        "sequence": 2,
+        "action_date": "2026-05-05",
+        "action_type": "Auto inadmite demanda",
+        "note": null,
+        "start_date": null,
+        "end_date": null,
+        "registered_date": "2026-05-05",
+        "has_documents": false
+      },
+      {
+        "id": 2313152913,
+        "registration_number": "17001310300520999000100",
+        "sequence": 1,
+        "action_date": "2026-04-20",
+        "action_type": "Reparto y Radicación",
+        "note": "Anotación ficticia de la actuación.",
+        "start_date": "2026-04-20",
+        "end_date": "2026-04-20",
+        "registered_date": "2026-04-20",
+        "has_documents": false
+      }
+    ],
+    "pagination": {
+      "total": 7,
+      "page_size": 40,
+      "total_pages": 1,
+      "page": 1
+    }
+  }
+}

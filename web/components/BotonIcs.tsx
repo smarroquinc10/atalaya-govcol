@@ -3,6 +3,8 @@
 import { IconoDescargar } from "./Iconos";
 
 export interface EventoIcs {
+  secuencia?: number;
+  cancelado?: boolean;
   id: string;
   titulo: string;
   descripcion: string;
@@ -44,7 +46,8 @@ export function construirIcs(eventos: EventoIcs[]): string {
   const sello = utc(new Date().toISOString());
   const lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Atalaya GovCol//Prototipo//ES", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
   for (const e of eventos) {
-    lineas.push("BEGIN:VEVENT", `UID:${e.id}@atalaya-govcol.demo`, `DTSTAMP:${sello}`);
+    if (!e.inicio && !e.dia) continue;
+    lineas.push("BEGIN:VEVENT", `UID:${encodeURIComponent(e.id)}@atalaya-govcol.demo`, `DTSTAMP:${sello}`, `SEQUENCE:${e.secuencia ?? 0}`, `STATUS:${e.cancelado ? 'CANCELLED' : 'CONFIRMED'}`);
     if (e.inicio) {
       lineas.push(`DTSTART:${utc(e.inicio)}`, `DTEND:${utc(e.fin ?? e.inicio)}`);
     } else if (e.dia) {

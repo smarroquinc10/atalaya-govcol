@@ -94,3 +94,30 @@ Lógica y servicio preparado: `web/lib/{carga,cartera,fechas,lectura,publicacion
 Pruebas: `web/tests/{cartera,novedades-web,planeador,lote-servicio,cupo}.test.mjs`; prueba viva: `web/scripts/probar-lote-vivo.mjs`.
 
 Dependencias y archivos locales: `web/package.json`, `web/pnpm-lock.yaml`, `web/.gitignore`. Documentación: este archivo y `docs/fuentes/publicaciones-procesales.md`, que conserva el reconocimiento previo como antecedente.
+
+## Integración v3 · 12 de diciembre de 2026
+
+La ruta `/api/consulta/lote` ya está integrada. Comparte la reserva persistente
+con la ruta individual; esta conserva su respaldo público CPNU, el enrutamiento
+por entidad y sus mensajes. Ambas recorren las páginas y distinguen resultados
+parciales. Esta adenda reemplaza únicamente el estado de integración pendiente
+que figura en el registro histórico anterior.
+
+La carga guarda primero los procesos en la cartera y registra los trabajos en
+`/api/consulta/cola`. El navegador recibe resultados sin recargar. El trabajador
+`pnpm worker` debe ejecutarse en un servidor persistente; hasta cuatro
+consultas simultáneas y veinte por lote/día, además del tope global compartido.
+Al cerrar el navegador la cola continúa solo si ese trabajador está activo.
+Un intento interrumpido se conserva como incierto y no se cobra otra vez de
+forma automática. Los trabajos aún no iniciados continúan con el siguiente cupo.
+
+Se requieren `ATALAYA_CUPO_DB`, `ATALAYA_COLA_DB` y `ATALAYA_SELLOS_DB` apuntando
+al mismo almacenamiento persistente para todos los procesos del servidor.
+No usar discos efímeros de funciones aisladas: SQLite local no es un almacén
+distribuido entre regiones. No se cambió la configuración del alojamiento.
+El límite global cuenta consultas de procesos; el costo de paginación y reintentos
+depende del intermediario y debe limitarse también en la cuenta del proveedor.
+
+La cola almacena solo radicados y resultados públicos; las notas y contactos de
+la importación permanecen en el navegador. El almacenamiento privado cifrado
+requiere conectar la migración preparada al repositorio autenticado.

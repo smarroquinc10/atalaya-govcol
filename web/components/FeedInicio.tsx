@@ -37,7 +37,7 @@ function Hoy() {
 }
 
 const TONOS_TERMINO = Object.fromEntries(Object.entries(SEMAFORO).map(([k,v]) => [k, `${v.forma} ${v.texto}`]));
-function tonoTermino(p: Proceso) { const t = datosProceso(p).termino; return t?.venceSegunFuente ? estado(t.venceSegunFuente.slice(0,10), CORRIDA.fecha.slice(0,10), false) : null; }
+function tonoTermino(p: Proceso) { const fin = p.vencimientoDemo ?? datosProceso(p).termino?.venceSegunFuente; return fin ? estado(fin.slice(0,10), CORRIDA.fecha.slice(0,10), true) : 'gris'; }
 function TarjetaProceso({ p, leidas }: { p: Proceso; leidas: Set<string> }) {
   const d = datosProceso(p);
   const nuevas = p.actuaciones.filter(a => a.novedad && !leidas.has(`${p.id}-${a.id}`)).length;
@@ -45,8 +45,8 @@ function TarjetaProceso({ p, leidas }: { p: Proceso; leidas: Set<string> }) {
     <span className="tipo-proceso">{especialidad(p)} · {nuevas} sin revisar</span><h3 className="titular text-titulo-3">{p.alias}</h3><Radicado valor={p.radicado} /><p className="text-meta text-texto-2">{p.despacho} de {p.ciudad}</p>
     <div className="mini-fases" aria-hidden="true"><span>○</span><span>●</span><span>◇</span></div>
     <p className="text-meta">{d.inicio ? `Inició el ${fechaCorta(d.inicio)}` : "Inicio: radicación sin fecha informada"} · {d.meses === null ? "Duración sin datos" : `Lleva ${d.meses} meses`}</p>
-    <p className="text-ui"><strong>Fase actual:</strong> sin informar</p><p className="text-meta text-texto-2">Última actuación: {d.fase}</p><p className="text-meta">Fin sin estimar</p>
-    {d.termino ? <p className="termino-publicado" data-tono={tonoTermino(p)}>{TONOS_TERMINO[tonoTermino(p)!]} · Término abierto · vence {fechaCorta(d.termino.venceSegunFuente!)} según la fuente</p> : null}
+    <p className="text-ui"><strong>Fase actual:</strong> {d.fase}</p><p className="text-meta text-texto-2">Última actuación: {d.ultima?.tipo}</p><p className="text-meta">{d.norma?.norma ?? "Artículo no precisado"} · Por verificar con la norma</p><p className="text-meta">Fin estimado de demostración: {p.finEstimadoDemo}. Escenario ficticio; no es un plazo legal.</p>
+    {p.vencimientoDemo || d.termino ? <p className="termino-publicado" data-tono={tonoTermino(p)}>{TONOS_TERMINO[tonoTermino(p)!]} · Fecha ficticia · vence {fechaCorta(p.vencimientoDemo ?? d.termino!.venceSegunFuente!)} según la fuente</p> : null}
     {d.audiencia ? <p className="text-meta">Próxima audiencia: {fechaHora24(d.audiencia.inicio!)}</p> : null}
     {p.sinConsultar ? <p className="text-meta text-falla-texto">■ {FUENTES.find(f => f.id === p.sinConsultar)?.nombre} no respondió</p> : null}
     <span className="tarjeta-pie"><strong>{nuevas} {nuevas === 1 ? 'novedad sin revisar' : 'novedades sin revisar'}</strong><span aria-hidden="true">Abrir ficha →</span></span>
@@ -57,13 +57,13 @@ type Filtro = { nombre: string; ids: string[] };
 function Resumen({ filtrar }: { filtrar: (f: Filtro) => void }) {
   const bloques: { titulo: string; filas: (Filtro & { cifra?: number })[] }[] = [
     { titulo: "Procesos por tipo", filas: TIPOS.map(t => ({ nombre: t, ids: PROCESOS.filter(p => especialidad(p) === t).map(p => p.id) })) },
-    { titulo: "Procesos por fase", filas: [{ nombre: "Fase sin informar", ids: PROCESOS.map(p => p.id) }] },
+    { titulo: "Procesos por fase", filas: [...new Set(PROCESOS.map(p=>datosProceso(p).fase))].map(f=>({nombre:f,ids:PROCESOS.filter(p=>datosProceso(p).fase===f).map(p=>p.id)})) },
     { titulo: "Términos por color", filas: Object.entries(TONOS_TERMINO).map(([tono, nombre]) => ({ nombre, ids: PROCESOS.filter(p => tonoTermino(p) === tono).map(p => p.id) })) },
     { titulo: "Audiencias de la semana", filas: [{ nombre: "Del 7 al 13 de diciembre", ids: PROCESOS.filter(p => { const a = datosProceso(p).audiencia; return a?.inicio && a.inicio.slice(0, 10) <= "2026-12-13"; }).map(p => p.id) }] },
     { titulo: "Sin movimiento por más de 90 días", filas: [{ nombre: "Según última actuación registrada", ids: PROCESOS.filter(p => datosProceso(p).inactivo).map(p => p.id) }] },
     { titulo: "Novedades por semana", filas: [{ nombre: "Actualizaciones registradas · 7–13 dic.", cifra: hoy.length, ids: [...new Set(hoy.map(x => x.p.id))] }] },
   ];
-  return <section className="resumen-cartera" aria-labelledby="resumen-cartera"><h2 id="resumen-cartera" className="titular text-titulo-2">Resumen de mi cartera</h2><p className="text-meta text-texto-2">Toque una cifra para filtrar Mis procesos. Datos de demostración; no se estiman fechas de fin.</p><div className="resumen-grid">{bloques.map(b => <section key={b.titulo}><h3 className="text-ui font-semibold">{b.titulo}</h3>{b.filas.map(f => <button key={f.nombre} onClick={() => filtrar(f)} className="resumen-barra"><span>{f.nombre}</span><strong>{f.cifra ?? f.ids.length}</strong><span className="barra-medida" style={{ width: `${(f.cifra ?? f.ids.length) / Math.max(1, ...b.filas.map(fila => fila.cifra ?? fila.ids.length)) * 100}%` }} aria-hidden="true" /></button>)}</section>)}</div></section>;
+  return <section className="resumen-cartera" aria-labelledby="resumen-cartera"><h2 id="resumen-cartera" className="titular text-titulo-2">Resumen de mi cartera</h2><p className="text-meta text-texto-2">Toque una cifra para filtrar Mis procesos. Datos de demostración; las fechas de fin son escenarios ficticios.</p><div className="resumen-grid">{bloques.map(b => <section key={b.titulo}><h3 className="text-ui font-semibold">{b.titulo}</h3>{b.filas.map(f => <button key={f.nombre} onClick={() => filtrar(f)} className="resumen-barra"><span>{f.nombre}</span><strong>{f.cifra ?? f.ids.length}</strong><span className="barra-medida" style={{ width: `${(f.cifra ?? f.ids.length) / Math.max(1, ...b.filas.map(fila => fila.cifra ?? fila.ids.length)) * 100}%` }} aria-hidden="true" /></button>)}</section>)}</div></section>;
 }
 
 function RevisionMasiva() {
@@ -81,7 +81,7 @@ export function FeedInicio({ revision }: { revision: ReactNode }) {
   const pendientes = hoy.filter(({ p, a }) => a.paraRevisar && !leidas.has(`${p.id}-${a.id}`)).length;
   function filtrar(f: Filtro) { setFiltro(f); document.getElementById("mis-procesos")?.scrollIntoView({ block: "start" }); document.getElementById("mis-procesos")?.focus({ preventScroll: true }); }
   if (cartera.procesos.length) return <FeedLocal procesos={cartera.procesos} />;
-  return <div className="feed-inicio mx-auto max-w-pagina px-4 sm:px-6 lg:px-8"><header className="feed-cabecera"><div><h1 className="titular text-titulo-2">Mi bandeja</h1><p className="text-meta text-texto-2">Modo demostración · Datos ficticios al 11 dic. 2026, 06:40</p></div><button className="contador-revisar" onClick={() => setVista("revision")}><strong>{pendientes}</strong><span>para revisar</span></button></header>
+  return <div className="feed-inicio mx-auto max-w-pagina px-4 sm:px-6 lg:px-8"><header className="feed-cabecera"><div><h1 className="titular text-titulo-2">Mi bandeja</h1><p className="text-meta text-texto-2">Modo demostración · Datos ficticios al 11 dic. 2026, 06:40</p></div><button className="contador-revisar" onClick={() => setVista("revision")}><strong>{pendientes}</strong><span>para revisar</span></button></header><Link className="enlace-tactil" href="/registrar#varios">Cargar varios procesos (Excel o CSV)</Link>
     <FuentesResumen /><Buscar valor={busqueda} cambiar={setBusqueda} /><div className="feed-vistas" role="group" aria-label="Vista de la bandeja"><button aria-pressed={vista === "inicio"} onClick={() => setVista("inicio")}>Inicio</button><button aria-pressed={vista === "revision"} onClick={() => setVista("revision")}>Por revisar · {pendientes}</button></div>
     {vista === "inicio" ? <><Hoy /><section aria-labelledby="mis-procesos"><div className="feed-titulo"><h2 id="mis-procesos" tabIndex={-1} className="titular text-titulo-2">Mis procesos</h2><span className="text-meta">{PROCESOS.length} de demostración</span></div><details className="leyenda-desplegable"><summary>Filtrar por especialidad · leyenda de colores</summary><div className="leyenda-tipos" aria-label="Leyenda de especialidades">{TIPOS.map(t => <button key={t} data-tipo={t} aria-pressed={filtro?.nombre === t} onClick={() => setFiltro(filtro?.nombre === t ? null : { nombre: t, ids: PROCESOS.filter(p => especialidad(p) === t).map(p => p.id) })}>{t}</button>)}</div></details>
     {filtro ? <div role="status" className="filtro-activo">{filtro.nombre}: {filtro.ids.length} procesos <button onClick={() => setFiltro(null)}>Quitar filtro</button></div> : null}<div className="procesos-grid">{visibles.map(p => <TarjetaProceso key={p.id} p={p} leidas={leidas} />)}</div>{visibles.length === 0 ? <p>No hay procesos que coincidan.</p> : null}</section><Resumen filtrar={filtrar} /><CarteraLocal bandeja /></> : <><RevisionMasiva />{revision}<CarteraLocal bandeja /></>}

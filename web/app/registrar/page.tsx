@@ -30,7 +30,7 @@ export default function Registrar() {
           <h2 id="uno" className="sr-only">
             Registrar un proceso por su radicado
           </h2>
-          <ConsultaEnVivo />
+          <a className="enlace-tactil" href="#varios">Cargar varios procesos (Excel o CSV)</a><ConsultaEnVivo />
         </section>
 
         <aside aria-label="Antes de registrar" className="lg:pt-1">

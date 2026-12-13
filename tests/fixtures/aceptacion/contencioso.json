@@ -1,0 +1,590 @@
+{
+  "data": {
+    "found": true,
+    "registration_number": "17001333300420999000100",
+    "corporacion": "1700133",
+    "process": {
+      "radicado": "17001333300420999000100",
+      "corporacion": "1700133",
+      "ponente": "PARTE FICTICIA 1",
+      "clase": "ACCION DE REPARACION DIRECTA",
+      "filing_date": "2024-03-21",
+      "is_current": true,
+      "internal_number": null,
+      "subject": "PARTE FICTICIA 1",
+      "plaintiff": "PARTE FICTICIA 1",
+      "defendant": "PARTE FICTICIA 1",
+      "is_private": false,
+      "guid": "PARTE FICTICIA 1",
+      "official_url": "https://samai.consejodeestado.gov.co/"
+    },
+    "details": {
+      "court": "Juzgado Administrativo de Manizales",
+      "office": "Juzgado 04 Administrativo de Manizales",
+      "judge": "PARTE FICTICIA 1",
+      "hearing_chamber": "JUZGADO ADMINISTRATIVO",
+      "deciding_chamber": "JUZGADO ADMINISTRATIVO",
+      "process_type": "ORDINARIO",
+      "subclass": null,
+      "appeal_type": null,
+      "nature": null,
+      "stage": "Admisión",
+      "legal_framework": "L1437-2080",
+      "origin_court": "Juzgado Administrativo 004 JUZGADO ADMINISTRATIVO DE MANIZALES",
+      "origin_decision_date": null,
+      "registered_date": "2024-03-21",
+      "filing_date": "2024-03-21",
+      "appeal_date": null,
+      "to_ruling_date": null,
+      "ruling_date": null,
+      "file_format": null,
+      "times_in_court": 1,
+      "documents_url": "https://samai.consejodeestado.gov.co/"
+    },
+    "parties": [
+      {
+        "role": "Demandante",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Apo.Demandante",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Demandante",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Apo.Demandante",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Demandado",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Demandado",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Apo.Demandado",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Demandado",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Apo.Demandado",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Demandado",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Apo.Demandado",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Demandado",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Apo.Demandado",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Demandado",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Apo.Demandado",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Ministerio Publico",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Llamado en Garantia",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Apo.Llamado en Garantia",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Llamado en Garantia",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Apo.Llamado en Garantia",
+        "name": "PARTE FICTICIA 1"
+      },
+      {
+        "role": "Agencia de Defensa Juridica",
+        "name": "PARTE FICTICIA 1"
+      }
+    ],
+    "other_instances": [],
+    "last_action_date": "2026-12-07",
+    "total": 67,
+    "total_pages": 2,
+    "page": 1,
+    "per_page": 50,
+    "count": 50,
+    "actions": [
+      {
+        "sequence": 67,
+        "action_date": "2026-12-07",
+        "registered_at": "2026-12-07T13:01:13.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 66,
+        "action_date": "2026-11-30",
+        "registered_at": "2026-12-02T02:35:58.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 2
+      },
+      {
+        "sequence": 65,
+        "action_date": "2026-12-01",
+        "registered_at": "2026-12-02T01:34:36.000Z",
+        "action_type": "Al despacho",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 64,
+        "action_date": "2026-12-01",
+        "registered_at": "2026-12-02T01:29:59.000Z",
+        "action_type": "Recibe memoriales",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 6
+      },
+      {
+        "sequence": 63,
+        "action_date": "2026-11-30",
+        "registered_at": "2026-11-30T21:37:50.000Z",
+        "action_type": "Oficio requiriendo",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 2
+      },
+      {
+        "sequence": 62,
+        "action_date": "2026-11-13",
+        "registered_at": "2026-11-17T05:00:00.000Z",
+        "action_type": "Constancia secretarial",
+        "note": "Acuerdo PCSJA26-12615 del Consejo Superior de la Judicatura: suspensión de términos del 13 al 17 de noviembre de 2026.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 61,
+        "action_date": "2026-10-22",
+        "registered_at": "2026-10-22T20:12:03.000Z",
+        "action_type": "Envío de Comunicación",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 2
+      },
+      {
+        "sequence": 60,
+        "action_date": "2026-08-18",
+        "registered_at": "2026-08-18T22:02:21.000Z",
+        "action_type": "Suspensión de términos",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 59,
+        "action_date": "2026-08-12",
+        "registered_at": "2026-08-14T19:50:28.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 58,
+        "action_date": "2026-08-14",
+        "registered_at": "2026-08-14T19:15:48.000Z",
+        "action_type": "Recibe memoriales",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 57,
+        "action_date": "2026-08-12",
+        "registered_at": "2026-08-12T07:06:52.000Z",
+        "action_type": "Constancia secretarial",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 56,
+        "action_date": "2026-08-05",
+        "registered_at": "2026-08-05T22:05:57.000Z",
+        "action_type": "Oficio requiriendo",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 55,
+        "action_date": "2026-07-27",
+        "registered_at": "2026-07-27T15:53:33.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 54,
+        "action_date": "2026-07-27",
+        "registered_at": "2026-07-27T15:47:43.000Z",
+        "action_type": "Recibe memoriales",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 53,
+        "action_date": "2026-07-23",
+        "registered_at": "2026-07-24T16:33:01.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 52,
+        "action_date": "2026-07-21",
+        "registered_at": "2026-07-24T15:37:20.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 51,
+        "action_date": "2026-07-23",
+        "registered_at": "2026-07-23T20:41:08.000Z",
+        "action_type": "Recibe memoriales",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 50,
+        "action_date": "2026-07-16",
+        "registered_at": "2026-07-16T22:53:29.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 49,
+        "action_date": "2026-07-10",
+        "registered_at": "2026-07-10T13:19:51.000Z",
+        "action_type": "Oficio requiriendo",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 4
+      },
+      {
+        "sequence": 48,
+        "action_date": "2026-06-19",
+        "registered_at": "2026-06-19T19:25:38.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 2
+      },
+      {
+        "sequence": 47,
+        "action_date": "2026-06-16",
+        "registered_at": "2026-06-16T13:58:07.000Z",
+        "action_type": "Envío de Comunicación",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 3
+      },
+      {
+        "sequence": 46,
+        "action_date": "2026-06-16",
+        "registered_at": "2026-06-12T21:32:49.000Z",
+        "action_type": "Fijacion estado",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 45,
+        "action_date": "2026-06-12",
+        "registered_at": "2026-06-12T19:32:46.000Z",
+        "action_type": "Auto abre proceso a pruebas",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 44,
+        "action_date": "2026-06-11",
+        "registered_at": "2026-06-11T13:56:53.000Z",
+        "action_type": "Envío de Comunicación",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 2
+      },
+      {
+        "sequence": 43,
+        "action_date": "2026-06-10",
+        "registered_at": "2026-06-10T14:57:16.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 2
+      },
+      {
+        "sequence": 42,
+        "action_date": "2026-05-22",
+        "registered_at": "2026-05-25T13:22:13.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 2
+      },
+      {
+        "sequence": 41,
+        "action_date": "2025-04-20",
+        "registered_at": "2025-04-20T23:12:26.000Z",
+        "action_type": "Al despacho con constancia secretarial",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "MODIFICADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 40,
+        "action_date": "2025-03-21",
+        "registered_at": "2025-03-21T14:33:18.000Z",
+        "action_type": "Envío de Comunicación",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 39,
+        "action_date": "2025-03-21",
+        "registered_at": "2025-03-20T20:03:22.000Z",
+        "action_type": "Traslado excepciones - art. 175 cpaca",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 38,
+        "action_date": "2025-03-13",
+        "registered_at": "2025-03-14T13:20:37.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 2
+      },
+      {
+        "sequence": 37,
+        "action_date": "2025-03-04",
+        "registered_at": "2025-03-05T14:51:52.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 3
+      },
+      {
+        "sequence": 36,
+        "action_date": "2025-02-26",
+        "registered_at": "2025-02-27T16:31:39.000Z",
+        "action_type": "CONSTANCIA SECRETARIAL",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 35,
+        "action_date": "2025-02-11",
+        "registered_at": "2025-02-11T21:11:24.000Z",
+        "action_type": "Envió de Notificación",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 2
+      },
+      {
+        "sequence": 34,
+        "action_date": "2025-01-27",
+        "registered_at": "2025-01-27T21:47:10.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 5
+      },
+      {
+        "sequence": 33,
+        "action_date": "2025-01-21",
+        "registered_at": "2025-01-21T20:49:26.000Z",
+        "action_type": "Envío de Comunicación",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 2
+      },
+      {
+        "sequence": 32,
+        "action_date": "2025-01-21",
+        "registered_at": "2025-01-20T22:02:31.000Z",
+        "action_type": "Fijacion estado",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 31,
+        "action_date": "2025-01-20",
+        "registered_at": "2025-01-20T22:01:51.000Z",
+        "action_type": "RECIBO PROVIDENCIA",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 30,
+        "action_date": "2025-01-20",
+        "registered_at": "2025-01-20T20:32:35.000Z",
+        "action_type": "Auto admite llamamiento en garantia",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 29,
+        "action_date": "2024-11-15",
+        "registered_at": "2024-11-15T17:58:07.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 2
+      },
+      {
+        "sequence": 28,
+        "action_date": "2024-11-12",
+        "registered_at": "2024-11-13T15:25:55.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 22
+      },
+      {
+        "sequence": 27,
+        "action_date": "2024-11-07",
+        "registered_at": "2024-11-07T16:43:33.000Z",
+        "action_type": "Al Despacho con constancia secretarial",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 26,
+        "action_date": "2024-11-05",
+        "registered_at": "2024-11-06T13:53:53.000Z",
+        "action_type": "CONSTANCIA SECRETARIAL",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 25,
+        "action_date": "2024-10-09",
+        "registered_at": "2024-10-10T13:15:29.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 6
+      },
+      {
+        "sequence": 24,
+        "action_date": "2024-10-07",
+        "registered_at": "2024-10-09T16:18:34.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "CLASIFICADA",
+        "attachments": 3
+      },
+      {
+        "sequence": 23,
+        "action_date": "2024-10-04",
+        "registered_at": "2024-10-04T22:01:40.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 22,
+        "action_date": "2024-10-04",
+        "registered_at": "2024-10-04T21:55:26.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 21,
+        "action_date": "2024-10-02",
+        "registered_at": "2024-10-03T19:06:16.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 1
+      },
+      {
+        "sequence": 20,
+        "action_date": "2024-10-02",
+        "registered_at": "2024-10-03T15:52:14.000Z",
+        "action_type": "CONSTANCIA SECRETARIAL",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 19,
+        "action_date": "2024-10-02",
+        "registered_at": "2024-10-03T15:50:24.000Z",
+        "action_type": "CONSTANCIA SECRETARIAL",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 0
+      },
+      {
+        "sequence": 18,
+        "action_date": "2024-09-30",
+        "registered_at": "2024-10-01T15:24:20.000Z",
+        "action_type": "RECIBE MEMORIALES ONLINE",
+        "note": "Anotación ficticia de la actuación.",
+        "status": "REGISTRADA",
+        "attachments": 38
+      }
+    ]
+  }
+}

@@ -8,10 +8,10 @@
   Uso (desde la raíz del repositorio):
     node docs/diseno/sistema/chequeo-plantilla.mjs            -> revisa web/app y web/components
     node docs/diseno/sistema/chequeo-plantilla.mjs ruta1 ruta2 -> revisa esas carpetas
-  En CI: añadir un paso «node docs/diseno/sistema/chequeo-plantilla.mjs» antes del build.
+  En CI: añadir un paso [node docs/diseno/sistema/chequeo-plantilla.mjs] antes del build.
 
   Excepción única: el punto de estado puede ser circular. La línea debe llevar el comentario
-  «plantilla-ok: punto de estado».
+  [plantilla-ok: punto de estado].
 */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
@@ -54,7 +54,7 @@ for (const raiz of raices) {
         const m = linea.match(re);
         if (m) {
           fallas++;
-          console.log(`${archivo}:${i + 1}  «${m[0]}»  ${motivo}`);
+          console.log(`${archivo}:${i + 1}  [${m[0]}]  ${motivo}`);
         }
       }
     });

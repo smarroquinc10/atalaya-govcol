@@ -1,0 +1,1005 @@
+{
+  "version": "2026-12-12-v2",
+  "tipos": {
+    "civil": [
+      {
+        "id": "civil_demanda",
+        "nombre": "Presentación de la demanda",
+        "orden": 1,
+        "norma": "arts. 82 y ss. y 84, Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "reparto y radicacion",
+          "radicacion",
+          "reparto",
+          "presentacion de (la )?demanda"
+        ],
+        "terminos": [],
+        "fase": "demanda",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_admision",
+        "nombre": "Admisión, inadmisión o rechazo",
+        "orden": 2,
+        "norma": "arts. 90 y 91, Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "auto admite demanda",
+          "auto inadmite demanda",
+          "inadmite",
+          "rechaza (la )?demanda",
+          "auto admite llamamiento",
+          "auto admite"
+        ],
+        "terminos": [],
+        "fase": "admisión",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_notificacion",
+        "nombre": "Notificación del auto admisorio",
+        "orden": 3,
+        "norma": "arts. 289 a 301 (en especial 291 y 292), Ley 1564 de 2012; art. 8, Ley 2213 de 2022",
+        "duracion_tipica": null,
+        "senales": [
+          "envio de notificacion",
+          "envio de comunicacion",
+          "notificacion personal",
+          "notificacion por aviso",
+          "citatorio",
+          "notificacion"
+        ],
+        "terminos": [],
+        "fase": "notificación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_contestacion",
+        "nombre": "Contestación de la demanda",
+        "orden": 4,
+        "norma": "art. 369, Ley 1564 de 2012",
+        "duracion_tipica": "20 días",
+        "senales": [
+          "contestacion (de la )?demanda",
+          "traslado (de la )?demanda",
+          "excepciones de merito",
+          "contesta demanda",
+          "tiene contestada demanda",
+          "contestacion"
+        ],
+        "terminos": [
+          {
+            "nombre": "Contestación de la demanda",
+            "dias": 20,
+            "tipo_dias": null,
+            "desde": "notificación del auto admisorio al demandado (el texto no precisa el punto de partida)",
+            "norma": "art. 369, Ley 1564 de 2012"
+          }
+        ],
+        "fase": "contestación y excepciones",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_audiencia_inicial",
+        "nombre": "Audiencia inicial",
+        "orden": 5,
+        "norma": "art. 372, Ley 1564 de 2012",
+        "duracion_tipica": "hasta 40 días desde la notificación del auto que la fija, según el texto",
+        "senales": [
+          "audiencia inicial",
+          "audiencia (del )?(art(iculo)? )?372",
+          "conciliacion",
+          "fijacion del litigio",
+          "control de legalidad",
+          "interrogatorio de partes",
+          "traslado excepciones",
+          "auto abre proceso a pruebas",
+          "decreta pruebas"
+        ],
+        "terminos": [
+          {
+            "nombre": "Realización de la audiencia inicial",
+            "dias": 40,
+            "tipo_dias": null,
+            "desde": "notificación del auto que fija la audiencia",
+            "norma": "art. 372, Ley 1564 de 2012"
+          }
+        ],
+        "fase": "audiencia inicial",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_instruccion_juzgamiento",
+        "nombre": "Audiencia de instrucción y juzgamiento",
+        "orden": 6,
+        "norma": "art. 373, Ley 1564 de 2012",
+        "duracion_tipica": "hasta 40 días desde la terminación de la audiencia inicial",
+        "senales": [
+          "audiencia de instruccion",
+          "instruccion y juzgamiento",
+          "audiencia (del )?(art(iculo)? )?373",
+          "practica de pruebas",
+          "alegatos de conclusion",
+          "sentencia oral"
+        ],
+        "terminos": [
+          {
+            "nombre": "Realización de la audiencia de instrucción y juzgamiento",
+            "dias": 40,
+            "tipo_dias": null,
+            "desde": "terminación de la audiencia inicial",
+            "norma": "art. 373, Ley 1564 de 2012"
+          }
+        ],
+        "fase": "audiencia de instrucción y juzgamiento",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_sentencia",
+        "nombre": "Sentencia",
+        "orden": 7,
+        "norma": "art. 373, Ley 1564 de 2012",
+        "duracion_tipica": "oralmente al finalizar la audiencia o en fecha posterior dentro del término legal del art. 373",
+        "senales": [
+          "sentencia escrita",
+          "sentencia anticipada",
+          "fallo fuera de audiencia"
+        ],
+        "terminos": [
+          {
+            "nombre": "Sentencia posterior a la audiencia (si no se profiere oralmente)",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": "audiencia de instrucción y juzgamiento",
+            "norma": "art. 373, Ley 1564 de 2012 (el texto no indica el número de días)"
+          }
+        ],
+        "fase": "sentencia",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_recursos",
+        "nombre": "Recursos (reposición y apelación)",
+        "orden": 8,
+        "norma": "arts. 318 y ss. y 321 a 323, Ley 1564 de 2012",
+        "duracion_tipica": "reposición: 3 días",
+        "senales": [
+          "recurso",
+          "reposicion",
+          "apelacion",
+          "concede (el )?recurso",
+          "recurso de apelacion",
+          "concede apelacion"
+        ],
+        "terminos": [
+          {
+            "nombre": "Reposición contra auto dictado fuera de audiencia",
+            "dias": 3,
+            "tipo_dias": null,
+            "desde": "notificación del auto",
+            "norma": "art. 318, Ley 1564 de 2012"
+          },
+          {
+            "nombre": "Apelación",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": null,
+            "norma": "arts. 321 a 323, Ley 1564 de 2012 (el texto no indica el plazo)"
+          }
+        ],
+        "fase": "recursos",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      }
+    ],
+    "contencioso": [
+      {
+        "id": "cont_conciliacion",
+        "nombre": "Conciliación extrajudicial (requisito de procedibilidad)",
+        "orden": 1,
+        "norma": "art. 161, num. 1, Ley 1437 de 2011, modificado por Ley 2080 de 2021",
+        "duracion_tipica": null,
+        "senales": [
+          "conciliacion extrajudicial",
+          "constancia de conciliacion",
+          "requisito de procedibilidad"
+        ],
+        "terminos": [],
+        "fase": "conciliación extrajudicial",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "cont_demanda",
+        "nombre": "Presentación de la demanda",
+        "orden": 2,
+        "norma": "arts. 162 y 164, num. 2, lit. i), Ley 1437 de 2011",
+        "duracion_tipica": "2 años desde el día siguiente a la acción u omisión causante del daño",
+        "senales": [
+          "reparto y radicacion",
+          "radicacion",
+          "reparto",
+          "presentacion de (la )?demanda"
+        ],
+        "terminos": [
+          {
+            "nombre": "Oportunidad para presentar la demanda de reparación directa (2 años)",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": "día siguiente a la ocurrencia de la acción u omisión causante del daño (o desde su conocimiento, si se prueba la imposibilidad de conocerlo antes)",
+            "norma": "art. 164, num. 2, lit. i), Ley 1437 de 2011"
+          }
+        ],
+        "fase": "demanda",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "cont_admision",
+        "nombre": "Admisión de la demanda",
+        "orden": 3,
+        "norma": "art. 171, Ley 1437 de 2011",
+        "duracion_tipica": null,
+        "senales": [
+          "auto admite demanda",
+          "auto inadmite demanda",
+          "inadmite",
+          "rechaza (la )?demanda"
+        ],
+        "terminos": [],
+        "fase": "admisión",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "cont_notificacion_traslado",
+        "nombre": "Notificación y traslado",
+        "orden": 4,
+        "norma": "arts. 171 y 172, Ley 1437 de 2011",
+        "duracion_tipica": null,
+        "senales": [
+          "envio de notificacion",
+          "envio de comunicacion",
+          "notificacion personal",
+          "notificacion",
+          "traslado (de la )?demanda",
+          "auto admite llamamiento"
+        ],
+        "terminos": [
+          {
+            "nombre": "Traslado de la demanda al demandado",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": null,
+            "norma": "art. 172, Ley 1437 de 2011 (el texto no indica el plazo)"
+          }
+        ],
+        "fase": "traslado y contestación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "cont_audiencia_inicial",
+        "nombre": "Audiencia inicial",
+        "orden": 5,
+        "norma": "art. 180, Ley 1437 de 2011",
+        "duracion_tipica": null,
+        "senales": [
+          "audiencia inicial",
+          "audiencia (del )?(art(iculo)? )?180",
+          "excepciones previas",
+          "fijacion del litigio",
+          "saneamiento",
+          "medidas cautelares",
+          "traslado excepciones",
+          "decreta pruebas",
+          "auto abre proceso a pruebas"
+        ],
+        "terminos": [],
+        "fase": "audiencia inicial",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "cont_audiencia_pruebas",
+        "nombre": "Audiencia de pruebas",
+        "orden": 6,
+        "norma": "art. 181, Ley 1437 de 2011",
+        "duracion_tipica": null,
+        "senales": [
+          "audiencia de pruebas",
+          "audiencia (del )?(art(iculo)? )?181",
+          "practica de pruebas"
+        ],
+        "terminos": [],
+        "fase": "pruebas",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "cont_alegatos",
+        "nombre": "Alegatos de conclusión",
+        "orden": 7,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "alegatos de conclusion",
+          "alegatos",
+          "traslado para alegar"
+        ],
+        "terminos": [
+          {
+            "nombre": "Alegatos de conclusión",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": "cierre de la etapa probatoria",
+            "norma": null
+          }
+        ],
+        "fase": "alegatos",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "cont_sentencia",
+        "nombre": "Sentencia",
+        "orden": 8,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "sentencia",
+          "fallo",
+          "profiere sentencia"
+        ],
+        "terminos": [
+          {
+            "nombre": "Término para dictar sentencia",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": null,
+            "norma": null
+          }
+        ],
+        "fase": "sentencia",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "cont_recursos",
+        "nombre": "Recursos de reposición y apelación",
+        "orden": 9,
+        "norma": "art. 49A incorporado por la Ley 2080 de 2021",
+        "duracion_tipica": "5 días",
+        "senales": [
+          "recurso",
+          "reposicion",
+          "apelacion",
+          "concede (el )?recurso",
+          "recurso de apelacion",
+          "concede apelacion"
+        ],
+        "terminos": [
+          {
+            "nombre": "Interposición y sustentación de reposición y apelación",
+            "dias": 5,
+            "tipo_dias": null,
+            "desde": "notificación de la decisión",
+            "norma": "art. 49A incorporado por la Ley 2080 de 2021"
+          }
+        ],
+        "fase": "recursos",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      }
+    ],
+    "laboral": [
+      {
+        "id": "lab_demanda",
+        "nombre": "Demanda",
+        "orden": 1,
+        "norma": "Código Procesal del Trabajo y de la Seguridad Social (artículo no precisado en las fuentes)",
+        "duracion_tipica": null,
+        "senales": [
+          "reparto y radicacion",
+          "radicacion",
+          "reparto",
+          "presentacion de (la )?demanda"
+        ],
+        "terminos": [],
+        "fase": "demanda",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "lab_admision",
+        "nombre": "Admisión de la demanda",
+        "orden": 2,
+        "norma": "Código Procesal del Trabajo y de la Seguridad Social (artículo no precisado en las fuentes)",
+        "duracion_tipica": null,
+        "senales": [
+          "auto admite demanda",
+          "auto inadmite demanda",
+          "inadmite",
+          "rechaza (la )?demanda",
+          "auto admite llamamiento"
+        ],
+        "terminos": [],
+        "fase": "admisión",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "lab_notificacion",
+        "nombre": "Notificación de la demanda",
+        "orden": 3,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "envio de notificacion",
+          "envio de comunicacion",
+          "notificacion personal",
+          "notificacion"
+        ],
+        "terminos": [],
+        "fase": "notificación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "lab_contestacion",
+        "nombre": "Contestación de la demanda (y reconvención)",
+        "orden": 4,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "contestacion (de la )?demanda",
+          "traslado (de la )?demanda",
+          "reconvencion",
+          "traslado excepciones",
+          "contesta demanda"
+        ],
+        "terminos": [
+          {
+            "nombre": "Contestación de la demanda",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": "notificación de la demanda",
+            "norma": null
+          }
+        ],
+        "fase": "contestación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "lab_audiencia_77",
+        "nombre": "Audiencia obligatoria de conciliación, decisión de excepciones previas, saneamiento y fijación del litigio",
+        "orden": 5,
+        "norma": "art. 77, CPTSS, modificado por art. 11, Ley 1149 de 2007",
+        "duracion_tipica": "máximo 3 meses desde la notificación de la demanda",
+        "senales": [
+          "audiencia obligatoria",
+          "audiencia (del )?(art(iculo)? )?77",
+          "audiencia de conciliacion",
+          "conciliacion",
+          "excepciones previas",
+          "fijacion del litigio",
+          "saneamiento"
+        ],
+        "terminos": [
+          {
+            "nombre": "Celebración de la audiencia del art. 77 (3 meses)",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": "notificación de la demanda",
+            "norma": "art. 77, CPTSS, modificado por art. 11, Ley 1149 de 2007"
+          }
+        ],
+        "fase": "audiencia de conciliación y decisión de excepciones",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "lab_audiencia_80",
+        "nombre": "Audiencia de trámite y juzgamiento",
+        "orden": 6,
+        "norma": "art. 80, CPTSS, modificado por art. 12, Ley 1149 de 2007",
+        "duracion_tipica": "receso de hasta 1 hora para dictar sentencia",
+        "senales": [
+          "auto abre proceso a pruebas",
+          "audiencia de tramite y juzgamiento",
+          "audiencia de juzgamiento",
+          "audiencia (del )?(art(iculo)? )?80",
+          "practica de pruebas",
+          "alegatos",
+          "interrogatorio",
+          "sentencia oral",
+          "profiere sentencia",
+          "dicta sentencia"
+        ],
+        "terminos": [
+          {
+            "nombre": "Receso para proferir sentencia (1 hora)",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": "finalización de los alegatos en la audiencia del art. 80",
+            "norma": "art. 80, CPTSS, modificado por art. 12, Ley 1149 de 2007"
+          }
+        ],
+        "fase": "audiencia de trámite y juzgamiento",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "lab_sentencia_recursos",
+        "nombre": "Sentencia y recursos (incluida consulta)",
+        "orden": 7,
+        "norma": "art. 82, CPTSS, modificado por Ley 1149 de 2007 (según las fuentes, sin texto completo)",
+        "duracion_tipica": null,
+        "senales": [
+          "recurso",
+          "apelacion",
+          "concede apelacion",
+          "concede (el )?recurso",
+          "grado jurisdiccional de consulta",
+          "consulta"
+        ],
+        "terminos": [
+          {
+            "nombre": "Recursos contra la sentencia",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": "notificación en estrados de la sentencia",
+            "norma": null
+          }
+        ],
+        "fase": "recursos",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      }
+    ],
+    "tutela": [
+      {
+        "id": "tut_solicitud",
+        "nombre": "Solicitud de tutela",
+        "orden": 1,
+        "norma": "Decreto 2591 de 1991",
+        "duracion_tipica": null,
+        "senales": [
+          "radicacion (de )?tutela",
+          "presentacion (de )?tutela",
+          "solicitud de tutela"
+        ],
+        "terminos": [],
+        "fase": "solicitud",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "tut_admision_traslado",
+        "nombre": "Admisión y traslado a la parte accionada",
+        "orden": 2,
+        "norma": "Decreto 2591 de 1991",
+        "duracion_tipica": null,
+        "senales": [
+          "auto admite",
+          "admite (la )?(accion de )?tutela",
+          "avoca",
+          "envio de comunicacion",
+          "envio de notificacion",
+          "notificacion",
+          "traslado",
+          "oficio requiriendo informe"
+        ],
+        "terminos": [],
+        "fase": "admisión",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "tut_fallo_primera",
+        "nombre": "Fallo de primera instancia",
+        "orden": 3,
+        "norma": "art. 29, Decreto 2591 de 1991",
+        "duracion_tipica": "10 días desde la presentación de la solicitud",
+        "senales": [
+          "fallo de primera instancia",
+          "sentencia de primera instancia"
+        ],
+        "terminos": [
+          {
+            "nombre": "Fallo de primera instancia",
+            "dias": 10,
+            "tipo_dias": null,
+            "desde": "presentación de la solicitud",
+            "norma": "art. 29, Decreto 2591 de 1991"
+          },
+          {
+            "nombre": "Plazo máximo de cumplimiento fijado en el fallo (48 horas)",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": "notificación del fallo",
+            "norma": "art. 29, Decreto 2591 de 1991"
+          }
+        ],
+        "fase": "fallo",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "tut_impugnacion",
+        "nombre": "Impugnación",
+        "orden": 4,
+        "norma": "art. 31, Decreto 2591 de 1991",
+        "duracion_tipica": "3 días",
+        "senales": [
+          "impugnacion",
+          "concede impugnacion",
+          "impugna",
+          "recurso de impugnacion"
+        ],
+        "terminos": [
+          {
+            "nombre": "Impugnación del fallo",
+            "dias": 3,
+            "tipo_dias": null,
+            "desde": "notificación del fallo",
+            "norma": "art. 31, Decreto 2591 de 1991"
+          }
+        ],
+        "fase": "impugnación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "tut_remision_superior",
+        "nombre": "Remisión del expediente al superior",
+        "orden": 5,
+        "norma": "art. 32, Decreto 2591 de 1991",
+        "duracion_tipica": "2 días",
+        "senales": [
+          "remite (el )?expediente al superior",
+          "remision al superior",
+          "envio al superior"
+        ],
+        "terminos": [
+          {
+            "nombre": "Remisión del expediente al superior jerárquico",
+            "dias": 2,
+            "tipo_dias": null,
+            "desde": "presentación debida de la impugnación",
+            "norma": "art. 32, Decreto 2591 de 1991"
+          }
+        ],
+        "fase": "remisión al superior",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "tut_segunda_instancia",
+        "nombre": "Segunda instancia",
+        "orden": 6,
+        "norma": "art. 32, Decreto 2591 de 1991",
+        "duracion_tipica": "20 días",
+        "senales": [
+          "segunda instancia",
+          "fallo de segunda instancia",
+          "confirma",
+          "revoca",
+          "modifica (el )?fallo",
+          "recibe expediente"
+        ],
+        "terminos": [
+          {
+            "nombre": "Sentencia de segunda instancia",
+            "dias": 20,
+            "tipo_dias": null,
+            "desde": "recepción del expediente por el superior",
+            "norma": "art. 32, Decreto 2591 de 1991"
+          }
+        ],
+        "fase": "segunda instancia",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "tut_revision_corte",
+        "nombre": "Remisión a la Corte Constitucional para eventual revisión",
+        "orden": 7,
+        "norma": "arts. 32 y 33, Decreto 2591 de 1991",
+        "duracion_tipica": "10 días",
+        "senales": [
+          "corte constitucional",
+          "eventual revision",
+          "revision",
+          "remite a la corte"
+        ],
+        "terminos": [
+          {
+            "nombre": "Remisión del expediente a la Corte Constitucional",
+            "dias": 10,
+            "tipo_dias": null,
+            "desde": "ejecutoria del fallo de segunda instancia",
+            "norma": "arts. 32 y 33, Decreto 2591 de 1991"
+          }
+        ],
+        "fase": "revisión constitucional",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "tut_cumplimiento",
+        "nombre": "Cumplimiento del fallo",
+        "orden": 8,
+        "norma": "arts. 27 y 29, Decreto 2591 de 1991",
+        "duracion_tipica": "cumplimiento inmediato; plazo fijado por el juez no mayor a 48 horas",
+        "senales": [
+          "cumplimiento",
+          "cumple (el )?fallo",
+          "informe de cumplimiento",
+          "requiere cumplimiento"
+        ],
+        "terminos": [
+          {
+            "nombre": "Plazo máximo para cumplir la orden (48 horas)",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": "notificación del fallo",
+            "norma": "arts. 27 y 29, Decreto 2591 de 1991"
+          }
+        ],
+        "fase": "cumplimiento o desacato",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "tut_desacato",
+        "nombre": "Incidente de desacato",
+        "orden": 9,
+        "norma": "arts. 36 y 52, Decreto 2591 de 1991",
+        "duracion_tipica": null,
+        "senales": [
+          "desacato",
+          "incidente de desacato",
+          "apertura de incidente"
+        ],
+        "terminos": [],
+        "fase": "desacato",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      }
+    ],
+    "familia": [
+      {
+        "id": "civil_demanda",
+        "nombre": "Presentación de la demanda",
+        "orden": 1,
+        "norma": "arts. 82 y ss. y 84, Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "reparto y radicacion",
+          "radicacion",
+          "reparto",
+          "presentacion de (la )?demanda"
+        ],
+        "terminos": [],
+        "fase": "demanda",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_admision",
+        "nombre": "Admisión, inadmisión o rechazo",
+        "orden": 2,
+        "norma": "arts. 90 y 91, Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "auto admite demanda",
+          "auto inadmite demanda",
+          "inadmite",
+          "rechaza (la )?demanda",
+          "auto admite llamamiento",
+          "auto admite"
+        ],
+        "terminos": [],
+        "fase": "admisión",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_notificacion",
+        "nombre": "Notificación del auto admisorio",
+        "orden": 3,
+        "norma": "arts. 289 a 301 (en especial 291 y 292), Ley 1564 de 2012; art. 8, Ley 2213 de 2022",
+        "duracion_tipica": null,
+        "senales": [
+          "envio de notificacion",
+          "envio de comunicacion",
+          "notificacion personal",
+          "notificacion por aviso",
+          "citatorio",
+          "notificacion"
+        ],
+        "terminos": [],
+        "fase": "notificación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_contestacion",
+        "nombre": "Contestación de la demanda",
+        "orden": 4,
+        "norma": "art. 369, Ley 1564 de 2012",
+        "duracion_tipica": "20 días",
+        "senales": [
+          "contestacion (de la )?demanda",
+          "traslado (de la )?demanda",
+          "excepciones de merito",
+          "contesta demanda",
+          "tiene contestada demanda",
+          "contestacion"
+        ],
+        "terminos": [
+          {
+            "nombre": "Contestación de la demanda",
+            "dias": 20,
+            "tipo_dias": null,
+            "desde": "notificación del auto admisorio al demandado (el texto no precisa el punto de partida)",
+            "norma": "art. 369, Ley 1564 de 2012"
+          }
+        ],
+        "fase": "contestación y excepciones",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_audiencia_inicial",
+        "nombre": "Audiencia inicial",
+        "orden": 5,
+        "norma": "art. 372, Ley 1564 de 2012",
+        "duracion_tipica": "hasta 40 días desde la notificación del auto que la fija, según el texto",
+        "senales": [
+          "audiencia inicial",
+          "audiencia (del )?(art(iculo)? )?372",
+          "conciliacion",
+          "fijacion del litigio",
+          "control de legalidad",
+          "interrogatorio de partes",
+          "traslado excepciones",
+          "auto abre proceso a pruebas",
+          "decreta pruebas"
+        ],
+        "terminos": [
+          {
+            "nombre": "Realización de la audiencia inicial",
+            "dias": 40,
+            "tipo_dias": null,
+            "desde": "notificación del auto que fija la audiencia",
+            "norma": "art. 372, Ley 1564 de 2012"
+          }
+        ],
+        "fase": "audiencia inicial",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_instruccion_juzgamiento",
+        "nombre": "Audiencia de instrucción y juzgamiento",
+        "orden": 6,
+        "norma": "art. 373, Ley 1564 de 2012",
+        "duracion_tipica": "hasta 40 días desde la terminación de la audiencia inicial",
+        "senales": [
+          "audiencia de instruccion",
+          "instruccion y juzgamiento",
+          "audiencia (del )?(art(iculo)? )?373",
+          "practica de pruebas",
+          "alegatos de conclusion",
+          "sentencia oral"
+        ],
+        "terminos": [
+          {
+            "nombre": "Realización de la audiencia de instrucción y juzgamiento",
+            "dias": 40,
+            "tipo_dias": null,
+            "desde": "terminación de la audiencia inicial",
+            "norma": "art. 373, Ley 1564 de 2012"
+          }
+        ],
+        "fase": "audiencia de instrucción y juzgamiento",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_sentencia",
+        "nombre": "Sentencia",
+        "orden": 7,
+        "norma": "art. 373, Ley 1564 de 2012",
+        "duracion_tipica": "oralmente al finalizar la audiencia o en fecha posterior dentro del término legal del art. 373",
+        "senales": [
+          "sentencia escrita",
+          "sentencia anticipada",
+          "fallo fuera de audiencia"
+        ],
+        "terminos": [
+          {
+            "nombre": "Sentencia posterior a la audiencia (si no se profiere oralmente)",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": "audiencia de instrucción y juzgamiento",
+            "norma": "art. 373, Ley 1564 de 2012 (el texto no indica el número de días)"
+          }
+        ],
+        "fase": "sentencia",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      },
+      {
+        "id": "civil_recursos",
+        "nombre": "Recursos (reposición y apelación)",
+        "orden": 8,
+        "norma": "arts. 318 y ss. y 321 a 323, Ley 1564 de 2012",
+        "duracion_tipica": "reposición: 3 días",
+        "senales": [
+          "recurso",
+          "reposicion",
+          "apelacion",
+          "concede (el )?recurso",
+          "recurso de apelacion",
+          "concede apelacion"
+        ],
+        "terminos": [
+          {
+            "nombre": "Reposición contra auto dictado fuera de audiencia",
+            "dias": 3,
+            "tipo_dias": null,
+            "desde": "notificación del auto",
+            "norma": "art. 318, Ley 1564 de 2012"
+          },
+          {
+            "nombre": "Apelación",
+            "dias": null,
+            "tipo_dias": null,
+            "desde": null,
+            "norma": "arts. 321 a 323, Ley 1564 de 2012 (el texto no indica el plazo)"
+          }
+        ],
+        "fase": "recursos",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma"
+      }
+    ]
+  },
+  "por_verificar": [
+    "Ningún texto adjunto indica si los plazos en días son hábiles o calendario; por eso tipo_dias es null en todos los términos.",
+    "Los plazos expresados en años, meses u horas (2 años de reparación directa, 3 meses de la audiencia del art. 77 laboral, 1 hora de receso del art. 80 laboral, 48 horas de cumplimiento en tutela) no se convirtieron a días y quedan con dias null.",
+    "Civil: el texto no precisa desde cuándo corren los 20 días de contestación (art. 369); se asumió la notificación del auto admisorio.",
+    "Civil: los 40 días de la audiencia inicial (art. 372) y de la audiencia de instrucción (art. 373) se transcriben con la salvedad 'según la regulación citada en la fuente'; el texto no reproduce literalmente esos artículos.",
+    "Civil: el texto no indica el plazo de la apelación (arts. 321 a 323) ni el número de días para la sentencia posterior a la audiencia (art. 373).",
+    "Civil: la aplicación del art. 8 de la Ley 2213 de 2022 se menciona 'según la fuente normativa aplicable', sin texto que la respalde literalmente.",
+    "Contencioso: los textos no precisan los términos de notificación, traslado de la demanda, alegatos de conclusión ni sentencia, ni los artículos que los regulan; quedan con dias null.",
+    "Contencioso: traslado de excepciones queda en audiencia inicial tras la revisión; el artículo específico y el plazo siguen por verificar.",
+    "Contencioso: el texto no dice si el art. 49A de la Ley 2080 de 2021 (5 días para recursos) aplica a todos los autos y sentencias.",
+    "Contencioso: la señal 'oficio requiriendo' no se asignó a ninguna fase específica porque los textos no la vinculan con la etapa probatoria.",
+    "Laboral: los textos no reproducen los requisitos de la demanda, la admisión, el término de contestación, los recursos (arts. 62, 65, 66 y 82 del CPTSS) ni sus términos; quedan con dias null y norma null o genérica.",
+    "Laboral: el texto no precisa el artículo del CPTSS aplicable a la demanda, la admisión ni la notificación.",
+    "Laboral: el texto menciona el grado jurisdiccional de consulta sin indicar su procedencia ni su plazo.",
+    "Laboral: la incidencia práctica de la Sentencia C-204 de 2003 (inexequibilidad del parágrafo 2 del art. 39 de la Ley 712 de 2001) no está desarrollada en el texto.",
+    "Tutela: el texto no indica plazo para presentar la solicitud ni para admitirla o correr traslado.",
+    "Tutela: el texto no indica si los días del Decreto 2591 de 1991 son hábiles o calendario.",
+    "Tutela: los artículos específicos de las fases de solicitud y admisión/traslado no se precisan en el texto; solo se cita el Decreto 2591 de 1991 en general.",
+    "Tutela: los 10 días del fallo de primera instancia (art. 29) se cuentan 'desde la presentación de la solicitud', según el texto.",
+    "Las fases 'actuaciones de trámite generales' (orden 0) y sus señales (al despacho, constancia secretarial, fijacion estado, recibe memoriales, recibo providencia, auto de tramite, expediente digital, suspension de terminos, oficio requiriendo) provienen de la lista de tipos de actuación reales; ningún texto normativo adjunto las vincula con una fase procesal ni con efectos sobre los términos.",
+    "Las señales distintas de los tipos reales (por ejemplo 'avoca', 'confirma', 'revoca', 'improcedente', 'tutela negada', 'reconvencion', 'audiencia de juzgamiento') son expresiones inferidas para clasificar actuaciones y no están respaldadas literalmente en los textos.",
+    "Civil y contencioso: el decreto de pruebas queda en audiencia inicial tras la revisión; no se deduce de él una fecha de audiencia.",
+    "'Auto admite llamamiento en garantia' se asignó a admisión o traslado por inferencia; ningún texto adjunto regula el llamamiento en garantía.",
+    "Los textos fuente indican que no se verificó modificación, derogatoria ni inexequibilidad de los arts. 368, 369, 372 y 373 de la Ley 1564 de 2012, de los arts. 140, 164, 171, 180 y 181 de la Ley 1437 de 2011, ni del Decreto 2591 de 1991; no se afirma vigencia plena más allá de lo consultado."
+  ]
+}

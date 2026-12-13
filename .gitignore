@@ -24,3 +24,11 @@ dist/
 Thumbs.db
 .playwright-mcp/
 casos_aceptacion.local.txt
+.playwright-cli/
+output/playwright/
+output/sellos-prueba/
+output/verificacion/
+
+# Plantillas normativas públicas versionables
+!web/data/
+!web/data/fases-normativas.json

@@ -26,6 +26,9 @@ from pathlib import Path
 # Radicados inventados para la demostración (web/data/demo.ts). FICTICIO
 RADICADOS_FICTICIOS: frozenset[str] = frozenset(
     {
+        "17001310300520999000100",
+        "17001400300820999000100",
+        "17001333300420999000100",
         "00000000000020990000100",  # FICTICIO: pruebas del conector Croma
         "00000230000020990000100",  # FICTICIO: tribunal administrativo inexistente
         "00000030000020990000100",  # FICTICIO: Consejo de Estado en municipio inexistente
@@ -45,6 +48,8 @@ RADICADOS_FICTICIOS: frozenset[str] = frozenset(
 RADICADOS_FICTICIOS |= frozenset(
     f"00000{'33' if 3 <= i < 6 else '31'}030002025{90001+i:05d}00" for i in range(12)
 )
+# Serie cerrada para verificar la cola de trescientos procesos sin municipios reales.
+RADICADOS_FICTICIOS |= frozenset(f"0000000000002099{90001+i:05d}00" for i in range(300))
 
 DOMINIOS_PERMITIDOS: tuple[str, ...] = (
     "example.com",

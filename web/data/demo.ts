@@ -67,6 +67,7 @@ export interface Actuacion {
 }
 
 export interface Proceso {
+  fechaInicio?: string; faseDemo?: string; finEstimadoDemo?: string; vencimientoDemo?: string;
   id: string;
   /** Nombre corto para reconocer el proceso. Sin nombres de personas (lenguaje.md 3.2). */
   alias: string;
@@ -206,6 +207,7 @@ const p = (fuente: FuenteId, hora: string, url?: string): Procedencia => ({
 export const PROCESOS: Proceso[] = [
   {
     id: "verbal-bogota-012",
+    fechaInicio: "2025-03-04", faseDemo: "audiencia inicial", finEstimadoDemo: "2027-06-30", vencimientoDemo: "2027-01-20",
     alias: "Responsabilidad contractual, Bogotá",
     radicado: "11001310301220259045600",
     despacho: "Juzgado 12 Civil del Circuito",
@@ -300,6 +302,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "laboral-medellin-004",
+    fechaInicio: "2024-08-01", faseDemo: "audiencia de trámite y juzgamiento", finEstimadoDemo: "2027-06-30", vencimientoDemo: "2026-12-18",
     alias: "Ordinario laboral, Medellín",
     radicado: "05001310500420249011200",
     despacho: "Juzgado 4 Laboral del Circuito",
@@ -346,6 +349,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "nulidad-cali-007",
+    fechaInicio: "2025-05-12", faseDemo: "traslado y contestación", finEstimadoDemo: "2027-06-30", vencimientoDemo: "2026-12-11",
     alias: "Nulidad y restablecimiento, Cali",
     radicado: "76001333300720259007800",
     despacho: "Juzgado 7 Administrativo del Circuito",
@@ -380,6 +384,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "ejecutivo-barranquilla-015",
+    fechaInicio: "2025-02-03", faseDemo: "ejecución", finEstimadoDemo: "2027-06-30", vencimientoDemo: "2026-12-10",
     alias: "Ejecutivo de cooperativa, Barranquilla",
     radicado: "08001400301520259023300",
     despacho: "Juzgado 15 Civil Municipal",
@@ -427,6 +432,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "pequenas-causas-bogota-020",
+    fechaInicio: "2025-10-10", faseDemo: "audiencia única", finEstimadoDemo: "2027-06-30", vencimientoDemo: "2027-01-20",
     alias: "Mínima cuantía, Bogotá",
     radicado: "11001418902020259056700",
     despacho: "Juzgado 20 de Pequeñas Causas y Competencia Múltiple",
@@ -462,6 +468,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "tutela-cartagena-003",
+    fechaInicio: "2026-11-30", faseDemo: "fallo", finEstimadoDemo: "2027-06-30", vencimientoDemo: "2026-12-18",
     alias: "Tutela en salud, Cartagena",
     radicado: "13001310900320269002100",
     despacho: "Juzgado 3 Penal del Circuito con Funciones de Conocimiento",
@@ -500,6 +507,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "apelacion-medellin-tribunal",
+    fechaInicio: "2025-02-05", faseDemo: "segunda instancia", finEstimadoDemo: "2027-06-30", vencimientoDemo: "2026-12-11",
     alias: "Apelación en el Tribunal, Medellín",
     radicado: "05001220300020259089001",
     despacho: "Tribunal Superior, Sala Civil",
@@ -535,6 +543,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "familia-bucaramanga-002",
+    fechaInicio: "2025-05-06", faseDemo: "notificación", finEstimadoDemo: "2027-06-30", vencimientoDemo: "2026-12-10",
     alias: "Sociedad conyugal, Bucaramanga",
     radicado: "68001311000220259004400",
     despacho: "Juzgado 2 de Familia del Circuito",
@@ -568,6 +577,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "civil-manizales-001",
+    fechaInicio: "2023-04-10", faseDemo: "pruebas", finEstimadoDemo: "2027-06-30", vencimientoDemo: "2027-01-20",
     alias: "Pertenencia, Manizales",
     radicado: "17001310300120239015000",
     despacho: "Juzgado 1 Civil del Circuito",
@@ -592,6 +602,7 @@ export const PROCESOS: Proceso[] = [
   },
   {
     id: "laboral-cucuta-002",
+    fechaInicio: "2025-11-01", faseDemo: "admisión", finEstimadoDemo: "2027-06-30", vencimientoDemo: "2026-12-18",
     alias: "Laboral de única instancia, Cúcuta",
     radicado: "54001310500220259001100",
     despacho: "Juzgado 2 Laboral del Circuito",

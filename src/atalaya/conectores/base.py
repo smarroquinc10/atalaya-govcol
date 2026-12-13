@@ -11,6 +11,7 @@ import unicodedata
 from datetime import date
 from enum import StrEnum
 from typing import Protocol, Self, runtime_checkable
+from urllib.parse import urlsplit
 
 from pydantic import (
     AwareDatetime,
@@ -22,6 +23,20 @@ from pydantic import (
 )
 
 DIGITOS_RADICADO = 23
+
+
+def url_oficial(valor: str | None) -> str | None:
+    if not valor:
+        return None
+    try:
+        u = urlsplit(valor)
+        dominio = u.hostname or ""
+        valido = any(dominio == d or dominio.endswith("." + d) for d in ("ramajudicial.gov.co", "consejodeestado.gov.co"))
+        if u.scheme == "https" and valido and not u.username and not u.password and u.port in (None, 443):
+            return valor
+    except ValueError:
+        pass
+    return None
 
 _SEPARADORES = re.compile(r"[\s\-]")
 _SOLO_DIGITOS = re.compile(rf"[0-9]{{{DIGITOS_RADICADO}}}")
@@ -82,6 +97,7 @@ class EstadoConsulta(StrEnum):
     FALLO = "fallo"
     BLOQUEADA = "bloqueada"
     NO_CUBIERTA = "no_cubierta"
+    PARCIAL = "parcial"
 
 
 _ESTADOS_EXITOSOS = frozenset({EstadoConsulta.CON_DATOS, EstadoConsulta.SIN_DATOS})
@@ -148,7 +164,7 @@ class ResultadoConsulta(_Modelo):
         trae_contenido = bool(self.actuaciones or self.procesos or self.proceso_principal)
         if self.estado is EstadoConsulta.CON_DATOS and not trae_contenido:
             raise ValueError("Una consulta con_datos debe traer actuaciones o procesos.")
-        if self.estado is not EstadoConsulta.CON_DATOS and trae_contenido:
+        if self.estado not in {EstadoConsulta.CON_DATOS, EstadoConsulta.PARCIAL} and trae_contenido:
             raise ValueError(f"Una consulta en estado {self.estado} no puede traer datos.")
         if self.estado in _ESTADOS_CON_DETALLE_OBLIGATORIO and not self.detalle:
             raise ValueError(f"Una consulta en estado {self.estado} debe explicar qué pasó.")

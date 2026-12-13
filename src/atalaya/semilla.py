@@ -26,7 +26,12 @@ def _proceso(i, usuario):
                     "inicioTermino": None, "finTermino": None}
                    for j, fase in enumerate(fases)]
     cierre = (inicio + timedelta(days=len(fases) * (20 + i))).isoformat() if i in (1, 2, 6, 7, 8) else ""
+    vencimientos = ("2027-01-20", "2026-12-18", "2026-12-14", "2026-12-11")
+    actuaciones[-1]["inicioTermino"] = "2026-12-10"
+    actuaciones[-1]["finTermino"] = vencimientos[i % 4]
     return {"usuario_id": usuario, "radicado": RADICADOS_DEMO[i], "tipo": tipo, "fecha_cierre": cierre,
+            "fecha_inicio": inicio.isoformat(), "fin_estimado": cierre or "2027-06-30",
+            "estimacion": "Escenario ficticio ilustrativo; no es un plazo legal ni una predicción",
             "fuente": FUENTES[i // 3], "fase": fases[-1], "actuaciones": actuaciones,
             "despacho": f"Despacho Ficticio de Ejemplo {i + 1}", "ciudad": "Ciudad Ficticia",
             "documento": f"/demo/anexos/proceso-{i + 1}.pdf"}

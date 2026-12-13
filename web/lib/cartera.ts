@@ -4,12 +4,19 @@ import { bytesToHex } from '@noble/hashes/utils.js';
 import { permite } from './cuentas';
 export interface Anexo { nombre: string; url: string; fecha?: string | null; lectura?: string }
 export interface ActuacionConsulta {
+  sello?: {huella:string;capturado:string;anterior:string|null;fuente:string;url:string;version:string;contenido:string};
+  decisiones?: {idExterno?:string|null;tipo:string|null;fecha:string|null}[]; vinculoEstimado?:boolean;
+  codigoDespacho?: string | null; documentos?: number | null;
   idExterno?: string | null; anotacion?: string | null;
   orden: number | null; fecha: string | null; tipo: string | null;
   inicioTermino?: string | null; finTermino?: string | null; registrada?: string | null;
   conDocumentos: boolean; anexos?: Anexo[]; documentosUrl?: string | null;
 }
 export interface ResultadoConsulta {
+  avisoSello?: string;
+  tipo?: string | null; clase?: string | null; subclase?: string | null; ubicacion?: string | null; departamento?: string | null;
+  parcial?: boolean; ultimoIntento?: string; ultimaConsultaExitosa?: string;
+  fechaRadicacion?: string | null;
   demostracion?: boolean;
   reservado?: boolean; partes?: { rol: string | null; nombre: string | null }[]; etapa?: string | null;
   ok: boolean; mensaje?: string; pendiente?: boolean; encontrado?: boolean; radicado?: string;
@@ -17,6 +24,9 @@ export interface ResultadoConsulta {
   ultimaActuacion?: string | null; totalActuaciones?: number; actuaciones?: ActuacionConsulta[];
 }
 export interface NovedadLocal {
+  decisiones?: ActuacionConsulta['decisiones'];
+  sello?: ActuacionConsulta['sello'];
+  codigoDespacho?: string | null; documentos?: number | null;
   demostracion?: boolean;
   consultado?: string;
   revisada?: boolean;
@@ -26,6 +36,7 @@ export interface NovedadLocal {
   conDocumentos: boolean; leida: boolean; lectura?: string; documentosUrl?: string | null;
 }
 export interface ProcesoLocal {
+  historialDespachos?: {nombre:string;observado:string}[];
   bitacora?: import('./revisiones').EventoRevision[];
   radicado: string; datos: Record<string, string>; resultado?: ResultadoConsulta; novedades: NovedadLocal[];
 }
@@ -44,6 +55,7 @@ export function urlSegura(v: unknown): v is string {
 }
 
 export function estadoResultado(r?: ResultadoConsulta): string {
+  if (r?.parcial) return `Consulta parcial / ${r.fuente?.includes('SAMAI') ? 'SAMAI' : 'La fuente'} no respondió por completo`;
   if (r?.reservado) return 'Reservado en la fuente oficial';
   if (!r || r.pendiente) return r?.mensaje || "Pendiente";
   if (!r.ok) return "Fuente no disponible para la consulta";
@@ -53,6 +65,7 @@ export function estadoResultado(r?: ResultadoConsulta): string {
 export function novedadesResultado(r: ResultadoConsulta): NovedadLocal[] {
   if (r.reservado) return [];
   return (r.actuaciones ?? []).map((a, i) => ({
+    decisiones:a.decisiones, sello:a.sello, codigoDespacho:a.codigoDespacho, documentos:a.documentos,
     id: JSON.stringify([r.fuente, a.idExterno ?? a.orden ?? `sin-id:${i}`]), tipo: a.tipo ?? "Actuación", fecha: a.fecha ?? "Fecha no publicada",
     demostracion: r.demostracion, consultado: r.consultado, anotacion: a.anotacion, huella: bytesToHex(sha256(new TextEncoder().encode(JSON.stringify([a.fecha, a.tipo, a.anotacion, a.anexos, a.documentosUrl])))), estadoPublicacion: "publicada",
     fuente: r.fuente ?? "Fuente no indicada", enlace: urlSegura(r.enlace) ? r.enlace : PORTAL_CPNU,
@@ -83,12 +96,22 @@ export function unirCartera(previa: ProcesoLocal[], entradas: ProcesoLocal[]): P
     const anterior = mapa.get(p.radicado);
     const novedades=unirNovedades(anterior?.novedades??[],p.novedades);
     const r=p.resultado;
-    const completa=r?.ok && r.encontrado && r.totalActuaciones === r.actuaciones?.length;
+    const completa=r?.ok && !r.parcial && r.encontrado && r.totalActuaciones === r.actuaciones?.length;
     const recibidas=new Set(p.novedades.map(n=>n.id));
     const bitacora=[...new Map([...(anterior?.bitacora??[]),...(p.bitacora??[])].map(e=>[JSON.stringify(e),e])).values()];
-    mapa.set(p.radicado, { ...anterior, ...p, bitacora, resultado: p.resultado ?? anterior?.resultado, novedades: completa?novedades.map(n=>n.fuente===r.fuente&&!recibidas.has(n.id)&&n.estadoPublicacion!=='ya_no_publicada'?{...n,estadoPublicacion:'ya_no_publicada',revisada:false}:n):novedades });
+    const resultado = r ? {...r,ultimaConsultaExitosa:r.ultimaConsultaExitosa ?? (r.fuente===anterior?.resultado?.fuente?anterior?.resultado?.ultimaConsultaExitosa:undefined)} : anterior?.resultado;
+    mapa.set(p.radicado, { ...anterior, ...p, bitacora, historialDespachos:historialDespachos(anterior,p), resultado, novedades: completa?novedades.map(n=>n.fuente===r.fuente&&!recibidas.has(n.id)&&n.estadoPublicacion!=='ya_no_publicada'?{...n,estadoPublicacion:'ya_no_publicada',revisada:false}:n):novedades });
   }
   return [...mapa.values()];
+}
+
+function historialDespachos(anterior:ProcesoLocal|undefined,nuevo:ProcesoLocal) {
+  const historia=[...(anterior?.historialDespachos??[])];
+  for(const p of [anterior,nuevo]) {
+    const nombre=p?.resultado?.despacho;
+    if(nombre && historia.at(-1)?.nombre!==nombre)historia.push({nombre,observado:p?.resultado?.consultado??p?.resultado?.ultimaConsultaExitosa??''});
+  }
+  return historia;
 }
 
 function esNovedad(v: unknown): v is NovedadLocal {

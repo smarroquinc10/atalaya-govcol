@@ -1,3 +1,5 @@
+import { metadataForRoute, jsonLdForRoute, serializeJsonLd } from "@/lib/seo";
+export const metadata = metadataForRoute("/");
 import Link from "next/link";
 import { Convergencia } from "@/components/portada/Convergencia";
 import { SelloRevisar } from "@/components/portada/SelloRevisar";
@@ -69,7 +71,7 @@ export default function Portada() {
   const fuente0 = fuente(proc0.fuente);
 
   return (
-    <div className="portada">
+    <div className="portada"><Link className="enlace-tactil" href="/registrar#varios">Cargar varios procesos (Excel o CSV)</Link><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLdForRoute("/"))}} />
       {/* S1 · Tapa */}
       <section aria-labelledby="titulo-tapa" className="sobre-noche overflow-hidden bg-noche text-noche-texto">
         <div className="mx-auto grid max-w-pagina gap-10 px-4 pt-12 sm:px-6 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pt-16">
@@ -84,7 +86,7 @@ export default function Portada() {
             <form action="/consulta" method="get" role="search" aria-label="Consultar un proceso por número de radicación" className="mt-8 max-w-[34rem]">
               <label htmlFor="radicado-portada" className="block text-ui font-semibold text-noche-texto">Número de radicación (23 dígitos)</label>
               <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-                <input id="radicado-portada" name="radicado" inputMode="numeric" autoComplete="off" required minLength={23} maxLength={30} placeholder="Ej.: 11001310301220260012300" className="min-h-12 w-full rounded border border-noche-texto-2 bg-white px-3 text-cuerpo text-black" />
+                <input id="radicado-portada" name="radicado" inputMode="numeric" autoComplete="off" required minLength={23} maxLength={30} placeholder="Ej.: 11001310301220259045600" className="min-h-12 w-full rounded border border-noche-texto-2 bg-white px-3 text-cuerpo text-black" />
                 <button type="submit" className="min-h-12 shrink-0 rounded bg-white px-5 text-cuerpo font-semibold text-black">Consultar</button>
               </div>
               <p className="mt-2 text-ui text-noche-texto-2">Consulta en vivo en CPNU o SAMAI, sin registrarse. <a href="/crear-cuenta" className="underline text-noche-texto">Ingresar a mi cuenta</a></p>

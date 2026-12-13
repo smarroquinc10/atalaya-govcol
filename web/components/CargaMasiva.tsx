@@ -1,14 +1,12 @@
 "use client";
 import { Campo } from "./Campo";
 
-import { registrarIntento } from "@/lib/estado-fuentes";
-import { fuenteRadicado } from "@/lib/radicado";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { COLUMNAS, descargar, leerPegados, plantilla, siguienteTanda, type FilaCarga } from "@/lib/carga";
 import { leerEnSegundoPlano } from "@/lib/carga-asincrona";
 import { lineaBase } from "@/lib/revisiones";
 import { cuentaDemo } from "@/lib/cuentas";
-import { estadoResultado, guardarCartera, novedadesResultado, urlSegura, type ResultadoConsulta } from "@/lib/cartera";
+import { claveCartera, estadoResultado, guardarCartera, novedadesResultado, urlSegura, type ResultadoConsulta } from "@/lib/cartera";
 import { DocumentosConsulta } from "./DocumentosConsulta";
 
 const BOTON = "inline-flex min-h-fila items-center justify-center rounded-sello border border-control bg-hoja px-4 py-2 text-ui text-texto hover:bg-hoja-2 disabled:opacity-60";
@@ -42,23 +40,35 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
     finally { setOcupado(false); }
   }
 
+  useEffect(() => {
+    const clave=claveCartera()+'.cola';
+    const restaurar=setTimeout(()=>{try{const c=JSON.parse(localStorage.getItem(clave)??'null');if(c?.filas)setFilas(c.filas);}catch{setMensaje('No se pudo restaurar la cola local.');}},0);
+    async function refrescar() {
+      try {
+        const c=JSON.parse(localStorage.getItem(clave)??'null');if(!c?.token)return;
+        const r=await fetch('/api/consulta/cola',{headers:{'x-cola-token':c.token}});if(!r.ok)return;
+        const d=await r.json();const nuevas:Record<string,ResultadoConsulta>={};
+        const actuales=new Set(c.filas.map((f:FilaCarga)=>f.radicado));
+        for(const t of d.trabajos??[]) if(actuales.has(t.radicado))nuevas[t.radicado]=t.resultado??{ok:false,pendiente:true,mensaje:t.estado==='consultando'?'Consultando la Rama Judicial, puede tardar hasta un minuto':'En cola'};
+        setResultados(nuevas);
+        guardarCartera(c.filas.filter((f:FilaCarga)=>f.estado==='valida'&&!nuevas[f.radicado]?.reservado).map((f:FilaCarga)=>({radicado:f.radicado,datos:f.datos,resultado:nuevas[f.radicado],novedades:nuevas[f.radicado]?novedadesResultado(nuevas[f.radicado]):[]})));
+      }catch{setMensaje('No se pudo actualizar el progreso; la cola del servidor se conserva.');}
+    }
+    const timer=setInterval(()=>void refrescar(),2500);return()=>{clearTimeout(restaurar);clearInterval(timer);};
+  },[]);
+
   async function consultar() {
-    if (bloqueo.current || !tanda.length) return;
-    bloqueo.current = true; setOcupado(true); setMensaje("");
+    if(bloqueo.current||!validas.length)return;
+    bloqueo.current=true;setOcupado(true);
     try {
-      const respuesta = await fetch("/api/consulta/lote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ radicados: tanda.map(f => f.radicado) }) });
-      const cuerpo = await respuesta.json().catch(() => ({ mensaje: "No se pudo consultar: el servicio de carga masiva no está disponible. Las filas siguen en cola." }));
-      if (!respuesta.ok || !Array.isArray(cuerpo.resultados)) throw new Error(cuerpo.mensaje || "No se pudo consultar la tanda. Las filas siguen en cola.");
-      const nuevas: Record<string, ResultadoConsulta> = {};
-      for (const fila of tanda) {
-        const posicion=tanda.indexOf(fila);
-        const r = cuerpo.resultados.find((r: ResultadoConsulta) => r.radicado === fila.radicado) ?? (cuerpo.resultados[posicion]?.reservado ? cuerpo.resultados[posicion] : undefined);
-        nuevas[fila.radicado] = r ?? { ok: false, radicado: fila.radicado, mensaje: "La fuente no devolvió un resultado para esta fila." };
-      }
-      for (const [radicado, resultado] of Object.entries(nuevas)) registrarIntento(fuenteRadicado(radicado) === "SAMAI" ? "SAMAI" : "CPNU", resultado.ok);
-      setResultados(prev => ({ ...prev, ...nuevas }));
-    } catch (e) { for (const fila of tanda) registrarIntento(fuenteRadicado(fila.radicado) === "SAMAI" ? "SAMAI" : "CPNU", false); setMensaje(mensajeError(e)); }
-    finally { bloqueo.current = false; setOcupado(false); }
+      guardar();
+      const clave=claveCartera()+'.cola';const anterior=JSON.parse(localStorage.getItem(clave)??'null');
+      const token=anterior?.token??crypto.randomUUID();
+      localStorage.setItem(clave,JSON.stringify({token,filas}));
+      const r=await fetch('/api/consulta/cola',{method:'POST',headers:{'Content-Type':'application/json','x-cola-token':token},body:JSON.stringify({radicados:validas.map(f=>f.radicado)})});
+      const d=await r.json();if(!r.ok)throw Error(d.mensaje);
+      setMensaje('Procesos guardados. Se consultan hasta 20; los demás quedan En cola. La cola conserva el progreso. Su continuación con el navegador cerrado requiere el trabajador del servidor en ejecución.');
+    }catch(e){setMensaje(mensajeError(e));}finally{bloqueo.current=false;setOcupado(false);}
   }
 
   function guardar() {
@@ -79,8 +89,8 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
   }
 
   return <div className="mt-6 min-w-0">
-    <p className="text-ui text-texto">Consulta real en la Rama Judicial. Hasta {limite} procesos por carga.</p>
-    <p className="mt-2 text-meta text-texto-2">Puede importar cientos de filas. Cada botón consulta una tanda; el resto permanece en cola. Solo se envían los radicados al consultar; los demás campos se guardan en su navegador.</p>
+    <p className="text-ui text-texto">Consulta real en la Rama Judicial. Hasta {limite} consultas inmediatas y 300 procesos guardados por carga.</p>
+    <p className="mt-2 text-meta text-texto-2">Puede importar cientos de filas. El servidor consulta una tanda y conserva el resto en cola. Solo se envían los radicados al consultar; los demás campos se guardan en su navegador.</p>
     <div className="mt-5 grid gap-6 lg:grid-cols-2">
       <div><Campo etiqueta="Pegue los radicados" ayuda="Uno por línea o separados por coma, con o sin guiones." como="textarea" id={id} rows={5} value={texto} disabled={ocupado} onChange={e => setTexto(e.target.value)} aria-describedby={`${id}-ayuda`} className="mt-2 w-full min-w-0 border border-control bg-hoja p-3 font-mono text-ui" /><button type="button" className={BOTON} disabled={ocupado || !texto.trim()} onClick={revisar}>Revisar radicados</button></div>
       <div><Campo etiqueta="Subir archivo .xlsx, .xls o .csv" id={`${id}-archivo`} type="file" accept=".xlsx,.xls,.csv" disabled={ocupado} onChange={e => void subir(e.target.files?.[0])} className="mt-2 min-h-fila w-full min-w-0 text-ui file:min-h-fila file:border file:border-control file:bg-hoja file:text-texto" /><p className="mt-2 text-meta text-texto-2">La columna radicado debe ser de texto para conservar sus 23 dígitos. Se detecta por su encabezado, en la primera hoja que la contenga. CSV: importe esa columna como texto también al abrirlo en Excel.</p><div className="mt-3 flex flex-wrap gap-2"><button className={BOTON} onClick={() => descargar(plantilla(), "xlsx", "plantilla-atalaya")}>Plantilla .xlsx</button><button className={BOTON} onClick={() => descargar(plantilla(), "csv", "plantilla-atalaya")}>Plantilla .csv</button></div></div>
@@ -90,8 +100,8 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
     <p className="mt-3 text-meta text-texto-2">Tipos admitidos: civil, familia, laboral, contencioso, tutela y otro. Fechas: AAAA-MM-DD. Filas repetidas: se conserva la primera válida y sus datos. Filas vacías: se omiten. Filas con errores: no se consultan; corríjalas en el archivo o en el texto y vuelva a revisar. La fecha de notificación y los días no activan el semáforo: este usa únicamente las fechas límite que usted registra en Mis fechas.</p>
     {filas.length ? <>
       <label className="mt-4 flex min-h-fila items-center gap-3 text-ui"><input type="checkbox" className="h-6 w-6" checked={historicas} onChange={e=>setHistoricas(e.target.checked)}/>Marcar actuaciones anteriores a hoy como históricas y revisadas. Se conserva el historial y queda registro en bitácora.</label>
-      <p role="status" className="mt-6 text-ui font-semibold">{consultados.size} de {validas.length} consultados; {validas.length - consultados.size ? "los demás se consultan en la siguiente tanda" : "no quedan procesos en cola"}. {filas.filter(f => f.estado === "error").length} filas con errores.</p>
-      <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => void consultar()} disabled={ocupado || !tanda.length} className={BOTON}>{ocupado ? "Consultando…" : `Consultar ${tanda.length} procesos`}</button><button onClick={guardar} disabled={ocupado || !validas.length} className={BOTON}>Guardar en mi cartera</button><button onClick={() => exportar("xlsx")} disabled={!validas.length} className={BOTON}>Exportar a Excel</button><button onClick={() => exportar("csv")} disabled={!validas.length} className={BOTON}>Exportar a CSV</button></div>
+      <p role="status" className="mt-6 text-ui font-semibold">{consultados.size} de {validas.length} consultados; {validas.length - consultados.size ? "los demás permanecen En cola, sujetos al cupo diario" : "no quedan procesos en cola"}. {filas.filter(f => f.estado === "error").length} filas con errores.</p>
+      <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => void consultar()} disabled={ocupado || !tanda.length} className={BOTON}>{ocupado ? "Consultando la Rama Judicial, puede tardar hasta un minuto" : `Consultar ${tanda.length} procesos`}</button><button onClick={guardar} disabled={ocupado || !validas.length} className={BOTON}>Guardar en mi cartera</button><button onClick={() => exportar("xlsx")} disabled={!validas.length} className={BOTON}>Exportar a Excel</button><button onClick={() => exportar("csv")} disabled={!validas.length} className={BOTON}>Exportar a CSV</button></div>
       <table className="tabla-carga mt-5 w-full table-fixed text-left text-meta"><caption className="py-2 text-left text-ui font-semibold">Vista previa y resultados por fila</caption><thead><tr>{["Fila / radicado", "Estado", "Despacho", "Última actuación", "Actuaciones / fuente"].map(c => <th key={c} className="border-b border-filete p-2">{c}</th>)}</tr></thead><tbody>{filas.map(f => <FilaResultado key={f.fila} fila={f} resultado={resultados[f.radicado]} />)}</tbody></table>
     </> : null}
     <p role="status" className="mt-4 text-ui">{mensaje}</p>

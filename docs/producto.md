@@ -121,3 +121,17 @@ Los hitos se cierran por criterio de salida, no por fecha; la duración la estim
 - Informe del piloto y recomendación sobre conectores autenticados mediante convenio.
 
 **Criterio de salida:** los participantes del piloto usan Atalaya en su revisión habitual y los hallazgos críticos de accesibilidad están cerrados.
+
+
+### Estado técnico actualizado · 12 de diciembre de 2026
+
+El modelo común, las migraciones Alembic y el motor de novedades están
+implementados y tienen pruebas locales. CPNU y SAMAI disponen de conectores
+mediante Croma; la ruta individual conserva además el respaldo público de CPNU.
+Croma es intermediario, no una fuente judicial adicional. Sus límites comerciales
+y el alcance contractual deben verificarse por escrito antes de ampliar el piloto.
+
+La [arquitectura del servicio](arquitectura.md) y el diseño de indexación
+explican identidad, procedencia, paginación y respuesta parcial. No se afirma un
+aval institucional que no esté documentado. Se mantiene el nombre público
+Atalaya GovCol y el aviso de proyecto independiente.

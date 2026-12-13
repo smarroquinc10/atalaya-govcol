@@ -15,6 +15,7 @@ import { useCartera } from "./CarteraLocal";
   Cómo funciona se agrega cuando exista su página (plan-impacto 4.7).
 */
 const ENLACES = [
+  { href: "/ayuda", texto: "Ayuda" },
   { href: "/bandeja", texto: "Bandeja" },
   { href: "/cartera", texto: "Mi cartera" },
   { href: "/crear-cuenta", texto: "Mi cuenta" },

@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { metadataForRoute, jsonLdForRoute, serializeJsonLd } from "@/lib/seo";
+export const metadata = metadataForRoute("/fuentes");
 import { ReintentosFuente } from '@/components/ReintentosFuente';
 import { CORRIDA, FUENTES, HISTORIAL, PROCESOS, type Fuente, type ResultadoManana } from "@/data/demo";
 import { fechaCorta, fechaHora24, hora24, plural } from "@/lib/formato";
@@ -6,7 +7,7 @@ import { Estado, FormaEstado } from "@/components/Estado";
 import { IconoExterno } from "@/components/Iconos";
 import { SIGLA } from "@/components/portada/siglas";
 
-export const metadata: Metadata = { title: "Estado de las fuentes" };
+
 
 /*
   Estado de las fuentes. Modo: operar, página pública. Plan en docs/diseno/sistema/plan-impacto.md, 4.5.
@@ -142,7 +143,7 @@ export default function Fuentes() {
   const ultimo = FUENTES.map((f) => f.ultimoIntento).sort().at(-1)!;
 
   return (
-    <div>
+    <div><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLdForRoute("/fuentes"))}} />
       {/* E1 · Tapa del acta */}
       <header className="sobre-noche bg-noche-2 text-noche-texto">
         <div className="mx-auto max-w-pagina px-4 pb-12 pt-8 sm:px-6 sm:pt-12 lg:px-8 lg:pb-16">

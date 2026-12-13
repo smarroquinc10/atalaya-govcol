@@ -53,11 +53,11 @@ async def test_normaliza_y_minimiza(respx_mock, sobre):
     assert a.registrada.isoformat() == "2099-01-03T12:00:00"
     assert a.texto_original == "Auto ficticio"
     assert a.anotacion == "Anotación ficticia"
-    assert a.url_origen == "https://example.org/exp"
+    assert a.url_origen is None
     assert a.huella == repetido.actuaciones[0].huella
     assert resultado.model_dump()["actuaciones"][0]["orden"] == 7
-    assert resultado.proceso_principal.partes is None
-    assert "Persona Ficticia" not in resultado.model_dump_json()
+    assert resultado.proceso_principal.partes[0].nombre == "Persona Ficticia"
+    assert "Persona Ficticia" in resultado.model_dump_json()
     assert "plaintiff" not in resultado.model_dump_json()
     assert json.loads(ruta.calls[0].request.content) == {
         "registration_number": RADICADO
@@ -131,3 +131,12 @@ def test_ruteo(radicado, fuente):
     assert fuente_por_radicado(radicado) == fuente
     with pytest.raises(RadicadoInvalido):
         fuente_por_radicado("invalido")
+
+async def test_reserva_de_origen_no_devuelve_contenido(respx_mock):
+    datos = respuesta()
+    datos['details']['is_private'] = True
+    respx_mock.post(URL).respond(json=datos)
+    async with ConectorSamaiCroma(clave='credencial-ficticia') as c:
+        resultado = await c.consultar_por_radicado(RADICADO)
+    assert resultado.estado == EstadoConsulta.BLOQUEADA
+    assert not resultado.actuaciones and resultado.proceso_principal is None

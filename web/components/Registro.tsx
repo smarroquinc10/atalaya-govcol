@@ -52,7 +52,7 @@ export function ConsultaEnVivo() {
     <form ref={formulario} onSubmit={consultar} noValidate className="grid gap-3">
       <CampoRadicado value={radicado} disabled={ocupado} onChange={v => { setRadicado(v); setRes(null); }} />
       <Campo etiqueta="Alias (opcional)" value={alias} onChange={e => setAlias(e.target.value)} ayuda="Un nombre corto para reconocer este proceso en su cartera." />
-      <button disabled={ocupado || !esRadicadoValido(radicado)} className="min-h-fila border border-control bg-hoja px-4 text-ui hover:bg-hoja-2">{ocupado ? "Consultando…" : "Consultar proceso"}</button>
+      <button disabled={ocupado || !esRadicadoValido(radicado)} className="min-h-fila border border-control bg-hoja px-4 text-ui hover:bg-hoja-2">{ocupado ? "Consultando la Rama Judicial, puede tardar hasta un minuto" : "Consultar proceso"}</button>
       <p className="text-meta text-texto-2">El servidor no guarda el radicado. Solo se guarda en este navegador cuando usted elige Guardar en mi cartera.</p>
     </form>
     <p role="status" className="mt-3 text-ui">{mensaje}</p>
@@ -85,7 +85,7 @@ function ActuacionesIndividuales({ res }: { res: ResultadoConsulta }) {
   return <>
     <p className="titular mt-3 text-titulo-3">{res.despacho ?? "Despacho no publicado"}</p>
     <p className="text-meta">Última actuación: {res.ultimaActuacion ?? "Fecha no publicada"} · {total} actuaciones</p>
-    {total > actuaciones.length ? <p className="mt-2 text-ui">La fuente entregó {actuaciones.length} de {total} actuaciones. Consulte las demás en el portal oficial; Atalaya no puede afirmar que este listado esté completo.</p> : null}
+    {true ? <p className="mt-2 text-ui">{actuaciones.length} de {total} actuaciones. {res.parcial || total > actuaciones.length ? "Consulta parcial: la fuente no respondió por completo." : "Historial recibido completo."}</p> : null}
     <ol className="mt-4">{actuaciones.map((a, i) => <li key={`${a.orden}-${i}`} className="border-t border-filete py-4">
       <h4 className="text-ui font-semibold">{i + 1}. {a.tipo ?? "Actuación"}</h4><p className="text-meta">{a.fecha ?? "Fecha no publicada"}</p>
       {a.anotacion && <p className="texto-original mt-2 whitespace-pre-wrap break-words">{a.anotacion}</p>}

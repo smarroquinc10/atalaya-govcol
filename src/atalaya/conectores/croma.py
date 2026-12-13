@@ -14,7 +14,7 @@ Campos confirmados con la guía pública de Croma
 
 [Supuesto] La guía no detalla la forma de cada elemento de ``parties[]``; se
 admiten objetos con ``name``/``role`` o textos sueltos. ``parties_text`` nunca se
-copia al resultado porque trae nombres.
+copia si ya hay una lista estructurada de partes.
 
 [Supuesto] Croma no publica un enlace por actuación; ``url_origen`` queda vacío
 salvo que la respuesta traiga uno.
@@ -27,8 +27,7 @@ salvo que la respuesta traiga uno.
     "fallo". Nunca "sin_datos".
   - Si una actuación o un proceso no se puede interpretar, falla la consulta
     completa: no se entregan datos parciales en silencio.
-  - No se fijan tiempos aquí: aplican los valores por defecto de httpx y de
-    tenacity. Para cambiarlos, pase su propio ``cliente`` o su propia ``espera``.
+  - Cada petición concede 55 segundos a la fuente y recorre las páginas disponibles.
 """
 
 import os
@@ -55,6 +54,7 @@ from atalaya.conectores.base import (
     ProcesoResumen,
     RadicadoInvalido,
     ResultadoConsulta,
+    url_oficial,
     validar_radicado,
 )
 
@@ -108,9 +108,12 @@ class _Sobre(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     found: StrictBool
+    is_private: bool = False
     cases: list[dict[str, Any]] | None = None
     primary_case: dict[str, Any] | None = None
     actions: list[dict[str, Any]] | None = None
+    pagination: dict[str, Any] | None = None
+    truncated: bool = False
 
 
 def _ahora() -> datetime:
@@ -142,6 +145,8 @@ def _a_partes(datos: Mapping[str, Any]) -> tuple[Parte, ...]:
             continue
         partes: list[Parte] = []
         for elemento in elementos:
+            if isinstance(elemento, dict) and elemento.get("is_private") is True:
+                continue
             if isinstance(elemento, str) and elemento.strip():
                 partes.append(Parte(nombre=elemento.strip()))
             elif isinstance(elemento, dict):
@@ -165,10 +170,12 @@ def _a_proceso(
         radicado = validar_radicado(crudo)
     except RadicadoInvalido:
         raise _FormatoInesperado("un proceso trae un radicado que no tiene 23 dígitos") from None
+    if radicado_por_defecto is not None and radicado != radicado_por_defecto:
+        raise _FormatoInesperado("un proceso trae un radicado distinto al consultado")
     return ProcesoResumen(
         radicado=radicado,
         despacho=_texto(datos, _CLAVES_DESPACHO),
-        # Los nombres de las partes solo salen del conector si se piden.
+        # Espejo público; la reserva de origen se verifica antes de normalizar.
         partes=_a_partes(datos) if incluir_partes else None,
     )
 
@@ -186,7 +193,7 @@ def _a_actuacion(datos: Mapping[str, Any], radicado: str, consultado_en: datetim
         anotacion=_texto(datos, _CLAVES_ANOTACION),
         fuente=FUENTE,
         consultado_en=consultado_en,
-        url_origen=url if url and url.startswith(("https://", "http://")) else None,
+        url_origen=url_oficial(url),
     )
 
 
@@ -209,7 +216,7 @@ class ConectorCroma:
             raise ValueError("El número de intentos debe ser al menos 1.")
         valor = (clave if clave is not None else os.environ.get(ENTORNO_CLAVE, "")).strip()
         self._clave = SecretStr(valor) if valor else None
-        self._cliente = cliente if cliente is not None else httpx.AsyncClient()
+        self._cliente = cliente if cliente is not None else httpx.AsyncClient(timeout=55)
         self._cliente_propio = cliente is None
         self._url_base = url_base.rstrip("/")
         self._intentos = intentos
@@ -230,13 +237,12 @@ class ConectorCroma:
     # ------------------------------------------------------------------ consultas
 
     async def consultar_por_radicado(
-        self, radicado: str, *, incluir_partes: bool = False
+        self, radicado: str, *, incluir_partes: bool = True
     ) -> ResultadoConsulta:
         """Consulta las actuaciones de un radicado de 23 dígitos.
 
         Lanza ``RadicadoInvalido`` antes de salir a la red si el radicado no es
-        válido. Los nombres de las partes solo se devuelven con
-        ``incluir_partes=True``.
+        válido. Las partes públicas se conservan por defecto; se respeta la reserva de origen.
         """
         radicado = validar_radicado(radicado)
         iniciada_en = _ahora()
@@ -257,6 +263,9 @@ class ConectorCroma:
                     "esté sin actuaciones: la fuente no lo cubre o no lo tiene registrado."
                 ),
             )
+        if respuesta.is_private or any(c.get("is_private") is True for c in [respuesta.primary_case or {}, *(respuesta.cases or [])]):
+            return self._cerrar(iniciada_en, EstadoConsulta.BLOQUEADA, radicado=radicado, detalle="Reservado en la fuente oficial")
+        parcial = await self._paginas(respuesta, radicado)
         consultado_en = _ahora()
         try:
             procesos = tuple(
@@ -273,7 +282,7 @@ class ConectorCroma:
                 else None
             )
             actuaciones = tuple(
-                _a_actuacion(accion, radicado, consultado_en) for accion in respuesta.actions or []
+                _a_actuacion(accion, radicado, consultado_en) for accion in respuesta.actions or [] if accion.get("is_private") is not True
             )
         except _FormatoInesperado as error:
             return self._cerrar(
@@ -285,12 +294,26 @@ class ConectorCroma:
         hay_contenido = bool(actuaciones or procesos or principal)
         return self._cerrar(
             iniciada_en,
-            EstadoConsulta.CON_DATOS if hay_contenido else EstadoConsulta.SIN_DATOS,
+            EstadoConsulta.PARCIAL if parcial else EstadoConsulta.CON_DATOS if hay_contenido else EstadoConsulta.SIN_DATOS,
             radicado=radicado,
             actuaciones=actuaciones,
             procesos=procesos,
             proceso_principal=principal,
+            detalle="Consulta parcial / la fuente no respondió por completo" if parcial else None,
         )
+
+    async def _paginas(self, respuesta: _Sobre, radicado: str) -> bool:
+        paginacion = respuesta.pagination or {}
+        paginas = paginacion.get("total_pages", 1)
+        if not isinstance(paginas, int) or not 1 <= paginas <= 1000:
+            return True
+        for pagina in range(2, paginas + 1):
+            siguiente = await self._pedir(RUTA_POR_RADICADO, {"registration_number": radicado, "page": pagina})
+            if isinstance(siguiente, _Falla) or not siguiente.actions:
+                return True
+            respuesta.actions = [*(respuesta.actions or []), *siguiente.actions]
+        total = paginacion.get("total", len(respuesta.actions or []))
+        return respuesta.truncated or not isinstance(total, int) or len(respuesta.actions or []) < total
 
     async def consultar_por_documento(
         self, tipo_documento: str, numero_documento: str, *, incluir_partes: bool = False
@@ -353,9 +376,9 @@ class ConectorCroma:
         async for intento in reintentos:
             with intento:
                 respuesta = await self._cliente.post(
-                    f"{self._url_base}{ruta}", json=cuerpo, headers=self._encabezados()
+                    f"{self._url_base}{ruta}", json=cuerpo, headers=self._encabezados(), timeout=55
                 )
-                if respuesta.status_code >= 500:
+                if respuesta.status_code in {502, 503, 504}:
                     raise _RespuestaTransitoria(respuesta.status_code)
                 return respuesta
         raise AssertionError("inalcanzable")
@@ -383,6 +406,8 @@ class ConectorCroma:
                 EstadoConsulta.FALLO,
                 f"No se pudo establecer comunicación con Croma ({type(error).__name__}).",
             )
+        except httpx.HTTPError as error:
+            return _Falla(EstadoConsulta.FALLO, f"Error al comunicarse con la fuente ({type(error).__name__}).")
         codigo = respuesta.status_code
         if codigo in _CODIGOS_DE_BLOQUEO:
             return _Falla(
@@ -395,8 +420,9 @@ class ConectorCroma:
                 EstadoConsulta.FALLO, f"Croma respondió con un código inesperado (HTTP {codigo})."
             )
         try:
-            return _Sobre.model_validate_json(respuesta.content)
-        except ValidationError:
+            datos = respuesta.json()
+            return _Sobre.model_validate(datos.get("data", datos) if isinstance(datos, dict) else datos)
+        except (ValidationError, ValueError):
             # No se registra el cuerpo: puede traer nombres de partes.
             return _Falla(EstadoConsulta.FALLO, "La respuesta de Croma no tiene el formato esperado.")
 

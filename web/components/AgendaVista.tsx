@@ -1,4 +1,5 @@
 "use client";
+import { AudienciasConsulta } from "./AudienciasConsulta";
 import { useState } from "react";
 import { Buscar } from "./Buscar";
 import { coincideBusqueda } from "@/lib/radicado";
@@ -43,7 +44,7 @@ export default function AgendaVista() {
 
   return (
     <div><div className="mx-auto max-w-pagina px-4 py-4" role="group" aria-label="Datos de la agenda"><button className="enlace-tactil" aria-pressed={!modoDemo} onClick={() => setModoDemo(false)}>Mi agenda</button><button className="enlace-tactil" aria-pressed={modoDemo} onClick={() => setModoDemo(true)}>Modo demostración</button></div>
-      {!modoDemo ? <div className="mx-auto max-w-pagina px-4 py-8"><h1 className="titular text-titulo-1">Mi agenda</h1><p>Fechas registradas por usted. Para revisar las audiencias publicadas, abra el expediente en su fuente oficial.</p><Buscar valor={busqueda} cambiar={setBusqueda} /><MisFechas busqueda={busqueda} /><TableroTerminos compacto permitirDemo={false} busquedaExterna={busqueda} /></div> : <>
+      {!modoDemo ? <div className="mx-auto max-w-pagina px-4 py-8"><h1 className="titular text-titulo-1">Mi agenda</h1><p>Fechas registradas por usted. Para revisar las audiencias publicadas, abra el expediente en su fuente oficial.</p><AudienciasConsulta /><Buscar valor={busqueda} cambiar={setBusqueda} /><MisFechas busqueda={busqueda} /><TableroTerminos compacto permitirDemo={false} busquedaExterna={busqueda} /></div> : <>
       <header className="border-b border-filete bg-hoja">
         <div className="mx-auto flex max-w-pagina flex-col gap-6 px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:flex-row lg:items-end lg:justify-between lg:px-8">
           <div>
@@ -54,7 +55,7 @@ export default function AgendaVista() {
           <div className="max-w-sm lg:text-right">
             <BotonIcs eventos={audiencias.map(aIcs)} texto={`Descargar las ${audiencias.length} audiencias y diligencias para su calendario (archivo .ics)`} />
             <p className="mt-2 text-meta text-texto-2">
-              La fecha puede cambiar. Atalaya no actualiza los eventos que usted ya copió a su calendario.
+              La fecha puede cambiar. El archivo conserva la identidad y secuencia del evento; la actualización al importarlo depende de su aplicación de calendario.
             </p>
           </div>
         </div>

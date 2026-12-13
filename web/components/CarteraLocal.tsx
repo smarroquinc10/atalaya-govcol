@@ -12,6 +12,7 @@ import { DocumentosConsulta } from "./DocumentosConsulta";
 import { EnlacesExpediente, LineaFuente } from "./Planeador";
 import { FasesProceso } from "./FasesProceso";
 import { estimarFase, lineaTemporal } from "@/lib/fases";
+import { SelloCaptura } from './SelloCaptura';
 
 function suscribir(callback: () => void) {
   window.addEventListener("storage", callback); window.addEventListener("atalaya-cartera", callback);
@@ -34,10 +35,11 @@ export function NovedadGuardada({ n, radicado, contexto = "bandeja" }: { n: Nove
     <h3 className="text-cuerpo font-semibold">{n.tipo}</h3><ProcedenciaConsulta demostracion={n.demostracion} fuente={n.fuente} consultado={n.consultado} enlace={n.enlace} />
     {n.estadoPublicacion === 'ya_no_publicada' ? <p className="text-ui">Esta actuación ya no aparece en la última respuesta completa de la fuente. Se conserva su historial.</p> : null}
     {n.anotacion ? <p className="whitespace-pre-wrap text-ui">{n.anotacion}</p> : null}
+    <SelloCaptura sello={n.sello} />
     {n.estadoPublicacion === "corregida" ? <details><summary className="min-h-fila cursor-pointer py-3 text-ui">Actuación corregida: ver versiones anteriores</summary><ul>{n.historial?.map((v,i)=><li key={i} className="text-ui">{v.fecha} · {v.tipo}<p>{v.anotacion}</p></li>)}</ul></details> : null}
     {n.lectura ? <p className="text-ui">{n.lectura}</p> : null}
     <a href={urlSegura(n.enlace) ? n.enlace : PORTAL_CPNU} target="_blank" rel="noreferrer" className="inline-flex min-h-fila items-center text-ui">Abrir novedad en la fuente oficial (otra pestaña)</a>
-    {n.conDocumentos && !n.anexos.length ? <DocumentosConsulta a={{ orden: null, fecha: n.fecha, tipo: n.tipo, conDocumentos: true, documentosUrl: n.documentosUrl }} radicado={radicado} fuente={n.fuente} consultado={n.consultado} /> : null}
+    {(n.conDocumentos || /fijaci[oó]n( en)? estado/i.test(n.tipo)) && !n.anexos.length ? <DocumentosConsulta a={{ orden: null, fecha: n.fecha, tipo: n.tipo, conDocumentos: n.conDocumentos, documentosUrl: n.documentosUrl, documentos:n.documentos,codigoDespacho:n.codigoDespacho,decisiones:n.decisiones }} radicado={radicado} fuente={n.fuente} consultado={n.consultado} /> : null}
     <ul>{n.anexos.map((a, i) => <li key={`${a.url}-${i}`} className="text-ui"><a className="inline-flex min-h-fila items-center" href={urlSegura(a.url) ? a.url : n.enlace} target="_blank" rel="noreferrer">Ver anexo (PDF): {a.nombre} · {a.fecha ?? n.fecha} (otra pestaña)</a><ProcedenciaConsulta demostracion={n.demostracion} fuente={n.fuente} consultado={n.consultado} enlace={a.url} />{a.lectura === "No se pudo leer" ? <p className="text-meta text-texto-2">Anexo disponible en la fuente oficial</p> : null}</li>)}</ul>
     {error ? <p role="status">{error}</p> : null}
   </li>;
@@ -78,6 +80,8 @@ export function FichaLocal() {
   if (!radicado) return <p className="p-6 text-ui">Cargando la ficha de este navegador… Abra un proceso desde <Link href="/cartera">Mi cartera</Link>.</p>;
   if (!p) return <div className="mx-auto max-w-pagina p-6"><h1 className="titular text-titulo-1">Proceso guardado en el navegador</h1><p>{error || "No se encontró este proceso en la cartera de este navegador."}</p><Link href="/cartera">Volver a mi cartera</Link></div>;
   return <div className="mx-auto max-w-pagina px-4 py-8 sm:px-6"><Link href="/cartera" className="inline-flex min-h-fila items-center">Volver a mi cartera</Link><h1 className="titular text-titulo-1">{p.datos.alias || "Proceso guardado"}</h1><p className="break-all font-mono text-ui">{p.radicado}</p><p>{p.resultado?.despacho} · {estadoResultado(p.resultado)}</p>
+    <p className="text-ui">{p.resultado?.actuaciones?.length ?? 0} de {p.resultado?.totalActuaciones ?? p.resultado?.actuaciones?.length ?? 0} actuaciones recibidas.</p>
+    {p.historialDespachos?.length ? <details><summary>Historial de despachos observados</summary><ul>{p.historialDespachos.map((d,i)=><li key={i}>{d.nombre} · {d.observado || "Fecha no informada"}</li>)}</ul></details>:null}
     <FasesProceso tipo={p.datos['tipo de proceso']} actuaciones={p.novedades.map((n,i)=>({...n,id:`a-local-${i}`}))} etapa={p.resultado?.etapa} hoy={new Date().toISOString().slice(0,10)} muestras={procesos.flatMap(x=>lineaTemporal(x.datos['tipo de proceso'],x.novedades,x.datos['fecha de cierre']||new Date().toISOString().slice(0,10)).filter((_,i,lista)=>!!x.datos['fecha de cierre']||i<lista.length-1).map(s=>({proceso:x.radicado,tipo:x.datos['tipo de proceso'],fase:s.fase,dias:s.dias})))}/>
     <PestanasExpediente>{[
 <div key="0" className="py-4"><h2 className="titular mt-8 text-titulo-2">Actuaciones y publicaciones</h2><p className="text-ui">Todas las novedades conservan su fecha, fuente y anexos. Cálculo de apoyo con los datos que usted confirmó. No reemplaza la verificación en el expediente ni incluye suspensiones que no haya registrado.</p><ol>{p.novedades.map((n, i) => <li key={n.id} id={`a-local-${i}`} className="scroll-mt-6 target:bg-hoja-2"><p className="mt-4 font-mono text-ui">{i + 1}</p><ul><NovedadGuardada contexto="ficha" n={n} radicado={radicado} /></ul></li>)}</ol></div>,

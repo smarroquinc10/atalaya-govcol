@@ -1,4 +1,14 @@
 const PORTAL = "https://publicacionesprocesales.ramajudicial.gov.co";
+import type { ActuacionConsulta } from './cartera';
+
+export function emparejarEstados(actos: ActuacionConsulta[]): ActuacionConsulta[] {
+  return actos.map(estado=>{
+    if(!/fijaci[oó]n( en)? estado/i.test(estado.tipo??'') || !estado.fecha)return estado;
+    const candidatas=actos.filter(a=>a!==estado && a.codigoDespacho===estado.codigoDespacho && a.fecha && a.fecha<=estado.fecha! && /auto|sentencia/i.test(a.tipo??''));
+    const fecha=candidatas.map(a=>a.fecha!).sort().at(-1);
+    return {...estado,decisiones:candidatas.filter(a=>a.fecha===fecha).map(a=>({idExterno:a.idExterno,tipo:a.tipo,fecha:a.fecha})),vinculoEstimado:true};
+  });
+}
 // Parámetros emitidos por el formulario público, comprobados el 12 de diciembre de 2026.
 const PORTLET = "co_com_avanti_efectosProcesales_PublicacionesEfectosProcesalesPortletV2_INSTANCE_BIyXQFHVaYaq";
 export function enlacePublicaciones(despacho: string, fecha?: string | null): string {
@@ -8,12 +18,15 @@ export function enlacePublicaciones(despacho: string, fecha?: string | null): st
   url.searchParams.set("p_p_state", "normal");
   url.searchParams.set("p_p_mode", "view");
   const ns = `_${PORTLET}_`;
-  url.searchParams.set(`${ns}action`, "busqueda");
+  url.searchParams.set(`${ns}action`, "filterStructures");
+  url.searchParams.set(`${ns}idStructure`, "6098957");
+  url.searchParams.set(`${ns}cur`, "1");
   if (/^\d{12}$/.test(despacho)) url.searchParams.set(`${ns}idDespacho`, despacho);
   const dia = fecha?.slice(0, 10);
   if (dia && /^\d{4}-\d{2}-\d{2}$/.test(dia)) {
     url.searchParams.set(`${ns}fechaInicio`, dia);
-    url.searchParams.set(`${ns}fechaFin`, dia);
+    const siguiente = new Date(`${dia}T12:00:00Z`); siguiente.setUTCDate(siguiente.getUTCDate()+1);
+    url.searchParams.set(`${ns}fechaFin`, siguiente.toISOString().slice(0,10));
   }
   return url.toString();
 }

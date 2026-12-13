@@ -135,24 +135,24 @@ async def test_con_datos_devuelve_actuaciones_con_procedencia(conector, respx_mo
     assert primera.fuente == "croma"
     assert primera.fecha_actuacion == date(2099, 1, 15)
     assert primera.texto_original == "Auto admite demanda"
-    assert primera.url_origen == "https://ejemplo.invalid/actuaciones/1"
+    assert primera.url_origen is None
     assert segunda.url_origen is None
     assert resultado.iniciada_en <= primera.consultado_en <= resultado.finalizada_en
     assert len(primera.huella) == 64
     assert primera.huella != segunda.huella
 
 
-async def test_no_devuelve_nombres_de_partes_por_defecto(conector, respx_mock):
+async def test_conserva_partes_publicas_por_defecto(conector, respx_mock):
     respx_mock.post(URL_RADICADO).mock(
         return_value=httpx.Response(200, json=respuesta_de_prueba())
     )
 
     resultado = await conector.consultar_por_radicado(RADICADO)
 
-    assert resultado.procesos[0].partes is None
-    assert resultado.proceso_principal.partes is None
+    assert resultado.procesos[0].partes
+    assert resultado.proceso_principal.partes
     assert resultado.procesos[0].despacho == "Juzgado 000 de Prueba de Macondo"
-    assert "Inventad" not in resultado.model_dump_json()
+    assert "Inventad" in resultado.model_dump_json()
 
 
 async def test_devuelve_partes_solo_si_se_piden(conector, respx_mock):
@@ -457,3 +457,25 @@ def test_el_modelo_rechaza_sin_datos_con_actuaciones():
             finalizada_en=ahora,
             actuaciones=(actuacion,),
         )
+
+async def test_reserva_de_origen_no_devuelve_contenido(conector, respx_mock):
+    datos = respuesta_de_prueba()
+    datos['primary_case']['is_private'] = True
+    respx_mock.post(URL_RADICADO).respond(json=datos)
+    resultado = await conector.consultar_por_radicado(RADICADO)
+    assert resultado.estado == EstadoConsulta.BLOQUEADA
+    assert not resultado.actuaciones and not resultado.procesos
+
+async def test_rechaza_respuesta_de_otro_radicado(conector, respx_mock):
+    datos = respuesta_de_prueba()
+    datos['primary_case']['registration_number'] = '11001310301220259045600'
+    respx_mock.post(URL_RADICADO).respond(json=datos)
+    resultado = await conector.consultar_por_radicado(RADICADO)
+    assert resultado.estado == EstadoConsulta.FALLO
+    assert not resultado.actuaciones
+
+async def test_error_no_transitorio_no_repite_cobro(conector, respx_mock):
+    ruta = respx_mock.post(URL_RADICADO).respond(500)
+    resultado = await conector.consultar_por_radicado(RADICADO)
+    assert resultado.estado == EstadoConsulta.FALLO
+    assert ruta.call_count == 1

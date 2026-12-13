@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://atalayagovcol.tech";
-// Lista explícita: transparencia todavía no existe.
-export const INDEXABLE_ROUTES = ["/", "/como-funciona", "/fuentes"] as const;
+// Solo páginas públicas informativas.
+export const INDEXABLE_ROUTES = ["/", "/como-funciona", "/fuentes", "/transparencia", "/seguridad", "/estado-fuentes"] as const;
 export type PublicRoute = (typeof INDEXABLE_ROUTES)[number];
 export const NO_INDEX = { index: false, follow: false } as const;
 
 const pages = {
+  "/seguridad": {indexable:true,title:"Seguridad y protección de datos",description:"Controles aplicados y límites del prototipo.",openGraph:{title:"Seguridad",description:"Controles y límites de Atalaya GovCol."}},
+  "/estado-fuentes": {indexable:true,title:"Estado de las fuentes",description:"Intentos y consultas exitosas por fuente.",openGraph:{title:"Estado de las fuentes",description:"Frescura y fallos de consulta."}},
   "/": {
     "indexable": true,
     "title": "Atalaya GovCol: seis fuentes judiciales, una sola bandeja",
@@ -19,10 +21,10 @@ const pages = {
   "/como-funciona": {
     "indexable": true,
     "title": "Cómo funciona Atalaya GovCol: del radicado a la bandeja",
-    "description": "Atalaya GovCol paso a paso: registro de radicados, consulta diaria de las fuentes, cotejo de actuaciones repetidas e informe de lo que cambió.",
+    "description": "Atalaya GovCol paso a paso: registro de radicados, consulta solicitada de las fuentes, cotejo de actuaciones repetidas e informe de lo que cambió.",
     "openGraph": {
       "title": "Cómo funciona Atalaya GovCol",
-      "description": "Usted registra sus radicados una vez. Atalaya consulta las fuentes cada día, muestra una sola vez la actuación que aparece en dos fuentes y le informa qué cambió, con la fuente, la hora de consulta y el enlace al original. Prototipo con datos ficticios."
+      "description": "Usted registra sus radicados una vez. Atalaya consulta las fuentes cuando usted lo solicita, muestra una sola vez la actuación que aparece en dos fuentes y le informa qué cambió, con la fuente, la hora de consulta y el enlace al original. Prototipo con datos ficticios."
     }
   },
   "/fuentes": {
@@ -64,10 +66,10 @@ const pages = {
   "/agenda": {
     "indexable": false,
     "title": "Agenda de demostración (datos ficticios) | Atalaya GovCol",
-    "description": "Pantalla de demostración de la agenda de audiencias y diligencias. Usa datos ficticios. Atalaya no cuenta términos. Esta agenda no muestra vencimientos.",
+    "description": "Pantalla de demostración de la agenda de audiencias y diligencias. Usa datos ficticios. Incluye cálculo de apoyo con datos confirmados y verificación en el expediente.",
     "openGraph": {
       "title": "Agenda de demostración de Atalaya GovCol",
-      "description": "Demostración con datos ficticios de la agenda de audiencias y diligencias. Atalaya no cuenta términos. Esta agenda no muestra vencimientos."
+      "description": "Demostración con datos ficticios de la agenda de audiencias y diligencias. Incluye cálculo de apoyo con datos confirmados y verificación en el expediente."
     }
   },
   "/registrar": {
@@ -119,7 +121,7 @@ export const rootMetadata: Metadata = {
   robots: NO_INDEX,
 };
 
-const homeGraph = {
+const homeGraph: JsonValue = {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -141,10 +143,10 @@ const homeGraph = {
       "operatingSystem": "Cualquiera, con navegador web",
       "inLanguage": "es-CO",
       "creativeWorkStatus": "Prototipo con datos ficticios",
-      "description": "Prototipo que reúne en una sola bandeja las novedades de procesos judiciales de seis fuentes: correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ. Cada novedad lleva su fuente, la fecha y hora de consulta y un enlace al original. Usa datos ficticios, no notifica y no cuenta términos.",
+      "description": "Prototipo que reúne en una sola bandeja las novedades de procesos judiciales de seis fuentes: correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ. Cada novedad lleva su fuente, la fecha y hora de consulta y un enlace al original. Usa datos ficticios, no reemplaza la notificación judicial.",
       "featureList": [
         "Registro de radicados de 23 dígitos",
-        "Consulta diaria de las fuentes, sin evadir controles de acceso",
+        "Consulta solicitada de las fuentes, sin evadir controles de acceso",
         "Cada novedad con su fuente, la fecha y hora de consulta y un enlace al original",
         "La misma actuación vista en dos fuentes se muestra una sola vez",
         "Aviso aparte cuando una fuente no se pudo consultar"
@@ -163,7 +165,7 @@ const homeGraph = {
   ]
 };
 
-export function jsonLdForRoute(path: PublicRoute) {
+export function jsonLdForRoute(path: PublicRoute): JsonValue {
   if (path === "/") return homeGraph;
   return {
     "@context": "https://schema.org",
