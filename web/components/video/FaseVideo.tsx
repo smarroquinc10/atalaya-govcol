@@ -1,3 +1,4 @@
+import {LineaFases} from '../LineaFases';
 import type {EstadoTermino} from '@/lib/terminos';
 import { AvisoVideo } from './BaseVideo';
 import {SemaforoPlazo} from '../SemaforoPlazo';
@@ -11,5 +12,5 @@ const TARJETAS: {fase:number;total:number;titulo:string;inicio:string;actual:str
 export function faseVideo(radicado:string){return TARJETAS[(Number(radicado.slice(16,21))-1+TARJETAS.length)%TARJETAS.length];}
 export function FaseVideo({ radicado, filtrada = false }: { radicado: string; filtrada?: boolean }) {
   const t = faseVideo(radicado);
-  return <section className="v-fase-tarjeta"><AvisoVideo>Fase, duración, novedades y plazo del video; corresponden solo al expediente ficticio de esta tarjeta.</AvisoVideo>{filtrada && <span className="v-sin-revisar">{t.novedades} sin revisar</span>}<div className="v-mini-fases" aria-label={`Fase ${t.fase} de ${t.total}`}>{Array.from({ length: t.total }, (_, i) => <span key={i} data-estado={i < t.fase - 1 ? 'completa' : i === t.fase - 1 ? 'actual' : 'futura'} />)}</div><strong>Fase {t.fase} de {t.total}: {t.titulo}</strong><p>Inicio: {t.inicio}</p><p>Fase actual: {t.actual}</p><p>{t.norma} · Por verificar con la norma</p>{t.duracion && <p>Duración: {t.duracion} · Fecha de referencia ilustrativa: {t.fin}</p>}<p>Escenario ficticio ilustrativo; no es un plazo legal ni una predicción</p><SemaforoPlazo tono={t.color} detalle={t.alerta} /><strong>{t.novedades} novedades sin revisar</strong></section>;
+  return <section className="v-fase-tarjeta"><AvisoVideo>Fase, duración, novedades y plazo del video; corresponden solo al expediente ficticio de esta tarjeta.</AvisoVideo>{filtrada && <span className="v-sin-revisar">{t.novedades} sin revisar</span>}<LineaFases compacto tipo="civil" actuaciones={[]} etapa={t.actual} hoy="2026-12-13" tono={t.color} /><strong>Fase {t.fase} de {t.total}: {t.titulo}</strong><p>Inicio: {t.inicio}</p><p>Fase actual: {t.actual}</p><p>{t.norma} · Por verificar con la norma</p>{t.duracion && <p>Duración: {t.duracion} · Fecha de referencia ilustrativa: {t.fin}</p>}<p>Escenario ficticio ilustrativo; no es un plazo legal ni una predicción</p><SemaforoPlazo tono={t.color} detalle={t.alerta} /><strong>{t.novedades} novedades sin revisar</strong></section>;
 }

@@ -1,5 +1,5 @@
 import type { ProcesoLocal } from './cartera';
-import { duracionCalendario, estimarFase, normaFase } from './fases';
+import { inferirTipoProceso, duracionCalendario, estimarFase, normaFase } from './fases';
 import { estado } from './terminos';
 
 function fechas(p:ProcesoLocal,hoy:string) {
@@ -12,7 +12,7 @@ function duracion(inicio:string|undefined,corte:string,cierre:string|undefined) 
   return inicio?duracionCalendario(inicio,cierre||corte):null;
 }
 export function resumenProceso(p:ProcesoLocal,hoy:string) {
-  const tipo=p.datos['tipo de proceso']??'';
+  const tipo=inferirTipoProceso(p.resultado?.clase ?? p.resultado?.tipo) ?? inferirTipoProceso(p.datos['tipo de proceso'],p.resultado?.despacho) ?? '';
   const actos=p.resultado?.actuaciones??[];
   const fase=estimarFase(tipo,actos,p.resultado?.etapa);
   const {inicio,fin,corte}=fechas(p,hoy);

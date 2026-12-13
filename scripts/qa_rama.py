@@ -238,6 +238,8 @@ class Session:
                 self.pending.append(target)
 
     def audit(self):
+        if re.search(r"/(?:presentacion/)?proceso/[^/]+", urlsplit(self.page.url).path):
+            verificar_linea_fases(self)
         text = self.page.locator("body").inner_text()
         self.check("404" not in text, "Sin texto 404", "Texto visible de la página")
         found = sorted(set(FORBIDDEN.findall(text)))
@@ -541,6 +543,35 @@ def agenda(s):
     events = s.page.locator('main a[href*="/proceso/"]')
     explanation = s.page.get_by_text(re.compile("No hay fechas publicadas en las actuaciones"))
     assert events.count() or (explanation.count() and explanation.first.is_visible()), "Agenda vacía sin explicación"
+
+
+def errores_linea_fases(nodos, por_confirmar):
+    colores = {'pasada': 'rgb(31, 58, 95)', 'actual': 'rgb(47, 95, 196)',
+               'futura': 'rgb(227, 231, 238)'}
+    errores = []
+    actuales = sum(n['actual'] for n in nodos)
+    if actuales != (0 if por_confirmar else 1):
+        errores.append('Debe existir un único nodo actual, salvo fase explícitamente por confirmar')
+    if any(n['color'] != colores.get(n['estado']) for n in nodos):
+        errores.append('Colores distintos al fotograma aprobado')
+    if not nodos and not por_confirmar:
+        errores.append('Línea sin fases ni explicación')
+    return errores
+
+
+def verificar_linea_fases(s):
+    lineas = s.page.locator('[data-linea-fases]')
+    s.check(lineas.count() > 0, 'Ficha: línea de fases', 'Debe existir en cada ficha visitada')
+    for linea in lineas.all():
+        nodos = linea.locator('[data-nodo-fase]').evaluate_all("""els => els.map(e => ({
+            estado:e.dataset.estado, actual:e.getAttribute('aria-current') === 'step',
+            color:getComputedStyle(e.querySelector('.linea-fases-bloque')).backgroundColor
+        }))""")
+        por_confirmar = linea.locator('[data-fase-por-confirmar]').count() > 0
+        errores = errores_linea_fases(nodos, por_confirmar)
+        s.check(not errores, 'Ficha: fase actual y colores', '; '.join(errores) if errores else
+                ('Fase por confirmar con explicación; no se inventa un nodo actual' if por_confirmar else
+                 'Un nodo actual y colores del fotograma aplicados'))
 
 
 def timeline(s):

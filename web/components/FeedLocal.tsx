@@ -16,7 +16,7 @@ import { CarteraLocal } from "./CarteraLocal";
 
 import { resumenProceso } from "@/lib/resumen-proceso";
 import { AVISO_COLORES } from "@/lib/vistas-proceso";
-import { NORMATIVA } from "@/lib/fases";
+import { LineaFases } from "./LineaFases";
 
 const suscribirDia = () => () => {};
 export function FeedLocal({ procesos }: { procesos: ProcesoLocal[] }) {
@@ -55,20 +55,7 @@ function tipoLocal(p: ProcesoLocal) { return p.datos["tipo de proceso"] || "Sin 
 function sinMovimiento(p: ProcesoLocal, fecha: string) { const ultima = p.novedades.map(n => n.fecha).sort().at(-1); return Boolean(ultima && Date.parse(fecha) - Date.parse(ultima) > 90 * 86400000); }
 function TarjetaLocal({ p, hoy }: { p: ProcesoLocal; hoy: string }) {
   const d = resumenProceso(p, hoy);
-  return <Link href={fichaLocal(p)} className="tarjeta-proceso"><span className="tipo-proceso">{tipoLocal(p)}</span><h3 className="titular text-titulo-3">{p.datos.alias || "Proceso guardado"}</h3><Radicado valor={p.radicado} /><p className="text-meta">{p.resultado?.despacho || "Despacho sin informar"}</p><MiniFases tipo={tipoLocal(p)} fase={d.fase} /><p className="text-meta">{d.inicio ? `Inicio: ${fechaVisible(d.inicio)}` : 'Inicio: fecha de radicación sin informar'}</p><p className="text-ui">Fase actual: {d.fase ?? 'sin informar'}</p><p className="text-meta">{d.norma?.norma ?? 'Artículo por verificar'} · Por verificar con la norma</p><p className="text-meta">{d.duracion ? `Duración: ${d.duracion}` : 'Duración sin datos'} · {d.fin ? `Fin estimado de demostración: ${fechaVisible(d.fin)}` : 'Fin sin estimar'}</p>{d.fin ? <p className="text-meta">{p.datos.estimacion}</p> : null}<SemaforoPlazo tono={d.tono} detalle={d.vencimiento ? `${d.tono === 'vencido' ? 'venció' : 'vence'} ${fechaVisible(d.vencimiento)} según la fuente${p.resultado?.demostracion ? ' ficticia' : ''}` : undefined} /><p className="text-meta">{AVISO_COLORES}</p><p className="text-meta">{estadoResultado(p.resultado)}</p><span className="tarjeta-pie"><strong>{p.novedades.filter(n => !n.revisada).length} novedades sin revisar</strong><span>Abrir ficha →</span></span></Link>;
+  return <article className="tarjeta-proceso"><span className="tipo-proceso">{tipoLocal(p)}</span><h3 className="titular text-titulo-3">{p.datos.alias || "Proceso guardado"}</h3><Radicado valor={p.radicado} /><p className="text-meta">{p.resultado?.despacho || "Despacho sin informar"}</p><LineaFases compacto tipo={tipoLocal(p)} clase={p.resultado?.clase ?? p.resultado?.tipo} despacho={p.resultado?.despacho} actuaciones={p.resultado?.actuaciones ?? p.novedades} etapa={p.resultado?.etapa} hoy={hoy} tono={d.tono} /><p className="text-meta">{d.inicio ? `Inicio: ${fechaVisible(d.inicio)}` : 'Inicio: fecha de radicación sin informar'}</p><p className="text-ui">Fase actual: {d.fase ?? 'sin informar'}</p><p className="text-meta">{d.norma?.norma ?? 'Artículo por verificar'} · Por verificar con la norma</p><p className="text-meta">{d.duracion ? `Duración: ${d.duracion}` : 'Duración sin datos'} · {d.fin ? `Fin estimado de demostración: ${fechaVisible(d.fin)}` : 'Fin sin estimar'}</p>{d.fin ? <p className="text-meta">{p.datos.estimacion}</p> : null}<SemaforoPlazo tono={d.tono} detalle={d.vencimiento ? `${d.tono === 'vencido' ? 'venció' : 'vence'} ${fechaVisible(d.vencimiento)} según la fuente${p.resultado?.demostracion ? ' ficticia' : ''}` : undefined} /><p className="text-meta">{AVISO_COLORES}</p><p className="text-meta">{estadoResultado(p.resultado)}</p><span className="tarjeta-pie"><strong>{p.novedades.filter(n => !n.revisada).length} novedades sin revisar</strong><Link href={fichaLocal(p)}>Abrir ficha →</Link></span></article>;
 }
 
 function ActualizacionesLocales({ items }: { items: { p: ProcesoLocal; n: NovedadLocal; i: number }[] }) { return <ul>{items.map(({ p, n, i }) => <li key={`${p.radicado}-${i}`}><Link className="hoy-actualizacion" href={`${fichaLocal(p)}#a-local-${i}`}><span>{tipoLocal(p)} · <Radicado valor={p.radicado} /><strong className="block">{n.tipo}</strong><span className="text-meta">{n.fuente} · consulta {fechaVisible(p.resultado?.consultado)}</span></span><span>Ver actualización →</span></Link></li>)}</ul>; }
-
-export function MiniFases({ tipo, fase }: { tipo: string; fase: string | null }) {
-  const lista = [...(NORMATIVA[tipo.toLowerCase()] ?? [])].sort((a, b) => a.orden - b.orden);
-  if (!fase || !lista.length) return <p>Fase no cargada. Revise la última actuación.</p>;
-  let i = lista.findIndex(f => f.fase === fase);
-  // Fases posteriores a la sentencia (ejecución, archivo) se agregan al final de la línea.
-  if (i < 0 && fase) { lista.push({ ...lista[lista.length - 1], id: `extra-${fase}`, fase, nombre: fase.charAt(0).toUpperCase() + fase.slice(1), orden: lista.length + 1 }); i = lista.length - 1; }
-  const resumen = `Fase ${i + 1} de ${lista.length}: ${lista[i].nombre}. Sigue: ${lista[i + 1]?.nombre ?? 'No hay otra fase cargada'}.`;
-  return <div className="fases-linea">
-    <ol aria-label={`Línea de tiempo de fases. ${resumen}`}>{lista.map((f, k) => <li key={f.id} title={f.nombre} data-estado={i < 0 ? "futura" : k < i ? "pasada" : k === i ? "actual" : "futura"}><span className="sr-only">{f.nombre}</span></li>)}</ol>
-    <p className="fases-resumen"><strong>{resumen}</strong></p>
-  </div>;
-}

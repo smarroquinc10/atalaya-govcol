@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-v2",
+  "version": "2026-12-13-v3",
   "tipos": {
     "civil": [
       {
@@ -17,7 +17,8 @@
         "terminos": [],
         "fase": "demanda",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_admision",
@@ -36,7 +37,8 @@
         "terminos": [],
         "fase": "admisión",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_notificacion",
@@ -55,7 +57,8 @@
         "terminos": [],
         "fase": "notificación",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_contestacion",
@@ -82,7 +85,8 @@
         ],
         "fase": "contestación y excepciones",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_audiencia_inicial",
@@ -92,7 +96,7 @@
         "duracion_tipica": "hasta 40 días desde la notificación del auto que la fija, según el texto",
         "senales": [
           "audiencia inicial",
-          "audiencia (del )?(art(iculo)? )?372",
+          "audiencia (del )?(art(?:iculo)?\\.?\\s*)?372",
           "conciliacion",
           "fijacion del litigio",
           "control de legalidad",
@@ -112,7 +116,8 @@
         ],
         "fase": "audiencia inicial",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_instruccion_juzgamiento",
@@ -123,7 +128,7 @@
         "senales": [
           "audiencia de instruccion",
           "instruccion y juzgamiento",
-          "audiencia (del )?(art(iculo)? )?373",
+          "audiencia (del )?(art(?:iculo)?\\.?\\s*)?373",
           "practica de pruebas",
           "alegatos de conclusion",
           "sentencia oral"
@@ -139,7 +144,8 @@
         ],
         "fase": "audiencia de instrucción y juzgamiento",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_sentencia",
@@ -163,7 +169,8 @@
         ],
         "fase": "sentencia",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_recursos",
@@ -197,7 +204,59 @@
         ],
         "fase": "recursos",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
+      },
+      {
+        "id": "civil_segunda_instancia",
+        "nombre": "Segunda instancia",
+        "orden": 9,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "sentencia de segunda instancia",
+          "fallo de segunda instancia",
+          "admite recurso de apelacion"
+        ],
+        "terminos": [],
+        "fase": "segunda instancia",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
+      },
+      {
+        "id": "civil_ejecucion",
+        "nombre": "Ejecución",
+        "orden": 10,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "seguir adelante (con )?la ejecucion",
+          "ejecucion de sentencia",
+          "diligencia de remate"
+        ],
+        "terminos": [],
+        "fase": "ejecución",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
+      },
+      {
+        "id": "civil_archivo",
+        "nombre": "Archivo",
+        "orden": 11,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "archivo definitivo",
+          "archivese",
+          "auto ordena archivo"
+        ],
+        "terminos": [],
+        "fase": "archivo",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
       }
     ],
     "contencioso": [
@@ -215,7 +274,8 @@
         "terminos": [],
         "fase": "conciliación extrajudicial",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249"
       },
       {
         "id": "cont_demanda",
@@ -240,7 +300,8 @@
         ],
         "fase": "demanda",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249"
       },
       {
         "id": "cont_admision",
@@ -257,7 +318,8 @@
         "terminos": [],
         "fase": "admisión",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249"
       },
       {
         "id": "cont_notificacion_traslado",
@@ -284,7 +346,8 @@
         ],
         "fase": "traslado y contestación",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249"
       },
       {
         "id": "cont_audiencia_inicial",
@@ -294,7 +357,7 @@
         "duracion_tipica": null,
         "senales": [
           "audiencia inicial",
-          "audiencia (del )?(art(iculo)? )?180",
+          "audiencia (del )?(art(?:iculo)?\\.?\\s*)?180",
           "excepciones previas",
           "fijacion del litigio",
           "saneamiento",
@@ -306,7 +369,8 @@
         "terminos": [],
         "fase": "audiencia inicial",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249"
       },
       {
         "id": "cont_audiencia_pruebas",
@@ -316,13 +380,14 @@
         "duracion_tipica": null,
         "senales": [
           "audiencia de pruebas",
-          "audiencia (del )?(art(iculo)? )?181",
+          "audiencia (del )?(art(?:iculo)?\\.?\\s*)?181",
           "practica de pruebas"
         ],
         "terminos": [],
         "fase": "pruebas",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249"
       },
       {
         "id": "cont_alegatos",
@@ -346,7 +411,8 @@
         ],
         "fase": "alegatos",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
       },
       {
         "id": "cont_sentencia",
@@ -370,7 +436,8 @@
         ],
         "fase": "sentencia",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
       },
       {
         "id": "cont_recursos",
@@ -397,7 +464,59 @@
         ],
         "fase": "recursos",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249"
+      },
+      {
+        "id": "contencioso_segunda_instancia",
+        "nombre": "Segunda instancia",
+        "orden": 10,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "sentencia de segunda instancia",
+          "fallo de segunda instancia",
+          "admite recurso de apelacion"
+        ],
+        "terminos": [],
+        "fase": "segunda instancia",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
+      },
+      {
+        "id": "contencioso_ejecucion",
+        "nombre": "Ejecución",
+        "orden": 11,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "seguir adelante (con )?la ejecucion",
+          "ejecucion de sentencia",
+          "diligencia de remate"
+        ],
+        "terminos": [],
+        "fase": "ejecución",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
+      },
+      {
+        "id": "contencioso_archivo",
+        "nombre": "Archivo",
+        "orden": 12,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "archivo definitivo",
+          "archivese",
+          "auto ordena archivo"
+        ],
+        "terminos": [],
+        "fase": "archivo",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
       }
     ],
     "laboral": [
@@ -416,7 +535,8 @@
         "terminos": [],
         "fase": "demanda",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5259"
       },
       {
         "id": "lab_admision",
@@ -434,7 +554,8 @@
         "terminos": [],
         "fase": "admisión",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5259"
       },
       {
         "id": "lab_notificacion",
@@ -451,7 +572,8 @@
         "terminos": [],
         "fase": "notificación",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
       },
       {
         "id": "lab_contestacion",
@@ -477,7 +599,8 @@
         ],
         "fase": "contestación",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
       },
       {
         "id": "lab_audiencia_77",
@@ -487,7 +610,7 @@
         "duracion_tipica": "máximo 3 meses desde la notificación de la demanda",
         "senales": [
           "audiencia obligatoria",
-          "audiencia (del )?(art(iculo)? )?77",
+          "audiencia (del )?(art(?:iculo)?\\.?\\s*)?77",
           "audiencia de conciliacion",
           "conciliacion",
           "excepciones previas",
@@ -505,7 +628,8 @@
         ],
         "fase": "audiencia de conciliación y decisión de excepciones",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5259"
       },
       {
         "id": "lab_audiencia_80",
@@ -517,7 +641,7 @@
           "auto abre proceso a pruebas",
           "audiencia de tramite y juzgamiento",
           "audiencia de juzgamiento",
-          "audiencia (del )?(art(iculo)? )?80",
+          "audiencia (del )?(art(?:iculo)?\\.?\\s*)?80",
           "practica de pruebas",
           "alegatos",
           "interrogatorio",
@@ -536,7 +660,8 @@
         ],
         "fase": "audiencia de trámite y juzgamiento",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5259"
       },
       {
         "id": "lab_sentencia_recursos",
@@ -563,7 +688,59 @@
         ],
         "fase": "recursos",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5259"
+      },
+      {
+        "id": "laboral_segunda_instancia",
+        "nombre": "Segunda instancia",
+        "orden": 8,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "sentencia de segunda instancia",
+          "fallo de segunda instancia",
+          "admite recurso de apelacion"
+        ],
+        "terminos": [],
+        "fase": "segunda instancia",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
+      },
+      {
+        "id": "laboral_ejecucion",
+        "nombre": "Ejecución",
+        "orden": 9,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "seguir adelante (con )?la ejecucion",
+          "ejecucion de sentencia",
+          "diligencia de remate"
+        ],
+        "terminos": [],
+        "fase": "ejecución",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
+      },
+      {
+        "id": "laboral_archivo",
+        "nombre": "Archivo",
+        "orden": 10,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "archivo definitivo",
+          "archivese",
+          "auto ordena archivo"
+        ],
+        "terminos": [],
+        "fase": "archivo",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
       }
     ],
     "tutela": [
@@ -581,7 +758,8 @@
         "terminos": [],
         "fase": "solicitud",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
       },
       {
         "id": "tut_admision_traslado",
@@ -602,7 +780,8 @@
         "terminos": [],
         "fase": "admisión",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
       },
       {
         "id": "tut_fallo_primera",
@@ -632,7 +811,8 @@
         ],
         "fase": "fallo",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
       },
       {
         "id": "tut_impugnacion",
@@ -657,7 +837,8 @@
         ],
         "fase": "impugnación",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
       },
       {
         "id": "tut_remision_superior",
@@ -681,7 +862,8 @@
         ],
         "fase": "remisión al superior",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
       },
       {
         "id": "tut_segunda_instancia",
@@ -695,7 +877,9 @@
           "confirma",
           "revoca",
           "modifica (el )?fallo",
-          "recibe expediente"
+          "recibe expediente",
+          "sentencia de segunda instancia",
+          "fallo de segunda instancia"
         ],
         "terminos": [
           {
@@ -708,7 +892,8 @@
         ],
         "fase": "segunda instancia",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
       },
       {
         "id": "tut_revision_corte",
@@ -733,7 +918,8 @@
         ],
         "fase": "revisión constitucional",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
       },
       {
         "id": "tut_cumplimiento",
@@ -758,7 +944,8 @@
         ],
         "fase": "cumplimiento o desacato",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
       },
       {
         "id": "tut_desacato",
@@ -774,7 +961,8 @@
         "terminos": [],
         "fase": "desacato",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
       }
     ],
     "familia": [
@@ -793,7 +981,8 @@
         "terminos": [],
         "fase": "demanda",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_admision",
@@ -812,7 +1001,8 @@
         "terminos": [],
         "fase": "admisión",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_notificacion",
@@ -831,7 +1021,8 @@
         "terminos": [],
         "fase": "notificación",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_contestacion",
@@ -858,7 +1049,8 @@
         ],
         "fase": "contestación y excepciones",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_audiencia_inicial",
@@ -868,7 +1060,7 @@
         "duracion_tipica": "hasta 40 días desde la notificación del auto que la fija, según el texto",
         "senales": [
           "audiencia inicial",
-          "audiencia (del )?(art(iculo)? )?372",
+          "audiencia (del )?(art(?:iculo)?\\.?\\s*)?372",
           "conciliacion",
           "fijacion del litigio",
           "control de legalidad",
@@ -888,7 +1080,8 @@
         ],
         "fase": "audiencia inicial",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_instruccion_juzgamiento",
@@ -899,7 +1092,7 @@
         "senales": [
           "audiencia de instruccion",
           "instruccion y juzgamiento",
-          "audiencia (del )?(art(iculo)? )?373",
+          "audiencia (del )?(art(?:iculo)?\\.?\\s*)?373",
           "practica de pruebas",
           "alegatos de conclusion",
           "sentencia oral"
@@ -915,7 +1108,8 @@
         ],
         "fase": "audiencia de instrucción y juzgamiento",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_sentencia",
@@ -939,7 +1133,8 @@
         ],
         "fase": "sentencia",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
       },
       {
         "id": "civil_recursos",
@@ -973,7 +1168,348 @@
         ],
         "fase": "recursos",
         "por_verificar": true,
-        "aviso": "Por verificar con la norma"
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
+      },
+      {
+        "id": "familia_segunda_instancia",
+        "nombre": "Segunda instancia",
+        "orden": 9,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "sentencia de segunda instancia",
+          "fallo de segunda instancia",
+          "admite recurso de apelacion"
+        ],
+        "terminos": [],
+        "fase": "segunda instancia",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
+      },
+      {
+        "id": "familia_ejecucion",
+        "nombre": "Ejecución",
+        "orden": 10,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "seguir adelante (con )?la ejecucion",
+          "ejecucion de sentencia",
+          "diligencia de remate"
+        ],
+        "terminos": [],
+        "fase": "ejecución",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
+      },
+      {
+        "id": "familia_archivo",
+        "nombre": "Archivo",
+        "orden": 11,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "archivo definitivo",
+          "archivese",
+          "auto ordena archivo"
+        ],
+        "terminos": [],
+        "fase": "archivo",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
+      }
+    ],
+    "penal": [
+      {
+        "id": "penal_indagacion",
+        "nombre": "Indagación",
+        "orden": 1,
+        "norma": "arts. 200 y ss., Ley 906 de 2004",
+        "duracion_tipica": null,
+        "senales": [
+          "indagacion",
+          "noticia criminal"
+        ],
+        "terminos": [],
+        "fase": "indagación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787"
+      },
+      {
+        "id": "penal_imputacion",
+        "nombre": "Imputación",
+        "orden": 2,
+        "norma": "arts. 286 a 289, Ley 906 de 2004",
+        "duracion_tipica": null,
+        "senales": [
+          "formulacion de imputacion"
+        ],
+        "terminos": [],
+        "fase": "imputación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787"
+      },
+      {
+        "id": "penal_acusacion",
+        "nombre": "Acusación",
+        "orden": 3,
+        "norma": "arts. 336 a 343, Ley 906 de 2004",
+        "duracion_tipica": null,
+        "senales": [
+          "formulacion de acusacion",
+          "escrito de acusacion"
+        ],
+        "terminos": [],
+        "fase": "acusación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787"
+      },
+      {
+        "id": "penal_audiencia_preparatoria",
+        "nombre": "Audiencia preparatoria",
+        "orden": 4,
+        "norma": "arts. 355 a 365, Ley 906 de 2004",
+        "duracion_tipica": null,
+        "senales": [
+          "audiencia preparatoria"
+        ],
+        "terminos": [],
+        "fase": "audiencia preparatoria",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787"
+      },
+      {
+        "id": "penal_juicio_oral",
+        "nombre": "Juicio oral",
+        "orden": 5,
+        "norma": "arts. 366 y ss., Ley 906 de 2004",
+        "duracion_tipica": null,
+        "senales": [
+          "juicio oral"
+        ],
+        "terminos": [],
+        "fase": "juicio oral",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787"
+      },
+      {
+        "id": "penal_sentencia",
+        "nombre": "Sentencia",
+        "orden": 6,
+        "norma": "arts. 446 y 447, Ley 906 de 2004",
+        "duracion_tipica": null,
+        "senales": [
+          "sentencia",
+          "sentido del fallo"
+        ],
+        "terminos": [],
+        "fase": "sentencia",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787"
+      },
+      {
+        "id": "penal_recursos",
+        "nombre": "Recursos",
+        "orden": 7,
+        "norma": "arts. 176 y ss., Ley 906 de 2004",
+        "duracion_tipica": null,
+        "senales": [
+          "recurso de apelacion",
+          "recurso de reposicion"
+        ],
+        "terminos": [],
+        "fase": "recursos",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787"
+      },
+      {
+        "id": "penal_ejecucion",
+        "nombre": "Ejecución",
+        "orden": 8,
+        "norma": "arts. 459 y ss., Ley 906 de 2004",
+        "duracion_tipica": null,
+        "senales": [
+          "ejecucion de la pena",
+          "ejecucion de penas"
+        ],
+        "terminos": [],
+        "fase": "ejecución",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787"
+      },
+      {
+        "id": "penal_archivo",
+        "nombre": "Archivo",
+        "orden": 9,
+        "norma": "art. 79, Ley 906 de 2004",
+        "duracion_tipica": null,
+        "senales": [
+          "archivo definitivo",
+          "archivo de las diligencias"
+        ],
+        "terminos": [],
+        "fase": "archivo",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787"
+      }
+    ],
+    "ejecutivo": [
+      {
+        "id": "ejecutivo_demanda",
+        "nombre": "Demanda",
+        "orden": 1,
+        "norma": "arts. 422 y ss., Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "presentacion de demanda",
+          "radicacion",
+          "reparto"
+        ],
+        "terminos": [],
+        "fase": "demanda",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
+      },
+      {
+        "id": "ejecutivo_mandamiento_de_pago",
+        "nombre": "Mandamiento de pago",
+        "orden": 2,
+        "norma": "art. 430, Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "mandamiento de pago",
+          "mandamiento ejecutivo"
+        ],
+        "terminos": [],
+        "fase": "mandamiento de pago",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
+      },
+      {
+        "id": "ejecutivo_notificacion",
+        "nombre": "Notificación",
+        "orden": 3,
+        "norma": "arts. 289 a 301, Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "notificacion personal",
+          "notificacion por aviso"
+        ],
+        "terminos": [],
+        "fase": "notificación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
+      },
+      {
+        "id": "ejecutivo_excepciones",
+        "nombre": "Excepciones",
+        "orden": 4,
+        "norma": "arts. 442 y 443, Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "excepciones de merito",
+          "traslado de excepciones"
+        ],
+        "terminos": [],
+        "fase": "excepciones",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
+      },
+      {
+        "id": "ejecutivo_ejecucion",
+        "nombre": "Ejecución",
+        "orden": 5,
+        "norma": "art. 440, Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "seguir adelante (con )?la ejecucion"
+        ],
+        "terminos": [],
+        "fase": "ejecución",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
+      },
+      {
+        "id": "ejecutivo_liquidacion",
+        "nombre": "Liquidación",
+        "orden": 6,
+        "norma": "art. 446, Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "liquidacion del credito"
+        ],
+        "terminos": [],
+        "fase": "liquidación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
+      },
+      {
+        "id": "ejecutivo_remate",
+        "nombre": "Remate",
+        "orden": 7,
+        "norma": "arts. 448 a 457, Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "diligencia de remate",
+          "aprueba remate",
+          "fecha para remate"
+        ],
+        "terminos": [],
+        "fase": "remate",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
+      },
+      {
+        "id": "ejecutivo_terminacion",
+        "nombre": "Terminación",
+        "orden": 8,
+        "norma": "art. 461, Ley 1564 de 2012",
+        "duracion_tipica": null,
+        "senales": [
+          "terminacion por pago",
+          "termina proceso por pago"
+        ],
+        "terminos": [],
+        "fase": "terminación",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_1564_2012.htm"
+      },
+      {
+        "id": "ejecutivo_archivo",
+        "nombre": "Archivo",
+        "orden": 9,
+        "norma": null,
+        "duracion_tipica": null,
+        "senales": [
+          "archivo definitivo",
+          "archivese"
+        ],
+        "terminos": [],
+        "fase": "archivo",
+        "por_verificar": true,
+        "aviso": "Por verificar con la norma",
+        "fuente_normativa": null
       }
     ]
   },

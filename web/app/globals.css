@@ -417,11 +417,6 @@ html, body { max-width: 100%; overflow-x: clip; }
 @media (prefers-reduced-motion: no-preference) { .recorrido-paso { animation: recorrido-entrada .25s ease-out; } }
 
 /* Línea de tiempo de fases en cada tarjeta: pasada, actual y futura. */
-.fases-linea { margin: 10px 0 6px; }
-.fases-linea ol { display: flex; gap: 3px; align-items: center; list-style: none; padding: 0; margin: 0 0 6px; }
-.fases-linea li { flex: 1; height: 6px; border-radius: 2px; background: #E2E8F0; }
-.fases-linea li[data-estado="pasada"] { background: #64748B; }
-.fases-linea li[data-estado="actual"] { background: #1E3A8A; }
 .fases-resumen { font-size: 0.95rem; }
 /* Semáforo de vencimientos con color y forma (no depende solo del color). */
 .semaforo-plazo { display: block; width: 100%; margin: 6px 0; padding: 8px 12px; border-radius: 4px; font-size: 14px; line-height: 1.5; font-weight: 500; transition: background-color 250ms ease-in-out, border-color 250ms ease-in-out, color 250ms ease-in-out; }
@@ -518,3 +513,25 @@ footer ul { padding-left: 0; list-style: none; }
   .busqueda-form[data-abierto="true"] { display: flex; }
   .busqueda-form label { flex-basis: 100%; }
 }
+.linea-fases { min-width:0; margin:16px 0; padding:24px; border:1px solid #cbd5e1; border-top:3px solid #1f3a5f; background:white; color:#0f172a; }
+.linea-fases-desplazamiento { overflow-x:auto; padding:48px 4px 10px; }
+.linea-fases ol { display:grid; gap:6px; list-style:none; padding:0; margin:0; min-width:720px; align-items:start; }
+.linea-fases li { min-width:0; position:relative; }
+.linea-fases button { display:block; width:100%; min-height:44px; padding:6px 0; border:0; background:transparent; color:inherit; cursor:pointer; }
+.linea-fases button:focus-visible { outline:3px solid #2f5fc4; outline-offset:3px; }
+.linea-fases-bloque { display:block; height:18px; margin:6px 0; border:1px solid #cbd5e1; border-radius:4px; }
+.linea-fases [data-estado=pasada] .linea-fases-bloque { border-color:#1f3a5f; }
+.linea-fases [data-estado=actual] .linea-fases-bloque { height:30px; margin:0; border:2px solid white; outline:2px solid #1f3a5f; }
+.linea-fases-nombre { display:block; margin-top:12px; text-align:center; font-size:12px; line-height:1.3; }
+.linea-fases [data-estado=actual] .linea-fases-nombre { font-weight:700; }
+.linea-fases [data-estado=futura] .linea-fases-nombre { color:#64748b; }
+.linea-fases-insignia { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:#f2c230; border-radius:24px; padding:6px 12px; font-weight:700; white-space:nowrap; }
+.linea-fases li:first-child .linea-fases-insignia { left:0; transform:none; }
+.linea-fases li:last-child .linea-fases-insignia { left:auto; right:0; transform:none; }
+.linea-fases-soporte { margin-top:12px; overflow-wrap:anywhere; }
+.linea-fases-soporte ul { padding-left:20px; }
+.linea-fases-soporte li { margin:12px 0; }
+.linea-fases-soporte summary { cursor:pointer; min-height:44px; }
+.linea-fases-compacta { padding:8px 0; border:0; background:transparent; font-size:12px; }
+.linea-fases-compacta .linea-fases-desplazamiento { padding-top:4px; }
+.linea-fases-compacta ol { min-width:0; }

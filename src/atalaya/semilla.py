@@ -17,8 +17,12 @@ RADICADOS_DEMO = tuple(f"00000{'33' if 3 <= i < 6 else '31'}030002025{90001+i:05
 def _proceso(i, usuario):
     tipo = ("civil", "civil", "civil", "contencioso", "contencioso", "contencioso",
             "civil", "civil", "civil", "laboral", "familia", "tutela")[i]
-    limite = {0: 5, 3: 2, 4: 5, 5: 8, 9: 5, 10: 8, 11: 3}.get(i, len(PLANTILLAS[tipo]) - 1)
-    fases = PLANTILLAS[tipo][:limite + 1]
+    # La semilla v1 termina en recursos (desacato en tutela). Ampliar las
+    # secuencias legales no debe inventar actuaciones en ejemplos aprobados.
+    fin_demo = "desacato" if tipo == "tutela" else "recursos"
+    secuencia = PLANTILLAS[tipo][:PLANTILLAS[tipo].index(fin_demo) + 1]
+    limite = {0: 5, 3: 2, 4: 5, 5: 8, 9: 5, 10: 8, 11: 3}.get(i, len(secuencia) - 1)
+    fases = secuencia[:limite + 1]
     inicio = date(2025, 1, 10) + timedelta(days=i * 3)
     actuaciones = [{"id": f"demo-{i}-{j}", "fecha": (inicio + timedelta(days=j * (20 + i))).isoformat(),
                     "tipo": fase, "anotacion": f"Actuación ficticia de ejemplo: {fase}.",

@@ -29,15 +29,15 @@ test('fecha en palabras conserva el día en Colombia y admite datos ausentes',()
  assert.match(fechaLarga('2026-12-13'),/13 de diciembre/);
  assert.equal(fechaHora('incorrecta'),'Fecha no informada');
 });
-test('fase no cargada no dibuja barras; fase conocida informa siguiente',()=>{
- const {MiniFases}=require('../components/FeedLocal.tsx');
- const html=render(React.createElement(MiniFases,{tipo:'civil',fase:null}));
- assert.match(html,/Fase no cargada\. Revise la última actuación\./);
- assert.doesNotMatch(html,/<ol|<li/);
- const {NORMATIVA}=require('../lib/fases.ts');
- const conocida=render(React.createElement(MiniFases,{tipo:'civil',fase:NORMATIVA.civil[0].fase}));
+test('fase desconocida conserva la secuencia sin inventar un nodo actual',()=>{
+ const {LineaFases}=require('../components/LineaFases.tsx');
+ const html=render(React.createElement(LineaFases,{tipo:'civil',actuaciones:[],hoy:'2026-12-13',compacto:true}));
+ assert.match(html,/Fase por confirmar/);
+ assert.match(html,/data-nodo-fase/); assert.doesNotMatch(html,/aria-current="step"/);
+ const conocida=render(React.createElement(LineaFases,{tipo:'civil',actuaciones:[{tipo:'Presentación de la demanda'}],hoy:'2026-12-13',compacto:true}));
  assert.match(conocida,/Fase 1 de \d+:/);assert.match(conocida,/Sigue:/);
 });
+
 test('tabla fija de lectura; desconocidas conservan literal',()=>{
  const {lecturaActuacion}=require('../lib/mis-procesos.ts');
  for(const tipo of ['Fijación estado','Recibe memoriales online','Auto fija fecha de audiencia','Auto admite demanda','Traslado','Sentencia','Al despacho']){
@@ -62,10 +62,10 @@ test('tarjetas muestran las cuatro líneas, literal, enlaces y controles sin cas
  proceso.resultado.consultado='2026-12-13T01:20:44Z';
  proceso.resultado.actuaciones[0].anotacion='Texto literal del juzgado';
  const html=render(React.createElement(TarjetaProfesional,{p:proceso,hoy:'2026-12-12'}));
- for(const texto of ['Por vencerse','Qué hacer:','Fase no cargada','Texto literal del juzgado','Copiar radicado','Ver en el portal oficial','Marcar como vista','12 de diciembre de 2026']) assert.ok(html.includes(texto),texto);
+ for(const texto of ['Por vencerse','Qué hacer:','Fase por confirmar','Texto literal del juzgado','Copiar radicado','Ver en el portal oficial','Marcar como vista','12 de diciembre de 2026']) assert.ok(html.includes(texto),texto);
  assert.doesNotMatch(html,/2026-12-13T|type="checkbox"|8 fases/);
  assert.ok(html.indexOf('Por vencerse')<html.indexOf('Se publicó un traslado'));
- assert.ok(html.indexOf('Qué hacer:')<html.indexOf('Fase no cargada'));
+ assert.ok(html.indexOf('Qué hacer:')<html.indexOf('Fase por confirmar'));
 });
 test('sellos y línea de tiempo no exponen fechas ISO',()=>{
  const {SelloCaptura}=require('../components/SelloCaptura.tsx');
@@ -234,13 +234,13 @@ test('los controles de perfil esperan la suscripción de sesión antes de acepta
  assert.equal((html.match(/disabled=""/g)??[]).length,4);
 });
 
-test('cada fase muestra solo su vencimiento publicado, sin convertir duración en plazo',()=>{
+test('el nodo actual muestra su plazo y no hereda el vencimiento de fases pasadas',()=>{
  const {FasesProceso}=require('../components/FasesProceso.tsx');
  const html=render(React.createElement(FasesProceso,{tipo:'civil',hoy:'2026-12-12',actuaciones:[
   {id:'uno',fecha:'2026-12-01',tipo:'Presentación de la demanda',finTermino:'2026-12-11'},
   {id:'dos',fecha:'2026-12-10',tipo:'Auto admite demanda',finTermino:'2026-12-14'},
  ]}));
- assert.match(html,/data-tono="vencido"/);assert.match(html,/data-tono="rojo"/);
+ assert.doesNotMatch(html,/data-tono="vencido"/);assert.match(html,/data-tono="rojo"/);
  assert.match(html,/no constituyen cómputo oficial/);
 });
 
@@ -249,7 +249,7 @@ test('las tarjetas aplican los cuatro estados del video debajo de la fase y cons
  for(const [fecha,tono,etiqueta] of [['2026-12-11','vencido','■ Vencido'],['2026-12-14','rojo','▲ Vence pronto'],['2026-12-17','amarillo','◆ Atención'],['2026-12-18','verde','● A tiempo']]){
   const html=render(React.createElement(TarjetaProfesional,{p:p('17001310300520260010500',fecha),hoy:'2026-12-12'}));
   assert.ok(html.includes(`data-tono="${tono}"`));assert.ok(html.includes(etiqueta));
-  assert.ok(html.indexOf('Fase no cargada')<html.indexOf('semaforo-plazo'));
+  assert.ok(html.indexOf('Fase por confirmar')<html.indexOf('semaforo-plazo'));
   assert.match(html,/no constituyen cómputo oficial/);
  }
  const {tonoFecha}=require('../lib/vistas-proceso.ts');

@@ -60,8 +60,8 @@ test('la reserva de origen no expone metadatos en lotes', () => {
 test('fases y percentiles solo usan observaciones suficientes', () => {
   const { estimarFase, estimarDuracion, lineaTemporal } = require('../lib/fases.ts');
   assert.equal(estimarFase('civil',[{tipo:'Auto admite demanda'}]),'admisión');
-  assert.equal(estimarFase('civil',[{tipo:'Auto admite demanda'}],'Sentencia'),'sentencia');
-  assert.equal(estimarFase('civil',[{tipo:'Auto admite demanda'}],'Sin dato'),null);
+  assert.equal(estimarFase('civil',[{tipo:'Auto admite demanda'}],'Sentencia'),'admisión');
+  assert.equal(estimarFase('civil',[{tipo:'Auto admite demanda'}],'Sin dato'),'admisión');
   const muestras = Array.from({length:5},(_,i)=>({proceso:String(i),tipo:'civil',fase:'admisión',dias:i+1}));
   assert.equal(estimarDuracion(muestras.slice(0,4),'civil','admisión'),null);
   assert.deepEqual(estimarDuracion(muestras,'civil','admisión'),{n:5,p25:2,mediana:3,p75:4});

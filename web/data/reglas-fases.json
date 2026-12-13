@@ -8,7 +8,10 @@
       "audiencia inicial",
       "audiencia de instrucción y juzgamiento",
       "sentencia",
-      "recursos"
+      "recursos",
+      "segunda instancia",
+      "ejecución",
+      "archivo"
     ],
     "contencioso": [
       "conciliación extrajudicial",
@@ -19,7 +22,10 @@
       "pruebas",
       "alegatos",
       "sentencia",
-      "recursos"
+      "recursos",
+      "segunda instancia",
+      "ejecución",
+      "archivo"
     ],
     "laboral": [
       "demanda",
@@ -28,7 +34,10 @@
       "contestación",
       "audiencia de conciliación y decisión de excepciones",
       "audiencia de trámite y juzgamiento",
-      "recursos"
+      "recursos",
+      "segunda instancia",
+      "ejecución",
+      "archivo"
     ],
     "tutela": [
       "solicitud",
@@ -49,7 +58,32 @@
       "audiencia inicial",
       "audiencia de instrucción y juzgamiento",
       "sentencia",
-      "recursos"
+      "recursos",
+      "segunda instancia",
+      "ejecución",
+      "archivo"
+    ],
+    "penal": [
+      "indagación",
+      "imputación",
+      "acusación",
+      "audiencia preparatoria",
+      "juicio oral",
+      "sentencia",
+      "recursos",
+      "ejecución",
+      "archivo"
+    ],
+    "ejecutivo": [
+      "demanda",
+      "mandamiento de pago",
+      "notificación",
+      "excepciones",
+      "ejecución",
+      "liquidación",
+      "remate",
+      "terminación",
+      "archivo"
     ]
   },
   "reglas": {

@@ -13,8 +13,8 @@ import { fechaHora, fechaLarga, formatoRadicado } from '@/lib/formato';
 import { guardarCartera, novedadesResultado, revisarSeleccion, urlSegura, PORTAL_CPNU, type ProcesoLocal } from '@/lib/cartera';
 import { consultarTanda } from '@/lib/consulta-multiple';
 import { consultarPublico } from '@/lib/consulta-publica';
-import { MiniFases } from './FeedLocal';
-import { estimarFase, lineaTemporal } from '@/lib/fases';
+import { LineaFases } from './LineaFases';
+import { lineaTemporal } from '@/lib/fases';
 import { NotaSirna } from './NotaSirna';
 import { eventosProcesos, AVISO_COLORES } from '@/lib/vistas-proceso';
 import { PLAZOS, conservarConsulta, contarPlazos, filtrarPorPlazo, fuentesConsultadas, lecturaActuacion, plazoProceso, ultimaActuacion, type Plazo } from '@/lib/mis-procesos';
@@ -44,7 +44,7 @@ function PrimerasLineas({ p, hoy }: { p: ProcesoLocal; hoy: string }) {
 }
 function FaseTarjeta({ p }: { p: ProcesoLocal }) {
   const tipo = p.datos['tipo de proceso'] ?? p.resultado?.tipo ?? 'Tipo no informado';
-  return <div className="my-3"><p>{tipo}</p><MiniFases tipo={tipo.toLowerCase()} fase={estimarFase(tipo.toLowerCase(), p.resultado?.actuaciones ?? p.novedades, p.resultado?.etapa)} /></div>;
+  return <div className="my-3"><p>{tipo}</p><LineaFases compacto tipo={tipo} clase={p.resultado?.clase ?? p.resultado?.tipo} despacho={p.resultado?.despacho} actuaciones={p.resultado?.actuaciones ?? p.novedades} etapa={p.resultado?.etapa} hoy={hoyBogota()} /></div>;
 }
 function PartesTarjeta({ p }: { p: ProcesoLocal }) {
   return p.resultado?.partes?.map((parte, i) => <p key={i}>{parte.rol || 'Parte'}: {parte.nombre || 'Nombre no informado'}</p>);
@@ -157,7 +157,7 @@ export function TableroProfesional() {
 }
 function TiemposProceso({ p, hoy }: { p: ProcesoLocal; hoy: string }) {
   const fases = lineaTemporal(p.datos['tipo de proceso'] ?? '', p.novedades, hoy);
-  return <details><summary>{formatoRadicado(p.radicado)}</summary>{fases.length ? <ul>{fases.map((f, i) => <li key={i}>{f.fase}: {f.dias} días observados · {p.resultado?.fuente} · consulta {fechaHora(p.resultado?.consultado)}</li>)}</ul> : <p>Fase no cargada. Revise la última actuación.</p>}</details>;
+  return <details><summary>{formatoRadicado(p.radicado)}</summary>{fases.length ? <ul>{fases.map((f, i) => <li key={i}>{f.fase}: {f.dias} días observados · {p.resultado?.fuente} · consulta {fechaHora(p.resultado?.consultado)}</li>)}</ul> : <p>Fase por confirmar. Las actuaciones disponibles no contienen señales suficientes.</p>}</details>;
 }
 
 function VacioProfesional({ propios, visibles, error }: { propios: ProcesoLocal[]; visibles: ProcesoLocal[]; error: string }) {
