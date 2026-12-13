@@ -22,9 +22,20 @@ export function crearOperacionCarga(signal:AbortSignal) {
 
 let ultimaIdentidad:string|null|undefined;
 let ultimoToken='';
-/** Token en memoria por sesión de navegador; cambia con la cuenta activa. */
+function tokenGuardado(identidad:string|null){
+ try{
+  const dato=JSON.parse(sessionStorage.getItem('atalaya.consulta.sesion')??'null');
+  if(dato?.identidad===identidad && typeof dato.token==='string' && /^[a-f0-9-]{36}$/.test(dato.token))return dato.token as string;
+ }catch{/* Si el almacenamiento no está disponible, se conserva el token en memoria. */}
+ return null;
+}
+/** La sesión de la pestaña sobrevive a recargas; cambia con la cuenta activa. */
 export function tokenConsulta(){
  const identidad=leerIdentidad();
- if(!ultimoToken||identidad!==ultimaIdentidad){ultimaIdentidad=identidad;ultimoToken=crypto.randomUUID();}
+ if(!ultimoToken||identidad!==ultimaIdentidad){
+  ultimoToken=ultimaIdentidad===undefined?tokenGuardado(identidad)??crypto.randomUUID():crypto.randomUUID();
+  ultimaIdentidad=identidad;
+  try{sessionStorage.setItem('atalaya.consulta.sesion',JSON.stringify({identidad,token:ultimoToken}));}catch{/* La consulta sigue disponible sin almacenamiento. */}
+ }
  return ultimoToken;
 }

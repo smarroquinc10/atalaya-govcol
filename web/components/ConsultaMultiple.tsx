@@ -2,7 +2,8 @@
 import { fechaHora as fechaVisible } from "@/lib/formato";
 import {flushSync} from 'react-dom';
 import Link from 'next/link';
-import {useEffect,useId,useRef,useState} from 'react';
+import {useSearchParams} from 'next/navigation';
+import {Suspense,useEffect,useId,useRef,useState} from 'react';
 import {leerEntrada,leerExcelConsulta,consultarTanda} from '@/lib/consulta-multiple';
 import {estadoResultado,guardarCartera,novedadesResultado,type ResultadoConsulta} from '@/lib/cartera';
 import type {FilaCarga} from '@/lib/carga';
@@ -11,6 +12,13 @@ import {consultarPublico,recordarConsulta} from '@/lib/consulta-publica';
 
 const boton='min-h-fila rounded-sello border border-control bg-hoja px-4 py-2 text-texto';
 export function ConsultaMultiple({inicial=""}:{inicial?:string}){
+ return <Suspense fallback={<p>Cargando consulta…</p>}><ConsultaPorDireccion inicial={inicial}/></Suspense>;
+}
+function ConsultaPorDireccion({inicial}:{inicial:string}){
+ const parametros=useSearchParams();
+ return <FormularioConsulta key={parametros.toString()} inicial={inicial}/>;
+}
+function FormularioConsulta({inicial}:{inicial:string}){
  const id=useId();const cuenta=useCuenta();const campo=useRef<HTMLTextAreaElement>(null);const archivo=useRef<HTMLInputElement>(null);const bloqueo=useRef(false);
  const [texto,setTexto]=useState(inicial);const [importadas,setImportadas]=useState<FilaCarga[]|null>(null);
  const [resultados,setResultados]=useState<Record<string,{estado:string;resultado?:ResultadoConsulta}>>({});
