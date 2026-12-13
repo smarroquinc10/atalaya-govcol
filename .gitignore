@@ -33,3 +33,7 @@ output/verificacion/
 !web/data/
 !web/data/fases-normativas.json
 tmp/
+.tmp*/
+.tmp-*
+web/.tmp-*
+qa_capturas/
