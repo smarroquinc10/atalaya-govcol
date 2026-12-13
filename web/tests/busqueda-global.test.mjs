@@ -96,6 +96,7 @@ test('la sesión separa el árbol de cada dirección para no retener formularios
  const {SesionCuenta}=componente('components/SesionCuenta.tsx',{
   react:{...require('react'),useEffect(){},useSyncExternalStore:()=> 'null',useMemo:fn=>fn()},
   'next/navigation':{usePathname:()=>ruta,useSearchParams:()=>parametros},
+  '@/lib/refresco-recorrido':{refrescarRecorrido:()=>assert.fail('El render no debe iniciar consultas')},
   '@/lib/cuentas':{parsearCuenta:()=>null},
   '@/lib/acceso':{esRutaInterna:()=>false},
  });
@@ -160,6 +161,7 @@ test('un filtro no remonta la sesión de la misma ruta',()=>{
  const {SesionCuenta}=componente('components/SesionCuenta.tsx',{
   react:{...require('react'),useEffect(){},useSyncExternalStore:()=> 'null',useMemo:fn=>fn()},
   'next/navigation':{usePathname:()=>'/entidad',useSearchParams:()=>parametros},
+  '@/lib/refresco-recorrido':{refrescarRecorrido:()=>assert.fail('El render no debe iniciar consultas')},
   '@/lib/cuentas':{parsearCuenta:()=>null},'@/lib/acceso':{esRutaInterna:()=>false},
  });
  const primero=SesionCuenta({children:'selector'});
