@@ -24,7 +24,7 @@ import time
 from urllib.parse import urldefrag, urljoin, urlsplit
 
 from openpyxl import Workbook, load_workbook
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright, expect, Error as PlaywrightError
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,6 +136,7 @@ class Session:
         self.page = self.context.new_page()
         self.page.set_default_timeout(15000)
         self.errors, self.live, self.pending = [], [], deque()
+        self.received = {}
         self.queue_active = False
         self.discovered, self.visited = set(), set()
         self.context.route("**/*", self.route)
@@ -164,6 +165,14 @@ class Session:
     def observe_response(self, response):
         if response.request.method == "POST" and urlsplit(response.url).path == "/api/consulta/cola":
             self.queue_active = response.ok
+        if response.request.method == "POST" and urlsplit(response.url).path == "/api/consulta" and response.ok:
+            try:
+                data = response.json()
+                case = json.loads(response.request.post_data)["radicado"]
+                if data.get("ok") and not data.get("reservado"):
+                    self.received[case] = data
+            except (ValueError, KeyError, TypeError, PlaywrightError):
+                pass  # La validación de la fila reporta una respuesta mal formada.
 
     def check(self, condition, name, detail):
         self.report.add(condition, name, detail, self)
@@ -291,7 +300,11 @@ def await_rows(s, cases, next_batches=False):
         reveal_results(s)
         completed = sum(row_ready(s, case) for case in cases)
         if completed == len(cases):
-            return
+            return True
+        paused = s.page.get_by_role("status").filter(has_text=re.compile(r"^Carga en pausa:"))
+        if paused.count() and paused.first.is_visible():
+            s.check(False, "Finalización de consultas", paused.first.inner_text())
+            return False
         if next_batches and not s.queue_active and completed > last_completed:
             button = s.page.get_by_role("button", name=re.compile(r"^Consultar (?:los siguientes|tanda|siguiente|[1-9]\d* procesos)" )).first
             if button.count() and button.is_enabled():
@@ -300,13 +313,19 @@ def await_rows(s, cases, next_batches=False):
         s.page.wait_for_timeout(500)
     missing = [case for case in cases if not row_ready(s, case)]
     s.check(False, "Finalización de consultas", f"Sin resultado final: {missing}")
+    return False
 
 
 def verify_row(s, case, network_start, bulk=False):
     row = row_for(s, case)
     expect(row).to_be_visible()
     text = row.inner_text()
-    assert any(case in body for body in s.live[network_start:]), f"{case}: no hubo solicitud real de consulta"
+    requested = any(case in body for body in s.live[network_start:])
+    previous = s.received.get(case, {})
+    # Reimportar conserva progreso. Exija evidencia real de esta misma sesión,
+    # nunca acepte el catálogo precargado como sustituto de una consulta.
+    reused = bulk and previous.get("despacho") and previous["despacho"] in text
+    assert requested or reused, f"{case}: no hubo solicitud real ni resultado previo comprobado"
     assert row_ready(s, case), f"{case}: sigue pendiente"
     if UNAVAILABLE.search(text):
         s.check(True, "Fuente no disponible", f"{case}: {text}")
@@ -342,7 +361,8 @@ def citizen_query(s, cases, mode):
     expect(field).to_have_value("\n".join(cases))
     start = len(s.live)
     field.press("Enter")
-    await_rows(s, cases, next_batches=True)
+    if not await_rows(s, cases, next_batches=True):
+        return
     for case in cases:
         s.run(f"Ciudadano {mode}: {case}", lambda case=case: verify_row(s, case, start))
 
@@ -353,7 +373,8 @@ def bulk_upload(s, cases, path):
     expect(s.page.get_by_role("button", name="Viendo como: Abogado", exact=True)).to_be_visible()
     start = len(s.live)
     s.page.get_by_label("Subir archivo .xlsx, .xls o .csv", exact=True).set_input_files(str(path))
-    await_rows(s, cases, next_batches=True)
+    if not await_rows(s, cases, next_batches=True):
+        return
     for case in cases:
         s.run(f"Excel {path.name}, fila {case}", lambda case=case: verify_row(s, case, start, bulk=True))
     n = len(cases)
@@ -370,11 +391,18 @@ def open_menu(s):
 
 def click_links(s, selector, menu=False):
     source = s.page.url
+    secondary = False
     if menu:
         open_menu(s)
+        dialog = s.page.get_by_role("dialog", name="Menú principal", exact=True)
+        if dialog.count() and dialog.is_visible():
+            # :visible incluye enlaces cubiertos por el diálogo. Primero recorra
+            # el menú; después compruebe los otros enlaces con el menú cerrado.
+            selector = '#menu-principal nav a[href]:visible'
+            secondary = True
     else:
         expand_cards(s)
-    links = s.page.locator(selector).evaluate_all("els => els.map((e, i) => ({i, href:e.href, text:e.innerText}))")
+    links = s.page.locator(selector).evaluate_all("els => els.map(e => ({path:e.getAttribute('href'), href:e.href, text:e.innerText}))")
     s.check(bool(links), "Enlaces de navegación" if menu else "Fichas de primer nivel", f"{len(links)} enlaces encontrados")
     for link in links:
         if not s.internal(link["href"]):
@@ -385,7 +413,7 @@ def click_links(s, selector, menu=False):
                 open_menu(s)
             else:
                 expand_cards(s)
-            node = s.page.locator(selector).nth(link["i"])
+            node = s.page.locator(selector).and_(s.page.locator(f'[href={json.dumps(link["path"])}]')).first
             assert node.get_attribute("href"), "Enlace sin destino"
             with s.context.expect_page(timeout=15000) if node.get_attribute("target") == "_blank" else nullcontext() as popup:
                 node.click()
@@ -401,6 +429,8 @@ def click_links(s, selector, menu=False):
                 response.dispose()
         s.run(f"Clic: {link['text'].strip() or link['href']}", follow)
     s.go(source)
+    if secondary:
+        click_links(s, 'nav:not([aria-label="Principal"]) a[href]:visible')
 
 
 def expand_cards(s):

@@ -1,0 +1,5 @@
+ WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v20.11.1","pnpm":"10.33.2"})
+
+> web@0.1.0 lint C:\Users\FGN\02 Personal Claude Code Repositorio Sergio\12 Atalaya GovCol\web
+> eslint
+

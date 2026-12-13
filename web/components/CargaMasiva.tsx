@@ -9,6 +9,8 @@ import { lineaBase } from "@/lib/revisiones";
 import { cuentaDemo } from "@/lib/cuentas";
 import { claveCartera, estadoResultado, guardarCartera, novedadesResultado, urlSegura, type ResultadoConsulta } from "@/lib/cartera";
 import { DocumentosConsulta } from "./DocumentosConsulta";
+import { consultarCargaDirecta, resumenCarga } from '@/lib/carga-directa';
+import { restaurarCarga } from '@/lib/progreso-carga';
 
 const BOTON = "inline-flex min-h-fila items-center justify-center rounded-sello border border-control bg-hoja px-4 py-2 text-ui text-texto hover:bg-hoja-2 disabled:opacity-60";
 const USOS = ["Identifica el proceso; se consulta sin guiones.", "Nombre que usted verá en su cartera.", "Referencia privada guardada solo en este navegador.", "Se conserva como referencia; no se envían correos.", "Clasifica su cartera; no determina la fuente de consulta.", "Se guarda como referencia; no genera vencimientos.", "Se guarda como nota. Para calcular un vencimiento, confirme los datos en el tablero de términos.", "Observaciones privadas en este navegador."];
@@ -47,16 +49,17 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
       if (!/\.(xlsx|xls|csv)$/i.test(archivo.name)) throw new Error("Elija un archivo .xlsx, .xls o .csv.");
       if (archivo.size > 10 * 1024 * 1024) throw new Error("El archivo supera 10 MB. Divídalo en archivos más pequeños.");
       const nuevas = await leerEnSegundoPlano(await archivo.arrayBuffer(), /\.csv$/i.test(archivo.name));
-      try { localStorage.removeItem(claveCartera()+'.cola'); } catch { /* sin almacenamiento local */ }
       autoConsulta.current = true;
-      setFilas(nuevas); setResultados({});
+      const previos=Object.fromEntries(nuevas.filter(f=>resultados[f.radicado]&&!resultados[f.radicado].reservado).map(f=>[f.radicado,resultados[f.radicado]]));
+      localStorage.setItem(claveCartera()+'.cola',JSON.stringify({filas:nuevas,resultados:previos}));
+      setFilas(nuevas); setResultados(previos);
     } catch (e) { setMensaje(e instanceof Error ? e.message : "No se pudo leer el archivo."); }
     finally { setOcupado(false); }
   }
 
   useEffect(() => {
     const clave=claveCartera()+'.cola';
-    const restaurar=setTimeout(()=>{try{const c=JSON.parse(localStorage.getItem(clave)??'null');if(c?.filas)setFilas(c.filas);}catch{setMensaje('No se pudo restaurar la cola local.');}},0);
+    const restaurar=setTimeout(()=>{try{const c=restaurarCarga(localStorage.getItem(clave));if(c.filas.length){setFilas(c.filas);setResultados(c.resultados);setMensaje(`Carga restaurada: ${resumenCarga(c.filas.filter(f=>f.estado==='valida').map(f=>f.radicado),c.resultados)} Puede continuar las filas pendientes.`);}}catch{setMensaje('No se pudo restaurar la cola local.');}},0);
     let sinCola=false;let intentos=0;let consultando=false;let capacidadComprobada=false;
     async function refrescar() {
       if(sinCola||consultando||intentos>=24)return;
@@ -82,7 +85,7 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
     try {
       guardar();
       const clave=claveCartera()+'.cola';const anterior=JSON.parse(localStorage.getItem(clave)??'null');
-      if(!await hayColaDisponible()){localStorage.setItem(clave,JSON.stringify({filas}));await consultarDirecto();return;}
+      if(!await hayColaDisponible()){await consultarDirecto();return;}
       const token=anterior?.token??crypto.randomUUID();
       localStorage.setItem(clave,JSON.stringify({token,filas}));
       const r=await fetch('/api/consulta/cola',{method:'POST',headers:{'Content-Type':'application/json','x-cola-token':token},body:JSON.stringify({radicados:validas.map(f=>f.radicado)})});
@@ -94,33 +97,23 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
 
   // Modo directo: sin cola persistente configurada, el navegador consulta la tanda una a una (tres a la vez).
   async function consultarDirecto() {
-    const pendientes=validas.filter(f=>!consultados.has(f.radicado)).slice(0,limite);
-    setMensaje(`Consultando ${pendientes.length} procesos en la Rama Judicial. Puede tardar hasta un minuto por proceso.`);
-    const acumulado:Record<string,ResultadoConsulta>={...resultados};
-    let i=0;let suspendido=false;
-    async function trabajador(){
-      while(i<pendientes.length&&!suspendido){
-        const f=pendientes[i++];
-        setResultados(prev=>({...prev,[f.radicado]:{ok:false,pendiente:true,radicado:f.radicado,mensaje:'Consultando la Rama Judicial, puede tardar hasta un minuto'} as ResultadoConsulta}));
-        try{
-          const r=await fetch('/api/consulta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({radicado:f.radicado})});
-          const cuerpo=await r.json();
-          acumulado[f.radicado]={...cuerpo,radicado:f.radicado,ok:r.ok&&cuerpo.ok===true};
-          if(r.status===429){suspendido=true;acumulado[f.radicado].pendiente=true;}
-        }catch{acumulado[f.radicado]={ok:false,radicado:f.radicado,mensaje:'No se pudo consultar. Revise su conexión o consulte el portal oficial.'} as ResultadoConsulta;}
-        setResultados(prev=>({...prev,[f.radicado]:acumulado[f.radicado]}));
-      }
-    }
-    await Promise.all([trabajador(),trabajador(),trabajador()]);
+    setMensaje('Comprobando el cupo y consultando las filas pendientes.');
+    const progreso={...resultados};let guardado=true;
+    const carga=await consultarCargaDirecta(validas.map(f=>f.radicado),resultados,(radicado,resultado)=>{
+      progreso[radicado]=resultado;
+      setResultados(prev=>({...prev,[radicado]:resultado}));
+      try{localStorage.setItem(claveCartera()+'.cola',JSON.stringify({filas,resultados:Object.fromEntries(Object.entries(progreso).filter(([,r])=>!r.reservado))}));}
+      catch{guardado=false;}
+    },fetch,limite);
+    const acumulado=carga.resultados;
+    setResultados(acumulado);
     try{
       guardarCartera(validas.filter(f=>acumulado[f.radicado]&&!acumulado[f.radicado].reservado).map(f=>{
         const novedades=novedadesResultado(acumulado[f.radicado]);
         const base=historicas?lineaBase(novedades,new Date().toISOString().slice(0,10),cuentaDemo()?.id??'demostracion'):{novedades,bitacora:[]};
         return {radicado:f.radicado,datos:f.datos,resultado:acumulado[f.radicado],...base};
       }));
-      const terminados=validas.filter(f=>acumulado[f.radicado]&&!acumulado[f.radicado].pendiente);
-      const ok=terminados.filter(f=>acumulado[f.radicado].ok).length;
-      setMensaje(suspendido?'Se agotó el cupo de consultas. Las filas pendientes se conservan; intente más tarde.':`Listo: ${terminados.length} de ${validas.length} procesos procesados; ${ok} consultas respondidas y ${terminados.length-ok} sin respuesta. Revise el estado de cada fila.${validas.length>terminados.length?' Pulse de nuevo para consultar la siguiente tanda.':''}`);
+      setMensaje(carga.mensaje+(guardado?'':' No se pudo guardar el progreso en este navegador; exporte los resultados antes de salir.'));
     }catch{setMensaje('Se consultaron los procesos, pero no se pudo guardar la cartera en este navegador.');}
   }
 
@@ -144,6 +137,7 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
   return <div className="mt-6 min-w-0">
     <p className="text-ui text-texto">Consulta real en la Rama Judicial. Hasta {limite} consultas inmediatas y 300 procesos guardados por carga.</p>
     <p className="mt-2 text-meta text-texto-2">Puede importar cientos de filas. El servidor consulta una tanda y conserva el resto en cola. Solo se envían los radicados al consultar; los demás campos se guardan en su navegador.</p><p className="mt-2 text-meta text-texto-2">Disponibilidad: hasta 300 procesos por carga; la cola y las consultas dependen del servicio. Si la cola no está disponible, usted puede consultar la siguiente tanda desde esta pantalla.</p>
+    <p className="mt-2 text-meta text-texto-2">Al repetir un archivo se conservan los resultados recibidos y su fecha de consulta. Para obtener datos nuevos, use Iniciar nueva consulta. El cupo se restablece a medianoche, hora de Colombia.</p>
     <div className="mt-5 grid gap-6 lg:grid-cols-2">
       <div><Campo etiqueta="Pegue los radicados" ayuda="Uno por línea o separados por coma, con o sin guiones." como="textarea" id={id} rows={5} value={texto} disabled={ocupado} onChange={e => setTexto(e.target.value)} aria-describedby={`${id}-ayuda`} className="mt-2 w-full min-w-0 border border-control bg-hoja p-3 font-mono text-ui" /><button type="button" className={BOTON} disabled={ocupado || !texto.trim()} onClick={revisar}>Revisar radicados</button></div>
       <div><Campo etiqueta="Subir archivo .xlsx, .xls o .csv" id={`${id}-archivo`} type="file" accept=".xlsx,.xls,.csv" disabled={ocupado} onChange={e => void subir(e.target.files?.[0])} className="mt-2 min-h-fila w-full min-w-0 text-ui file:min-h-fila file:border file:border-control file:bg-hoja file:text-texto" /><p className="mt-2 text-meta text-texto-2">La columna radicado debe ser de texto para conservar los 23 dígitos. Se detecta por su encabezado, en la primera hoja que la contenga. CSV reparte las columnas como texto también al abrirlo en Excel. Verifique que Excel conserve los ceros iniciales.</p><div className="mt-3 flex flex-wrap gap-2"><button className={BOTON} onClick={() => descargar(plantilla(), "xlsx", "plantilla-atalaya")}>Plantilla .xlsx</button><button className={BOTON} onClick={() => descargar(plantilla(), "csv", "plantilla-atalaya")}>Plantilla .csv</button></div></div>
@@ -154,7 +148,7 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
     {filas.length ? <>
       <label className="mt-4 flex min-h-fila items-center gap-3 text-ui"><input type="checkbox" className="h-6 w-6" checked={historicas} onChange={e=>setHistoricas(e.target.checked)}/>Marcar actuaciones anteriores a hoy como históricas y revisadas. Se conserva el historial y queda registro en bitácora.</label>
       <p role="status" className="mt-6 text-ui font-semibold">{consultados.size} de {validas.length} consultados; {validas.length - consultados.size ? "los demás permanecen En cola, sujetos al cupo diario" : "no quedan procesos en cola"}. {filas.filter(f => f.estado === "error").length} filas con errores.</p>
-      <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => void consultar()} disabled={ocupado || !tanda.length} className={BOTON}>{ocupado ? "Consultando la Rama Judicial, puede tardar hasta un minuto" : `Consultar ${tanda.length} procesos`}</button><button onClick={guardar} disabled={ocupado || !validas.length} className={BOTON}>Guardar en mi cartera</button><button onClick={() => exportar("xlsx")} disabled={!validas.length} className={BOTON}>Exportar a Excel</button><button onClick={() => exportar("csv")} disabled={!validas.length} className={BOTON}>Exportar a CSV</button></div>
+      <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => void consultar()} disabled={ocupado || !tanda.length} className={BOTON}>{ocupado ? "Consultando la Rama Judicial, puede tardar hasta un minuto" : `Consultar ${tanda.length} procesos`}</button><button onClick={()=>{setResultados({});setMensaje("Listo para solicitar datos nuevos. Pulse Consultar.");try{localStorage.setItem(claveCartera()+".cola",JSON.stringify({filas}));}catch{setMensaje("No se pudo reiniciar la carga guardada.");}}} disabled={ocupado || !Object.keys(resultados).length} className={BOTON}>Iniciar nueva consulta</button><button onClick={guardar} disabled={ocupado || !validas.length} className={BOTON}>Guardar en mi cartera</button><button onClick={() => exportar("xlsx")} disabled={!validas.length} className={BOTON}>Exportar a Excel</button><button onClick={() => exportar("csv")} disabled={!validas.length} className={BOTON}>Exportar a CSV</button></div>
       <table className="tabla-carga mt-5 w-full table-fixed text-left text-meta"><caption className="py-2 text-left text-ui font-semibold">Vista previa y resultados por fila</caption><thead><tr>{["Fila / radicado", "Estado", "Despacho", "Última actuación", "Actuaciones / fuente"].map(c => <th key={c} className="border-b border-filete p-2">{c}</th>)}</tr></thead><tbody>{filas.map(f => <FilaResultado key={f.fila} fila={f} resultado={resultados[f.radicado]} />)}</tbody></table>
     </> : null}
     <p role="status" className="mt-4 text-ui">{mensaje}</p>
@@ -182,6 +176,7 @@ function UltimaActuacion({ resultado: r }: { resultado: ResultadoConsulta }) {
 function ActuacionesLote({ resultado: r, radicado }: { resultado: ResultadoConsulta; radicado: string }) {
   const actuaciones = r.actuaciones ?? [];
   return <>{r.totalActuaciones ?? "—"} · {r.fuente ?? "Pendiente"}
+    {r.consultado ? <p>Consultado: {fechaVisible(r.consultado)}</p> : null}
     {urlSegura(r.enlace) ? <a className="flex min-h-fila items-center" href={r.enlace} target="_blank" rel="noreferrer">Abrir portal oficial (otra pestaña)</a> : null}
     {actuaciones.length ? <details><summary className="min-h-fila cursor-pointer py-3">Ver actuaciones recibidas y documentos</summary>
       {(r.totalActuaciones ?? 0) > actuaciones.length ? <p>La fuente entregó {actuaciones.length} de {r.totalActuaciones} actuaciones. Revise las demás en el portal oficial.</p> : null}

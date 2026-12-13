@@ -4,7 +4,7 @@ const consultaReciente = crearConsultasRecientes();
 import { emparejarEstados } from "../../../lib/publicaciones";
 import { completarPaginas, radicadoCoincide } from "../../../lib/paginacion-consulta";
 import { oficial, ipCliente, leerCuerpoLimitado } from "../../../lib/seguridad-consulta";
-import { reservarCupoConfigurado } from "../../../lib/consulta-configurada";
+import { cupoDisponibleConfigurado, reservarCupoConfigurado } from "../../../lib/consulta-configurada";
 /*
   Consulta en vivo de un radicado contra la API de Croma (Rama Judicial).
   - No guarda nada: ni el radicado ni la respuesta.
@@ -13,6 +13,19 @@ import { reservarCupoConfigurado } from "../../../lib/consulta-configurada";
 */
 
 export const maxDuration = 60;
+
+export async function GET(request: Request) {
+  const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
+  try {
+    const disponible = process.env.CROMA_API_KEY ? cupoDisponibleConfigurado(ipCliente(request.headers)) : 0;
+    const mensaje = process.env.CROMA_API_KEY
+      ? 'Se agotó el cupo de consultas. Las filas pendientes se conservan; intente mañana.'
+      : 'La consulta en vivo no está habilitada. Las filas pendientes se conservan.';
+    return Response.json({ disponible, mensaje: disponible ? '' : mensaje }, { headers });
+  } catch {
+    return Response.json({ disponible: 0, mensaje: 'No se pudo verificar el cupo. Las filas pendientes se conservan; intente más tarde.' }, { headers });
+  }
+}
 
 const CROMA_URL = "https://api.croma.run/co/rama-judicial/cases-by-radicado/v1";
 

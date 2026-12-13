@@ -25,5 +25,9 @@ export function crearCupo(archivo: string, limiteDia: number, limiteIp: number) 
       db.exec("COMMIT"); return true;
     } catch (e) { db.exec("ROLLBACK"); throw e; }
   }
-  return { reservar, cerrar: () => db.close() };
+  function disponible(ip: string, dia = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date())) {
+    const sujeto = createHmac("sha256", sal).update(`${dia}:${ip}`).digest("hex");
+    return Math.max(0, Math.min(limiteDia - consumido(dia, "global"), limiteIp - consumido(dia, sujeto)));
+  }
+  return { reservar, disponible, cerrar: () => db.close() };
 }

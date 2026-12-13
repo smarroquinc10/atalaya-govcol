@@ -42,7 +42,14 @@ test('Entidad distingue asignación y filtro de dependencia',()=>{
   const {Entidad}=require('../components/Entidad.tsx');
   const html=render(contexto(React.createElement(Entidad,{vista:'procesos'}),'/entidad/procesos'));
   assert.match(html,/Dependencia de asignación<select/);
-  assert.equal((html.match(/>Dependencia<select/g)??[]).length,1);
+  const {load}=require('cheerio');const $=load(html);
+  for(const nombre of ['Dependencia','Filtrar por abogado']){
+   const label=$('label').filter((_,el)=>$(el).text().trim()===nombre);
+   assert.equal(label.length,1,`Etiqueta exacta: ${nombre}`);
+   const select=$('select').filter((_,el)=>$(el).attr('id')===label.attr('for'));
+   assert.equal(select.length,1);
+   assert.ok(select.find('option').length>1,`${nombre}: opciones disponibles`);
+  }
  } finally {React.useSyncExternalStore=original;}
 });
 const {AppRouterContext}=require('next/dist/shared/lib/app-router-context.shared-runtime');
