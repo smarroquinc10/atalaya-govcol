@@ -592,13 +592,45 @@ def real_cards(s, known):
         assert re.search(r"Juzgado|Tribunal|Consejo|Corte|Despacho", card.inner_text(), re.I), "Tarjeta sin despacho"
 
 
+def verificar_agenda_ancho(s, ancho):
+    s.page.set_viewport_size({"width": ancho, "height": 900})
+    grupo = s.page.get_by_role("group", name="Vista de agenda", exact=True)
+    expect(grupo.get_by_role("button", name="Lista", exact=True)).to_be_visible()
+    expect(grupo.get_by_role("button", name="Semana", exact=True)).to_be_visible()
+    grupo.get_by_role("button", name="Semana", exact=True).click()
+    if ancho <= 640:
+        expect(s.page.locator('[data-vista="lista"]')).to_be_visible()
+        expect(s.page.get_by_role("status").filter(has_text="Vista en lista por el tamaño de la pantalla")).to_be_visible()
+    grupo.get_by_role("button", name="Lista", exact=True).click()
+    expect(s.page.locator('[data-vista="lista"]')).to_be_visible()
+    medidas = s.page.evaluate("({scroll:document.documentElement.scrollWidth, ancho:innerWidth})")
+    assert medidas['scroll'] <= medidas['ancho'], f"Lista con desplazamiento horizontal: {medidas}"
+    for nodo in s.page.locator('.agenda-radicado, .agenda-enlace').all():
+        assert nodo.evaluate("""e => {
+            const r=document.createRange(); r.selectNodeContents(e);
+            const cajas=[...r.getClientRects()];
+            return new Set(cajas.map(c=>Math.round(c.top))).size === 1
+                && e.scrollWidth <= e.clientWidth + 1;
+        }"""), f"Texto partido o desbordado a {ancho}: {nodo.inner_text()}"
+    for nodo in s.page.locator('.agenda-tarjeta').all():
+        assert nodo.evaluate("""e => {
+            const s=getComputedStyle(e);
+            return s.overflowWrap === 'normal' && s.wordBreak === 'normal' && s.hyphens === 'none';
+        }"""), "La tarjeta permite partir palabras"
+
+
 def agenda(s):
     s.go("/agenda")
     expect(s.page.get_by_role("heading", name="Agenda", exact=True)).to_be_visible()
-    s.page.get_by_role("button", name="Lista", exact=True).click()
-    events = s.page.locator('main a[href*="/proceso/"]')
-    explanation = s.page.get_by_text(re.compile("No hay fechas publicadas en las actuaciones"))
-    assert events.count() or (explanation.count() and explanation.first.is_visible()), "Agenda vacía sin explicación"
+    anterior = s.page.viewport_size
+    try:
+        for ancho in (1280, 640, 320, 390):
+            verificar_agenda_ancho(s, ancho)
+        events = s.page.locator('.agenda-enlace')
+        explanation = s.page.get_by_text(re.compile("No hay (?:fechas publicadas en las actuaciones|eventos en esta semana)"))
+        assert events.count() or (explanation.count() and explanation.first.is_visible()), "Agenda vacía sin explicación"
+    finally:
+        s.page.set_viewport_size(anterior)
 
 
 def errores_linea_fases(nodos, por_confirmar):

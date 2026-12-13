@@ -84,7 +84,7 @@ test('la agenda distingue audiencias y vencimientos también en su nombre accesi
  const {AgendaConsolidada}=cargar('components/AgendaConsolidada.tsx',{
   './CarteraLocal':{useCartera:()=>({procesos:[{radicado,datos:{},novedades:[],resultado:{actuaciones:[{tipo:'Audiencia',fechaEvento:'2026-12-01'},{tipo:'Traslado',finTermino:'2026-12-02'}]}}],error:''})},
   './SesionCuenta':{useCuenta:()=>null},'./AudienciasConsulta':{AudienciasConsulta:()=>null},
-  '@/lib/fechas':{hoyBogota:()=> '2026-12-13'},
+  '@/lib/fechas':{hoyBogota:()=> '2026-12-03'},
  });
  const vista=html(AgendaConsolidada);
  assert.match(vista,/aria-label="Traslado · [^"]*Vencido/);
