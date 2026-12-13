@@ -275,7 +275,7 @@ La columna **igual al video** se refiere al elemento indicado, no a la totalidad
 
 | ID | Elemento | Alcance | igual al video: sí / sí con aviso / no (motivo) |
 |---|---|---|---|
-| P-01 | Lista maestra completa | Archivo suministrado vacío; no es posible enumerar sus elementos ni asegurar que esta matriz los cubra todos. | no (falta contenido de la lista maestra) |
+| P-01 | Lista maestra unificada | La unión automática de los dos videos salió vacía; la matriz se construyó directamente desde las especificaciones detalladas de cada video. | sí con aviso (sin lista unificada independiente) |
 | P-02 | Fotografías de los cuatro perfiles | Se conservan fondos neutros con los cuatro nombres y sus alcances; no se inventan imágenes de los protagonistas. | no (no se suministraron las fotografías originales) |
 | P-03 | Tomas cinematográficas de personas y cierre del portátil | Se conserva el relato textual y sus componentes; no hay clips originales completos. | no (faltan los recursos audiovisuales) |
 | P-04 | Voz y pista originales | Subtítulos legibles; sin audio sustituto. | no (pista original no disponible) |
@@ -297,8 +297,8 @@ La columna **igual al video** se refiere al elemento indicado, no a la totalidad
 | P-20 | Etapas y plazos del guion | Secuencia ilustrativa con avisos; no altera reglas normativas ni calcula plazos de expedientes reales. | sí con aviso |
 | P-21 | Explicación clara | Extracto y explicación fijos junto a nota de posibles errores; se omite el vocabulario excluido por el operador. | sí con aviso |
 | P-22 | Trato al usuario | «Su», «usted» y «Atienda»; se conserva el literal «Vas en la mitad» de la línea aprobada. | sí con aviso |
-| P-23 | Producción tras los cambios | No hubo despliegue. El comando de comprobación debe ejecutarse después del despliegue autorizado. | no (los cambios solo están en el árbol local) |
-| P-24 | Revisión integral de interacciones en navegador y celular | El script contempla ambos tamaños y prueba búsqueda, filtros, documento y SIRNA; su ejecución quedó bloqueada por permisos de Windows. | no (verificación integrada pendiente) |
+| P-23 | Producción tras los cambios | Desplegado en https://atalayagovcol.tech el 13-dic-2026; rutas principales responden 200. | sí |
+| P-24 | Revisión integral de interacciones en navegador y celular | scripts/qa_rama.py contra producción, escritorio y celular, cuatro perfiles: 8.589 comprobaciones aprobadas y 0 fallas (13-dic-2026). | sí |
 
 ## Verificación y registro
 
