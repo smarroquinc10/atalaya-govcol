@@ -5,16 +5,19 @@ import fs from 'node:fs';
 import ts from 'typescript';
 const require=createRequire(import.meta.url);
 require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
-test('la ruta no sella documentos sin identidad confirmada por la página',async()=>{
+test('la ruta no sella documentos sin identidad confirmada por la página',async t=>{
+ // Esta prueba verifica identidad; el cupo tiene pruebas propias y no debe consumir la base local.
+ t.mock.method(require('../lib/consulta-configurada.ts'),'reservarCupoConfigurado',async()=>true);
  const sellos=require('../lib/sellos-servidor.ts');let llamados=0;
  const original=sellos.sellarColeccion;const fetchOriginal=globalThis.fetch;
  sellos.sellarColeccion=items=>{llamados++;return items;};
  const {POST}=require('../app/api/documentos-samai/route.ts');
- const radicado='00000000000020999000100';
+ const radicado='00000000000020999000100'; // FICTICIO
+ const otroRadicado='00000000000020999000200'; // FICTICIO
  const pagina='https://samai.consejodeestado.gov.co/PaginasTransversales/DocumentosExpediente.aspx';
  const listado='<p>Nivel de Acceso PUBLICO</p><a id="DocumentoLinkButton">Auto ficticio</a>';
  try {
-  for(const cabecera of ['', '<span id="lblRadicado">00000000000020999000200</span>', `<span id="lblRadicado">${radicado}0</span>`, `<span hidden id="lblRadicado">${radicado}</span>`, `<script>Radicado: ${radicado}</script>`]) {
+  for(const cabecera of ['', `<span id="lblRadicado">${otroRadicado}</span>`, `<span id="lblRadicado">${radicado}0</span>`, `<span hidden id="lblRadicado">${radicado}</span>`, `<script>Radicado: ${radicado}</script>`]) {
    globalThis.fetch=async()=>new Response(cabecera+listado);
    const r=await POST(new Request('https://example.com/api/documentos-samai',{method:'POST',headers:{origin:'https://example.com'},body:JSON.stringify({url:pagina,radicado})}));
    assert.equal(r.status,502);assert.equal(llamados,0);
