@@ -1,4 +1,3 @@
-import { PrimerRecorrido } from "@/components/Recorrido";
 import { BarraAccesibilidad } from "@/components/BarraAccesibilidad";
 import { INICIO_ACCESIBILIDAD } from "@/lib/accesibilidad";
 import { rootMetadata } from "@/lib/seo";
@@ -63,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </p>
         <Suspense fallback={<div className="h-14" aria-label="Cargando navegación" />}><Navegacion /></Suspense>
         <main id="contenido" className="flex-1">
-          <PrimerRecorrido />
+
           <Suspense fallback={children}><SesionCuenta>{children}</SesionCuenta></Suspense>
         </main>
         <Pie />
