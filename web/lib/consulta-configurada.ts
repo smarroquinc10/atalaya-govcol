@@ -12,8 +12,22 @@ export function servicioConfigurado() {
   });
 }
 
+// Cupo en memoria de la instancia: respaldo para la demostración cuando no hay base persistente.
+const memoria = new Map<string, number>();
+function reservarEnMemoria(ip: string, n: number): boolean {
+  const dia = new Date().toISOString().slice(0, 10);
+  const limiteDia = limiteConfigurado(process.env.ATALAYA_LIMITE_DIA, 150);
+  const limiteIp = limiteConfigurado(process.env.ATALAYA_LIMITE_IP, 40);
+  for (const k of memoria.keys()) if (!k.startsWith(dia)) memoria.delete(k);
+  const kDia = `${dia}|total`, kIp = `${dia}|${ip}`;
+  const total = memoria.get(kDia) ?? 0, propio = memoria.get(kIp) ?? 0;
+  if (total + n > limiteDia || propio + n > limiteIp) return false;
+  memoria.set(kDia, total + n); memoria.set(kIp, propio + n);
+  return true;
+}
+
 export async function reservarCupoConfigurado(ip: string, n: number) {
-  if (process.env.NODE_ENV === "production" && !process.env.ATALAYA_CUPO_DB) throw new Error("Cupo persistente no configurado");
+  if (!process.env.ATALAYA_CUPO_DB && (process.env.NODE_ENV === "production" || process.env.VERCEL)) return reservarEnMemoria(ip, n);
   const cupo = crearCupo(process.env.ATALAYA_CUPO_DB ?? resolve(".atalaya", "cupo.sqlite"), limiteConfigurado(process.env.ATALAYA_LIMITE_DIA, 20), limiteConfigurado(process.env.ATALAYA_LIMITE_IP, 20));
   try { return await cupo.reservar(ip, n); } finally { cupo.cerrar(); }
 }
