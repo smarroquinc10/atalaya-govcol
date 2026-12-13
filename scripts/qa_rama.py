@@ -696,12 +696,25 @@ def validar_evidencia_video(item, visibles):
     assert not item['aviso'] or any(n['aviso'] for n in coincidencias), f"{item['id']}: falta aviso junto al elemento"
 
 
+def trazo_video_visible(nodo):
+    """Un trazo horizontal puede pintarse aunque su caja tenga alto cero."""
+    return nodo.evaluate("""e => {
+        if (!(e instanceof SVGPathElement)) return false;
+        const estilo = getComputedStyle(e);
+        const caja = e.getBoundingClientRect();
+        return e.getClientRects().length > 0 && (caja.width > 0 || caja.height > 0)
+            && estilo.visibility === 'visible' && estilo.display !== 'none'
+            && estilo.stroke !== 'none' && parseFloat(estilo.strokeWidth) > 0
+            && e.getTotalLength() > 0;
+    }""")
+
+
 def evidencia_video(page, item):
     visibles = []
     for nodo in page.locator(item['selector']).all():
-        if nodo.is_visible():
+        if nodo.is_visible() or trazo_video_visible(nodo):
             avisos = nodo.locator('.v-aviso')
-            visibles.append({'texto': ' '.join(nodo.inner_text().split()),
+            visibles.append({'texto': ' '.join(nodo.inner_text().split()) if item['texto'] else '',
                              'aviso': any(aviso.is_visible() for aviso in avisos.all())})
     validar_evidencia_video(item, visibles)
 

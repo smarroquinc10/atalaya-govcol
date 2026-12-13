@@ -1,9 +1,10 @@
-"""Regresiones de qa_video2, con componentes reales y sin leer archivos .env.
+"""Regresiones de qa_video2 y qa_video3, sin leer archivos .env.
 
 Ejecutar desde la raíz: python -m pytest web/tests/test_qa_video_browser.py
 Los SVG se comprueban como gráficos; inner_text solo admite HTMLElement.
 """
 import json
+import ast
 from pathlib import Path
 import subprocess
 
@@ -11,6 +12,66 @@ import pytest
 from playwright.sync_api import expect, sync_playwright
 
 WEB = Path(__file__).resolve().parents[1]
+
+
+def verificar_video(page, selector, minimo=1, texto=''):
+    tree = ast.parse((WEB.parent / 'scripts/qa_rama.py').read_text(encoding='utf-8'))
+    nombres = {'evidencia_video', 'validar_evidencia_video', 'trazo_video_visible'}
+    nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in nombres]
+    namespace = {}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), '<qa_video>', 'exec'), namespace)
+    namespace['evidencia_video'](page, {
+        'id': 'regresion-svg', 'selector': selector, 'minimo': minimo,
+        'texto': texto, 'aviso': False,
+    })
+
+
+def test_verificador_real_acepta_marca_y_los_seis_pulsos(page, contenido):
+    page.set_content(contenido['presentacion'])
+    verificar_video(page, '.v-marca svg[aria-label="Atalaya GovCol"]')
+    verificar_video(page, '.v-conexiones path.v-pulso', minimo=6)
+
+
+def test_grafico_sin_requisito_de_texto_no_usa_inner_text():
+    class Grafico:
+        def is_visible(self):
+            return True
+
+        def inner_text(self):
+            raise TypeError('Node is not an HTMLElement')
+
+        def locator(self, selector):
+            return Lista([])
+
+    class Lista:
+        def __init__(self, nodos):
+            self.nodos = nodos
+
+        def all(self):
+            return self.nodos
+
+    class Pagina:
+        def locator(self, selector):
+            return Lista([Grafico()])
+
+    verificar_video(Pagina(), 'svg')
+
+
+def test_verificador_rechaza_graficos_ocultos_y_texto_html_oculto(page, contenido):
+    page.set_content(contenido['presentacion'])
+    page.locator('.v-conexiones').evaluate("e => e.style.display = 'none'")
+    with pytest.raises(AssertionError, match='faltan elementos visibles'):
+        verificar_video(page, '.v-conexiones path.v-pulso', minimo=6)
+    page.set_content('<p>Visible<span hidden>Secreto</span></p>')
+    with pytest.raises(AssertionError, match='falta texto'):
+        verificar_video(page, 'p', texto='Secreto')
+
+
+def test_verificador_exige_los_seis_pulsos(page, contenido):
+    page.set_content(contenido['presentacion'])
+    page.locator('.v-conexiones path.v-pulso').first.evaluate('e => e.remove()')
+    with pytest.raises(AssertionError, match='faltan elementos visibles'):
+        verificar_video(page, '.v-conexiones path.v-pulso', minimo=6)
 
 
 @pytest.fixture(scope="module")
