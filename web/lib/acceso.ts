@@ -6,6 +6,7 @@ export const nombreRol=(rol:string)=>NOMBRES[rol] ?? 'Perfil no habilitado';
 export function tienePermiso(rol:string,accion:string):boolean {return Boolean((matriz as Record<string,Record<string,string>>)[rol]?.[accion]);}
 export function rutaInicial(rol:string):string {return rol==='entidad_admin'?'/entidad':rol==='despacho_judicial'?'/despacho':'/bandeja';}
 const reglas:Record<string,(rol:string)=>boolean>={
+ '/resumen':r=>['abogado','entidad_admin','despacho_judicial'].includes(r),
  '/entidad':r=>r==='entidad_admin',
  '/cartera':()=>true,'/bandeja':r=>r==='abogado','/registrar':()=>true,
  '/terminos':r=>r==='abogado','/agenda':()=>true,'/despacho':r=>r==='despacho_judicial',

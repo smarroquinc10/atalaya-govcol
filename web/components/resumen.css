@@ -1,0 +1,38 @@
+.resumen-panel { container-type: inline-size; margin-block: 1.5rem; }
+.resumen-composicion, .resumen-graficos { display: grid; gap: 1.25rem; align-items: start; }
+.resumen-tarjeta { background: var(--hoja); border-top: 3px solid var(--marca-noche); padding: 1.5rem; min-width: 0; }
+.resumen-tarjeta h2, .resumen-tarjeta h3 { font-family: var(--font-display); font-weight: 600; margin-bottom: 1rem; font-size: 1.35rem; }
+.resumen-tarjeta svg { display: block; width: 100%; height: auto; }
+.resumen-tarjeta svg text { fill: var(--texto); font-family: var(--font-sans); font-size: 16px; }
+.resumen-tarjeta svg .resumen-total { font-size: 42px; font-weight: 600; }
+.resumen-fuentes { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 1.25fr); gap: 1rem; align-items: center; }
+.resumen-fuentes li { display: grid; grid-template-columns: 1rem 1fr auto; gap: .65rem; align-items: center; margin-block: .8rem; overflow-wrap: anywhere; }
+.resumen-cuadro { width: 1rem; height: 1rem; border-radius: 3px; }
+.resumen-prioridades ol { display: grid; gap: 1rem; list-style: none; padding: 0; }
+.resumen-prioridades li { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; border: 1px solid var(--filete); padding: 1rem; border-radius: 5px; }
+.resumen-prioridades li[data-primero=true] { border: 2px solid var(--atencion-grafico); margin-top: .75rem; padding-top: 1.75rem; }
+.resumen-primero { position: absolute; right: .5rem; top: -1rem; background: var(--marca-ambar); color: var(--marca-noche); border-radius: 2rem; padding: .2rem .75rem; font-weight: 600; }
+.resumen-prioridades a { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
+.resumen-radicado { font-family: var(--font-mono); font-size: .85rem; overflow-wrap: anywhere; }
+.resumen-panel a, .resumen-pagina select { min-height: 44px; display: inline-flex; align-items: center; overflow-wrap: anywhere; max-width: 100%; }
+.resumen-panel p { margin-block: .5rem; }
+.resumen-tiempos { margin-top: 1.25rem; }
+.resumen-indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 1rem; margin-block: 1.5rem; }
+.resumen-indicadores div { border-left: 3px solid var(--filete); padding-left: .75rem; }
+.resumen-indicadores dd { font-size: 1.75rem; font-weight: 600; }
+.resumen-tiempos-lista > li { padding-block: 1rem; border-top: 1px solid var(--filete); }
+.resumen-tiempos-lista dl { display: grid; gap: 1rem; }
+.resumen-tiempos-lista dt { color: var(--texto-2); }
+.resumen-nota { color: var(--texto-2); }
+.resumen-tabla { overflow-x: auto; }
+.resumen-tabla table { width: 100%; border-collapse: collapse; }
+.resumen-tabla th, .resumen-tabla td { padding: .75rem; border-bottom: 1px solid var(--filete); text-align: left; }
+@container (min-width: 48rem) {
+  .resumen-composicion { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .resumen-tiempos-lista dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (max-width: 24rem) {
+  .resumen-tarjeta { padding: 1rem; }
+  .resumen-fuentes { grid-template-columns: 1fr; }
+  .resumen-fuentes svg { max-width: 12rem; margin-inline: auto; }
+}

@@ -15,7 +15,7 @@ import {fechaHora} from '@/lib/formato';
 import {useCartera} from './CarteraLocal';
 function escuchar(fn:()=>void){window.addEventListener('storage',fn);window.addEventListener('atalaya-cartera',fn);return()=>{window.removeEventListener('storage',fn);window.removeEventListener('atalaya-cartera',fn);};}
 function snapshot(){try{return JSON.stringify(leerEntidades());}catch{return 'error';}}
-function useEntidades(){const texto=useSyncExternalStore(escuchar,snapshot,()=> '[]');return useMemo(()=>{try{return {estados:parsearEntidades(texto),error:''};}catch{return {estados:[] as EstadoEntidad[],error:'No se pudieron leer las entidades guardadas.'};}},[texto]);}
+export function useEntidades(){const texto=useSyncExternalStore(escuchar,snapshot,()=> '[]');return useMemo(()=>{try{return {estados:parsearEntidades(texto),error:''};}catch{return {estados:[] as EstadoEntidad[],error:'No se pudieron leer las entidades guardadas.'};}},[texto]);}
 export function RotuloDependencia(){const c=useCuenta();const {estados}=useEntidades();if(c?.rol!=='abogado')return null;return estados.flatMap(s=>dependenciasVisibles(s,c)).map(d=><p key={d.id}>Dependencia: {d.nombre}</p>);}
 type Cambiar=(operacion:(s:EstadoEntidad)=>EstadoEntidad)=>void;
 export function Entidad({vista='resumen'}:{vista?:'resumen'|'dependencias'|'procesos'}){
