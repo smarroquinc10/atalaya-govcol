@@ -16,7 +16,7 @@ const CONTENIDO: Record<Perfil, { texto: string[]; acciones: { texto: string; hr
   abogado: {
     texto: [
       "Aquí ve lo que publican la Rama Judicial, SAMAI y las Publicaciones Procesales sobre sus procesos.",
-      "Verde: plazo al día. Amarillo: plazo por vencerse. Rojo: plazo vencido.",
+      "Los colores son una referencia según las fechas publicadas. Confirme los términos en el expediente oficial.",
     ],
     acciones: [
       { texto: "Suba sus radicados", href: "/registrar#varios" },
@@ -27,7 +27,7 @@ const CONTENIDO: Record<Perfil, { texto: string[]; acciones: { texto: string; hr
   despacho: {
     texto: [
       "Aquí ve los procesos de su despacho.",
-      "Puede comprobar en SIRNA, el registro de abogados, el nombre del abogado y su correo.",
+      "Puede abrir SIRNA para revisar la información profesional del abogado. El correo y su participación en el proceso se confirman por separado.",
     ],
     acciones: [
       { texto: "Vea los procesos del despacho", href: "/despacho" },

@@ -31,7 +31,7 @@ const PASOS = [
     titulo: "Atalaya conserva cada novedad",
     texto: "Todas las novedades se muestran con su fuente y sus anexos. Si las fuentes entregan versiones distintas de una actuación, se conservan ambas. Los filtros permiten localizar actuaciones sin eliminar las demás.",
     href: "/bandeja",
-    enlace: "Ver la bandeja y el ejemplo del 11 de diciembre de 2026",
+    enlace: "Ver Mis procesos",
   },
   {
     titulo: "Le informa solo lo que cambió",
@@ -51,8 +51,8 @@ export default function ComoFunciona() {
             Consulte sus procesos y revise cada fuente.
           </h1>
           <p className="mt-6 max-w-[38rem] text-titulo-3 text-noche-texto-2">
-            Atalaya reúne en una bandeja las consultas que usted solicita. Cada ficha conserva su fuente. Los ejemplos de avisos por correo son ficticios:
-            esta versión no accede a su buzón ni recibe correos reenviados.
+            Atalaya reúne en una bandeja las consultas que usted solicita. Cada ficha conserva su fuente.
+            Esta versión no accede a su buzón ni recibe correos reenviados.
           </p>
           <div className="mt-12">
             <FiguraComoFunciona />

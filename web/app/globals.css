@@ -445,6 +445,8 @@ html, body { max-width: 100%; overflow-x: clip; }
 .tablero-profesional button:disabled { opacity: .65; cursor: default; }
 .tablero-profesional :is(button, a, input, summary):focus-visible { outline: 3px solid #17458c; outline-offset: 3px; }
 .tablero-profesional button[aria-pressed="true"] { outline: 3px solid #202b36; outline-offset: 2px; }
+.tablero-profesional .boton-filtro[aria-pressed="true"] { background: var(--color-texto-titular); color: var(--color-hoja); outline-color: var(--color-texto-titular); }
+.tablero-profesional select { min-height: 48px; padding: 10px; }
 .acciones-proceso { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
 .plazo-proceso { font-weight: 600; padding: 8px; }
 .plazo-proceso[data-plazo="vencidos"] { color: #801c19; background: #fde7e6; }

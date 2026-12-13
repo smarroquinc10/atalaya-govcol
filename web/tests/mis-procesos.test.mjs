@@ -91,7 +91,7 @@ test('Abogado y Despacho comparten plazos, lenguaje y fuentes; sin filtros de je
      sesion.useCuenta=()=>({rol,codigoDespacho:'110013103012'});
      const html=render(React.createElement(TableroProfesional));
      for(const texto of ['Vencidos · 0','Por vencerse · 0','Al día · 0','Sin dato · 1','Buscar por radicado, parte o juzgado','12 de diciembre de 2026','Correo, SGDE y SIUGJ: no se consultan automáticamente']) assert.ok(html.includes(texto),texto);
-     assert.doesNotMatch(html,/<select|type="checkbox"|Sin consulta exitosa registrada|Sin hora de consulta|Activo requiere|2026-12-13T|8 fases/);
+     assert.doesNotMatch(html,/type="checkbox"|Sin consulta exitosa registrada|Sin hora de consulta|Activo requiere|2026-12-13T|8 fases/);
      assert.match(html,rol==='abogado'?/>Mis procesos</:/>Despacho</);
    }
    cartera.useCartera=()=>({procesos:[],error:'No se pudo leer la cartera.'});
@@ -105,4 +105,63 @@ test('búsqueda acepta radicado con separadores; el plazo más reciente reemplaz
  proceso.resultado.actuaciones.push({fecha:'2026-12-12',finTermino:'2026-12-30'});
  assert.equal(plazoProceso(proceso,'2026-12-12').id,'al_dia');
  assert.equal(filtrarPorPlazo([proceso],'','11001-31-03-012-2025-90456-00','2026-12-12').length,1);
+});
+
+test('bandeja combina hoy, pendientes, especialidad y fuente sin confundir consulta con actuación',()=>{
+ const {filtrarBandeja,resumenBandeja}=require('../lib/bandeja.ts');
+ const a=p('11001310301220259045600');a.datos.alias='Audiencia de María';a.datos['tipo de proceso']='civil';
+ a.resultado.fuente='CPNU';a.resultado.consultado='2026-12-13T01:00:00Z';
+ a.novedades=[{id:'1',tipo:'Auto fija fecha de audiencia',fecha:'2026-12-12',fuente:'CPNU',revisada:false}];
+ const b=p('11001310301220259045700');b.datos['tipo de proceso']='laboral';b.resultado.fuente='SAMAI'; // FICTICIO
+ b.resultado.consultado=a.resultado.consultado;b.novedades=[{id:'2',tipo:'Sentencia',fecha:'2026-12-11',fuente:'SAMAI',revisada:true}];
+ const filtros={hoy:true,noRevisados:true,especialidad:'civil',fuente:'CPNU'};
+ assert.deepEqual(filtrarBandeja([a,b],filtros,'2026-12-12'),[a]);
+ assert.equal(filtrarBandeja([a,b],{...filtros,fuente:'SAMAI'},'2026-12-12').length,0);
+ assert.equal(resumenBandeja([a,b],'2026-12-12').hoy,1);
+ assert.equal(resumenBandeja([a,b],'2026-12-12').pendientes,1);
+ assert.deepEqual(resumenBandeja([a,b],'2026-12-12').tipos,[['civil',1],['laboral',1]]);
+ const {filtrarPorPlazo}=require('../lib/mis-procesos.ts');
+ assert.deepEqual(filtrarPorPlazo([a,b],'','AUTO FIJA','2026-12-12'),[a]);
+ a.novedades[0].fecha='2026-12-13T01:00:00Z';
+ assert.equal(resumenBandeja([a],'2026-12-12').hoy,1);
+ a.novedades[0].fecha='Fecha no publicada';
+ assert.equal(resumenBandeja([a],'2026-12-12').hoy,0);
+});
+
+test('ficha muestra metadatos, procedencia y regreso; nunca inventa especialidad civil',()=>{
+ const {CabeceraFicha}=require('../components/CabeceraFicha.tsx');
+ const html=render(React.createElement(CabeceraFicha,{proceso:p('11001310301220259045600')}));
+ for(const texto of ['Volver a la bandeja','Copiar radicado','Clase de proceso','Especialidad','Sin dato en la fuente','Fuentes de este proceso']) assert.ok(html.includes(texto),texto);
+ assert.doesNotMatch(html,/>civil</);
+});
+
+test('sello expone huella completa y alcance sin garantía probatoria',()=>{
+ const {SelloCaptura}=require('../components/SelloCaptura.tsx');
+ const huella='a'.repeat(64);
+ const html=render(React.createElement(SelloCaptura,{sello:{capturado:'2026-12-12T12:00:00Z',huella,fuente:'CPNU',url:'https://consultaprocesos.ramajudicial.gov.co/'}}));
+ for(const texto of ['Sello de procedencia','SHA-256',huella,'no acredita','CPNU']) assert.ok(html.includes(texto),texto);
+});
+
+test('URL del video explica su carácter ilustrativo y ofrece consulta pública',()=>{
+ const Pagina=require('../app/proceso/tutela-cartagena-003/page.tsx').default;
+ const html=render(React.createElement(Pagina));
+ assert.match(html,/El proceso del video era ilustrativo/);
+ assert.match(html,/href="\/consulta"/);
+ assert.doesNotMatch(html,/Marta Demo|90021|EPS Ficticia/);
+});
+
+test('despacho ofrece revisión manual, sin fingir verificación del correo',()=>{
+ const {RevisionSirna}=require('../components/RevisionSirna.tsx');
+ const html=render(React.createElement(RevisionSirna));
+ assert.match(html,/id="sirna"/);assert.match(html,/Verificar correo entrante/);
+ assert.match(html,/no verifica al remitente/);assert.match(html,/https:\/\/sirna.ramajudicial.gov.co/);
+ assert.doesNotMatch(html,/Verificado por SIRNA|example.com/);
+});
+
+test('actuación conserva texto literal, ayuda de lectura y documentos de todas las filas',()=>{
+ const {LineaTiempo}=require('../components/LineaTiempo.tsx');
+ const proceso=p('11001310301220259045600');
+ proceso.resultado.actuaciones=[{orden:1,tipo:'Sentencia',fecha:'2026-12-12',anotacion:'Decisión literal publicada',conDocumentos:false}];
+ const html=render(React.createElement(LineaTiempo,{proceso}));
+ for(const texto of ['Texto del despacho','Decisión literal publicada','Explicación en lenguaje claro','El despacho publicó una sentencia.','Documentos y anexos']) assert.ok(html.includes(texto),texto);
 });

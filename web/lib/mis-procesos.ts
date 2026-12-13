@@ -60,7 +60,7 @@ function prioridad(p: ProcesoLocal, hoy: string) {
 export function filtrarPorPlazo(procesos: ProcesoLocal[], plazo: Plazo | '', buscar: string, hoy: string) {
   const consulta = normalizarBusqueda(buscar).trim();
   return procesos.filter(p => {
-    const texto = [p.radicado, p.datos.alias, p.resultado?.despacho, ...Object.values(p.datos), ...(p.resultado?.partes ?? []).map(a => a.nombre)].join(' ');
+    const texto = [p.radicado, p.datos.alias, p.resultado?.despacho, ...Object.values(p.datos), ...(p.resultado?.partes ?? []).map(a => a.nombre), ...p.novedades.map(n => `${n.tipo} ${n.anotacion ?? ''}`), ...(p.resultado?.actuaciones ?? []).map(a => `${a.tipo ?? ''} ${a.anotacion ?? ''}`)].join(' ');
     return (!plazo || plazoProceso(p, hoy).id === plazo) && coincideBusqueda(consulta, [texto]);
   }).sort((a, b) => prioridad(a, hoy) - prioridad(b, hoy));
 }
