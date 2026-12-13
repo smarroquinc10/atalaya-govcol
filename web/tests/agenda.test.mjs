@@ -51,7 +51,7 @@ test('una nueva visita recupera Semana y mantiene Lista cuando no cabe',()=>{
 });
 test('tarjeta conserva radicado completo agrupado, hora, despacho y enlace corto sin fecha repetida',()=>{
  const h=preparar();const tree=nodos(h.mod.TarjetaAgenda({e:evento,semana:false,hoy:'2026-12-02',despacho:'Despacho de prueba',anotacion:'Se fija fecha para la audiencia inicial.'}));
- assert.equal(tree.find(n=>n.props?.className==='agenda-radicado').props.children,'00000 31 03 000 2026 90001 00');
+ assert.equal(tree.find(n=>n.props?.className==='agenda-radicado').props.children,'00000 31 03 000 2026 90001 00'); // FICTICIO
  assert.equal(tree.find(n=>n.props?.className==='agenda-literal').props.children,'Se fija fecha para la audiencia inicial.');
  assert.equal(tree.find(n=>n.props?.className==='agenda-enlace').props.children,'Ver proceso');
  assert.equal(tree.find(n=>n.props?.className==='agenda-hora').props.children,'Todo el día');
