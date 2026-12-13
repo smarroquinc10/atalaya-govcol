@@ -1,26 +1,34 @@
 "use client";
-import { fechaHora as fechaVisible } from "@/lib/formato";
+import {useSyncExternalStore} from 'react';
+import {fechaHora as fechaVisible} from '@/lib/formato';
+import {enlacePublicaciones,coincidenciaDocumento} from '@/lib/publicaciones';
+import {oficial} from '@/lib/seguridad-consulta';
+import {despachoDocumental,cargarDocumentos,claveDocumental,escucharDocumentos,verDocumentos,SIN_DOCUMENTOS,type PedidoDocumental,type DocumentoPublicado,type EstadoPublicado} from '@/lib/documentos-ficha';
 import {SelloCaptura} from './SelloCaptura';
-import type {ActuacionConsulta} from '@/lib/cartera';
-import { useState } from 'react';
-import { enlacePublicaciones } from '@/lib/publicaciones';
-import { oficial } from '@/lib/seguridad-consulta';
-interface Estado { avisoSello?:string; sello?:ActuacionConsulta["sello"]; url:string; titulo:string; numero:string; fechaEstado:string|null; fechaPublicacion:string|null; nota:string; documentos:{avisoSello?:string;sello?:ActuacionConsulta["sello"];nombre:string;url:string;fecha:string|null}[] }
-export function PublicacionesConsulta({radicado,fecha,codigoDespacho}:{radicado:string;fecha:string;codigoDespacho?:string|null}) {
-  const [estados,setEstados]=useState<Estado[]>([]);const [mensaje,setMensaje]=useState('');const [ocupado,setOcupado]=useState(false);
-  // Un despacho desconocido no se reemplaza silenciosamente por el de origen.
-  const despacho=codigoDespacho && /^\d{12}$/.test(codigoDespacho)?codigoDespacho:null;
-  async function consultar() {
-    setOcupado(true);setMensaje('Consultando estados y anexos del despacho…');
-    try {
-      const r=await fetch('/api/publicaciones',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({radicado,fecha,despacho})});
-      const d=await r.json();if(!r.ok)throw Error(d.mensaje);
-      setEstados(d.estados);setMensaje((d.avisoSello?`${d.avisoSello}. `:'')+(d.parcial?`${d.mensaje} Consulta: ${fechaVisible(d.consultado)}`:d.estados.length?`Consulta: ${fechaVisible(d.consultado)}`:`Este despacho no tiene publicaciones para esta búsqueda. Consulta: ${fechaVisible(d.consultado)}`));
-    } catch {setMensaje('No se pudo leer; abrir en fuente oficial');} finally {setOcupado(false);}
-  }
-  return <div className="mt-3 border-t border-filete pt-3">
-    {despacho?<button className="enlace-tactil" disabled={ocupado} onClick={()=>void consultar()}>Ver estado y anexos</button>:<p>No se informó el código del despacho actual; seleccione el despacho vigente en el portal oficial.</p>}
-    <a className="enlace-tactil" href={enlacePublicaciones(despacho??'',fecha)} target="_blank" rel="noreferrer">Abrir Publicaciones Procesales · buscar {radicado.slice(12,16)}-{radicado.slice(16,21)}</a>
-    <p role="status">{mensaje}</p>{estados.map((e,i)=><section key={i}><h4>Documentos del estado No. {e.numero} del {fechaVisible(e.fechaEstado)} de este despacho</h4><p>{e.titulo}</p><SelloCaptura sello={e.sello}/>{e.avisoSello?<p>{e.avisoSello}</p>:null}<p>Fecha de publicación: {fechaVisible(e.fechaPublicacion)}</p><p>{e.nota}</p>{oficial(e.url)?<a className="enlace-tactil" href={e.url} target="_blank" rel="noreferrer">Abrir estado en fuente oficial</a>:null}<ul>{e.documentos.filter(d=>oficial(d.url)).map(d=><li key={d.url}><a className="enlace-tactil" href={d.url} target="_blank" rel="noreferrer">{d.nombre}</a> · Incorporación: {fechaVisible(d.fecha)}<SelloCaptura sello={d.sello}/>{d.avisoSello?<p>{d.avisoSello}</p>:null}</li>)}</ul></section>)}
-  </div>;
+
+export function useDocumentos(pedido:PedidoDocumental) {
+ const clave=claveDocumental(pedido);
+ return useSyncExternalStore(escucharDocumentos,()=>verDocumentos(clave),()=>SIN_DOCUMENTOS);
+}
+export function DocumentoOficial({d,coincidencia}:{d:DocumentoPublicado;coincidencia?:string|null}) {
+ if(!oficial(d.url))return null;
+ const paginaSamai=d.url.includes('/DocumentosExpediente.aspx');
+ return <li><p>{d.nombre}{coincidencia?` · Coincidencia con el radicado: ${coincidencia}`:''}</p><a className="enlace-tactil" href={d.url} target="_blank" rel="noreferrer">{paginaSamai?'Abrir documento en el expediente oficial ↗':'Abrir documento oficial ↗'}</a>{d.fecha&&<p>Incorporación: {fechaVisible(d.fecha)}</p>}<SelloCaptura sello={d.sello}/>{d.avisoSello&&<p>{d.avisoSello}</p>}</li>;
+}
+function DocumentosEstado({e,radicado,despacho}:{e:EstadoPublicado;radicado:string;despacho:string}) {
+ const coincide=(d:DocumentoPublicado)=>coincidenciaDocumento(d.nombre,radicado,despacho);
+ return <section><h4>Documentos del estado {e.numero?`No. ${e.numero}`:''} del {fechaVisible(e.fechaEstado)}</h4><p>{e.titulo}</p><p>Fecha de publicación: {fechaVisible(e.fechaPublicacion)}</p><SelloCaptura sello={e.sello}/>{!e.documentos.some(coincide)&&<p>No encontramos una coincidencia con el radicado en los nombres de los archivos. Revise los documentos del estado en la fuente oficial.</p>}{e.nota?.includes('parcial')&&<p>{e.nota}</p>}{oficial(e.url)&&<a className="enlace-tactil" href={e.url} target="_blank" rel="noreferrer">Abrir estado en fuente oficial</a>}<ul>{e.documentos.map(d=><DocumentoOficial key={d.url} d={d} coincidencia={coincide(d)}/>)}</ul></section>;
+}
+export function PublicacionesConsulta({radicado,fecha,codigoDespacho,fechaPublicada}:{radicado:string;fecha:string;codigoDespacho?:string|null;fechaPublicada?:string|null}) {
+ const despacho=despachoDocumental(codigoDespacho,radicado);
+ const pedido={radicado,despacho,fechas:[...new Set([fecha,fechaPublicada].filter((f):f is string=>!!f).map(f=>f.slice(0,10)))]};
+ const vista=useDocumentos(pedido);
+ const estados=[...new Map(vista.datos.flatMap(d=>d.estados??[]).map(e=>[e.url,e])).values()];
+ return <div className="mt-3 border-t border-filete pt-3" data-documentos-estado={fecha.slice(0,10)}>
+  {!vista.consultado&&<button className="enlace-tactil" disabled={vista.ocupado} onClick={()=>void cargarDocumentos(pedido)}>Traer documentos de este estado</button>}
+  <a className="enlace-tactil" href={enlacePublicaciones(despacho,fecha)} target="_blank" rel="noreferrer">Abrir Publicaciones Procesales · buscar {radicado.slice(12,16)}-{radicado.slice(16,21)}</a>
+  <p role="status">{vista.mensaje|| (vista.consultado&&!estados.length?'No encontramos documentos para estas fechas. Revise el estado en la fuente oficial.':'')}</p>
+  {vista.datos.map((d,i)=><div key={i}>{d.avisoSello&&<p>{d.avisoSello}</p>}{d.parcial&&<p>{d.mensaje}</p>}</div>)}
+  {estados.map(e=><DocumentosEstado key={e.url} e={e} radicado={radicado} despacho={despacho}/>)}
+ </div>;
 }

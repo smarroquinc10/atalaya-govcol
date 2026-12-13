@@ -1,13 +1,15 @@
 "use client";
-import { fechaHora as fechaVisible } from "@/lib/formato";
-import {SelloCaptura} from './SelloCaptura';
-import type {ActuacionConsulta} from '@/lib/cartera';
-import {useState} from 'react';
+import {cargarDocumentos} from '@/lib/documentos-ficha';
+import {DocumentoOficial,useDocumentos} from './PublicacionesConsulta';
 export function ListadoSamai({url,radicado}:{url:string;radicado:string}) {
-  const [documentos,setDocumentos]=useState<{nombre:string;fecha:string|null;sello?:ActuacionConsulta["sello"]}[]>([]);const [mensaje,setMensaje]=useState('');const [ocupado,setOcupado]=useState(false);
-  async function cargar() {
-    setOcupado(true);
-    try {const r=await fetch('/api/documentos-samai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,radicado})});const d=await r.json();if(!r.ok)throw Error();setDocumentos(d.documentos);setMensaje(`${d.documentos.length} documentos públicos del expediente · consulta ${fechaVisible(d.consultado)}`);}catch{setMensaje('No se pudo leer; abrir en fuente oficial');}finally{setOcupado(false);}
-  }
-  return <div><button className="enlace-tactil" onClick={()=>void cargar()} disabled={ocupado}>Listar documentos públicos del expediente</button><p role="status">{mensaje}</p><ul>{documentos.map((d,i)=><li key={i}><a className="enlace-tactil" href={url} target="_blank" rel="noreferrer">{d.nombre} · {fechaVisible(d.fecha)}</a><SelloCaptura sello={d.sello}/></li>)}</ul><p className="text-meta">Los enlaces abren la página oficial. La descarga individual se realiza allí.</p></div>;
+ const pedido={radicado,despacho:radicado.slice(0,12),fechas:[],url};
+ const vista=useDocumentos(pedido);
+ const documentos=vista.datos.flatMap(d=>d.documentos??[]);
+ return <div>
+  {!vista.consultado&&<button className="enlace-tactil" disabled={vista.ocupado} onClick={()=>void cargarDocumentos(pedido)}>Traer documentos de este estado</button>}
+  <p role="status">{vista.mensaje||(vista.consultado&&!documentos.length?'No encontramos documentos públicos en este expediente. Revise la fuente oficial.':'')}</p>
+  <ul>{documentos.map((d,i)=><DocumentoOficial key={`${d.url}-${i}`} d={d}/>)}</ul>
+  <a className="enlace-tactil" href={url} target="_blank" rel="noreferrer">Abrir documentos en SAMAI ↗</a>
+  <p className="text-meta">Documentos públicos del expediente. Si SAMAI no entrega un enlace individual, abra la página oficial y seleccione el documento por su nombre.</p>
+ </div>;
 }

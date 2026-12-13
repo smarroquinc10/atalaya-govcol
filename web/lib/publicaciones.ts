@@ -30,3 +30,17 @@ export function enlacePublicaciones(despacho: string, fecha?: string | null): st
   }
   return url.toString();
 }
+
+export function coincidenciaDocumento(nombre:string,radicado:string,despacho=radicado.slice(0,12)):'confirmada'|'probable, verifique'|null {
+  const completos=[...nombre.matchAll(/(?<!\d)(\d{5}[.\s-]?\d{2}[.\s-]?\d{2}[.\s-]?\d{3}[.\s-]?\d{4}[.\s-]?\d{5}[.\s-]?\d{2})(?!\d)/g)].map(m=>m[1].replace(/\D/g,''));
+  if(completos.length) return completos.every(r=>r===radicado && r.startsWith(despacho))?'confirmada':null;
+  const codigos=[...nombre.matchAll(/(?<!\d)(\d{5}[.\s-]?\d{2}[.\s-]?\d{2}[.\s-]?\d{3})(?!\d)/g)].map(m=>m[1].replace(/\D/g,''));
+  if(codigos.some(c=>c!==despacho)) return null;
+  const sinFechas=nombre.replace(/(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)/g,' / ');
+  const anio=radicado.slice(12,16), consecutivo=Number(radicado.slice(16,21));
+  const pares=[...sinFechas.matchAll(/(?<!\d)(20\d{2})[.\s-]+(\d{1,5})(?!\d)/g)];
+  const inversos=[...sinFechas.matchAll(/(?<!\d)(\d{1,5})[.\s-]+(20\d{2})(?!\d)/g)];
+  const coincide=pares.some(m=>m[1]===anio && Number(m[2])===consecutivo) || inversos.some(m=>m[2]===anio && Number(m[1])===consecutivo);
+  if(!coincide) return null;
+  return codigos.length?'confirmada':'probable, verifique';
+}
