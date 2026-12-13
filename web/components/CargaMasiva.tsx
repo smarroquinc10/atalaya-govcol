@@ -66,9 +66,40 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
       const token=anterior?.token??crypto.randomUUID();
       localStorage.setItem(clave,JSON.stringify({token,filas}));
       const r=await fetch('/api/consulta/cola',{method:'POST',headers:{'Content-Type':'application/json','x-cola-token':token},body:JSON.stringify({radicados:validas.map(f=>f.radicado)})});
+      if(r.status===503||r.status===404){ await consultarDirecto(); return; }
       const d=await r.json();if(!r.ok)throw Error(d.mensaje);
       setMensaje('Procesos guardados. Se consultan hasta 20; los demás quedan En cola. La cola conserva el progreso. Su continuación con el navegador cerrado requiere el trabajador del servidor en ejecución.');
     }catch(e){setMensaje(mensajeError(e));}finally{bloqueo.current=false;setOcupado(false);}
+  }
+
+  // Modo directo: sin cola persistente configurada, el navegador consulta la tanda una a una (tres a la vez).
+  async function consultarDirecto() {
+    const pendientes=validas.filter(f=>!consultados.has(f.radicado)).slice(0,limite);
+    setMensaje(`Consultando ${pendientes.length} procesos en la Rama Judicial. Puede tardar hasta un minuto por proceso.`);
+    const acumulado:Record<string,ResultadoConsulta>={...resultados};
+    let i=0;
+    async function trabajador(){
+      while(i<pendientes.length){
+        const f=pendientes[i++];
+        setResultados(prev=>({...prev,[f.radicado]:{ok:false,pendiente:true,radicado:f.radicado,mensaje:'Consultando la Rama Judicial, puede tardar hasta un minuto'} as ResultadoConsulta}));
+        try{
+          const r=await fetch('/api/consulta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({radicado:f.radicado})});
+          const cuerpo=await r.json();
+          acumulado[f.radicado]={...cuerpo,radicado:f.radicado,ok:r.ok&&cuerpo.ok===true};
+        }catch{acumulado[f.radicado]={ok:false,radicado:f.radicado,mensaje:'No se pudo consultar. Revise su conexión o consulte el portal oficial.'} as ResultadoConsulta;}
+        setResultados(prev=>({...prev,[f.radicado]:acumulado[f.radicado]}));
+      }
+    }
+    await Promise.all([trabajador(),trabajador(),trabajador()]);
+    try{
+      guardarCartera(validas.filter(f=>acumulado[f.radicado]&&!acumulado[f.radicado].reservado).map(f=>{
+        const novedades=novedadesResultado(acumulado[f.radicado]);
+        const base=historicas?lineaBase(novedades,new Date().toISOString().slice(0,10),cuentaDemo()?.id??'demostracion'):{novedades,bitacora:[]};
+        return {radicado:f.radicado,datos:f.datos,resultado:acumulado[f.radicado],...base};
+      }));
+      const ok=pendientes.filter(f=>acumulado[f.radicado]?.ok).length;
+      setMensaje(`Listo: ${ok} de ${pendientes.length} procesos consultados y guardados en su cartera.${validas.length>pendientes.length?' Pulse de nuevo para consultar la siguiente tanda.':''}`);
+    }catch{setMensaje('Se consultaron los procesos, pero no se pudo guardar la cartera en este navegador.');}
   }
 
   function guardar() {
