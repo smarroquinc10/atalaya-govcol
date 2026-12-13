@@ -1,16 +1,17 @@
+import { diaColombia } from './fechas';
 import { tonoDias, type EstadoTermino } from './terminos';
 import { urlSegura } from './cartera';
 import type {ActuacionConsulta,ProcesoLocal} from './cartera';
 export const AVISO_COLORES='Los colores son una referencia visual sobre las fechas publicadas; no constituyen cómputo oficial de términos.';
 export function tonoFecha(fecha:string|null|undefined,hoy:string):EstadoTermino {
  if(!fecha||!Number.isFinite(Date.parse(fecha)))return 'gris';
- const dias=(Date.parse(fecha.slice(0,10))-Date.parse(hoy))/86400000;
+ const dias=(Date.parse(diaColombia(fecha))-Date.parse(hoy))/86400000;
  return tonoDias(dias);
 }
 export function urgenciaFecha(fecha:string|null|undefined,hoy:string){
  const tono=tonoFecha(fecha,hoy);
- if(!fecha||!Number.isFinite(Date.parse(fecha)))return {tono,color:'verde',forma:'●',texto:'Sin vencimiento próximo publicado'};
- const dias=(Date.parse(fecha.slice(0,10))-Date.parse(hoy))/86400000;
+ if(!fecha||!Number.isFinite(Date.parse(fecha)))return {tono,color:'gris',forma:'○',texto:'Sin fecha publicada'};
+ const dias=(Date.parse(diaColombia(fecha))-Date.parse(hoy))/86400000;
  if(dias<=0)return {tono,color:'rojo',forma:'■',texto:'Fecha publicada pasada o para hoy'};
  if(dias<=5)return {tono,color:'ambar',forma:'▲',texto:'Fecha publicada próxima'};
  return {tono,color:'verde',forma:'●',texto:'Fecha publicada lejana'};
@@ -20,7 +21,7 @@ export function eventosProcesos(procesos:ProcesoLocal[]){
  return procesos.flatMap(p=>(p.resultado?.actuaciones??[]).flatMap((a,i)=>{
  const fecha=a.fechaEvento??a.finTermino??a.inicioTermino;
  if(!fecha)return [];
- return [{id:p.radicado+'-'+idActuacion(a,i),radicado:p.radicado,fecha:fecha.slice(0,10),titulo:a.tipoEvento??a.tipo??'Fecha publicada',inicio:a.fechaEvento??undefined,fuente:a.fuente??p.resultado?.fuente??'Sin fuente',consultado:a.consultado??p.resultado?.consultado,enlace:a.enlace??p.resultado?.enlace,href:'/proceso/'+p.radicado+'#'+idActuacion(a,i)}];
+ return [{id:p.radicado+'-'+idActuacion(a,i),radicado:p.radicado,esVencimiento:!a.fechaEvento && !!a.finTermino,fecha:diaColombia(fecha),titulo:a.tipoEvento??a.tipo??'Fecha publicada',inicio:a.fechaEvento??undefined,fuente:a.fuente??p.resultado?.fuente??'Sin fuente',consultado:a.consultado??p.resultado?.consultado,enlace:a.enlace??p.resultado?.enlace,href:'/proceso/'+p.radicado+'#'+idActuacion(a,i)}];
  })).sort((a,b)=>a.fecha.localeCompare(b.fecha));
 }
 export function urgenciaProceso(p:ProcesoLocal,hoy:string){

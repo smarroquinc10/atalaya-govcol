@@ -22,7 +22,7 @@ test('habilitación explícita y selección sin elevar permisos',()=>{
 });
 test('colores solo por fecha publicada, agenda enlazada y filtros combinados',()=>{
  const {urgenciaFecha,eventosProcesos,filtrarProcesos}=require('../lib/vistas-proceso.ts');
- assert.equal(urgenciaFecha(null,'2026-12-12').color,'verde');
+ assert.equal(urgenciaFecha(null,'2026-12-12').color,'gris');
  assert.equal(urgenciaFecha('2026-12-12','2026-12-12').color,'rojo');
  assert.equal(urgenciaFecha('2026-12-15','2026-12-12').color,'ambar');
  assert.equal(urgenciaFecha('2026-12-25','2026-12-12').color,'verde');

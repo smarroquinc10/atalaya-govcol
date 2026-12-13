@@ -1,5 +1,5 @@
 import {LineaFases, type PropsLineaFases} from './LineaFases';
-import {estimarDuracion, estimarFase, inferirTipoProceso, lineaTemporal, NORMATIVA, type Muestra} from '../lib/fases';
+import {estimarDuracion, estimarFase, tipoDeProceso, lineaTemporal, NORMATIVA, type Muestra} from '../lib/fases';
 
 /** Entrada compatible para las fichas que aportan muestras de duración. */
 export function FasesProceso(props:PropsLineaFases & {muestras?:Muestra[]}) {
@@ -7,9 +7,10 @@ export function FasesProceso(props:PropsLineaFases & {muestras?:Muestra[]}) {
 }
 
 function Duraciones({tipo,clase,despacho,actuaciones,etapa,hoy,muestras=[]}:PropsLineaFases & {muestras?:Muestra[]}) {
-  const inferido=inferirTipoProceso(clase) ?? inferirTipoProceso(tipo,despacho) ?? '';
-  const actual=estimarFase(inferido,actuaciones,etapa);
+  const inferido=tipoDeProceso(clase,tipo,despacho,actuaciones).tipo;
+  const actual=estimarFase(inferido,actuaciones,etapa,hoy);
   const fases=NORMATIVA[inferido] ?? [];
+  if(!actual) return <p>Fase por confirmar; sin estimación</p>;
   const faltan=fases.slice(fases.findIndex(f=>f.fase===actual)+1);
   const estimaciones=faltan.map(f=>estimarDuracion(muestras,inferido,f.fase));
   const total=lineaTemporal(inferido,actuaciones,hoy).reduce((s,h)=>s+h.dias,0);

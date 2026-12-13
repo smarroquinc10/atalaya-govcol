@@ -10,12 +10,12 @@ const PALETA: Record<EstadoTermino, readonly [string, string, string]> = {
   amarillo: ['#FEF9C3', '#CA8A04', '#854D0E'],
   rojo: ['#FEE2E2', '#DC2626', '#991B1B'],
   vencido: ['#3B0808', '#DC2626', '#FECACA'],
-  gris: ['#F1F5F9', '#CBD5E1', '#64748B'],
+  gris: ['#F1F5F9', '#CBD5E1', '#475569'],
 };
 
 export function LucesPlazo({ tono }: { tono: EstadoTermino }) {
   return <div className="plazo-luces" aria-hidden="true">{(['rojo', 'amarillo', 'verde'] as const).map(color =>
-    <span key={color} className={`plazo-luz ${color}`} data-encendida={tono === color} />
+    <span key={color} className={`plazo-luz ${color}`} data-encendida={tono === color || (color === 'rojo' && tono === 'vencido')} />
   )}</div>;
 }
 

@@ -9,7 +9,7 @@ test('las fechas registradas usan días hábiles y los umbrales únicos del tabl
   const { estado }=require('../lib/terminos.ts');
   assert.equal(estado('2027-01-12','2026-12-12'),'verde');
   assert.equal(estado('2026-12-18','2026-12-12'),'amarillo');
-  assert.equal(estado('2026-12-15','2026-12-12'),'rojo');
+  assert.equal(estado('2026-12-15','2026-12-12'),'amarillo');
   assert.equal(estado('2026-12-14','2026-12-12'),'rojo');
   assert.equal(estado('2026-12-12','2026-12-12'),'rojo');
   assert.equal(estado('2026-12-11','2026-12-12'),'vencido');

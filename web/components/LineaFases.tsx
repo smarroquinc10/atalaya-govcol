@@ -1,8 +1,7 @@
 'use client';
 import {useId, useState} from 'react';
-import {AVISO_FASE, NORMATIVA, plazoFaseActual, estimarFase, inferirTipoProceso, reconocer, type ActoFase} from '../lib/fases';
+import {AVISO_FASE, NORMATIVA, estimarFase, tipoDeProceso, faseActo, reconocer, type ActoFase} from '../lib/fases';
 import {fechaLarga} from '../lib/formato';
-import {tonoFecha} from '../lib/vistas-proceso';
 import type {EstadoTermino} from '../lib/terminos';
 import {SemaforoPlazo} from './SemaforoPlazo';
 
@@ -17,37 +16,38 @@ function posicion(indice:number,total:number) {
 }
 export function LineaFases({tipo,clase,despacho,actuaciones,etapa,hoy,compacto=false,tono}:PropsLineaFases) {
   const id=useId(); const [seleccion,setSeleccion]=useState<string|null>(null);
-  const inferido=inferirTipoProceso(clase) ?? inferirTipoProceso(tipo,despacho) ?? '';
+  const origen=tipoDeProceso(clase,tipo,despacho,actuaciones);
+  const inferido=origen.tipo;
   const fases=NORMATIVA[inferido] ?? [];
-  const actual=estimarFase(inferido,actuaciones,etapa);
+  const actual=estimarFase(inferido,actuaciones,etapa,hoy);
   const indice=fases.findIndex(f=>f.fase===actual);
   const elegida=fases.find(f=>f.fase===(seleccion??actual));
-  const soporte=actuaciones.filter(a=>reconocer(inferido,`${a.tipo??''} ${a.anotacion??''}`)===elegida?.fase);
-  const plazo=plazoFaseActual(inferido,actuaciones,hoy);
+  const soporte=actuaciones.filter(a=>faseActo(inferido,a)===elegida?.fase);
   return <section className={`linea-fases${compacto?' linea-fases-compacta':''}`} data-linea-fases data-fase-confirmable={indice>=0} aria-label="Línea de tiempo de fases">
     {!compacto && <h2 className="titular text-titulo-2">Fases del proceso</h2>}
     <div className="linea-fases-desplazamiento"><ol style={{gridTemplateColumns:`repeat(${Math.max(fases.length,1)},minmax(0,1fr))`}}>
       {fases.map((f,i)=>{const estado=indice<0?'futura':i<indice?'pasada':i===indice?'actual':'futura';
         return <li key={f.id} data-nodo-fase={f.fase} data-estado={estado} aria-current={estado==='actual'?'step':undefined}>
           {!compacto && estado==='actual' && <span className="linea-fases-insignia">{posicion(i,fases.length)}</span>}
-          <button type="button" aria-label={`${f.nombre}: ${estado}. Ver actuaciones`} aria-controls={`${id}-soporte`} aria-pressed={elegida?.fase===f.fase} onClick={()=>setSeleccion(f.fase)}>
+          <>{compacto ? <span className="linea-fases-bloque" style={{backgroundColor:COLORES[estado]}} title={f.nombre} /> : <button type="button" aria-label={`${f.nombre}: ${estado}. Ver actuaciones`} aria-controls={`${id}-soporte`} aria-expanded={seleccion===f.fase} onClick={()=>setSeleccion(f.fase)}>
             <span className="linea-fases-bloque" style={{backgroundColor:COLORES[estado]}} />
             {!compacto && <span className="linea-fases-nombre">{f.nombre}</span>}
-          </button>
+          </button>}</>
         </li>;
       })}
     </ol></div>
-    <ResumenFases fases={fases} indice={indice} tono={tono??tonoFecha(plazo,hoy)} />
-    <p className="text-meta">{AVISO_FASE}</p>
+    {compacto && actual && <button className="enlace-tactil" type="button" aria-controls={`${id}-soporte`} aria-expanded={seleccion!==null} onClick={()=>setSeleccion(seleccion?null:actual)}>Ver actuaciones de la fase</button>}
+    <ResumenFases fases={fases} indice={indice} tono={tono} />
+    <p className="text-meta">{etapa && reconocer(inferido,etapa) ? 'Etapa informada por la fuente' : AVISO_FASE}{origen.delDespacho && ' · Tipo inferido del nombre del despacho'}</p>
     <div id={`${id}-soporte`} className="linea-fases-soporte" aria-live="polite"><SoporteFase fase={elegida} actuaciones={soporte} abierto={!compacto || seleccion!==null}/></div>
   </section>;
 }
 
 
 type Fase = (typeof NORMATIVA)[string][number];
-function ResumenFases({fases,indice,tono}:{fases:Fase[];indice:number;tono:EstadoTermino}) {
+function ResumenFases({fases,indice,tono}:{fases:Fase[];indice:number;tono?:EstadoTermino}) {
   if(indice<0) return <div data-fase-por-confirmar><strong>Fase por confirmar</strong><p>{fases.length?'Las actuaciones disponibles no contienen señales suficientes para ubicar la fase actual.':'La fuente no permite identificar el tipo de proceso.'} Confirme en el expediente.</p></div>;
-  return <><p><strong>Fase {indice+1} de {fases.length}: {fases[indice].nombre}</strong></p><p>Sigue: {fases[indice+1]?.nombre??'No hay otra fase en esta secuencia'} · faltan {fases.length-indice-1} etapas</p><div data-plazo-fase-actual><SemaforoPlazo tono={tono} compacto /></div></>;
+  return <><p><strong>Fase {indice+1} de {fases.length}: {fases[indice].nombre}</strong></p><p>Sigue: {fases[indice+1]?.nombre??'No hay otra fase en esta secuencia'} · faltan {fases.length-indice-1} etapas</p>{tono && <div data-plazo-fase-actual><SemaforoPlazo tono={tono} compacto /></div>}</>;
 }
 function SoporteFase({fase,actuaciones,abierto}:{fase:Fase|undefined;actuaciones:ActoFase[];abierto:boolean}) {
   if(!fase) return null;

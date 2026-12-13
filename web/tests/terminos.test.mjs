@@ -4,12 +4,13 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import ts from 'typescript';
 const require = createRequire(import.meta.url);
-test('dos días hábiles se muestran en rojo como en el video, sin cambiar el vencimiento',()=>{
+test('dos días hábiles conservan Atención y el video su escala ilustrativa',()=>{
  const {calcular,estado}=require('../lib/terminos.ts');
  const {estadoSemaforo}=require('../lib/video.ts');
  const plazo=calcular({notificacion:'2026-12-11',dias:2});
  assert.equal(plazo.vencimiento,'2026-12-15');
- assert.equal(estado(plazo.vencimiento,'2026-12-11'),estadoSemaforo(2).color);
+ assert.equal(estado(plazo.vencimiento,'2026-12-11'),'amarillo');
+ assert.equal(estadoSemaforo(2).color,'rojo');
 });
 test('historial de la fuente caída coincide con el reintento anunciado', () => {
   const { FUENTES, REINTENTOS_DEMO } = require('../data/demo.ts');
@@ -23,8 +24,8 @@ test('seis ejemplos cubren los cinco estados con la escala del video', () => {
   assert.equal(TERMINOS.length, 6);
   const estados = TERMINOS.map(t => estado(calcular(t).vencimiento, '2026-12-11', t.confirmado, t));
   assert.equal(new Set(estados).size, 5);
-  assert.equal(estados.filter(e => e === 'amarillo').length, 1);
-  assert.equal(estados.filter(e => e === 'rojo').length, 2);
+  assert.equal(estados.filter(e => e === 'amarillo').length, 2);
+  assert.equal(estados.filter(e => e === 'rojo').length, 1);
 });
 require.extensions['.ts'] = (m,f) => m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'), {compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
 test('calcula, explica el acuerdo y comparte los cinco estados', () => {
@@ -34,7 +35,7 @@ test('calcula, explica el acuerdo y comparte los cinco estados', () => {
   assert.equal(r.detalle.filter(d => !d.cuenta && d.motivo.includes('PCSJA26-12615')).length,5);
   assert.equal(calcular({notificacion:'2026-12-18',dias:1}).vencimiento,'2027-01-12');
   assert.equal(calcular({notificacion:'2026-12-18',dias:3,tipo:'calendario'}).vencimiento,'2026-12-21');
-  for (const [fecha,e] of [['2026-12-10','vencido'],['2026-12-11','rojo'],['2026-12-14','rojo'],['2026-12-15','rojo'],['2026-12-18','amarillo'],['2027-01-12','verde']]) assert.equal(estado(fecha,'2026-12-11'),e);
+  for (const [fecha,e] of [['2026-12-10','vencido'],['2026-12-11','rojo'],['2026-12-14','rojo'],['2026-12-15','amarillo'],['2026-12-18','amarillo'],['2027-01-12','verde']]) assert.equal(estado(fecha,'2026-12-11'),e);
   assert.equal(estado('2026-12-14','2026-12-11',false),'gris');
   assert.throws(() => calcular({notificacion:'2026-02-30',dias:1}));
 });

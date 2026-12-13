@@ -30,7 +30,7 @@ export function MontajesVideo() {
       <p>Inicio: 2025-05-13 · Duración: 5 meses y 28 días · Fin estimado de demostración: 2026-06-10</p>
       <p>Inicio: 2025-07-16 · Duración: 10 meses y 25 días · Fin estimado de demostración: 2026-07-11</p>
       <p>Huella transcrita en el primer video: <code className="v-huella">76fa1be1491ac2c247b64161820a8cb5ff0d3863576e7ba1deb4f7b65b427926</code></p>
-      <AvisoVideo>Valores literales de la primera especificación. La huella transcrita no tiene 64 caracteres y no se presenta como una huella válida calculada.</AvisoVideo>
+      <AvisoVideo>Valores literales de la primera especificación. El texto transcrito es ilustrativo; no se calculó a partir de un documento.</AvisoVideo>
     </section>
   </section>;
 }

@@ -16,17 +16,19 @@ test('la ficha de presentación contiene su propia línea de fases al abrirla di
  assert.match(html,/data-linea-fases/);
  assert.match(html,/data-fase-por-confirmar/);
 });
-test('la ficha real conserva fases y semáforo mientras consulta la fuente',()=>{
+test('la ficha en consulta informa la carga sin atribuir datos a la fuente',()=>{
  const {FichaProceso}=require('../components/FichaProceso.tsx');
  const html=render(contexto(React.createElement(FichaProceso,{radicado:'17001310300520260010500'}),'/proceso/17001310300520260010500'));
- assert.match(html,/data-linea-fases/);
- assert.match(html,/Semáforo del proceso/);
+ assert.doesNotMatch(html,/data-linea-fases/);
+ assert.match(html,/role="status"/);
+ assert.doesNotMatch(html,/Semáforo del proceso/);
 });
-test('la ficha conserva las fases mientras se resuelve la dirección',()=>{
+test('la ficha informa la carga mientras se resuelve la dirección',()=>{
  const Pagina=require('../app/proceso/[id]/page.tsx').default;
  const html=render(Pagina({params:Promise.resolve({id:'17001310300520260010500'})}).props.fallback);
- assert.match(html,/data-linea-fases/);
- assert.match(html,/data-fase-por-confirmar/);
+ assert.doesNotMatch(html,/data-linea-fases/);
+ assert.match(html,/role="status"/);
+ assert.doesNotMatch(html,/data-fase-por-confirmar/);
 });
 test('portada presenta la copia con procedencia y ofrece actualizar sin gastar cupo al navegar',()=>{
  const {CasoPortada}=require('../components/CasoPortada.tsx');
@@ -92,7 +94,7 @@ test('toda ruta de navegación renderiza contenido con cada perfil del recorrido
     const Pagina=require(archivo).default;const html=render(contexto(React.createElement(SesionCuenta,null,React.createElement(Pagina)),ruta));
     assert.ok(html.replace(/<[^>]*>/g,'').trim().length>80,`${perfil.nombre}: ${ruta} muestra contenido`);
     assert.doesNotMatch(html,/Inicie sesión para continuar|No tiene procesos en esta lista|Cree una dependencia para empezar/,`${perfil.nombre}: ${ruta}`);
-    if(ruta===inicio){assert.match(html,/Qué está viendo:/);if(perfil.rol==='entidad_admin'){assert.match(html,/4 procesos/);assert.match(html,/Sin dato significa que la fuente consultada no incluye una fecha de vencimiento/);}else if(perfil.rol!=='ciudadano')assert.match(html,/17001/);else assert.match(html,/Consultar/);}
+    if(ruta===inicio){assert.match(html,/Qué está viendo:/);if(perfil.rol==='entidad_admin'){assert.match(html,/4 procesos/);assert.match(html,/Sin confirmar significa que la fuente consultada no incluye una fecha de vencimiento/);}else if(perfil.rol!=='ciudadano')assert.match(html,/17001/);else assert.match(html,/Consultar/);}
    }
   }
  }finally{React.useSyncExternalStore=original;dinamico.Dinamico=anterior;}

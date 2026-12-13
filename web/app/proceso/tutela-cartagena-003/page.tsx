@@ -1,4 +1,3 @@
-import {FichaVideo} from '@/components/video/FichaVideo';
+import {redirect} from 'next/navigation';
 
-// Versión de presentación: la ficha se identifica íntegramente como ficticia.
-export default function Pagina(){return <FichaVideo/>;}
+export default function Pagina(){redirect('/presentacion/proceso/00000310300020259001100');} // FICTICIO

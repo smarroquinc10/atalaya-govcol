@@ -17,12 +17,13 @@ export function BusquedaGlobal() {
       const radicado=radicadoBusqueda(campo.current?.value??'');
       if(!radicado){e.preventDefault();setError('Escriba un radicado de 23 dígitos. Puede pegarlo con espacios o guiones.');campo.current?.focus();return;}
       if(campo.current)campo.current.value=radicado;
+      setError('');setAbierto(false);
     }}>
       <label htmlFor="buscar-proceso" className="font-semibold">Buscar proceso</label>
-      <input ref={campo} id="buscar-proceso" name="radicado" type="text" inputMode="numeric" required aria-describedby="buscar-proceso-ayuda" aria-invalid={!!error} onChange={()=>setError('')} placeholder="Radicado de 23 dígitos" className="min-h-11 min-w-0 flex-1 rounded-sello border border-control bg-hoja px-3 font-mono"/>
+      <input ref={campo} id="buscar-proceso" name="radicado" type="text" inputMode="numeric" required aria-describedby={error?'buscar-proceso-ayuda buscar-proceso-error':'buscar-proceso-ayuda'} aria-invalid={!!error} onChange={()=>setError('')} placeholder="Radicado de 23 dígitos" className="min-h-11 min-w-0 flex-1 rounded-sello border border-control bg-hoja px-3 font-mono"/>
       <button className="boton-primario min-h-11" type="submit">Buscar</button>
       <p id="buscar-proceso-ayuda" className="sr-only">23 dígitos. Puede pegar espacios o guiones.</p>
-      {error&&<p role="alert" className="basis-full">{error}</p>}
+      {error&&<p id="buscar-proceso-error" role="alert" className="basis-full">{error}</p>}
     </Form>
   </section>;
 }

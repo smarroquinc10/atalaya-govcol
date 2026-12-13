@@ -153,3 +153,47 @@ test('una consulta pendiente por cupo permite volver a intentarlo',()=>{
  const vista=formulario.type(formulario.props);
  assert.equal(nodos(vista).find(n=>n.type==='button').props.disabled,false);
 });
+
+// Revisión nocturna: conservar formularios y límites del historial interno.
+test('un filtro no remonta la sesión de la misma ruta',()=>{
+ let parametros=new URLSearchParams();
+ const {SesionCuenta}=componente('components/SesionCuenta.tsx',{
+  react:{...require('react'),useSyncExternalStore:()=> 'null',useMemo:fn=>fn()},
+  'next/navigation':{usePathname:()=>'/entidad',useSearchParams:()=>parametros},
+  '@/lib/cuentas':{parsearCuenta:()=>null},'@/lib/acceso':{esRutaInterna:()=>false},
+ });
+ const primero=SesionCuenta({children:'selector'});
+ parametros=new URLSearchParams('fuente=CPNU');
+ assert.equal(SesionCuenta({children:'selector'}).key,primero.key);
+});
+test('Volver no toma un filtro por navegación interna y en la principal llega a portada',()=>{
+ let ruta='/consulta',query='',indice=0;const refs=[],acciones=[];
+ const historial={length:2,state:{},replaceState(s){this.state=s;}};
+ const {Regreso}=componente('components/Regreso.tsx',{
+  react:{useRef:v=>refs[indice++]??(refs[indice-1]={current:v}),useEffect(){},useLayoutEffect:fn=>fn(),useSyncExternalStore:()=>true},
+  'next/navigation':{usePathname:()=>ruta,useSearchParams:()=>new URLSearchParams(query),useRouter:()=>({back:()=>acciones.push('atrás'),push:r=>acciones.push(r)})},
+  './SesionCuenta':{useCuenta:()=>null},'@/lib/acceso':{},
+ },{window:{history:historial}});
+ const vista=()=>{indice=0;return nodos(Regreso());};
+ vista();query='fuente=CPNU';historial.state={};
+ let elementos=vista();elementos.find(n=>n.type==='button').props.onClick();
+ assert.deepEqual(acciones,['/']);assert.equal(historial.state.atalayaAnterior,false);
+ assert.ok(!elementos.some(n=>n.props?.children==='Ir al inicio del perfil'));
+ ruta='/proceso/00000310300020259000100'; // FICTICIO
+ historial.state={};vista();assert.equal(historial.state.atalayaAnterior,true);
+ query='tab=actuaciones';historial.state={};elementos=vista();
+ elementos.find(n=>n.type==='button').props.onClick();assert.equal(acciones.at(-1),'atrás');
+});
+test('Buscar proceso cierra el desplegable tras un envío válido y asocia el error',()=>{
+ let abierto=true,error='',indice=0;const campo={current:{value:'00000310300020259000100',focus(){}}}; // FICTICIO
+ const {BusquedaGlobal}=componente('components/BusquedaGlobal.tsx',{
+  react:{useRef:()=>campo,useState:()=>indice++===0?[abierto,v=>abierto=v]:[error,v=>error=v]},
+  '@/lib/busqueda-global':cargar(),'next/form':{default:'form-interno'},
+ });
+ const vista=()=>{indice=0;return nodos(BusquedaGlobal());};
+ vista().find(n=>n.type==='form-interno').props.onSubmit({preventDefault(){}});
+ assert.equal(abierto,false);
+ campo.current.value='incorrecto';vista().find(n=>n.type==='form-interno').props.onSubmit({preventDefault(){}});
+ const nodosError=vista();const alerta=nodosError.find(n=>n.props?.role==='alert');
+ assert.ok(nodosError.find(n=>n.type==='input').props['aria-describedby'].includes(alerta.props.id));
+});

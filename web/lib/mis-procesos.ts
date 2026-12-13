@@ -1,3 +1,5 @@
+import { diaColombia } from './fechas';
+import { SEMAFORO } from './terminos';
 import type { ProcesoLocal, ResultadoConsulta } from './cartera';
 import {tonoFecha} from './vistas-proceso';
 import { normalizarBusqueda, coincideBusqueda } from './radicado';
@@ -6,9 +8,9 @@ import { fechaLarga } from './formato';
 // Ventana visual existente: cinco días calendario; no calcula términos legales.
 export const PLAZOS = [
   { id: 'vencidos', nombre: 'Vencidos', forma: '■', color: 'rojo' },
-  { id: 'por_vencerse', nombre: 'Por vencerse', forma: '◆', color: 'ambar' },
-  { id: 'al_dia', nombre: 'Al día', forma: '●', color: 'verde' },
-  { id: 'sin_dato', nombre: 'Sin dato', forma: '—', color: 'gris' },
+  { id: 'por_vencerse', nombre: 'Vence pronto o Atención', forma: '◆', color: 'ambar' },
+  { id: 'al_dia', nombre: 'A tiempo', forma: '●', color: 'verde' },
+  { id: 'sin_dato', nombre: 'Sin confirmar', forma: '—', color: 'gris' },
 ] as const;
 export type Plazo = typeof PLAZOS[number]['id'];
 const FRASES: Record<string, [string, string]> = {
@@ -31,10 +33,6 @@ export function ultimaActuacion(p: ProcesoLocal) {
   const actos = p.resultado?.actuaciones?.length ? p.resultado.actuaciones : p.novedades;
   return [...actos].sort((a, b) => (b.fecha ?? '').localeCompare(a.fecha ?? ''))[0];
 }
-function diaColombia(valor: string) {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor;
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(valor));
-}
 export function plazoProceso(p: ProcesoLocal, hoy: string) {
   // Usa el último vencimiento publicado. No transforma audiencias ni inicios en vencimientos.
   const acto = [...(p.resultado?.actuaciones ?? [])]
@@ -44,7 +42,7 @@ export function plazoProceso(p: ProcesoLocal, hoy: string) {
   if (!fin) return { ...PLAZOS[3], tono: tonoFecha(null,hoy), texto: 'Sin dato de plazo. Confirme en el portal oficial.' };
   const dias = (Date.parse(diaColombia(fin)) - Date.parse(hoy)) / 86400000;
   const indice = dias < 0 ? 0 : dias <= 5 ? 1 : 2;
-  const texto = [ 'Vencido según la fecha publicada', 'Por vencerse según la fecha publicada', 'Al día según la fecha publicada' ][indice];
+  const texto = SEMAFORO[tonoFecha(fin,hoy)].texto + ' según la fecha publicada';
   return { ...PLAZOS[indice], tono: tonoFecha(diaColombia(fin),hoy), texto: `${texto}: ${fechaLarga(fin)}. Confirme en el portal oficial.` };
 }
 export function contarPlazos(procesos: ProcesoLocal[], hoy: string) {

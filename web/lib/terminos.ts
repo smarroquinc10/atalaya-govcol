@@ -59,7 +59,7 @@ export function estado(fin: string, hoy: string, confirmado = true, r: Reglas = 
   if (!confirmado) return 'gris';
   if (fin < hoy) return 'vencido';
   const n = diasHabiles(hoy, fin, r);
-  return tonoDias(n);
+  return n <= 1 ? 'rojo' : n <= 5 ? 'amarillo' : 'verde';
 }
 export function antesHabiles(fin: string, n: number, r: Reglas = {}): string {
   let d = fin, contados = 0;

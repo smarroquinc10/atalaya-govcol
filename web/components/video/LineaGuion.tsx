@@ -16,15 +16,16 @@ export function LineaGuion({fase = 5, contencioso = true, compacto = false}: {fa
       {fases.map((nombre,i) => {
         const estado = i < indice ? 'pasada' : i === indice ? 'actual' : 'futura';
         return <li key={nombre} data-nodo-fase={nombre} data-estado={estado} aria-current={i === indice ? 'step' : undefined}>
-          {!compacto && i === indice && <span className="linea-fases-insignia">Vas en la mitad</span>}
-          <button type="button" onClick={() => setSeleccion(nombre)} aria-label={`${nombre}: ${estado}. Ejemplo del video`}>
+          {!compacto && i === indice && <span className="linea-fases-insignia">{indice < fases.length/3 ? 'Vas al inicio' : indice < fases.length*2/3 ? 'Vas en la mitad' : 'Vas cerca del final'}</span>}
+          <>{compacto ? <span className="linea-fases-bloque" style={{backgroundColor:COLORES[estado]}} title={nombre} /> : <button type="button" onClick={() => setSeleccion(nombre)} aria-label={`${nombre}: ${estado}. Ejemplo del video`}>
             <span className="linea-fases-bloque" style={{backgroundColor:COLORES[estado]}} />
             {!compacto && <span className="linea-fases-nombre">{nombre}</span>}
-          </button>
+          </button>}</>
         </li>;
       })}
     </ol></div>
-    {!compacto && <><p><strong>Fase {fase} de {fases.length} · {fases[indice]}</strong></p><p>Sigue: Audiencia de pruebas · faltan {fases.length - fase} etapas</p></>}
+    {compacto && <button className="enlace-tactil" type="button" onClick={()=>setSeleccion(fases[indice])}>Ver actuaciones de la fase</button>}
+    {!compacto && <><p><strong>Fase {fase} de {fases.length} · {fases[indice]}</strong></p><p>Sigue: {fases[indice+1] ?? 'No hay otra fase'} · faltan {fases.length - fase} etapas</p></>}
     {seleccion && <p role="status">{seleccion} · Etapa ilustrativa, sin actuaciones que la acrediten.</p>}
     <AvisoVideo>Secuencia del video; no determina la fase ni los términos de un expediente real.</AvisoVideo>
   </section>;

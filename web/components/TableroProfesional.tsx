@@ -23,7 +23,7 @@ export function TarjetaProfesional({ p, hoy, juez = false }: { p: ProcesoLocal; 
   return <article className="tarjeta-profesional linea-evento bg-hoja">
     <PrimerasLineas p={p} hoy={hoy} />
     <p className="text-meta">{tieneActuacionHoy(p, hoy) ? 'Actuación de hoy · ' : ''}{pendientesProceso(p)} actuaciones sin revisar</p>
-    <FaseTarjeta p={p} />
+    <FaseTarjeta p={p} hoy={hoy} />
     <SemaforoPlazo tono={plazoProceso(p,hoy).tono} detalle={plazoProceso(p,hoy).texto} />
     <p className="text-meta">{AVISO_COLORES}</p>
     <PartesTarjeta p={p} />
@@ -42,9 +42,9 @@ function PrimerasLineas({ p, hoy }: { p: ProcesoLocal; hoy: string }) {
     <h2 className="my-3 text-[18px] font-bold">{fechaLarga(ultima?.fecha)} · {lectura.claro}</h2>
     <p>Qué hacer: {ultima ? lectura.accion : 'Toque Actualizar para consultar las actuaciones.'}</p></>;
 }
-function FaseTarjeta({ p }: { p: ProcesoLocal }) {
+function FaseTarjeta({ p,hoy }: { p: ProcesoLocal;hoy:string }) {
   const tipo = p.datos['tipo de proceso'] ?? p.resultado?.tipo ?? 'Tipo no informado';
-  return <div className="my-3"><p>{tipo}</p><LineaFases compacto tipo={tipo} clase={p.resultado?.clase ?? p.resultado?.tipo} despacho={p.resultado?.despacho} actuaciones={p.resultado?.actuaciones ?? p.novedades} etapa={p.resultado?.etapa} hoy={hoyBogota()} /></div>;
+  return <div className="my-3"><p>{tipo}</p><LineaFases compacto tipo={tipo} clase={p.resultado?.clase ?? p.resultado?.tipo} despacho={p.resultado?.despacho} actuaciones={p.resultado?.actuaciones ?? p.novedades} etapa={p.resultado?.etapa} hoy={hoy} tono={plazoProceso(p,hoy).tono} /></div>;
 }
 function PartesTarjeta({ p }: { p: ProcesoLocal }) {
   return p.resultado?.partes?.map((parte, i) => <p key={i}>{parte.rol || 'Parte'}: {parte.nombre || 'Nombre no informado'}</p>);
@@ -144,7 +144,7 @@ export function TableroProfesional() {
     <p className="text-meta">También puede buscar por alias o actuación, con tildes, mayúsculas y separadores del radicado.</p>
     <FiltrosDeBandeja procesos={propios} filtros={filtros} cambiar={f => { setFiltros(f); setLimite(10); }} />
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Filtrar por plazo">{PLAZOS.map(f => <button key={f.id} className="plazo-proceso" data-plazo={f.id} aria-pressed={plazo === f.id} onClick={() => { setPlazo(plazo === f.id ? '' : f.id); setLimite(10); }}>{f.forma} {f.nombre} · {cuentas[f.id]}</button>)}</div>
-    <p className="my-3">Según el último vencimiento publicado. Por vencerse: hoy o dentro de cinco días calendario. Confirme en el expediente si el plazo sigue vigente.</p>
+    <p className="my-3">Según el último vencimiento publicado. Vence pronto: hoy o dentro de dos días calendario. Atención: de tres a cinco días. A tiempo: más de cinco días. Confirme en el expediente si el plazo sigue vigente.</p>
     {[plazo, buscar, ...Object.values(filtros)].some(Boolean) && <button onClick={() => { setPlazo(''); setBuscar(''); setFiltros(SIN_FILTROS); setLimite(10); }}>Mostrar todos los procesos</button>}
     <VacioProfesional propios={propios} visibles={visibles} error={error} />
     <div className="grid gap-4 lg:grid-cols-2">{visibles.slice(0, limite).map(p => <TarjetaProfesional key={p.radicado} p={p} hoy={hoy} juez={juez} />)}</div>

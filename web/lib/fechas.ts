@@ -7,3 +7,8 @@ export function fechaValida(v: string): boolean {
 export function hoyBogota(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }
+
+export function diaColombia(valor: string) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor;
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(valor));
+}

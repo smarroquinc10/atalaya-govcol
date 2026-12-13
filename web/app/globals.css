@@ -438,9 +438,6 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 /* Fechas publicadas: forma y texto acompañan siempre el color. */
 .linea-evento {margin:1rem 0;padding:1rem;border:1px solid var(--color-filete,#ccc);scroll-margin-top:7rem;overflow-wrap:anywhere;}
-.urgencia-verde {border-left-color:#236449;}
-.urgencia-ambar {border-left-color:#946200;}
-.urgencia-rojo {border-left-color:#a32d28;}
 .nota-sirna {margin:auto;width:min(28rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow-y:auto;}
 
 /* Mis procesos y Despacho: lectura y controles para uso táctil. */
@@ -458,8 +455,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 .plazo-proceso[data-plazo="vencidos"] { color: #FECACA; background: #3B0808; border-color:#DC2626; }
 .plazo-proceso[data-plazo="por_vencerse"] { color: #854D0E; background: #FEF9C3; border-color:#CA8A04; }
 .plazo-proceso[data-plazo="al_dia"] { color: #15803D; background: #ECFDF3; border-color:#16A34A; }
-.plazo-proceso[data-plazo="sin_dato"] { color: #64748B; background: #F1F5F9; border-color:#CBD5E1; }
-.urgencia-gris { border-left-color: #687586; }
+.plazo-proceso[data-plazo="sin_dato"] { color: #475569; background: #F1F5F9; border-color:#CBD5E1; }
 @media (max-width: 640px) { .acciones-proceso { flex-direction: column; } .tablero-profesional button { width: 100%; } }
 
 /* Deja visibles las anclas bajo la cabecera y las barras de sesión. */
@@ -514,7 +510,7 @@ footer ul { padding-left: 0; list-style: none; }
   .busqueda-form label { flex-basis: 100%; }
 }
 .linea-fases { min-width:0; margin:16px 0; padding:24px; border:1px solid #cbd5e1; border-top:3px solid #1f3a5f; background:white; color:#0f172a; }
-.linea-fases-desplazamiento { overflow-x:auto; padding:48px 4px 10px; }
+.linea-fases-desplazamiento { overscroll-behavior-x:contain; overflow-x:auto; padding:48px 4px 10px; }
 .linea-fases ol { display:grid; gap:6px; list-style:none; padding:0; margin:0; min-width:720px; align-items:start; }
 .linea-fases li { min-width:0; position:relative; }
 .linea-fases button { display:block; width:100%; min-height:44px; padding:6px 0; border:0; background:transparent; color:inherit; cursor:pointer; }

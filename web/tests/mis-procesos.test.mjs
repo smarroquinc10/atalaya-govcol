@@ -62,9 +62,9 @@ test('tarjetas muestran las cuatro líneas, literal, enlaces y controles sin cas
  proceso.resultado.consultado='2026-12-13T01:20:44Z';
  proceso.resultado.actuaciones[0].anotacion='Texto literal del juzgado';
  const html=render(React.createElement(TarjetaProfesional,{p:proceso,hoy:'2026-12-12'}));
- for(const texto of ['Por vencerse','Qué hacer:','Fase por confirmar','Texto literal del juzgado','Copiar radicado','Ver en el portal oficial','Marcar como vista','12 de diciembre de 2026']) assert.ok(html.includes(texto),texto);
+ for(const texto of ['Vence pronto','Qué hacer:','Fase por confirmar','Texto literal del juzgado','Copiar radicado','Ver en el portal oficial','Marcar como vista','12 de diciembre de 2026']) assert.ok(html.includes(texto),texto);
  assert.doesNotMatch(html,/2026-12-13T|type="checkbox"|8 fases/);
- assert.ok(html.indexOf('Por vencerse')<html.indexOf('Se publicó un traslado'));
+ assert.ok(html.indexOf('Vence pronto')<html.indexOf('Se publicó un traslado'));
  assert.ok(html.indexOf('Qué hacer:')<html.indexOf('Fase por confirmar'));
 });
 test('sellos y línea de tiempo no exponen fechas ISO',()=>{
@@ -100,7 +100,7 @@ test('Abogado y Juzgado comparten plazos, lenguaje y fuentes; sin filtros de jer
    for(const rol of ['abogado','despacho_judicial']) {
      sesion.useCuenta=()=>({rol,codigoDespacho:'110013103012'});
      const html=render(React.createElement(TableroProfesional));
-     for(const texto of ['Vencidos · 0','Por vencerse · 0','Al día · 0','Sin dato · 1','Buscar por radicado, parte o juzgado','12 de diciembre de 2026','Correo, SGDE y SIUGJ: no se consultan automáticamente']) assert.ok(html.includes(texto),texto);
+     for(const texto of ['Vencidos · 0','Vence pronto o Atención · 0','A tiempo · 0','Sin confirmar · 1','Buscar por radicado, parte o juzgado','12 de diciembre de 2026','Correo, SGDE y SIUGJ: no se consultan automáticamente']) assert.ok(html.includes(texto),texto);
      assert.doesNotMatch(html,/type="checkbox"|Sin consulta exitosa registrada|Sin hora de consulta|Activo requiere|2026-12-13T|8 fases/);
      assert.match(html,rol==='abogado'?/>Mis procesos</:/>Juzgado</);
    }
@@ -238,7 +238,7 @@ test('los controles de perfil esperan la suscripción de sesión antes de acepta
 
 test('el nodo actual muestra su plazo y no hereda el vencimiento de fases pasadas',()=>{
  const {FasesProceso}=require('../components/FasesProceso.tsx');
- const html=render(React.createElement(FasesProceso,{tipo:'civil',hoy:'2026-12-12',actuaciones:[
+ const html=render(React.createElement(FasesProceso,{tipo:'civil',hoy:'2026-12-12',tono:'rojo',actuaciones:[
   {id:'uno',fecha:'2026-12-01',tipo:'Presentación de la demanda',finTermino:'2026-12-11'},
   {id:'dos',fecha:'2026-12-10',tipo:'Auto admite demanda',finTermino:'2026-12-14'},
  ]}));

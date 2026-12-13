@@ -237,7 +237,7 @@
 .video-ui .v-sello-procedencia { border-top: 5px solid #F5B82E; }
 .video-ui .v-huella { background:#F8FAFC; padding:16px; border:1px solid #E2E8F0; }
 .video-ui .v-huella code { overflow-wrap:anywhere; }
-.video-ui .v-sello-sirna { background:#15803D; color:white; border-color:#22C55E; }
+
 .video-ui .v-sello-sirna small { display:block; font-size:14px; }
 .v-reloj { position:relative; width:180px; height:180px; margin:20px auto; border:8px solid #CBD5E1; border-radius:50%; background:white; color:#0F172A; }
 .v-reloj span { position:absolute; font-size:22px; }
