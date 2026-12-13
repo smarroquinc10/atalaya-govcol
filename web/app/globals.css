@@ -414,3 +414,18 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 @keyframes recorrido-entrada { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) { .recorrido-paso { animation: recorrido-entrada .25s ease-out; } }
+
+/* Línea de tiempo de fases en cada tarjeta: pasada, actual y futura. */
+.fases-linea { margin: 10px 0 6px; }
+.fases-linea ol { display: flex; gap: 3px; align-items: center; list-style: none; padding: 0; margin: 0 0 6px; }
+.fases-linea li { flex: 1; height: 8px; border-radius: 2px; background: #e4e7eb; border: 1px solid #8a94a0; }
+.fases-linea li[data-estado="pasada"] { background: #1f3a5f; border-color: #1f3a5f; }
+.fases-linea li[data-estado="actual"] { background: #3366cc; border-color: #1f3a5f; height: 16px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #3366cc; }
+.fases-resumen { font-size: 0.95rem; }
+/* Semáforo de vencimientos con color y forma (no depende solo del color). */
+.semaforo-tarjeta { display: inline-block; margin-top: 6px; padding: 6px 10px; border-radius: 4px; font-weight: 600; border-left: 6px solid; }
+.semaforo-tarjeta[data-tono="verde"] { background: #e6f4ea; color: #0b5d1e; border-color: #1e8e3e; }
+.semaforo-tarjeta[data-tono="amarillo"] { background: #fff6d6; color: #5c4400; border-color: #e0a800; }
+.semaforo-tarjeta[data-tono="rojo"] { background: #fde7e6; color: #8a1c13; border-color: #d93025; }
+.semaforo-tarjeta[data-tono="vencido"] { background: #3b0d0a; color: #fff; border-color: #000; }
+.semaforo-tarjeta[data-tono="gris"] { background: #eef0f2; color: #3c4650; border-color: #8a94a0; }
