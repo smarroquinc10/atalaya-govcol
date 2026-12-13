@@ -1,4 +1,6 @@
 import { sellarResultado } from "../../../lib/sellos-servidor";
+import { crearConsultasRecientes } from "../../../lib/consulta-reciente";
+const consultaReciente = crearConsultasRecientes();
 import { emparejarEstados } from "../../../lib/publicaciones";
 import { completarPaginas, radicadoCoincide } from "../../../lib/paginacion-consulta";
 import { oficial, ipCliente, leerCuerpoLimitado } from "../../../lib/seguridad-consulta";
@@ -141,6 +143,10 @@ export async function POST(request: Request) {
     return error(422, `El radicado debe tener 23 dígitos. Recibimos ${radicado.length}.`);
   }
 
+  return consultaReciente(`${ipCliente(request.headers)}:${radicado}`, () => consultarRadicado(request, radicado));
+}
+
+async function consultarRadicado(request: Request, radicado: string) {
   const clave = process.env.CROMA_API_KEY;
   if (!clave) {
     return error(503, "La consulta en vivo no está habilitada en esta demostración.");

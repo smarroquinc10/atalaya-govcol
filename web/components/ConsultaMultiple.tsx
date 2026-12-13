@@ -1,6 +1,7 @@
 "use client";
 import * as catalogo from '@/data/casos-reales.json';
 import { fechaHora as fechaVisible } from "@/lib/formato";
+import {flushSync} from 'react-dom';
 import Link from 'next/link';
 import {useEffect,useId,useRef,useState} from 'react';
 import {leerEntrada,leerExcelConsulta,consultarTanda} from '@/lib/consulta-multiple';
@@ -37,7 +38,7 @@ export function ConsultaMultiple(){
   finally{bloqueo.current=false;setOcupado(false);if(archivo.current)archivo.current.value='';}
  }
  function guardar(){try{const entradas=Object.entries(resultados).flatMap(([radicado,{resultado:r}])=>r?.ok&&r.encontrado&&!r.reservado?[{radicado,datos:{origen:'registrado'},resultado:r,novedades:novedadesResultado(r).map(n=>({...n,revisada:true}))}]:[]);guardarCartera(entradas);setMensaje(`${entradas.length} procesos guardados en su cartera. La primera consulta es el punto de partida.`);}catch{setMensaje('No se pudo guardar. Los resultados siguen disponibles en esta pantalla.');}}
- function renglon(){const el=campo.current;if(!el)return;const pos=el.selectionStart;const nuevo=texto.slice(0,pos)+'\n'+texto.slice(el.selectionEnd);setImportadas(null);setTexto(nuevo);requestAnimationFrame(()=>{el.focus();el.setSelectionRange(pos+1,pos+1);});}
+ function renglon(){const el=campo.current;if(!el)return;const pos=el.selectionStart;const nuevo=texto.slice(0,pos)+'\n'+texto.slice(el.selectionEnd);flushSync(()=>{setImportadas(null);setTexto(nuevo);});el.focus();el.setSelectionRange(pos+1,pos+1);}
  return <section aria-label="Consulta múltiple" className="my-5 min-w-0 rounded-sello border border-filete bg-hoja p-4 text-texto" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();void subir(e.dataTransfer.files[0]);}}>
   <form onSubmit={e=>{e.preventDefault();void ejecutar(pendientes);}}>
    <label className="block font-semibold" htmlFor={id}>Radicados a consultar</label>

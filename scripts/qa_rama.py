@@ -557,6 +557,10 @@ def run_sessions(browser, report, base, cases, files, timeout):
 
 
 def main():
+    # Los diagnósticos de Playwright contienen Unicode incluso en Windows.
+    # Una falla de la aplicación no debe interrumpir la escritura del informe.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True)
     parser.add_argument("--timeout-consulta", type=int, default=180, help="Espera base por lote, en segundos (más 3 s por fila)")

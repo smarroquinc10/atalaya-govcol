@@ -1,7 +1,9 @@
+import {NotaSirna} from './NotaSirna';
 export function RevisionSirna() {
   return <section id="sirna" className="my-6 border-t border-filete pt-4">
     <h2 className="titular text-titulo-2">Verificar correo entrante</h2>
     <p className="my-3">Revisión manual del despacho. Atalaya no recibe su correo institucional y no verifica al remitente ni su representación en el proceso.</p>
+    <NotaSirna abogado={{nombre:"la solicitud recibida"}} />
     <ol className="list-decimal space-y-3 pl-6">
       <li>Revise la solicitud y los soportes en su buzón institucional.</li>
       <li>Consulte la información profesional en el portal de SIRNA.</li>

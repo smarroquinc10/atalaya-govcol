@@ -180,7 +180,7 @@
 .v-cierre h2 span { color:#FACC15; }
 .v-cierre .v-aviso { color:#CBD5E1; max-width:650px; margin:24px auto; }
 .v-cierre > p { font-size:13px; color:#CBD5E1; }
-body:has(.video-route) > .cabecera-app { display:none; }
+/* La navegación por perfil permanece disponible en las pantallas del video. */
 .video-route { max-width:1440px; margin:auto; }
 .v-cartera-real { padding:20px; border:1px solid #CBD5E1; margin:24px; background:white; }
 .v-cartera-real > summary { font-size:22px; font-weight:bold; }

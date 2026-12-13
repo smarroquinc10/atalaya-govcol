@@ -167,7 +167,7 @@ export function Navegacion() {
           </p>
         </div>
       ) : null}
-      {ruta !== "/" ? <nav aria-label="Accesos de audiencia" className="barra-inferior sobre-noche">
+      {ruta !== "/" && !abierto ? <nav aria-label="Accesos de audiencia" className="barra-inferior sobre-noche">
         {enlaces.filter(e=>['/ingresar','/mi-cuenta',cuenta?.rol==='entidad_admin'?'/entidad':cuenta?.rol==='despacho_judicial'?'/despacho':'/bandeja'].includes(e.href)).map(e => <Link key={e.href} href={e.href} aria-current={activo(e.href) ? "page" : undefined}><span aria-hidden="true">{e.href === "/bandeja" ? "▤" : "+"}</span><span>{e.texto}</span></Link>)}
         <button type="button" aria-expanded={abierto} aria-controls="menu-principal" onClick={e => { origen.current = e.currentTarget; setAbierto(true); }}><span aria-hidden="true">···</span><span>Más</span></button>
       </nav> : null}

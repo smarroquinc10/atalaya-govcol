@@ -1,7 +1,7 @@
 import {LimiteLotesError} from '../../../../lib/cola-servidor';
 import {after} from 'next/server';
 import {createHash} from 'node:crypto';
-import {colaConfigurada,ejecutarCola} from '../../../../lib/cola-configurada';
+import {colaConfigurada,colaDisponible,ejecutarCola} from '../../../../lib/cola-configurada';
 import {ipCliente,leerCuerpoLimitado} from '../../../../lib/seguridad-consulta';
 export const maxDuration=60;
 function identidad(request:Request) {
@@ -20,6 +20,7 @@ export async function POST(request:Request) {
   } catch (e) {if(e instanceof LimiteLotesError)return Response.json({mensaje:e.message},{status:429});if(e instanceof RangeError)return Response.json({mensaje:e.message},{status:413});return Response.json({mensaje:'No se pudo preparar la cola persistente; su cartera local se conserva'},{status:503});}
 }
 export async function GET(request:Request) {
+  if(new URL(request.url).searchParams.has('capacidades'))return Response.json({disponible:colaDisponible()},{headers:{'Cache-Control':'no-store'}});
   try {
     const {id}=identidad(request);const cola=colaConfigurada();let trabajos;
     try{trabajos=cola.estado(id);}finally{cola.cerrar();}

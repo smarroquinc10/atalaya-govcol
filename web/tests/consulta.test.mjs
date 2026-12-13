@@ -33,6 +33,15 @@ function solicitud(radicado, ip = 'ficticia', origen = 'https://example.org') {
   });
 }
 
+test('repetir una consulta pública reciente conserva fecha y no vuelve a consumir la fuente',async()=>{
+ const {post,llamadas}=cargar({found:true,primary_case:{court:'Juzgado de prueba'},actions:[]});
+ const rad='17001310300520260010500';
+ const a=await post(solicitud(rad));const b=await post(solicitud(rad));
+ assert.equal(a.status,200);assert.equal(b.status,200);
+ assert.equal(llamadas.length,1);
+ assert.equal((await a.json()).consultado,(await b.json()).consultado);
+});
+
 test('SAMAI conserva partes públicas según la decisión del operador', async () => {
   const { post, llamadas } = cargar({
     found: true, process: { plaintiff: 'Persona Ficticia', clase: 'Clase ficticia' },

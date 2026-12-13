@@ -1,6 +1,9 @@
 import {resolve} from 'node:path';
 import {crearCola,procesarCola} from './cola-servidor';
 import {servicioConfigurado} from './consulta-configurada';
+export function colaDisponible() {
+  return process.env.NODE_ENV !== 'production' || !!process.env.ATALAYA_COLA_DB;
+}
 export function colaConfigurada() {
   if(process.env.NODE_ENV==='production'&&!process.env.ATALAYA_COLA_DB)throw Error('Cola persistente no configurada');
   return crearCola(process.env.ATALAYA_COLA_DB??resolve('.atalaya','cola.sqlite'));

@@ -10,6 +10,41 @@ const require=createRequire(import.meta.url);const Module=require('node:module')
 Module._resolveFilename=function(id,...args){return resolver.call(this,id.startsWith('@/')?path.resolve(webRoot,id.slice(2)):id,...args);};
 for(const ext of ['.ts','.tsx'])require.extensions[ext]=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText,f);
 const React=require('react');const {renderToStaticMarkup:render}=require('react-dom/server');
+test('portada presenta la copia con procedencia y ofrece actualizar sin gastar cupo al navegar',()=>{
+ const {CasoPortada}=require('../components/CasoPortada.tsx');
+ const html=render(React.createElement(CasoPortada));
+ assert.match(html,/Actualizar consulta/);
+ assert.match(html,/Copia del catálogo/);
+ assert.match(html,/JUZGADO/i);
+});
+test('agenda distingue la lista general de las audiencias',()=>{
+ const {AgendaConsolidada}=require('../components/AgendaConsolidada.tsx');
+ const html=render(contexto(React.createElement(AgendaConsolidada),'/agenda'));
+ assert.equal((html.match(/>Lista<\/button>/g)??[]).length,1);
+ assert.match(html,/>Lista de audiencias<\/button>/);
+});
+test('priorización identifica el despacho junto a cada radicado',()=>{
+ const {EstadisticasVideo}=require('../components/video/ModulosVideo.tsx');
+ const html=render(React.createElement(EstadisticasVideo));
+ const {procesosVideo}=require('../lib/video.ts');
+ for(const p of procesosVideo().slice(0,4)) assert.ok(html.includes(p.resultado.despacho),p.radicado);
+});
+test('juzgado ofrece nota de verificación sin apoderados publicados',()=>{
+ const {RevisionSirna}=require('../components/RevisionSirna.tsx');
+ const html=render(React.createElement(RevisionSirna));
+ assert.match(html,/popovertarget/i);
+ assert.match(html,/Atalaya no toma correos de SIRNA/);
+});
+test('Entidad distingue asignación y filtro de dependencia',()=>{
+ navegador();require('../lib/recorrido.ts').cambiarPerfilRecorrido('entidad_admin');
+ const original=React.useSyncExternalStore;React.useSyncExternalStore=(_,snapshot)=>snapshot();
+ try {
+  const {Entidad}=require('../components/Entidad.tsx');
+  const html=render(contexto(React.createElement(Entidad,{vista:'procesos'}),'/entidad/procesos'));
+  assert.match(html,/Dependencia de asignación<select/);
+  assert.equal((html.match(/>Dependencia<select/g)??[]).length,1);
+ } finally {React.useSyncExternalStore=original;}
+});
 const {AppRouterContext}=require('next/dist/shared/lib/app-router-context.shared-runtime');
 const {PathnameContext,SearchParamsContext}=require('next/dist/shared/lib/hooks-client-context.shared-runtime');
 function contexto(elemento,ruta){return React.createElement(AppRouterContext.Provider,{value:{push(){},replace(){},prefetch(){}}},React.createElement(PathnameContext.Provider,{value:ruta},React.createElement(SearchParamsContext.Provider,{value:new URLSearchParams()},elemento)));}

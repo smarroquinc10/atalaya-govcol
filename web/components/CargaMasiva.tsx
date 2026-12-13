@@ -14,6 +14,14 @@ const BOTON = "inline-flex min-h-fila items-center justify-center rounded-sello 
 const USOS = ["Identifica el proceso; se consulta sin guiones.", "Nombre que usted verá en su cartera.", "Referencia privada guardada solo en este navegador.", "Se conserva como referencia; no se envían correos.", "Clasifica su cartera; no determina la fuente de consulta.", "Se guarda como referencia; no genera vencimientos.", "Se guarda como nota. Para calcular un vencimiento, confirme los datos en el tablero de términos.", "Observaciones privadas en este navegador."];
 const mensajeError = (e: unknown) => e instanceof Error ? e.message : "No se pudo consultar. Revise su conexión; las filas siguen en cola.";
 
+async function hayColaDisponible():Promise<boolean> {
+  const respuesta=await fetch('/api/consulta/cola?capacidades=1');
+  if(!respuesta.ok)throw Error('No se pudo comprobar la disponibilidad de la cola. Intente más tarde.');
+  const dato:unknown=await respuesta.json();
+  if(!dato||typeof dato!=='object'||!('disponible' in dato)||typeof dato.disponible!=='boolean')throw Error('La disponibilidad de la cola no tiene un formato válido.');
+  return dato.disponible;
+}
+
 export function CargaMasiva({ limite = 20 }: { limite?: number }) {
   const id = useId();
   const [texto, setTexto] = useState("");
@@ -49,16 +57,18 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
   useEffect(() => {
     const clave=claveCartera()+'.cola';
     const restaurar=setTimeout(()=>{try{const c=JSON.parse(localStorage.getItem(clave)??'null');if(c?.filas)setFilas(c.filas);}catch{setMensaje('No se pudo restaurar la cola local.');}},0);
-    let sinCola=false;let intentos=0;let consultando=false;
+    let sinCola=false;let intentos=0;let consultando=false;let capacidadComprobada=false;
     async function refrescar() {
       if(sinCola||consultando||intentos>=24)return;
       try {
         const c=JSON.parse(localStorage.getItem(clave)??'null');if(!c?.token)return;
-        consultando=true;intentos++;const r=await fetch('/api/consulta/cola',{headers:{'x-cola-token':c.token},signal:AbortSignal.timeout(15000)});if(r.status===503||r.status===404){sinCola=true;return;}if(!r.ok)return;
+        consultando=true;
+        if(!capacidadComprobada){const disponible=await hayColaDisponible();capacidadComprobada=true;if(!disponible){sinCola=true;localStorage.setItem(clave,JSON.stringify({filas:c.filas}));setMensaje('La cola del servidor no está habilitada. Puede continuar consultando desde esta pantalla.');return;}}
+        intentos++;const r=await fetch('/api/consulta/cola',{headers:{'x-cola-token':c.token},signal:AbortSignal.timeout(15000)});if(r.status===503||r.status===404){sinCola=true;return;}if(!r.ok)return;
         const d=await r.json();const nuevas:Record<string,ResultadoConsulta>={};
         const actuales=new Set(c.filas.map((f:FilaCarga)=>f.radicado));
         for(const t of d.trabajos??[]) if(actuales.has(t.radicado))nuevas[t.radicado]=t.resultado??{ok:false,pendiente:true,mensaje:t.estado==='consultando'?'Consultando la Rama Judicial, puede tardar hasta un minuto':'En cola'};
-        setResultados(nuevas);if(Object.keys(nuevas).length&&Object.values(nuevas).every(r=>!r.pendiente))sinCola=true;
+        setResultados(nuevas);if(Object.keys(nuevas).length&&Object.values(nuevas).every(r=>!r.pendiente)){sinCola=true;const total=Object.keys(nuevas).length;const ok=Object.values(nuevas).filter(r=>r.ok).length;setMensaje(`Listo: ${total} de ${c.filas.filter((f:FilaCarga)=>f.estado==='valida').length} procesos procesados; ${ok} consultas respondidas y ${total-ok} sin respuesta. Revise el estado de cada fila.`);}
         guardarCartera(c.filas.filter((f:FilaCarga)=>f.estado==='valida'&&!nuevas[f.radicado]?.reservado).map((f:FilaCarga)=>({radicado:f.radicado,datos:f.datos,resultado:nuevas[f.radicado],novedades:nuevas[f.radicado]?novedadesResultado(nuevas[f.radicado]):[]})));
       }catch{sinCola=true;setMensaje('No se pudo actualizar el progreso; la cola del servidor se conserva.');}finally{consultando=false;if(intentos>=24)setMensaje('Se pausó la consulta del progreso. La cola se conserva; recargue esta vista para revisarla.');}
     }
@@ -72,6 +82,7 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
     try {
       guardar();
       const clave=claveCartera()+'.cola';const anterior=JSON.parse(localStorage.getItem(clave)??'null');
+      if(!await hayColaDisponible()){localStorage.setItem(clave,JSON.stringify({filas}));await consultarDirecto();return;}
       const token=anterior?.token??crypto.randomUUID();
       localStorage.setItem(clave,JSON.stringify({token,filas}));
       const r=await fetch('/api/consulta/cola',{method:'POST',headers:{'Content-Type':'application/json','x-cola-token':token},body:JSON.stringify({radicados:validas.map(f=>f.radicado)})});
@@ -86,15 +97,16 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
     const pendientes=validas.filter(f=>!consultados.has(f.radicado)).slice(0,limite);
     setMensaje(`Consultando ${pendientes.length} procesos en la Rama Judicial. Puede tardar hasta un minuto por proceso.`);
     const acumulado:Record<string,ResultadoConsulta>={...resultados};
-    let i=0;
+    let i=0;let suspendido=false;
     async function trabajador(){
-      while(i<pendientes.length){
+      while(i<pendientes.length&&!suspendido){
         const f=pendientes[i++];
         setResultados(prev=>({...prev,[f.radicado]:{ok:false,pendiente:true,radicado:f.radicado,mensaje:'Consultando la Rama Judicial, puede tardar hasta un minuto'} as ResultadoConsulta}));
         try{
           const r=await fetch('/api/consulta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({radicado:f.radicado})});
           const cuerpo=await r.json();
           acumulado[f.radicado]={...cuerpo,radicado:f.radicado,ok:r.ok&&cuerpo.ok===true};
+          if(r.status===429){suspendido=true;acumulado[f.radicado].pendiente=true;}
         }catch{acumulado[f.radicado]={ok:false,radicado:f.radicado,mensaje:'No se pudo consultar. Revise su conexión o consulte el portal oficial.'} as ResultadoConsulta;}
         setResultados(prev=>({...prev,[f.radicado]:acumulado[f.radicado]}));
       }
@@ -106,8 +118,9 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
         const base=historicas?lineaBase(novedades,new Date().toISOString().slice(0,10),cuentaDemo()?.id??'demostracion'):{novedades,bitacora:[]};
         return {radicado:f.radicado,datos:f.datos,resultado:acumulado[f.radicado],...base};
       }));
-      const ok=pendientes.filter(f=>acumulado[f.radicado]?.ok).length;
-      setMensaje(`Listo: ${ok} de ${pendientes.length} procesos consultados y guardados en su cartera.${validas.length>pendientes.length?' Pulse de nuevo para consultar la siguiente tanda.':''}`);
+      const terminados=validas.filter(f=>acumulado[f.radicado]&&!acumulado[f.radicado].pendiente);
+      const ok=terminados.filter(f=>acumulado[f.radicado].ok).length;
+      setMensaje(suspendido?'Se agotó el cupo de consultas. Las filas pendientes se conservan; intente más tarde.':`Listo: ${terminados.length} de ${validas.length} procesos procesados; ${ok} consultas respondidas y ${terminados.length-ok} sin respuesta. Revise el estado de cada fila.${validas.length>terminados.length?' Pulse de nuevo para consultar la siguiente tanda.':''}`);
     }catch{setMensaje('Se consultaron los procesos, pero no se pudo guardar la cartera en este navegador.');}
   }
 
