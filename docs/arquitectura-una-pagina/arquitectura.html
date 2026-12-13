@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Atalaya GovCol: arquitectura técnica</title>
+<style>
+@page { size: A4 landscape; margin: 9mm 10mm; }
+* { box-sizing: border-box; }
+body { font-family: "Times New Roman", Times, serif; color: #000; font-size: 10.2pt; line-height: 1.25; margin: 0; }
+h1 { font-size: 19pt; margin: 0; }
+.sub { font-size: 10.5pt; margin: 1mm 0 3mm; }
+.fila { display: flex; align-items: stretch; gap: 0; }
+.col { border: 0.8pt solid #000; padding: 2mm 2.4mm; }
+.col h2 { font-size: 11pt; margin: 0 0 1.4mm; text-transform: uppercase; letter-spacing: .3pt; }
+.flecha { width: 7mm; display: flex; align-items: center; justify-content: center; font-size: 15pt; }
+.caja { border: 0.6pt solid #000; padding: 1.5mm 2mm; margin-bottom: 1.8mm; }
+.caja b { font-size: 10.4pt; }
+.pend { border-style: dashed; }
+.peq { font-size: 9.1pt; }
+ul { margin: 0.6mm 0 0 3.4mm; padding: 0; }
+li { margin: 0 0 0.3mm; }
+.c1 { width: 17%; } .c2 { width: 41%; } .c3 { flex: 1; }
+.dos { display: flex; gap: 1.6mm; } .dos > div { flex: 1; }
+.base { display: flex; gap: 2mm; margin-top: 2.6mm; }
+.base .col { flex: 1; }
+.pie { margin-top: 2.4mm; font-size: 8.8pt; display: flex; justify-content: space-between; }
+code { font-family: "Courier New", monospace; font-size: 8.6pt; }
+</style></head><body>
+<h1>Atalaya GovCol: arquitectura técnica</h1>
+<p class="sub">Bandeja única de novedades judiciales sobre fuentes públicas de la Rama Judicial y el Consejo de Estado. Estado al 13 de diciembre de 2026, en producción en <b>atalayagovcol.tech</b>.</p>
+
+<div class="fila">
+  <div class="col c1">
+    <h2>1. Usuarios</h2>
+    <div class="caja"><b>Ciudadano</b><br><span class="peq">Consulta pública, sin cuenta.</span></div>
+    <div class="caja"><b>Abogado</b><br><span class="peq">Mis procesos, agenda, términos.</span></div>
+    <div class="caja"><b>Entidad</b><br><span class="peq">Dependencias, abogados y sus procesos.</span></div>
+    <div class="caja"><b>Juzgado</b><br><span class="peq">Procesos del despacho.</span></div>
+    <p class="peq">Navegador de escritorio o celular. Entrada por radicado de 23 dígitos, varios radicados o archivo Excel/CSV.</p>
+  </div>
+  <div class="flecha">&#8594;</div>
+
+  <div class="col c2">
+    <h2>2. Aplicación web (Vercel)</h2>
+    <div class="caja"><b>Next.js 16, App Router, TypeScript, Tailwind 4</b>
+      <span class="peq">· HTTPS · dominio propio · renderizado parcial (estático + dinámico)</span></div>
+    <div class="dos">
+      <div class="caja"><b>Interfaz</b>
+        <ul class="peq"><li>Selector de perfil y bienvenida</li><li>Buscador fijo y botón Volver</li><li>Mis procesos, bandeja, agenda</li><li>Ficha del proceso y presentación</li><li>Carga masiva en segundo plano (Web Worker)</li></ul></div>
+      <div class="caja"><b>Rutas de servidor</b>
+        <ul class="peq"><li><code>/api/consulta</code></li><li><code>/api/publicaciones</code></li><li><code>/api/audiencias</code></li><li><code>/api/documentos-samai</code></li><li><code>/api/sellos</code> (huella SHA-256)</li></ul></div>
+    </div>
+    <div class="dos">
+      <div class="caja"><b>Reglas de negocio</b>
+        <ul class="peq"><li>Línea de fases: fase inferida de las actuaciones por tipo de proceso</li><li>Semáforo de términos en días hábiles, con festivos</li><li>Tres estados separados: sin cambios, no consultado, fuera de cobertura</li></ul></div>
+      <div class="caja"><b>Protecciones</b>
+        <ul class="peq"><li>Cupos por persona, diario y por lote</li><li>Validación de radicados y de enlaces</li><li>Claves solo en variables del servidor</li><li>Sin cédulas ni correos personales</li></ul></div>
+    </div>
+  </div>
+  <div class="flecha">&#8594;</div>
+
+  <div class="col c3">
+    <h2>3. Fuentes públicas oficiales</h2>
+    <div class="caja"><b>CPNU</b> · Consulta de Procesos Nacional Unificada<br><span class="peq">Rama Judicial; consulta directa como respaldo.</span></div>
+    <div class="caja"><b>Croma</b> · intermediario de datos del reto<br><span class="peq">Radicado → CPNU y SAMAI; costo por crédito.</span></div>
+    <div class="caja"><b>SAMAI</b> · Consejo de Estado<br><span class="peq">Actuaciones y documentos de lo contencioso.</span></div>
+    <div class="caja"><b>Publicaciones Procesales</b> · estados y edictos</div>
+    <div class="caja"><b>Sistema de Audiencias</b> · agenda de diligencias</div>
+    <div class="caja"><b>SIRNA</b> · verificación del abogado (enlace oficial)</div>
+    <p class="peq">Cada dato muestra su fuente y su hora de consulta. Si una fuente no responde, el sitio lo dice.</p>
+  </div>
+</div>
+
+<div class="base">
+  <div class="col">
+    <h2>4. Datos</h2>
+    <div class="caja"><b>Hoy:</b> <span class="peq">almacenamiento del navegador, separado por cuenta y perfil.</span></div>
+    <div class="caja pend"><b>Piloto:</b> <span class="peq">Supabase PostgreSQL con seguridad por fila (São Paulo). Seis migraciones listas; se activan con el convenio.</span></div>
+  </div>
+  <div class="col">
+    <h2>5. Núcleo de reglas (Python)</h2>
+    <p class="peq">Python 3.12 con uv: conectores, fases normativas por tipo de proceso, términos, permisos y cifrado. Modelo en SQLAlchemy con Alembic. Probado con pytest; base para el procesamiento programado del piloto.</p>
+  </div>
+  <div class="col">
+    <h2>6. Calidad y despliegue</h2>
+    <p class="peq">Repositorio en GitHub. Cada versión pasa lint, tipos, pruebas web y de Python, control de datos ficticios y compilación antes de publicarse en Vercel. Una prueba de punta a punta con Playwright recorre producción en escritorio y celular con los cuatro perfiles.</p>
+  </div>
+  <div class="col pend">
+    <h2>7. Siguiente fase</h2>
+    <p class="peq">Revisión diaria programada en días hábiles, cola de consultas con libro de créditos, informe por correo (Resend) y sincronización entre equipos sobre Supabase.</p>
+  </div>
+</div>
+
+<div class="pie">
+  <span>Línea continua: en producción. Línea punteada: diseñado, pendiente de convenio o piloto. La fase y el semáforo son orientativos y no reemplazan el cómputo oficial de términos.</span>
+  <span>Sergio Marroquín Cabrera · Dirección del proyecto</span>
+</div>
+</body></html>
