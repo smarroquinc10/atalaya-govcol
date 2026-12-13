@@ -1,0 +1,80 @@
+import type { ProcesoLocal, ResultadoConsulta } from './cartera';
+import { normalizarBusqueda, coincideBusqueda } from './radicado';
+import { fechaLarga } from './formato';
+
+// Ventana visual existente: cinco días calendario; no calcula términos legales.
+export const PLAZOS = [
+  { id: 'vencidos', nombre: 'Vencidos', forma: '■', color: 'rojo' },
+  { id: 'por_vencerse', nombre: 'Por vencerse', forma: '▲', color: 'ambar' },
+  { id: 'al_dia', nombre: 'Al día', forma: '●', color: 'verde' },
+  { id: 'sin_dato', nombre: 'Sin dato', forma: '—', color: 'gris' },
+] as const;
+export type Plazo = typeof PLAZOS[number]['id'];
+const FRASES: Record<string, [string, string]> = {
+  'fijacion estado': ['El despacho publicó una notificación por estado.', 'Abra el estado y revise la decisión y sus fechas.'],
+  'fijacion en estado': ['El despacho publicó una notificación por estado.', 'Abra el estado y revise la decisión y sus fechas.'],
+  'recibe memoriales online': ['El despacho recibió un escrito por internet.', 'Revise qué escrito se recibió y quién lo presentó.'],
+  'auto fija fecha de audiencia': ['El despacho señaló una fecha para la audiencia.', 'Abra el auto y confirme la fecha, la hora y cómo asistir.'],
+  'auto admite demanda': ['El despacho admitió la demanda para darle trámite.', 'Lea el auto y revise lo que ordena el despacho.'],
+  'traslado': ['Se publicó un traslado para que las partes conozcan o respondan un escrito.', 'Revise el escrito y confirme si debe responder y en qué plazo.'],
+  'sentencia': ['El despacho publicó una sentencia.', 'Lea la decisión y confirme su notificación y los plazos aplicables.'],
+  'al despacho': ['El expediente pasó al despacho para su revisión.', 'Revise la última actuación y consulte si se publicó una decisión.'],
+};
+export function lecturaActuacion(literal: string) {
+  const frase = FRASES[normalizarBusqueda(literal).trim().replace(/\s+/g, ' ')];
+  return frase
+    ? { claro: frase[0], accion: frase[1], aviso: 'Ayuda de lectura. Puede no coincidir.' }
+    : { claro: literal, accion: 'Revise el texto del despacho en el portal oficial.', aviso: 'Sin lectura en claro. Use el texto del despacho.' };
+}
+export function ultimaActuacion(p: ProcesoLocal) {
+  const actos = p.resultado?.actuaciones?.length ? p.resultado.actuaciones : p.novedades;
+  return [...actos].sort((a, b) => (b.fecha ?? '').localeCompare(a.fecha ?? ''))[0];
+}
+function diaColombia(valor: string) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor;
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(valor));
+}
+export function plazoProceso(p: ProcesoLocal, hoy: string) {
+  // Usa el último vencimiento publicado. No transforma audiencias ni inicios en vencimientos.
+  const acto = [...(p.resultado?.actuaciones ?? [])]
+    .filter(a => a.finTermino && Number.isFinite(Date.parse(a.finTermino)))
+    .sort((a, b) => (b.fecha ?? '').localeCompare(a.fecha ?? '') || (b.orden ?? 0) - (a.orden ?? 0))[0];
+  const fin = acto?.finTermino;
+  if (!fin) return { ...PLAZOS[3], texto: 'Sin dato de plazo. Confirme en el portal oficial.' };
+  const dias = (Date.parse(diaColombia(fin)) - Date.parse(hoy)) / 86400000;
+  const indice = dias < 0 ? 0 : dias <= 5 ? 1 : 2;
+  const texto = [ 'Vencido según la fecha publicada', 'Por vencerse según la fecha publicada', 'Al día según la fecha publicada' ][indice];
+  return { ...PLAZOS[indice], texto: `${texto}: ${fechaLarga(fin)}. Confirme en el portal oficial.` };
+}
+export function contarPlazos(procesos: ProcesoLocal[], hoy: string) {
+  const cuenta = { vencidos: 0, por_vencerse: 0, al_dia: 0, sin_dato: 0 };
+  for (const p of procesos) cuenta[plazoProceso(p, hoy).id]++;
+  return cuenta;
+}
+function prioridad(p: ProcesoLocal, hoy: string) {
+  const id = plazoProceso(p, hoy).id;
+  if (id === 'vencidos') return 0;
+  if (id === 'por_vencerse') return 1;
+  return p.novedades.some(n => !n.revisada) ? 2 : 3;
+}
+export function filtrarPorPlazo(procesos: ProcesoLocal[], plazo: Plazo | '', buscar: string, hoy: string) {
+  const consulta = normalizarBusqueda(buscar).trim();
+  return procesos.filter(p => {
+    const texto = [p.radicado, p.datos.alias, p.resultado?.despacho, ...Object.values(p.datos), ...(p.resultado?.partes ?? []).map(a => a.nombre)].join(' ');
+    return (!plazo || plazoProceso(p, hoy).id === plazo) && coincideBusqueda(consulta, [texto]);
+  }).sort((a, b) => prioridad(a, hoy) - prioridad(b, hoy));
+}
+export function fuentesConsultadas(procesos: ProcesoLocal[]) {
+  const fuentes = new Map<string, NonNullable<ProcesoLocal['resultado']>>();
+  for (const { resultado: r } of procesos) {
+    if (!r?.fuente || !r.consultado || !Number.isFinite(Date.parse(r.consultado))) continue;
+    const anterior = fuentes.get(r.fuente);
+    if (!anterior || Date.parse(r.consultado) > Date.parse(anterior.consultado!)) fuentes.set(r.fuente, r);
+  }
+  return [...fuentes.entries()];
+}
+
+export function conservarConsulta(anterior: ResultadoConsulta | undefined, nueva: ResultadoConsulta, intento: string): ResultadoConsulta {
+  if (nueva.ok || nueva.reservado || !anterior) return nueva;
+  return { ...anterior, ok: false, parcial: true, mensaje: nueva.mensaje, ultimoIntento: nueva.ultimoIntento ?? intento };
+}

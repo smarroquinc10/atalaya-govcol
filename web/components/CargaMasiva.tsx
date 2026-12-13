@@ -1,4 +1,5 @@
 "use client";
+import { fechaHora as fechaVisible } from "@/lib/formato";
 import { Campo } from "./Campo";
 
 import { useEffect, useId, useRef, useState } from "react";
@@ -163,7 +164,7 @@ function FilaResultado({ fila: f, resultado }: { fila: FilaCarga; resultado?: Re
 }
 function UltimaActuacion({ resultado: r }: { resultado: ResultadoConsulta }) {
   const ultima = [...(r.actuaciones ?? [])].sort((a, b) => (b.fecha ?? "").localeCompare(a.fecha ?? ""))[0];
-  return <>{r.ultimaActuacion ?? ultima?.fecha ?? "—"}<p>{ultima?.tipo}</p></>;
+  return <>{fechaVisible(r.ultimaActuacion ?? ultima?.fecha)}<p>{ultima?.tipo}</p></>;
 }
 function ActuacionesLote({ resultado: r, radicado }: { resultado: ResultadoConsulta; radicado: string }) {
   const actuaciones = r.actuaciones ?? [];
@@ -171,7 +172,7 @@ function ActuacionesLote({ resultado: r, radicado }: { resultado: ResultadoConsu
     {urlSegura(r.enlace) ? <a className="flex min-h-fila items-center" href={r.enlace} target="_blank" rel="noreferrer">Abrir portal oficial (otra pestaña)</a> : null}
     {actuaciones.length ? <details><summary className="min-h-fila cursor-pointer py-3">Ver actuaciones recibidas y documentos</summary>
       {(r.totalActuaciones ?? 0) > actuaciones.length ? <p>La fuente entregó {actuaciones.length} de {r.totalActuaciones} actuaciones. Revise las demás en el portal oficial.</p> : null}
-      <ol>{actuaciones.map((a, i) => <li key={i} className="border-t border-filete py-3"><p>{i + 1}. {a.tipo} · {a.fecha}</p><DocumentosConsulta a={a} radicado={radicado} despacho={r.despacho} fuente={r.fuente} /></li>)}</ol>
+      <ol>{actuaciones.map((a, i) => <li key={i} className="border-t border-filete py-3"><p>{i + 1}. {a.tipo} · {fechaVisible(a.fecha)}</p><DocumentosConsulta a={a} radicado={radicado} despacho={r.despacho} fuente={r.fuente} /></li>)}</ol>
     </details> : null}
   </>;
 }

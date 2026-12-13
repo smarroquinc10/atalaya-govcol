@@ -20,7 +20,8 @@ function aFecha(v: string): Date {
   return /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(`${v}T12:00:00-05:00`) : new Date(v);
 }
 
-export function fechaLarga(v: string): string {
+export function fechaLarga(v?: string | null): string {
+  if (!v || !Number.isFinite(aFecha(v).getTime())) return "Fecha no informada";
   return new Intl.DateTimeFormat("es-CO", { timeZone: ZONA, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(aFecha(v));
 }
 
@@ -32,8 +33,10 @@ export function hora(v: string): string {
   return new Intl.DateTimeFormat("es-CO", { timeZone: ZONA, hour: "numeric", minute: "2-digit", hour12: true }).format(aFecha(v));
 }
 
-export function fechaHora(v: string): string {
-  return `${fecha(v)}, ${hora(v)}`;
+export function fechaHora(v?: string | null): string {
+  if (!v || !Number.isFinite(aFecha(v).getTime())) return "Fecha no informada";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return fechaLarga(v);
+  return `${fechaLarga(v)}, ${hora(v)} (hora de Colombia)`;
 }
 
 export function diaMes(v: string): { dia: string; mes: string; semana: string } {

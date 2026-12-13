@@ -1,4 +1,5 @@
 "use client";
+import { fechaHora as fechaVisible } from "@/lib/formato";
 
 import { registrarIntento } from "@/lib/estado-fuentes";
 import { fuenteRadicado } from "@/lib/radicado";
@@ -86,12 +87,12 @@ function ActuacionesIndividuales({ res }: { res: ResultadoConsulta }) {
   const total = res.totalActuaciones ?? actuaciones.length;
   return <>
     <p className="titular mt-3 text-titulo-3">{res.despacho ?? "Despacho no publicado"}</p>
-    <p className="text-meta">Última actuación: {res.ultimaActuacion ?? "Fecha no publicada"} · {total} actuaciones</p>
+    <p className="text-meta">Última actuación: {fechaVisible(res.ultimaActuacion)} · {total} actuaciones</p>
     {true ? <p className="mt-2 text-ui">{actuaciones.length} de {total} actuaciones. {res.parcial || total > actuaciones.length ? "Consulta parcial: la fuente no respondió por completo." : "Historial recibido completo."}</p> : null}
     <ol className="mt-4">{actuaciones.map((a, i) => <li key={`${a.orden}-${i}`} className="border-t border-filete py-4">
-      <h4 className="text-ui font-semibold">{i + 1}. {a.tipo ?? "Actuación"}</h4><p className="text-meta">{a.fecha ?? "Fecha no publicada"}</p>
+      <h4 className="text-ui font-semibold">{i + 1}. {a.tipo ?? "Actuación"}</h4><p className="text-meta">{fechaVisible(a.fecha)}</p>
       {a.anotacion && <p className="texto-original mt-2 whitespace-pre-wrap break-words">{a.anotacion}</p>}
-      {a.inicioTermino || a.finTermino ? <p className="text-meta">Fechas publicadas por la fuente: inicio {a.inicioTermino ?? "No publicado"}, fin {a.finTermino ?? "No publicado"}. Confirme estas fechas en el expediente.</p> : null}
+      {a.inicioTermino || a.finTermino ? <p className="text-meta">Fechas publicadas por la fuente: inicio {fechaVisible(a.inicioTermino)}, fin {fechaVisible(a.finTermino)}. Confirme estas fechas en el expediente.</p> : null}
       <ProcedenciaConsulta fuente={res.fuente} consultado={res.consultado} enlace={res.enlace} />
       <DocumentosConsulta a={a} radicado={res.radicado ?? ""} despacho={res.despacho} fuente={res.fuente} consultado={res.consultado} />
     </li>)}</ol>

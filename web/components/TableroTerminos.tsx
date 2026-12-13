@@ -1,4 +1,5 @@
 "use client";
+import { fechaHora as fechaVisible } from "@/lib/formato";
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -54,9 +55,9 @@ function DetalleTermino({ t, hoy, editar }: { t: Termino; hoy: string; editar?: 
     <p>Notificación: <time>{t.notificacion}</time> · {t.confirmado ? 'Confirmada por usted' : 'Transcrita de la fuente; confírmela'}</p>
     <p>{t.dias} {t.dias === 1 ? 'día' : 'días'} {t.tipo === 'calendario' ? 'calendario' : t.dias === 1 ? 'hábil' : 'hábiles'} · Vacancia {t.vacancia === false ? 'desactivada para este despacho' : 'activada'}</p>
     <p>{t.ejemplo && <strong>Ejemplo; verifique la norma aplicable. </strong>}Norma registrada: {t.norma}</p>
-    <p className="mt-2 font-semibold">Vencimiento calculado: <time>{r.vencimiento}</time>{!t.confirmado && ' (pendiente de confirmar)'}</p><p className="text-meta">Estimación de Atalaya, no es plazo legal · {t.ejemplo ? `Datos ficticios al ${r.referencia}` : `Hoy: ${r.referencia}`}</p>
-    <div className="termino-progreso" role="progressbar" aria-label="Tiempo transcurrido del término" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progreso)} aria-valuetext={`Hoy ${r.referencia}; vencimiento ${r.vencimiento}`}><span style={{ width: `${progreso}%` }} /><i style={{ left: `${progreso}%` }} aria-hidden="true" /></div><p className="text-meta">Marca vertical: hoy{t.ejemplo ? ' en la demostración' : ''}</p>
-    <details className="mt-3"><summary className="enlace-tactil">Ver cómo se calculó</summary><p className="text-meta break-all">Reglas: {r.version}. Se empieza a contar el día siguiente a la notificación.</p><ol>{r.detalle.map(d => <li key={d.fecha} className="text-ui py-1">{d.fecha} · {d.cuenta ? 'Cuenta' : 'Se excluye'} · {d.motivo}</li>)}</ol></details>
+    <p className="mt-2 font-semibold">Vencimiento calculado: <time>{fechaVisible(r.vencimiento)}</time>{!t.confirmado && ' (pendiente de confirmar)'}</p><p className="text-meta">Estimación de Atalaya, no es plazo legal · {t.ejemplo ? `Datos ficticios al ${fechaVisible(r.referencia)}` : `Hoy: ${fechaVisible(r.referencia)}`}</p>
+    <div className="termino-progreso" role="progressbar" aria-label="Tiempo transcurrido del término" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progreso)} aria-valuetext={`Hoy ${fechaVisible(r.referencia)}; vencimiento ${fechaVisible(r.vencimiento)}`}><span style={{ width: `${progreso}%` }} /><i style={{ left: `${progreso}%` }} aria-hidden="true" /></div><p className="text-meta">Marca vertical: hoy{t.ejemplo ? ' en la demostración' : ''}</p>
+    <details className="mt-3"><summary className="enlace-tactil">Ver cómo se calculó</summary><p className="text-meta break-all">Reglas: {r.version}. Se empieza a contar el día siguiente a la notificación.</p><ol>{r.detalle.map(d => <li key={d.fecha} className="text-ui py-1">{fechaVisible(d.fecha)} · {d.cuenta ? 'Cuenta' : 'Se excluye'} · {d.motivo}</li>)}</ol></details>
     {t.confirmado ? <BotonIcs texto="Avisarme en mi calendario" variante="secundario" eventos={[{ id: t.id, titulo: `${t.alias}: ${t.actuacion}`, dia: r.vencimiento, descripcion: `${NOTA_TERMINOS} ${t.ejemplo ? 'Datos ficticios.' : ''}`, alarmas: [3, 1].map(n => `${antesHabiles(r.vencimiento, n, t)}T09:00:00-05:00`) }]} /> : <p className="text-meta">Confirme la fecha al registrar el término para activar los avisos.</p>}
     {editar && !t.ejemplo && <button type="button" className={BOTON} onClick={() => editar(t)}>Revisar datos y suspensiones</button>}
   </article>;

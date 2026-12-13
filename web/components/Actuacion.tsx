@@ -1,3 +1,4 @@
+import { fechaHora as fechaVisible } from "@/lib/formato";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { fuente, type Actuacion as TActuacion } from "@/data/demo";
@@ -59,7 +60,7 @@ export function Discrepancia({ a }: { a: TActuacion }) {
 }
 
 export function EnlaceDocumento({ a }: { a: TActuacion }) {
-  if (a.anexos) return <ul>{a.anexos.map((anexo, i) => <li key={`${anexo.url}-${i}`} className="text-ui"><a href={anexo.url} target="_blank" rel="noreferrer" className="inline-flex min-h-fila items-center">Ver anexo (PDF): {anexo.nombre} · {anexo.fecha ?? a.fecha} (ejemplo ficticio, otra pestaña)</a><Sello procedencias={a.procedencias} />{anexo.lectura === "No se pudo leer" ? <p className="text-meta text-texto-2">Anexo disponible en la fuente oficial</p> : null}</li>)}</ul>;
+  if (a.anexos) return <ul>{a.anexos.map((anexo, i) => <li key={`${anexo.url}-${i}`} className="text-ui"><a href={anexo.url} target="_blank" rel="noreferrer" className="inline-flex min-h-fila items-center">Ver anexo (PDF): {anexo.nombre} · {fechaVisible(anexo.fecha ?? a.fecha)} (ejemplo ficticio, otra pestaña)</a><Sello procedencias={a.procedencias} />{anexo.lectura === "No se pudo leer" ? <p className="text-meta text-texto-2">Anexo disponible en la fuente oficial</p> : null}</li>)}</ul>;
   if (!a.documento) return null;
   const origen = a.procedencias.find((p) => p.url === a.documento!.url) ?? a.procedencias[0];
   const f = fuente(origen.fuente);

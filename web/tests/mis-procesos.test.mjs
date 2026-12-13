@@ -1,0 +1,108 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+import ts from 'typescript';
+const require = createRequire(import.meta.url);
+const Module = require('node:module');
+const resolver = Module._resolveFilename;
+Module._resolveFilename = function(id, ...args) { return resolver.call(this, id.startsWith('@/') ? path.resolve(id.slice(2)) : id, ...args); };
+for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { jsx:ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, filename);
+const React = require('react');
+const {renderToStaticMarkup:render} = require('react-dom/server');
+const p = (radicado, finTermino) => ({radicado, datos:{}, novedades:[], resultado:{ok:true, actuaciones:finTermino?[{fecha:'2026-12-10',tipo:'Traslado',finTermino}]:[]}});
+test('fecha en palabras conserva el día en Colombia y admite datos ausentes',()=>{
+ const {fechaHora,fechaLarga}=require('../lib/formato.ts');
+ assert.match(fechaHora('2026-12-13T01:20:44Z'),/12 de diciembre de 2026/);
+ assert.match(fechaHora('2026-12-13T01:20:44Z'),/8:20/);
+ assert.match(fechaLarga('2026-12-13'),/13 de diciembre/);
+ assert.equal(fechaHora('incorrecta'),'Fecha no informada');
+});
+test('fase no cargada no dibuja barras; fase conocida informa siguiente',()=>{
+ const {MiniFases}=require('../components/FeedLocal.tsx');
+ const html=render(React.createElement(MiniFases,{tipo:'civil',fase:null}));
+ assert.match(html,/Fase no cargada\. Revise la última actuación\./);
+ assert.doesNotMatch(html,/<ol|<li/);
+ const {NORMATIVA}=require('../lib/fases.ts');
+ const conocida=render(React.createElement(MiniFases,{tipo:'civil',fase:NORMATIVA.civil[0].fase}));
+ assert.match(conocida,/Fase 1 de \d+:/);assert.match(conocida,/Sigue:/);
+});
+test('tabla fija de lectura; desconocidas conservan literal',()=>{
+ const {lecturaActuacion}=require('../lib/mis-procesos.ts');
+ for(const tipo of ['Fijación estado','Recibe memoriales online','Auto fija fecha de audiencia','Auto admite demanda','Traslado','Sentencia','Al despacho']){
+ const r=lecturaActuacion(tipo);assert.notEqual(r.claro,tipo);assert.ok(r.accion.length>15);assert.equal(r.aviso,'Ayuda de lectura. Puede no coincidir.');
+ }
+ const r=lecturaActuacion('Auto niega demanda');assert.equal(r.claro,'Auto niega demanda');assert.equal(r.aviso,'Sin lectura en claro. Use el texto del despacho.');
+});
+test('cuatro filtros con conteos, búsqueda y orden; una audiencia no inventa un plazo',()=>{
+ const {plazoProceso,filtrarPorPlazo,contarPlazos}=require('../lib/mis-procesos.ts');
+ const lista=[p('verde','2026-12-30'),p('sin'),p('amarillo','2026-12-13'),p('rojo','2026-12-11')];
+ assert.deepEqual(contarPlazos(lista,'2026-12-12'),{vencidos:1,por_vencerse:1,al_dia:1,sin_dato:1});
+ for(const [f,id] of [['vencidos','rojo'],['por_vencerse','amarillo'],['al_dia','verde'],['sin_dato','sin']]) assert.deepEqual(filtrarPorPlazo(lista,f,'','2026-12-12').map(p=>p.radicado),[id]);
+ assert.deepEqual(filtrarPorPlazo(lista,'','','2026-12-12').slice(0,2).map(p=>p.radicado),['rojo','amarillo']);
+ assert.equal(plazoProceso({...p('audiencia'),resultado:{ok:true,actuaciones:[{fechaEvento:'2026-12-11'}]}},'2026-12-12').id,'sin_dato');
+ assert.equal(plazoProceso(p('hoy','2026-12-12'),'2026-12-12').id,'por_vencerse');
+ lista[0].resultado.partes=[{nombre:'María Pérez'}];
+ assert.equal(filtrarPorPlazo(lista,'','maria','2026-12-12')[0].radicado,'verde');
+});
+test('tarjetas muestran las cuatro líneas, literal, enlaces y controles sin casillas',()=>{
+ const {TarjetaProfesional}=require('../components/TableroProfesional.tsx');
+ const proceso=p('11001310301220259045600','2026-12-13');
+ proceso.resultado.consultado='2026-12-13T01:20:44Z';
+ proceso.resultado.actuaciones[0].anotacion='Texto literal del juzgado';
+ const html=render(React.createElement(TarjetaProfesional,{p:proceso,hoy:'2026-12-12'}));
+ for(const texto of ['Por vencerse','Qué hacer:','Fase no cargada','Texto literal del juzgado','Copiar radicado','Ver en el portal oficial','Marcar como vista','12 de diciembre de 2026']) assert.ok(html.includes(texto),texto);
+ assert.doesNotMatch(html,/2026-12-13T|type="checkbox"|8 fases/);
+ assert.ok(html.indexOf('Por vencerse')<html.indexOf('Se publicó un traslado'));
+ assert.ok(html.indexOf('Qué hacer:')<html.indexOf('Fase no cargada'));
+});
+test('sellos y línea de tiempo no exponen fechas ISO',()=>{
+ const {SelloCaptura}=require('../components/SelloCaptura.tsx');
+ const {LineaTiempo}=require('../components/LineaTiempo.tsx');
+ const sello=render(React.createElement(SelloCaptura,{sello:{capturado:'2026-12-13T01:20:44Z',huella:'12345678'}}));
+ assert.match(sello,/12 de diciembre de 2026/);assert.doesNotMatch(sello,/2026-12-13T/);
+ const html=render(React.createElement(LineaTiempo,{proceso:p('11001310301220259045600','2026-12-13')}));
+ assert.match(html,/10 de diciembre de 2026/);assert.doesNotMatch(html,/>2026-12-/);
+});
+test('una actualización fallida conserva los datos consultados y registra el intento',()=>{
+ const {conservarConsulta}=require('../lib/mis-procesos.ts');
+ const previo=p('11001310301220259045600','2026-12-13').resultado;
+ previo.consultado='2026-12-12T12:00:00Z';previo.despacho='Juzgado de prueba';
+ const r=conservarConsulta(previo,{ok:false,mensaje:'No responde'},'2026-12-13T12:00:00Z');
+ assert.equal(r.ok,false);assert.equal(r.despacho,previo.despacho);assert.deepEqual(r.actuaciones,previo.actuaciones);
+ assert.equal(r.consultado,previo.consultado);assert.equal(r.ultimoIntento,'2026-12-13T12:00:00Z');
+ assert.deepEqual(conservarConsulta(r,{ok:true,actuaciones:[]},'2026-12-13T13:00:00Z').actuaciones,[]);
+ assert.deepEqual(conservarConsulta(previo,{ok:false,reservado:true},'2026-12-13T13:00:00Z'),{ok:false,reservado:true});
+});
+test('fuentes consultadas excluye las que no tienen consulta y elige la última',()=>{
+ const {fuentesConsultadas}=require('../lib/mis-procesos.ts');
+ const lista=[{resultado:{fuente:'Correo'}},{resultado:{fuente:'SAMAI',consultado:'2026-12-12T12:00:00Z'}},{resultado:{fuente:'SAMAI',consultado:'2026-12-13T12:00:00Z'}}];
+ const fuentes=fuentesConsultadas(lista);assert.equal(fuentes.length,1);assert.equal(fuentes[0][0],'SAMAI');assert.equal(fuentes[0][1].consultado,'2026-12-13T12:00:00Z');
+});
+test('Abogado y Despacho comparten plazos, lenguaje y fuentes; sin filtros de jerga',()=>{
+ const cartera=require('../components/CarteraLocal.tsx');const sesion=require('../components/SesionCuenta.tsx');
+ const useCartera=cartera.useCartera, useCuenta=sesion.useCuenta;
+ const {TableroProfesional}=require('../components/TableroProfesional.tsx');
+ const proceso=p('11001310301220259045600');proceso.resultado.fuente='CPNU';proceso.resultado.consultado='2026-12-13T01:20:44Z';
+ try {
+   cartera.useCartera=()=>({procesos:[proceso],error:''});
+   for(const rol of ['abogado','despacho_judicial']) {
+     sesion.useCuenta=()=>({rol,codigoDespacho:'110013103012'});
+     const html=render(React.createElement(TableroProfesional));
+     for(const texto of ['Vencidos · 0','Por vencerse · 0','Al día · 0','Sin dato · 1','Buscar por radicado, parte o juzgado','12 de diciembre de 2026','Correo, SGDE y SIUGJ: no se consultan automáticamente']) assert.ok(html.includes(texto),texto);
+     assert.doesNotMatch(html,/<select|type="checkbox"|Sin consulta exitosa registrada|Sin hora de consulta|Activo requiere|2026-12-13T|8 fases/);
+     assert.match(html,rol==='abogado'?/>Mis procesos</:/>Despacho</);
+   }
+   cartera.useCartera=()=>({procesos:[],error:'No se pudo leer la cartera.'});
+   const html=render(React.createElement(TableroProfesional));
+   assert.match(html,/No se pudo leer la cartera/);assert.doesNotMatch(html,/No tiene procesos en esta lista/);
+ } finally {cartera.useCartera=useCartera;sesion.useCuenta=useCuenta;}
+});
+test('búsqueda acepta radicado con separadores; el plazo más reciente reemplaza el anterior',()=>{
+ const {filtrarPorPlazo,plazoProceso}=require('../lib/mis-procesos.ts');
+ const proceso=p('11001310301220259045600','2026-12-11');
+ proceso.resultado.actuaciones.push({fecha:'2026-12-12',finTermino:'2026-12-30'});
+ assert.equal(plazoProceso(proceso,'2026-12-12').id,'al_dia');
+ assert.equal(filtrarPorPlazo([proceso],'','11001-31-03-012-2025-90456-00','2026-12-12').length,1);
+});

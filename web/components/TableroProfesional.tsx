@@ -1,31 +1,168 @@
 "use client";
 import Link from 'next/link';
-import {useState} from 'react';
-import {useCartera} from './CarteraLocal';
-import {useCuenta} from './SesionCuenta';
-import {filtrarProcesos,urgenciaProceso,estadoUrgenciaProceso,estadoProceso,publicacionReciente,AVISO_COLORES,eventosProcesos} from '@/lib/vistas-proceso';
-import {hoyBogota} from '@/lib/fechas';
-import {guardarCartera,novedadesResultado} from '@/lib/cartera';
-import {consultarTanda} from '@/lib/consulta-multiple';
-import {consultarPublico} from '@/lib/consulta-publica';
-import {MiniFases} from './FeedLocal';
-import {estimarFase,lineaTemporal} from '@/lib/fases';
-import {NotaSirna} from './NotaSirna';
-export function TableroProfesional(){
- const {procesos,error}=useCartera();const cuenta=useCuenta();const juez=cuenta?.rol==='despacho_judicial';
- const [filtros,setFiltros]=useState<Record<string,string>>({});const [limite,setLimite]=useState(10);const [ocupado,setOcupado]=useState(false);const [mensaje,setMensaje]=useState('');
- const propios=juez?procesos.filter(p=>p.radicado.startsWith(cuenta.codigoDespacho??'sin-codigo')):procesos;
- const visibles=filtrarProcesos(propios,filtros,hoyBogota());
- function filtrar(campo:string,valor:string){setFiltros(f=>({...f,[campo]:f[campo]===valor?'':valor}));setLimite(10);}
- async function actualizar(){if(ocupado)return;setOcupado(true);setMensaje('Consultando CPNU / SAMAI…');try{await consultarTanda(propios.slice(0,20).map(p=>p.radicado),consultarPublico,(r,estado,resultado)=>{setMensaje(r+' · '+estado);if(resultado){const p=propios.find(p=>p.radicado===r)!;guardarCartera([{...p,resultado,novedades:novedadesResultado(resultado)}]);}});}catch{setMensaje('No se pudo completar la actualización. Revise la fuente de cada proceso.');}finally{setOcupado(false);}}
- const indicadores=[['Procesos activos confirmados',String(propios.filter(p=>estadoProceso(p)==='activo').length),'estado','activo'],['Publicaciones recientes',String(propios.filter(p=>publicacionReciente(p,hoyBogota())).length),'reciente','si'],['Fechas rojas',String(propios.filter(p=>urgenciaProceso(p,hoyBogota())==='rojo').length),'urgencia','rojo'],['Fechas ámbar',String(propios.filter(p=>urgenciaProceso(p,hoyBogota())==='ambar').length),'urgencia','ambar']];
- return <div className="mx-auto max-w-pagina px-4 py-8"><h1 className="titular text-titulo-1">{juez?'Despacho':'Mis procesos'}</h1><p className="mt-3">{juez?'Juzgado 005 Civil del Circuito de Manizales · '+cuenta?.codigoDespacho:'Gestión de los procesos registrados y de los vínculos acreditados como apoderado.'}</p><p className="my-3 text-meta">{AVISO_COLORES}</p><div className="my-4 flex flex-wrap gap-4"><Link href="/registrar" className="enlace-tactil">Registrar procesos o cargar Excel</Link><button disabled={ocupado} className="enlace-tactil" onClick={()=>void actualizar()}>{ocupado?'Consultando…':'Actualizar primeras 20 consultas'}</button></div><p role="status">{mensaje}</p>{error&&<p role="alert">{error}</p>}
- <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{indicadores.map(([t,n,c,v])=><button key={t} className="border border-filete bg-hoja p-4 text-left" aria-pressed={filtros[c]===v} onClick={()=>filtrar(c,v)}><strong className="titular block text-titulo-1">{n}</strong>{t}</button>)}</div>
- <button className="enlace-tactil" onClick={()=>{setFiltros({});setLimite(10);}}>Quitar todos los filtros</button><p className="text-meta">Activo requiere estado confirmado. Publicaciones recientes: fechas de los últimos siete días, no necesariamente novedades desde su última visita.</p><div className="my-5 flex flex-wrap gap-4">{[['estado','Estado',['activo','terminado','sin_confirmar']],['consulta','Consulta',['consultado','pendiente']],['jurisdiccion','Jurisdicción',[...new Set(propios.map(p=>p.datos['tipo de proceso']).filter(Boolean))]],['fuente','Fuente',[...new Set(propios.map(p=>p.resultado?.fuente).filter(Boolean))]],['urgencia','Urgencia',['verde','ambar','rojo']],['origen','Origen',['registrado','apoderado','despacho']]].map(([campo,nombre,opciones])=><label key={String(campo)}>{String(nombre)}<select className="enlace-tactil max-w-full" value={filtros[String(campo)]??''} onChange={e=>filtrar(String(campo),e.target.value)}><option value="">Todos</option>{(opciones as string[]).map(v=><option key={v} value={v}>{v==='registrado'?'Registrado por usted':v==='apoderado'?'Figura como apoderado':v}</option>)}</select></label>)}</div>
- {!visibles.length&&<p className="border border-filete p-4">No hay procesos para estos filtros. Quite un filtro o registre radicados desde Consultar.</p>}
- <div className="grid gap-4 lg:grid-cols-2">{visibles.slice(0,limite).map(p=><article className={'linea-evento bg-hoja urgencia-'+urgenciaProceso(p,hoyBogota())} key={p.radicado}><Link className="break-all font-mono" href={'/proceso/'+p.radicado}>{p.radicado}</Link><p>{p.resultado?.despacho??'Despacho pendiente de consulta'}</p><p className="text-meta">{estadoUrgenciaProceso(p,hoyBogota()).forma} {estadoUrgenciaProceso(p,hoyBogota()).texto}</p><p className="text-meta">{p.datos.origen==='apoderado'?'Figura como apoderado':juez?'Publicado por el despacho':'Registrado por usted'}</p><MiniFases tipo={p.datos['tipo de proceso']??'civil'} fase={estimarFase(p.datos['tipo de proceso']??'civil',p.novedades,p.resultado?.etapa)}/><p className="text-meta">Fuente: {p.resultado?.fuente} · Consultado el {p.resultado?.consultado??'Sin consulta registrada'}</p>{p.resultado?.parcial&&<p className="text-meta">Historial parcial. Confirme el estado actual en la fuente.</p>}{juez&&p.resultado?.partes?.filter(a=>/apoderad|abogad/i.test(a.rol??'')).map((a,i)=><NotaSirna key={i} abogado={{nombre:a.nombre??'Abogado vinculado'}}/>)}</article>)}</div>
- {visibles.length>limite&&<button className="enlace-tactil" onClick={()=>setLimite(n=>n+10)}>Ver más · 10 procesos</button>}
- <section className="my-6"><h2 className="titular text-titulo-2">{juez?'Actuaciones pendientes y programación':'Próximas actuaciones publicadas'}</h2><p>{eventosProcesos(propios).length} fechas publicadas. <Link href="/agenda">Abrir Agenda</Link></p>{juez&&<p>Autos por proferir: sin información estructurada confirmada. La publicación de un auto no acredita que otro esté pendiente.</p>}</section>
- {juez&&<section className="my-6"><h2 className="titular text-titulo-2">Tiempos observados por fase</h2><p className="text-meta">Días calendario entre actuaciones; no son términos legales.</p>{visibles.slice(0,limite).map(p=>{const fases=lineaTemporal(p.datos['tipo de proceso']??'civil',p.novedades,hoyBogota());return <details key={p.radicado}><summary className="enlace-tactil break-all">{p.radicado}</summary>{fases.length?<ul>{fases.map((f,i)=><li key={i}>{f.fase}: {f.dias} días observados · {p.resultado?.fuente} · consulta {p.resultado?.consultado}</li>)}</ul>:<p>Sin actuaciones suficientes para determinar fases fechadas.</p>}</details>;})}</section>}
- <section><h2 className="titular text-titulo-2">Disponibilidad de las fuentes</h2><ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{['Correo','SGDE','SAMAI','CPNU','Publicaciones Procesales','SIUGJ'].map(f=>{const ultima=propios.filter(p=>p.resultado?.fuente?.includes(f)).sort((a,b)=>(b.resultado?.consultado??'').localeCompare(a.resultado?.consultado??''))[0]?.resultado;return <li key={f} className="border border-filete p-3"><strong>{f}</strong><p>{ultima?.ok?'Última consulta respondida; no acredita disponibilidad actual':'Sin consulta exitosa registrada'}</p><p className="text-meta">{ultima?.consultado??'Sin hora de consulta'}</p></li>;})}</ul></section></div>;
+import { useState } from 'react';
+import { useCartera } from './CarteraLocal';
+import { useCuenta } from './SesionCuenta';
+import { hoyBogota } from '@/lib/fechas';
+import { fechaHora, fechaLarga, formatoRadicado } from '@/lib/formato';
+import { guardarCartera, novedadesResultado, revisarSeleccion, urlSegura, PORTAL_CPNU, type ProcesoLocal } from '@/lib/cartera';
+import { consultarTanda } from '@/lib/consulta-multiple';
+import { consultarPublico } from '@/lib/consulta-publica';
+import { MiniFases } from './FeedLocal';
+import { estimarFase, lineaTemporal } from '@/lib/fases';
+import { NotaSirna } from './NotaSirna';
+import { eventosProcesos } from '@/lib/vistas-proceso';
+import { PLAZOS, conservarConsulta, contarPlazos, filtrarPorPlazo, fuentesConsultadas, lecturaActuacion, plazoProceso, ultimaActuacion, type Plazo } from '@/lib/mis-procesos';
+
+export function TarjetaProfesional({ p, hoy, juez = false }: { p: ProcesoLocal; hoy: string; juez?: boolean }) {
+  return <article className={'tarjeta-profesional linea-evento bg-hoja urgencia-' + plazoProceso(p, hoy).color}>
+    <PrimerasLineas p={p} hoy={hoy} />
+    <FaseTarjeta p={p} />
+    <PartesTarjeta p={p} />
+    <p>{p.resultado?.despacho || 'Aún no consultado. Toque Actualizar.'}</p>
+    <TextoDespacho p={p} />
+    <AccionesTarjeta p={p} />
+    <FuenteTarjeta p={p} />
+    {juez && <AbogadosTarjeta p={p} />}
+  </article>;
+}
+function PrimerasLineas({ p, hoy }: { p: ProcesoLocal; hoy: string }) {
+  const plazo = plazoProceso(p, hoy);
+  const ultima = ultimaActuacion(p);
+  const lectura = lecturaActuacion(ultima?.tipo ?? 'Aún no hay actuaciones cargadas.');
+  return <><p className="plazo-proceso" data-plazo={plazo.id}>{plazo.forma} {plazo.texto}</p>
+    <h2 className="my-3 text-[18px] font-bold">{fechaLarga(ultima?.fecha)} · {lectura.claro}</h2>
+    <p>Qué hacer: {ultima ? lectura.accion : 'Toque Actualizar para consultar las actuaciones.'}</p></>;
+}
+function FaseTarjeta({ p }: { p: ProcesoLocal }) {
+  const tipo = p.datos['tipo de proceso'] ?? p.resultado?.tipo ?? 'Tipo no informado';
+  return <div className="my-3"><p>{tipo}</p><MiniFases tipo={tipo.toLowerCase()} fase={estimarFase(tipo.toLowerCase(), p.resultado?.actuaciones ?? p.novedades, p.resultado?.etapa)} /></div>;
+}
+function PartesTarjeta({ p }: { p: ProcesoLocal }) {
+  return p.resultado?.partes?.map((parte, i) => <p key={i}>{parte.rol || 'Parte'}: {parte.nombre || 'Nombre no informado'}</p>);
+}
+function TextoDespacho({ p }: { p: ProcesoLocal }) {
+  const ultima = ultimaActuacion(p);
+  const lectura = lecturaActuacion(ultima?.tipo ?? '');
+  return <div className="my-3 border-l-2 border-filete pl-3"><p className="whitespace-pre-wrap">Texto del despacho: {ultima?.tipo}{ultima?.anotacion ? ` — ${ultima.anotacion}` : ''}{!ultima && 'Aún no consultado. Toque Actualizar.'}</p><p>Ayuda de lectura. Puede no coincidir.</p>{lectura.aviso.startsWith('Sin lectura') && <p>{lectura.aviso}</p>}</div>;
+}
+function FuenteTarjeta({ p }: { p: ProcesoLocal }) {
+  return <>{p.resultado?.consultado && <p>Fuente: {p.resultado.fuente || 'No informada'} · Consultado el {fechaHora(p.resultado.consultado)}</p>}
+    {p.resultado?.parcial && <p>La consulta está incompleta. Confirme la última actuación en el portal oficial.</p>}</>;
+}
+function AbogadosTarjeta({ p }: { p: ProcesoLocal }) {
+  return p.resultado?.partes?.filter(a => /apoderad|abogad/i.test(a.rol ?? '')).map((a, i) => <NotaSirna key={i} abogado={{ nombre: a.nombre ?? 'Abogado vinculado' }} />);
+}
+function EstadoVista({ p, vista }: { p: ProcesoLocal; vista: boolean }) {
+  const fecha = p.bitacora?.filter(e => e.accion === 'revisar').map(e => e.fecha).sort().at(-1);
+  return <p>{vista ? (fecha ? `Vista el ${fechaHora(fecha)}` : 'Vista') : 'Sin abrir'}</p>;
+}
+function AccionesTarjeta({ p }: { p: ProcesoLocal }) {
+  const [mensaje, setMensaje] = useState('');
+  const vista = p.novedades.length > 0 && p.novedades.every(n => n.revisada);
+  async function copiar() {
+    try { await navigator.clipboard.writeText(p.radicado); setMensaje('Radicado copiado.'); }
+    catch { setMensaje('No se pudo copiar. Seleccione el radicado y cópielo.'); }
+  }
+  function marcar() {
+    try {
+      const ids = p.novedades.map(n => n.id);
+      if (vista) {
+        const eventos = p.novedades.map(n => ({ novedad: n.id, autor: '', fecha: '', vista: 'bandeja', accion: 'revisar' as const, anterior: false, huella: n.huella }));
+        revisarSeleccion({ [p.radicado]: ids }, { [p.radicado]: eventos });
+      } else revisarSeleccion({ [p.radicado]: ids });
+      setMensaje(vista ? 'Marcada como no vista.' : 'Marcada como vista.');
+    } catch { setMensaje('No se pudo guardar. Vuelva a intentarlo.'); }
+  }
+  return <><p className="break-all">Radicado: <Link href={'/proceso/' + p.radicado}>{formatoRadicado(p.radicado)}</Link></p>
+    <div className="acciones-proceso"><button onClick={() => void copiar()}>Copiar radicado</button><a href={urlSegura(p.resultado?.enlace) ? p.resultado.enlace : PORTAL_CPNU} target="_blank" rel="noreferrer">Ver en el portal oficial<span className="sr-only"> (otra pestaña)</span></a></div>
+    <EstadoVista p={p} vista={vista} />
+    <button disabled={!p.novedades.length} onClick={marcar}>{vista ? 'Marcar como no vista' : 'Marcar como vista'}</button><p role="status">{mensaje}</p></>;
+}
+
+export function TableroProfesional() {
+  const { procesos, error } = useCartera();
+  const cuenta = useCuenta();
+  const juez = cuenta?.rol === 'despacho_judicial';
+  const [buscar, setBuscar] = useState('');
+  const [plazo, setPlazo] = useState<Plazo | ''>('');
+  const [limite, setLimite] = useState(10);
+  const [ocupado, setOcupado] = useState(false);
+  const [mensaje, setMensaje] = useState('');
+  const codigo = cuenta?.codigoDespacho;
+  const propios = procesosDelDespacho(procesos, juez, codigo);
+  const hoy = hoyBogota();
+  const visibles = filtrarPorPlazo(propios, plazo, buscar, hoy);
+  const cuentas = contarPlazos(propios, hoy);
+  const ultima = propios.map(p => p.resultado?.consultado).filter(Boolean).sort().at(-1);
+  const fallidos = propios.filter(p => p.resultado && (!p.resultado.ok || p.resultado.parcial));
+  async function actualizar() {
+    if (ocupado) return;
+    setOcupado(true);
+    setMensaje('Consultando los procesos…');
+    try {
+      for (let inicio = 0; inicio < propios.length; inicio += 20) {
+        await consultarTanda(propios.slice(inicio, inicio + 20).map(p => p.radicado), consultarPublico, (r, estado, resultado) => {
+          setMensaje(formatoRadicado(r) + ' · ' + estado);
+          if (resultado) {
+            const p = propios.find(p => p.radicado === r)!;
+            guardarCartera([{ ...p, resultado: conservarConsulta(p.resultado, resultado, new Date().toISOString()), novedades: novedadesResultado(resultado) }]);
+          }
+        });
+      }
+      setMensaje('Consulta terminada. Revise los avisos de cada fuente.');
+    } catch { setMensaje('No se pudo completar la actualización. Vuelva a intentarlo.'); }
+    finally { setOcupado(false); }
+  }
+  return <div className="tablero-profesional mx-auto max-w-pagina px-4 py-8">
+    <h1 className="titular text-titulo-1">{juez ? 'Despacho' : 'Mis procesos'}</h1>
+    <IdentidadDespacho juez={juez} codigo={codigo} />
+    <p className="my-3">{propios.length} procesos. Última consulta: {textoUltimaConsulta(ultima)}</p>
+    <div className="acciones-proceso"><button disabled={ocupado || !propios.length} onClick={() => void actualizar()}>{ocupado ? 'Consultando…' : 'Actualizar'}</button><Link href="/registrar">Agregar radicado</Link></div>
+    <p className="my-4 border border-filete p-3">La frase en claro es una ayuda. Vale el texto del despacho. Confirme en el portal oficial.</p>
+    <p role="status">{mensaje}</p><ErrorCartera error={error} />
+    <AvisoConsulta cantidad={fallidos.length} ultima={ultima} ocupado={ocupado} actualizar={actualizar} />
+    <label className="my-4 block">Buscar por radicado, parte o juzgado<input type="search" className="mt-2 block w-full border border-control p-3" value={buscar} onChange={e => { setBuscar(e.target.value); setLimite(10); }} /></label>
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Filtrar por plazo">{PLAZOS.map(f => <button key={f.id} className="plazo-proceso" data-plazo={f.id} aria-pressed={plazo === f.id} onClick={() => { setPlazo(plazo === f.id ? '' : f.id); setLimite(10); }}>{f.forma} {f.nombre} · {cuentas[f.id]}</button>)}</div>
+    <p className="my-3">Según el último vencimiento publicado. Por vencerse: hoy o dentro de cinco días calendario. Confirme en el expediente si el plazo sigue vigente.</p>
+    {[plazo, buscar].some(Boolean) && <button onClick={() => { setPlazo(''); setBuscar(''); setLimite(10); }}>Mostrar todos los procesos</button>}
+    <VacioProfesional propios={propios} visibles={visibles} error={error} />
+    <div className="grid gap-4 lg:grid-cols-2">{visibles.slice(0, limite).map(p => <TarjetaProfesional key={p.radicado} p={p} hoy={hoy} juez={juez} />)}</div>
+    {visibles.length > limite && <button onClick={() => setLimite(n => n + 10)}>Ver más procesos</button>}
+    <section className="my-6"><h2 className="titular text-titulo-2">Próximas actuaciones publicadas</h2><p>{eventosProcesos(propios).length} fechas publicadas. <Link href="/agenda">Abrir Agenda</Link></p></section>
+    {juez && <details className="my-6"><summary>Tiempos observados por fase</summary><p>Días calendario entre actuaciones; no son términos legales.</p>{visibles.slice(0, limite).map(p => <TiemposProceso key={p.radicado} p={p} hoy={hoy} />)}</details>}
+    <FuentesProfesionales procesos={propios} />
+  </div>;
+}
+function TiemposProceso({ p, hoy }: { p: ProcesoLocal; hoy: string }) {
+  const fases = lineaTemporal(p.datos['tipo de proceso'] ?? '', p.novedades, hoy);
+  return <details><summary>{formatoRadicado(p.radicado)}</summary>{fases.length ? <ul>{fases.map((f, i) => <li key={i}>{f.fase}: {f.dias} días observados · {p.resultado?.fuente} · consulta {fechaHora(p.resultado?.consultado)}</li>)}</ul> : <p>Fase no cargada. Revise la última actuación.</p>}</details>;
+}
+
+function VacioProfesional({ propios, visibles, error }: { propios: ProcesoLocal[]; visibles: ProcesoLocal[]; error: string }) {
+  if (error) return null;
+  if (!propios.length) return <div className="my-4 border border-filete p-4"><p>No tiene procesos en esta lista. Agregue un radicado de 23 dígitos para consultarlo.</p><div className="acciones-proceso"><Link href="/registrar">Agregar radicado</Link><Link href="/registrar#varios">Subir Excel</Link></div></div>;
+  if (!visibles.length) return <p>No hay procesos que coincidan con su búsqueda o plazo. Pruebe otro filtro.</p>;
+  return null;
+}
+function FuentesProfesionales({ procesos }: { procesos: ProcesoLocal[] }) {
+  return <section><h2 className="titular text-titulo-2">Disponibilidad de las fuentes</h2><ul className="grid gap-3 sm:grid-cols-2">{fuentesConsultadas(procesos).map(([fuente, r]) => <li key={fuente} className="border border-filete p-3"><strong>{fuente}</strong><p>{r.ok && !r.parcial ? 'Respondió a la consulta.' : 'No se pudo completar la consulta.'}</p><p>Datos consultados el {fechaHora(r.consultado)}</p>{r.ultimoIntento && <p>Último intento: {fechaHora(r.ultimoIntento)}</p>}</li>)}</ul><p className="my-3">Correo, SGDE y SIUGJ: no se consultan automáticamente</p></section>;
+}
+
+function IdentidadDespacho({ juez, codigo }: { juez: boolean; codigo?: string }) {
+  return juez ? <p>Código del despacho: {codigo || 'No informado'}</p> : null;
+}
+function textoUltimaConsulta(fecha?: string) {
+  return fecha ? fechaHora(fecha) : 'Aún no consultado. Toque Actualizar.';
+}
+
+function procesosDelDespacho(procesos: ProcesoLocal[], juez: boolean, codigo?: string) {
+  return juez ? procesos.filter(p => p.radicado.startsWith(codigo ?? 'sin-codigo')) : procesos;
+}
+function AvisoConsulta({ cantidad, ultima, ocupado, actualizar }: { cantidad: number; ultima?: string; ocupado: boolean; actualizar: () => Promise<void> }) {
+  if (!cantidad) return null;
+  return <div role="alert"><p>No se pudo completar la consulta de {cantidad} procesos. Los datos guardados pueden estar desactualizados. Última consulta: {fechaHora(ultima)}.</p><button disabled={ocupado} onClick={() => void actualizar()}>Volver a consultar</button></div>;
+}
+function ErrorCartera({ error }: { error: string }) {
+  return error ? <p role="alert">{error}</p> : null;
 }

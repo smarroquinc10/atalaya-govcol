@@ -14,7 +14,7 @@ const { renderToStaticMarkup } = require('react-dom/server');
 test('la entrada ofrece tablero y estado vacío sin procesos inventados',()=>{
  const Bandeja=require('../components/TableroProfesional.tsx').TableroProfesional;
  const html=renderToStaticMarkup(React.createElement(Bandeja));
- assert.match(html,/Mis procesos/);assert.match(html,/No hay procesos para estos filtros/);
+ assert.match(html,/Mis procesos/);assert.match(html,/No tiene procesos en esta lista/);
  assert.match(html,/Disponibilidad de las fuentes/);assert.doesNotMatch(html,/Fin estimado de demostración/);
 });
 
