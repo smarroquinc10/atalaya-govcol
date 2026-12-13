@@ -2,7 +2,7 @@
 import { useMemo, useSyncExternalStore, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { CLAVE_CUENTA, parsearCuenta, type Cuenta } from '@/lib/cuentas';
+import { CLAVE_CUENTA, cerrarSesion, parsearCuenta, type Cuenta } from '@/lib/cuentas';
 import { esRutaInterna, nombreRol, puedeRuta } from '@/lib/acceso';
 import { ProcesosBasicos } from './ProcesosBasicos';
 import { CarteraLocal } from './CarteraLocal';
@@ -24,7 +24,7 @@ function vistaCuenta(rol:string,ruta:string) {
   return ruta==='/bandeja'||ficha?'auditoria':'normal';
 }
 function BannerCuenta({cuenta}:{cuenta:Cuenta}) {
-  return <div className="border-b border-filete bg-hoja-2 px-4 py-2 text-meta"><div className="mx-auto max-w-pagina">Está viendo como: {nombreRol(cuenta.rol)} · {cuenta.organizacion||'Cuenta personal'} · <Link href="/mi-cuenta#ejemplos">Cambiar</Link></div></div>;
+  return <div className="border-b border-filete bg-hoja-2 px-4 py-2 text-meta"><div className="mx-auto max-w-pagina">Está viendo como: {nombreRol(cuenta.rol)} · {cuenta.organizacion||'Cuenta personal'} · <Link href="/mi-cuenta#ejemplos">Cambiar</Link> · <button type="button" className="underline" onClick={()=>{cerrarSesion();window.location.assign('/');}}>Cerrar sesión</button></div></div>;
 }
 export function SesionCuenta({children}:{children:ReactNode}) {
   const ruta=usePathname();const cuenta=useCuenta();

@@ -8,6 +8,7 @@ import { MarcaCompacta, MarcaGovcol } from "./marca/Marca";
 import { useCartera } from "./CarteraLocal";
 import { useCuenta } from './SesionCuenta';
 import { puedeRuta } from '@/lib/acceso';
+import { cerrarSesion } from '@/lib/cuentas';
 
 /*
   Cabecera de la aplicación.
@@ -35,7 +36,8 @@ const ENLACES = [
 export function Navegacion() {
   const ruta = usePathname();
   const cuenta=useCuenta();
-  const enlaces=ENLACES.filter(e=>puedeRuta(cuenta?.rol??null,e.href));
+  const enlaces=ENLACES.filter(e=>puedeRuta(cuenta?.rol??null,e.href) && !(cuenta && e.href==='/ingresar'));
+  const salir=()=>{cerrarSesion();setAbierto(false);window.location.assign('/');};
   const tapa = ruta === "/" || ruta === "/como-funciona";
   const [abierto, setAbierto] = useState(false);
   const boton = useRef<HTMLButtonElement>(null);
@@ -108,6 +110,7 @@ export function Navegacion() {
                 </li>
               );
             })}
+            {cuenta ? <li><button type="button" onClick={salir} className="inline-flex min-h-11 items-center px-3 text-ui underline">Cerrar sesión</button></li> : null}
           </ul>
         </nav>
 
@@ -169,6 +172,7 @@ export function Navegacion() {
                 </li>
               ))}
               <li><Link href="/" aria-current={ruta === "/" ? "page" : undefined} onClick={() => setAbierto(false)} className="menu-enlace flex min-h-11 items-center justify-between text-titulo-3 text-noche-texto no-underline">Portada {ruta === "/" ? <span className="text-meta">Está aquí</span> : null}</Link></li>
+              {cuenta ? <li><button type="button" onClick={salir} className="menu-enlace flex min-h-11 w-full items-center text-left text-titulo-3 text-noche-texto">Cerrar sesión</button></li> : null}
             </ul>
           </nav>
           <p className="border-t border-noche-filete px-4 py-4 text-meta text-noche-texto-2">
