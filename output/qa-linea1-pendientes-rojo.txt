@@ -1,0 +1,41 @@
+✔ la cabecera envía el radicado normalizado y bloquea una entrada inválida (65.606ms)
+✔ Volver usa el historial interno y la principal del perfil al entrar directamente (78.5616ms)
+✔ buscar admite separadores y rechaza caracteres y longitudes inválidas (4.089ms)
+✔ el identificador de consulta sobrevive a una recarga y cambia al cambiar de cuenta (23.7559ms)
+✔ cambiar el radicado en la URL monta una consulta nueva en la misma página (27.371ms)
+✔ la consulta toma el radicado de la dirección desde el primer render (16.5967ms)
+✔ la sesión separa el árbol de cada dirección para no retener formularios ocultos (7.7368ms)
+✔ Volver espera la sesión al hidratar y ofrece un acceso al inicio del perfil (5.0315ms)
+✔ consulta pública recupera el resultado reciente aun con cupo cero y evita un POST rechazado (24.218ms)
+✖ una consulta pendiente por cupo permite volver a intentarlo (18.8639ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 450.6934
+
+✖ failing tests:
+
+test at tests\busqueda-global.test.mjs:142:1
+✖ una consulta pendiente por cupo permite volver a intentarlo (18.8639ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Users/FGN/02%20Personal%20Claude%20Code%20Repositorio%20Sergio/12%20Atalaya%20GovCol/web/tests/busqueda-global.test.mjs:154:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

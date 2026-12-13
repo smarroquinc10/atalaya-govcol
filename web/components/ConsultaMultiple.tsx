@@ -16,21 +16,22 @@ export function ConsultaMultiple({inicial=""}:{inicial?:string}){
 }
 function ConsultaPorDireccion({inicial}:{inicial:string}){
  const parametros=useSearchParams();
- return <FormularioConsulta key={parametros.toString()} inicial={inicial}/>;
+ return <FormularioConsulta key={parametros.toString()} inicial={parametros.get('radicado')??(parametros.get('buscar')==='otro'?'':inicial)}/>;
 }
 function FormularioConsulta({inicial}:{inicial:string}){
  const id=useId();const cuenta=useCuenta();const campo=useRef<HTMLTextAreaElement>(null);const archivo=useRef<HTMLInputElement>(null);const bloqueo=useRef(false);
+ const iniciada=useRef(false);
  const [texto,setTexto]=useState(inicial);const [importadas,setImportadas]=useState<FilaCarga[]|null>(null);
  const [resultados,setResultados]=useState<Record<string,{estado:string;resultado?:ResultadoConsulta}>>({});
  const [ocupado,setOcupado]=useState(false);const [mensaje,setMensaje]=useState('');const [limite,setLimite]=useState(10);const [limiteResultados,setLimiteResultados]=useState(10);
  const filas=importadas??leerEntrada(texto);const validas=filas.filter(f=>f.estado==='valida');
- const pendientes=validas.map(f=>f.radicado).filter(r=>!resultados[r]);
+ const pendientes=validas.map(f=>f.radicado).filter(r=>!resultados[r]||resultados[r].resultado?.pendiente);
  async function ejecutar(radicados:string[]){
   if(bloqueo.current||!radicados.length)return;bloqueo.current=true;setOcupado(true);
   try{await consultarTanda(radicados,consultarPublico,(r,estado,resultado)=>{setResultados(prev=>({...prev,[r]:{estado,resultado}}));if(resultado)recordarConsulta(resultado);});}
   finally{bloqueo.current=false;setOcupado(false);}
  }
- useEffect(()=>{const parametros=new URLSearchParams(window.location.search);const r=parametros.get('radicado');const otro=parametros.get('buscar')==='otro';if(!r&&!otro)return;const timer=setTimeout(()=>{setTexto(r??'');if(otro)campo.current?.focus();else void ejecutar(leerEntrada(r??'').filter(f=>f.estado==='valida').map(f=>f.radicado));},0);return()=>clearTimeout(timer);},[]);
+ useEffect(()=>{const parametros=new URLSearchParams(window.location.search);const r=parametros.get('radicado');const otro=parametros.get('buscar')==='otro';if(iniciada.current||(!r&&!otro))return;const timer=setTimeout(()=>{iniciada.current=true;if(otro)campo.current?.focus();else void ejecutar(leerEntrada(r??'').filter(f=>f.estado==='valida').map(f=>f.radicado));},0);return()=>clearTimeout(timer);},[]);
  async function subir(f?:File){
   if(!f||bloqueo.current)return;
   bloqueo.current=true;setOcupado(true);setMensaje(`Leyendo ${f.name}…`);

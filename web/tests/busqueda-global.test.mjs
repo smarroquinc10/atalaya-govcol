@@ -34,7 +34,7 @@ test('Volver usa el historial interno y la principal del perfil al entrar direct
   for(const interno of [false,true]){
    const acciones=[];
    const {Regreso}=componente('components/Regreso.tsx',{
-    react:{useRef:()=>({current:null}),useEffect(){}},
+    react:{useRef:()=>({current:null}),useEffect(){},useLayoutEffect(){},useSyncExternalStore:()=>true},
     'next/navigation':{usePathname:()=>'/proceso/123',useSearchParams:()=>new URLSearchParams(),useRouter:()=>({back:()=>acciones.push('atrás'),push:r=>acciones.push(r)})},
     './SesionCuenta':{useCuenta:()=>rol?{rol}:null},
     '@/lib/acceso':{rutaInicial:r=>({abogado:'/bandeja',entidad_admin:'/entidad',despacho_judicial:'/despacho'})[r]},
@@ -80,4 +80,76 @@ test('cambiar el radicado en la URL monta una consulta nueva en la misma página
  parametros=new URLSearchParams('radicado=17001400300820260092700');
  const segundo=hijo.type(hijo.props);
  assert.notEqual(primero.key,segundo.key);
+});
+
+test('la consulta toma el radicado de la dirección desde el primer render',()=>{
+ const {ConsultaMultiple}=componente('components/ConsultaMultiple.tsx',{
+  'next/navigation':{useSearchParams:()=>new URLSearchParams('radicado=17001400300820260092700')},
+  '@/lib/formato':{},'@/lib/consulta-multiple':{},'@/lib/cartera':{},'./SesionCuenta':{},'@/lib/consulta-publica':{},
+ });
+ const hijo=ConsultaMultiple({inicial:'17001310300520260010500'}).props.children;
+ assert.equal(hijo.type(hijo.props).props.inicial,'17001400300820260092700');
+});
+
+test('la sesión separa el árbol de cada dirección para no retener formularios ocultos',()=>{
+ let ruta='/';let parametros=new URLSearchParams();
+ const {SesionCuenta}=componente('components/SesionCuenta.tsx',{
+  react:{...require('react'),useSyncExternalStore:()=> 'null',useMemo:fn=>fn()},
+  'next/navigation':{usePathname:()=>ruta,useSearchParams:()=>parametros},
+  '@/lib/cuentas':{parsearCuenta:()=>null},
+  '@/lib/acceso':{esRutaInterna:()=>false},
+ });
+ const portada=SesionCuenta({children:'formulario'});
+ ruta='/consulta';parametros=new URLSearchParams('radicado=17001310300520260010500');
+ const consulta=SesionCuenta({children:'formulario'});
+ assert.notEqual(portada.key,consulta.key);
+});
+
+test('Volver espera la sesión al hidratar y ofrece un acceso al inicio del perfil',()=>{
+ let listo=false;
+ const {Regreso}=componente('components/Regreso.tsx',{
+  react:{useRef:()=>({current:null}),useEffect(){},useLayoutEffect(){},useSyncExternalStore:()=>listo},
+  'next/navigation':{usePathname:()=>'/proceso/123',useSearchParams:()=>new URLSearchParams(),useRouter:()=>({})},
+  './SesionCuenta':{useCuenta:()=>null},'@/lib/acceso':{rutaInicial:()=>'/consulta'},
+ });
+ assert.equal(nodos(Regreso()).find(n=>n.type==='button').props.disabled,true);
+ listo=true;
+ const elementos=nodos(Regreso());
+ assert.equal(elementos.find(n=>n.type==='button').props.disabled,false);
+ assert.ok(elementos.some(n=>n.props?.href==='/consulta'));
+});
+
+test('consulta pública recupera el resultado reciente aun con cupo cero y evita un POST rechazado',async()=>{
+ for(const reciente of [false,true]){
+  const llamadas=[];const radicado='17001310300520260010500';
+  const resultado={ok:true,encontrado:true,radicado,consultado:'2026-12-13T12:00:00Z'};
+  const {consultarPublico}=componente('lib/consulta-publica.ts',{
+   './operacion-carga':{tokenConsulta:()=> 'sesion'},'./estado-fuentes':{registrarIntento(){}},'./radicado':{fuenteRadicado:()=> 'CPNU'},
+   './carga-directa':{disponibilidadConsulta:async(pedir,radicados)=>{
+    await pedir('/api/consulta',{method:'POST',body:JSON.stringify({operacion:'preparar',radicados})});
+    return {disponible:0,mensaje:'Cupo agotado',resultados:reciente?{[radicado]:resultado}:{}};
+   }},
+  },{Headers,AbortSignal});
+  const r=await consultarPublico(radicado,async(url,op)=>{llamadas.push(op);return Response.json({ok:false},{status:429});});
+  assert.equal(llamadas.length,1);
+  assert.equal(JSON.parse(llamadas[0].body).operacion,'preparar');
+  assert.equal(new Headers(llamadas[0].headers).get('x-consulta-sesion'),'sesion');
+  assert.equal(r.ok,reciente);
+  if(reciente)assert.equal(r.consultado,resultado.consultado);else assert.match(r.mensaje,/Cupo agotado/);
+ }
+});
+
+test('una consulta pendiente por cupo permite volver a intentarlo',()=>{
+ const radicado='17001310300520260010500';
+ const estados=[radicado,null,{[radicado]:{estado:'No se pudo consultar',resultado:{ok:false,pendiente:true,radicado}}},false,'',10,10];
+ const {ConsultaMultiple}=componente('components/ConsultaMultiple.tsx',{
+  react:{...require('react'),useId:()=> 'campo',useRef:()=>({current:null}),useEffect(){},useState:()=>[estados.shift(),()=>{}]},
+  'next/navigation':{useSearchParams:()=>new URLSearchParams()},
+  '@/lib/formato':{fechaHora:()=>''},'@/lib/consulta-multiple':{leerEntrada:()=>[{estado:'valida',radicado}]},
+  '@/lib/cartera':{estadoResultado:()=> 'Pendiente'},'./SesionCuenta':{useCuenta:()=>null},'@/lib/consulta-publica':{},
+ });
+ const direccion=ConsultaMultiple({}).props.children;
+ const formulario=direccion.type(direccion.props);
+ const vista=formulario.type(formulario.props);
+ assert.equal(nodos(vista).find(n=>n.type==='button').props.disabled,false);
 });

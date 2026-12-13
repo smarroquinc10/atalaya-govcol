@@ -73,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="contenido" className="flex-1">
           <Suspense fallback={null}><Regreso /></Suspense>
           <Suspense fallback={null}><Bienvenida /></Suspense>
-          <Suspense fallback={children}><SesionCuenta>{children}</SesionCuenta></Suspense>
+          <Suspense fallback={<p role="status" className="p-6">Cargando página…</p>}><SesionCuenta>{children}</SesionCuenta></Suspense>
         </main>
         <Pie />
         <BarraAccesibilidad />

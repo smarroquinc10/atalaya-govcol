@@ -10,6 +10,24 @@ const require=createRequire(import.meta.url);const Module=require('node:module')
 Module._resolveFilename=function(id,...args){return resolver.call(this,id.startsWith('@/')?path.resolve(webRoot,id.slice(2)):id,...args);};
 for(const ext of ['.ts','.tsx'])require.extensions[ext]=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText,f);
 const React=require('react');const {renderToStaticMarkup:render}=require('react-dom/server');
+test('la ficha de presentación contiene su propia línea de fases al abrirla directamente',()=>{
+ const {FichaVideo}=require('../components/video/FichaVideo.tsx');
+ const html=render(React.createElement(FichaVideo));
+ assert.match(html,/data-linea-fases/);
+ assert.match(html,/data-fase-por-confirmar/);
+});
+test('la ficha real conserva fases y semáforo mientras consulta la fuente',()=>{
+ const {FichaProceso}=require('../components/FichaProceso.tsx');
+ const html=render(contexto(React.createElement(FichaProceso,{radicado:'17001310300520260010500'}),'/proceso/17001310300520260010500'));
+ assert.match(html,/data-linea-fases/);
+ assert.match(html,/Semáforo del proceso/);
+});
+test('la ficha conserva las fases mientras se resuelve la dirección',()=>{
+ const Pagina=require('../app/proceso/[id]/page.tsx').default;
+ const html=render(Pagina({params:Promise.resolve({id:'17001310300520260010500'})}).props.fallback);
+ assert.match(html,/data-linea-fases/);
+ assert.match(html,/data-fase-por-confirmar/);
+});
 test('portada presenta la copia con procedencia y ofrece actualizar sin gastar cupo al navegar',()=>{
  const {CasoPortada}=require('../components/CasoPortada.tsx');
  const html=render(React.createElement(CasoPortada));

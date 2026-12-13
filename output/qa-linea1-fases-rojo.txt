@@ -1,0 +1,41 @@
+✔ la ficha de presentación contiene su propia línea de fases al abrirla directamente (285.303ms)
+✔ la ficha real conserva fases y semáforo mientras consulta la fuente (200.2635ms)
+✖ la ficha conserva las fases mientras se resuelve la dirección (3.7902ms)
+✔ portada presenta la copia con procedencia y ofrece actualizar sin gastar cupo al navegar (7.0056ms)
+✔ agenda distingue la lista general de las audiencias (29.8766ms)
+✔ priorización identifica el despacho junto a cada radicado (17.8445ms)
+✔ juzgado ofrece nota de verificación sin apoderados publicados (3.061ms)
+✔ Entidad distingue asignación y filtro de dependencia (332.6425ms)
+✔ toda ruta de navegación renderiza contenido con cada perfil del recorrido (274.7971ms)
+✔ cambiar a Entidad actualiza el botón activo y muestra dependencias en el primer ingreso (5.5631ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1364.809
+
+✖ failing tests:
+
+test at tests\recorrido-rutas.test.mjs:25:1
+✖ la ficha conserva las fases mientras se resuelve la dirección (3.7902ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /data-linea-fases/. Input:
+  
+  '<p class="p-6">Cargando ficha…</p>'
+  
+      at TestContext.<anonymous> (file:///C:/Users/FGN/02%20Personal%20Claude%20Code%20Repositorio%20Sergio/12%20Atalaya%20GovCol/web/tests/recorrido-rutas.test.mjs:28:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<p class="p-6">Cargando ficha…</p>',
+    expected: /data-linea-fases/,
+    operator: 'match',
+    diff: 'simple'
+  }
