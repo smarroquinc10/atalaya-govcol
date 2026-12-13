@@ -20,7 +20,7 @@ export function AlertaVideo() {
 }
 export function EtapasVideo() {
   const etapas = ['Demanda', 'Reparto', 'Admisión', 'Notificación', 'Audiencia inicial', 'Pruebas', 'Alegatos', 'Sentencia', 'Recursos'];
-  return <section className="v-panel"><p>contencioso</p><h2>Proceso de ejemplo</h2><p className="v-radicado">00000 33 03 000 2025 90012 00</p><AvisoVideo>Por verificar con la norma. No es un plazo legal ni una predicción.</AvisoVideo><ol className="v-etapas">{etapas.map((e, i) => <li key={e} data-estado={i < 4 ? 'completa' : i === 4 ? 'actual' : 'pendiente'} aria-current={i === 4 ? 'step' : undefined}>{i === 4 && <span className="v-tooltip">Va en la mitad</span>}<span className="v-segmento" />{e}</li>)}</ol><h3>Fase 5 de 9: Audiencia inicial</h3><p>Sigue: Audiencia de pruebas · faltan 4 etapas</p></section>;
+  return <section className="v-panel"><p>contencioso</p><h2>Proceso de ejemplo</h2><p className="v-radicado">00000 33 03 000 2025 90012 00</p><AvisoVideo>Por verificar con la norma. No es un plazo legal ni una predicción.</AvisoVideo><ol className="v-etapas">{etapas.map((e, i) => <li key={e} data-estado={i < 4 ? 'completa' : i === 4 ? 'actual' : 'pendiente'} aria-current={i === 4 ? 'step' : undefined}>{i === 4 && <span className="v-tooltip">Va en la mitad</span>}<span className="v-segmento" />{e}</li>)}</ol><h3>Fase 5 de 9: Audiencia inicial</h3><p>Sigue: Audiencia de pruebas · faltan 4 etapas</p></section>; {/* FICTICIO: radicado ilustrativo del video */}
 }
 export function SemaforoVideo({ dias = 20 }: { dias?: number }) {
   const [paso, setPaso] = useState<number | null>(null);
