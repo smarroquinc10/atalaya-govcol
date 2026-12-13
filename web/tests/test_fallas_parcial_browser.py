@@ -55,3 +55,25 @@ def test_catalogo_video_completo_con_textos_visibles_actuales():
         for item in espacio.get('requisitos_video', lambda x: x)(items):
             espacio['evidencia_video'](pagina, item)
         navegador.close()
+
+
+@pytest.mark.parametrize('ruta', ['despacho', 'resumen'])
+@pytest.mark.parametrize('datos', ['recorrido', 'fuente-directa'])
+@pytest.mark.parametrize('ancho', [320, 390, 640, 1366])
+def test_paginas_juzgado_sin_desbordamiento(ruta, datos, ancho):
+    resultado = subprocess.run(['node', 'tests/fixtures/resumen-qa.mjs', ruta, datos],
+        cwd=WEB, capture_output=True, text=True, encoding='utf-8', check=True)
+    with sync_playwright() as p:
+        navegador = p.chromium.launch()
+        pagina = navegador.new_page(viewport={'width': ancho, 'height': 900})
+        pagina.set_content(json.loads(resultado.stdout))
+        pagina.add_style_tag(content='html,body{overflow-x:visible}')
+        assert pagina.locator('.resumen-panel svg').count() == 2
+        tabla = pagina.get_by_role('table', name='Cantidades por fuente')
+        assert tabla.count() == 1  # La alternativa accesible del gráfico se conserva.
+        if datos == 'fuente-directa':
+            assert 'Consulta de Procesos de la Rama Judicial' in tabla.inner_text()
+        for desplegados in [False, True]:
+            pagina.locator('details').evaluate_all('(els, abierto) => els.forEach(e => e.open = abierto)', desplegados)
+            assert pagina.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        navegador.close()

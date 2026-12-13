@@ -188,7 +188,7 @@ class Session:
         route.continue_()
 
     def attach(self, page):
-        page.on("console", lambda msg: self.errors.append((page.url, msg.text)) if msg.type == "error" else None)
+        page.on("console", lambda msg: self.errors.append((msg.location.get("url") or page.url, msg.text)) if msg.type == "error" else None)
         page.on("pageerror", lambda error: self.errors.append((page.url, str(error))))
         page.on("response", self.observe_response)
 

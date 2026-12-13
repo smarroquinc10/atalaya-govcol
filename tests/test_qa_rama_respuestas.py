@@ -8,6 +8,26 @@ import re
 from urllib.parse import urljoin
 
 
+def test_consola_identifica_el_recurso_rechazado_sin_ocultar_el_error():
+    archivo = Path(__file__).resolve().parents[1] / 'scripts/qa_rama.py'
+    modulo = ast.parse(archivo.read_text(encoding='utf-8'))
+    clase = next(n for n in modulo.body if isinstance(n, ast.ClassDef) and n.name == 'Session')
+    metodo = next(n for n in clase.body if isinstance(n, ast.FunctionDef) and n.name == 'attach')
+    espacio = {}
+    exec(compile(ast.Module(body=[metodo], type_ignores=[]), str(archivo), 'exec'), espacio)
+    eventos = {}
+    pagina = SimpleNamespace(url='https://example.org/proceso/17001310300520260010200',
+        on=lambda nombre, funcion: eventos.update({nombre: funcion}))
+    sesion = SimpleNamespace(errors=[], observe_response=lambda respuesta: None)
+    espacio['attach'](sesion, pagina)
+    mensaje = 'Failed to load resource: the server responded with a status of 429 ()'
+    recurso = 'https://example.org/api/publicaciones'
+    eventos['console'](SimpleNamespace(type='error', text=mensaje, location={'url': recurso}))
+    eventos['console'](SimpleNamespace(type='error', text='Error sin ubicación', location={}))
+    eventos['console'](SimpleNamespace(type='log', text='Mensaje normal', location={}))
+    assert sesion.errors == [(recurso, mensaje), (pagina.url, 'Error sin ubicación')]
+
+
 def test_navegacion_reintenta_un_reset_sin_repetir_la_auditoria():
     archivo = Path(__file__).resolve().parents[1] / 'scripts/qa_rama.py'
     modulo = ast.parse(archivo.read_text(encoding='utf-8'))

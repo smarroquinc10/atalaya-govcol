@@ -10,7 +10,8 @@ type Conteos = [string, number][];
 const colores = ['var(--marca-noche)', 'var(--marca-ambar)', 'var(--neutro-grafico)', 'var(--filete)', 'var(--conforme-grafico)', 'var(--atencion-grafico)'];
 const colorFuente = (nombre: string, i: number) => colores[({ CPNU: 0, SAMAI: 1, Publicaciones: 2, Audiencias: 3 } as Record<string, number>)[nombre] ?? (4 + i % 2)];
 function TablaAlternativa({ titulo, datos }: { titulo: string; datos: Conteos }) {
-  return <table className="sr-only"><caption>{titulo}</caption><thead><tr><th scope="col">Grupo</th><th scope="col">Procesos</th></tr></thead><tbody>{datos.map(([nombre, n]) => <tr key={nombre}><th scope="row">{nombre}</th><td>{n}</td></tr>)}</tbody></table>;
+  // El ancho mínimo de una tabla puede superar el píxel de sr-only; el contenedor la limita sin quitarla del árbol accesible.
+  return <div className="sr-only"><table><caption>{titulo}</caption><thead><tr><th scope="col">Grupo</th><th scope="col">Procesos</th></tr></thead><tbody>{datos.map(([nombre, n]) => <tr key={nombre}><th scope="row">{nombre}</th><td>{n}</td></tr>)}</tbody></table></div>;
 }
 function Barras({ datos }: { datos: Conteos }) {
   const id = useId();
