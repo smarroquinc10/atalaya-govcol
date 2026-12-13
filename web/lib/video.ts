@@ -1,4 +1,4 @@
-import type {EstadoTermino} from './terminos';
+import {SEMAFORO,tonoDias,type EstadoTermino} from './terminos';
 
 
 export const FUENTES_VIDEO = ['CPNU', 'SAMAI', 'Publicaciones Procesales', 'SIUGJ', 'SGDE', 'Correo'];
@@ -26,10 +26,9 @@ export const ESCENAS = [
 ] as const;
 export function escenaEn(segundo: number) { return ESCENAS.find(e => segundo < e.fin) ?? ESCENAS[16]; }
 export function estadoSemaforo(dias: number): {color:EstadoTermino;texto:string} {
-  if (dias < 0) return {color: 'vencido', texto: '■ Vencido'};
-  if (dias <= 2) return { color: 'rojo', texto: '▲ Vence pronto' };
-  if (dias <= 5) return { color: 'amarillo', texto: '◆ Atención: se acerca el término' };
-  return { color: 'verde', texto: '● A tiempo' };
+  const color=tonoDias(dias);
+  const {forma,texto}=SEMAFORO[color];
+  return {color,texto:`${forma} ${texto}${color==='amarillo'?': se acerca el término':''}`};
 }
 export function verificarSirnaIlustrativo(correo: string, radicado: string) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim()) || !/^\d{23}$/.test(radicado)) return 'invalido';

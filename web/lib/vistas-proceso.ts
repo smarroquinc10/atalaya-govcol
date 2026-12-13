@@ -1,11 +1,11 @@
-import { type EstadoTermino } from './terminos';
+import { tonoDias, type EstadoTermino } from './terminos';
 import { urlSegura } from './cartera';
 import type {ActuacionConsulta,ProcesoLocal} from './cartera';
 export const AVISO_COLORES='Los colores son una referencia visual sobre las fechas publicadas; no constituyen cómputo oficial de términos.';
 export function tonoFecha(fecha:string|null|undefined,hoy:string):EstadoTermino {
  if(!fecha||!Number.isFinite(Date.parse(fecha)))return 'gris';
  const dias=(Date.parse(fecha.slice(0,10))-Date.parse(hoy))/86400000;
- return dias<0?'vencido':dias<=2?'rojo':dias<=5?'amarillo':'verde';
+ return tonoDias(dias);
 }
 export function urgenciaFecha(fecha:string|null|undefined,hoy:string){
  const tono=tonoFecha(fecha,hoy);

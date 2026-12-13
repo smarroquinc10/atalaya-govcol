@@ -12,6 +12,16 @@ for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (module, filename) 
 const React = require('react');
 const {renderToStaticMarkup:render} = require('react-dom/server');
 const p = (radicado, finTermino) => ({radicado, datos:{}, novedades:[], resultado:{ok:true, actuaciones:finTermino?[{fecha:'2026-12-10',tipo:'Traslado',finTermino}]:[]}});
+test('el resumen de Entidad distingue los cuatro colores del video y los plazos sin confirmar',()=>{
+ const {ResumenSemaforo}=require('../components/SemaforoPlazo.tsx');
+ const procesos=['2026-12-11','2026-12-14','2026-12-17','2026-12-18',undefined].map((fecha,i)=>p(String(i),fecha));
+ const html=render(React.createElement(ResumenSemaforo,{procesos,hoy:'2026-12-12'}));
+ for(const [tono,texto] of [['vencido','■ Vencido'],['rojo','▲ Vence pronto'],['amarillo','◆ Atención'],['verde','● A tiempo'],['gris','○ Sin confirmar']]){
+  assert.ok(html.includes(`data-tono="${tono}"`),tono);assert.ok(html.includes(texto),texto);
+ }
+ assert.equal((html.match(/1 proceso/g)??[]).length,5);
+ assert.match(html,/no constituyen cómputo oficial/);
+});
 test('fecha en palabras conserva el día en Colombia y admite datos ausentes',()=>{
  const {fechaHora,fechaLarga}=require('../lib/formato.ts');
  assert.match(fechaHora('2026-12-13T01:20:44Z'),/12 de diciembre de 2026/);

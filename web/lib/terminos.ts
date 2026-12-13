@@ -11,6 +11,11 @@ export const SEMAFORO: Record<EstadoTermino, { texto: string; forma: string; ord
   verde: { texto: 'A tiempo', forma: '●', orden: 3 }, amarillo: { texto: 'Atención', forma: '◆', orden: 2 },
   rojo: { texto: 'Vence pronto', forma: '▲', orden: 1 }, vencido: { texto: 'Vencido', forma: '■', orden: 0 }, gris: { texto: 'Sin confirmar', forma: '○', orden: 4 },
 };
+/** Escala visual del video; la unidad de días la determina cada vista. */
+export function tonoDias(dias: number): EstadoTermino {
+  if (!Number.isFinite(dias)) return 'gris';
+  return dias < 0 ? 'vencido' : dias <= 2 ? 'rojo' : dias <= 5 ? 'amarillo' : 'verde';
+}
 export function validarReglas(r: Reglas): void {
   for (const v of [r.vacancia, r.acuerdo2026]) if (v !== undefined && typeof v !== 'boolean') throw new Error('Las opciones de vacancia y acuerdo deben ser sí o no.');
   if (r.suspensiones !== undefined && !Array.isArray(r.suspensiones)) throw new Error('Las suspensiones deben ser una lista.');
@@ -54,7 +59,7 @@ export function estado(fin: string, hoy: string, confirmado = true, r: Reglas = 
   if (!confirmado) return 'gris';
   if (fin < hoy) return 'vencido';
   const n = diasHabiles(hoy, fin, r);
-  return n <= 1 ? 'rojo' : n <= 5 ? 'amarillo' : 'verde';
+  return tonoDias(n);
 }
 export function antesHabiles(fin: string, n: number, r: Reglas = {}): string {
   let d = fin, contados = 0;

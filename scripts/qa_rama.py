@@ -505,11 +505,11 @@ def sirna(s):
 
 
 def semaphore(s):
-    cards = s.page.locator('article [data-plazo]')
+    cards = s.page.locator('article .semaforo-plazo[data-tono]')
     assert cards.count(), "Falta semáforo en los procesos"
     for state in cards.all():
-        assert state.inner_text().strip(), "Semáforo sin explicación visible"
-    assert re.search(r"Confirme en el expediente|orientativo|no.*términos.*oficial", s.page.locator("main").inner_text(), re.I), "Falta advertencia del cómputo"
+        assert re.search(r"● A tiempo|◆ Atención|▲ Vence pronto|■ Vencido|○ Sin confirmar", state.inner_text()), "Semáforo sin forma y explicación visible"
+    assert re.search(r"Confirme en el expediente|orientativo|no constituyen cómputo oficial de términos|no.*términos.*oficial", s.page.locator("main").inner_text(), re.I), "Falta advertencia del cómputo"
 
 
 def professional(s, known):

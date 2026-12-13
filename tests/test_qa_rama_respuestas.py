@@ -4,6 +4,37 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import urlsplit
+import re
+
+
+def test_semaforo_acepta_el_componente_visible_y_rechaza_estados_sin_forma():
+    import pytest
+    archivo = Path(__file__).resolve().parents[1] / 'scripts/qa_rama.py'
+    modulo = ast.parse(archivo.read_text(encoding='utf-8'))
+    funcion = next(n for n in modulo.body if isinstance(n, ast.FunctionDef) and n.name == 'semaphore')
+    espacio = {'re': re}
+    exec(compile(ast.Module(body=[funcion], type_ignores=[]), str(archivo), 'exec'), espacio)
+
+    class Estados:
+        textos = ['● A tiempo', '◆ Atención', '▲ Vence pronto', '■ Vencido', '○ Sin confirmar']
+
+        def count(self):
+            return len(self.textos)
+
+        def all(self):
+            return [SimpleNamespace(inner_text=lambda texto=texto: texto) for texto in self.textos]
+
+    estados = Estados()
+    aviso = SimpleNamespace(inner_text=lambda: 'Los colores no constituyen cómputo oficial de términos.')
+    vacio = SimpleNamespace(count=lambda: 0)
+    pagina = SimpleNamespace(locator=lambda selector: aviso if selector == 'main' else estados if selector == 'article .semaforo-plazo[data-tono]' else vacio)
+    espacio['semaphore'](SimpleNamespace(page=pagina))
+    estados.textos = ['Atención']
+    with pytest.raises(AssertionError):
+        espacio['semaphore'](SimpleNamespace(page=pagina))
+    estados.textos = []
+    with pytest.raises(AssertionError):
+        espacio['semaphore'](SimpleNamespace(page=pagina))
 
 
 def test_observador_conserva_evidencia_de_consultas_recuperadas():

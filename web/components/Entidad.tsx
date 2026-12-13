@@ -1,5 +1,6 @@
 "use client";
 import {AVISO_COLORES} from '@/lib/vistas-proceso';
+import {ResumenSemaforo} from './SemaforoPlazo';
 import Link from 'next/link';
 import {useSearchParams,useRouter} from 'next/navigation';
 import {useId,useMemo,useState,useSyncExternalStore} from 'react';
@@ -8,7 +9,7 @@ import {TarjetaProfesional} from './TableroProfesional';
 import {AVISO_ENTIDAD,AVISO_ALMACENAMIENTO,parsearEntidades,crearEstadoEntidad,dependenciasVisibles,esAdministrador,leerEntidades,guardarEntidad,cambiarDependencia,eliminarDependencia,asignarAbogado,asignarProceso,type EstadoEntidad} from '@/lib/entidades';
 import {USUARIOS_DEMO} from '@/lib/demo-cuentas';
 import {CLAVE_CUENTAS,cuentasLocales,type Cuenta} from '@/lib/cuentas';
-import {PLAZOS,contarPlazos,plazoProceso} from '@/lib/mis-procesos';
+import {plazoProceso} from '@/lib/mis-procesos';
 import {hoyBogota} from '@/lib/fechas';
 import {fechaHora} from '@/lib/formato';
 import {useCartera} from './CarteraLocal';
@@ -32,7 +33,7 @@ export function Entidad({vista='resumen'}:{vista?:'resumen'|'dependencias'|'proc
 }
 function ResumenEntidad({s}:{s:EstadoEntidad}){
  const hoy=hoyBogota();return <section><h2 className="titular text-titulo-2">Resumen por dependencia</h2>{!s.dependencias.length&&<p>Cree una dependencia para empezar. <Link href="/entidad/dependencias">Crear dependencia</Link></p>}
- <div className="grid gap-4 lg:grid-cols-2">{s.dependencias.map(d=>{const filas=s.asignaciones.filter(a=>a.dependenciaId===d.id);const conteo=contarPlazos(filas.map(a=>a.proceso),hoy);return <article key={d.id} className="my-4 border border-filete p-4"><h3 className="titular text-titulo-3"><Link href={'/entidad/procesos?dependencia='+encodeURIComponent(d.id)}>{d.nombre}</Link></h3><p>{filas.length} procesos</p><ul>{PLAZOS.map(p=><li className="plazo-proceso" data-plazo={p.id} key={p.id}>{p.forma} {p.nombre}: {conteo[p.id]}</li>)}</ul><h4>Abogados</h4><ul>{s.miembros.filter(m=>m.dependenciaId===d.id).map(m=><li key={m.correo}><Link className="enlace-tactil" href={'/entidad/procesos?dependencia='+encodeURIComponent(d.id)+'&abogado='+encodeURIComponent(m.correo)}>{m.correo}: {filas.filter(a=>a.correo===m.correo).length} procesos</Link></li>)}</ul></article>;})}</div>
+ <div className="grid gap-4 lg:grid-cols-2">{s.dependencias.map(d=>{const filas=s.asignaciones.filter(a=>a.dependenciaId===d.id);return <article key={d.id} className="my-4 border border-filete p-4"><h3 className="titular text-titulo-3"><Link href={'/entidad/procesos?dependencia='+encodeURIComponent(d.id)}>{d.nombre}</Link></h3><p>{filas.length} procesos</p><ResumenSemaforo procesos={filas.map(a=>a.proceso)} hoy={hoy}/><h4>Abogados</h4><ul>{s.miembros.filter(m=>m.dependenciaId===d.id).map(m=><li key={m.correo}><Link className="enlace-tactil" href={'/entidad/procesos?dependencia='+encodeURIComponent(d.id)+'&abogado='+encodeURIComponent(m.correo)}>{m.correo}: {filas.filter(a=>a.correo===m.correo).length} procesos</Link></li>)}</ul></article>;})}</div>
  <p className="text-meta">{AVISO_COLORES}</p><p>Sin dato significa que la fuente consultada no incluye una fecha de vencimiento. No se asignan plazos supuestos.</p><p>Según el último vencimiento publicado. Por vencerse: hoy o dentro de cinco días calendario. Confirme en el expediente si el plazo sigue vigente.</p></section>;
 }
 function Dependencias({s,c,cambiar}:{s:EstadoEntidad;c:Cuenta;cambiar:Cambiar}){
