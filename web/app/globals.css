@@ -412,8 +412,10 @@ footer .enlace-tactil { color: var(--color-noche-texto, #fff); }
   .cabecera-app button { flex-shrink: 0; padding-inline: .5rem; }
 }
 
-/* Ningún elemento puede desbordar el ancho del teléfono. */
-html, body { max-width: 100%; overflow-x: clip; }
+/* Los contenidos de las columnas deben poder ajustarse al ancho disponible. */
+.estadisticas-bandeja > div { min-width: 0; overflow-wrap: anywhere; }
+.estadisticas-bandeja .enlace-tactil { max-width: 100%; overflow-wrap: anywhere; }
+.tablero-profesional [aria-label="Filtros de bandeja"] label { min-width: 0; max-width: 100%; }
 
 @keyframes recorrido-entrada { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) { .recorrido-paso { animation: recorrido-entrada .25s ease-out; } }

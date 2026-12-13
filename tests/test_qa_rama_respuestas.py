@@ -112,7 +112,7 @@ def test_carga_reintenta_solo_un_reset_y_conserva_errores_reales():
         assert len(intentos) == cantidad
 
 
-def test_recorrido_rechaza_fallo_falso_y_mayoria_sin_plazo():
+def test_recorrido_rechaza_fallo_y_estados_invalidos_sin_inventar_plazos():
     import pytest
     archivo = Path(__file__).resolve().parents[1] / 'scripts/qa_rama.py'
     modulo = ast.parse(archivo.read_text(encoding='utf-8'))
@@ -121,6 +121,7 @@ def test_recorrido_rechaza_fallo_falso_y_mayoria_sin_plazo():
     exec(compile(ast.Module(body=[funcion], type_ignores=[]), str(archivo), 'exec'), espacio)
     validar = espacio['validar_siembra_recorrido']
     validar('Último dato disponible', ['verde', 'gris'])
-    for texto, tonos in [('No se pudo completar la consulta de 10 procesos', ['verde']), ('', ['gris', 'gris', 'verde']), ('', [])]:
+    validar('Sin dato de plazo', ['gris', 'gris', 'verde'])
+    for texto, tonos in [('No se pudo completar la consulta de 10 procesos', ['verde']), ('', ['desconocido']), ('', [])]:
         with pytest.raises(AssertionError):
             validar(texto, tonos)

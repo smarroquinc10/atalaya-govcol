@@ -24,6 +24,37 @@ function cargar(nombre, mocks={}, cache=new Map()) {
 }
 const html=(C,props={})=>renderToStaticMarkup(React.createElement(C,props));
 const radicado='00000310300020259000100'; // FICTICIO
+test('el filtro del Resumen tiene etiqueta propia sin incluir sus opciones',()=>{
+ const cuenta={rol:'entidad_admin'};
+ const entidad={dependencias:[{id:'ejemplo',nombre:'Dependencia ficticia'}],asignaciones:[]};
+ const {Resumen}=cargar('components/Resumen.tsx',{
+  './SesionCuenta':{useCuenta:()=>cuenta}, './CarteraLocal':{useCartera:()=>({procesos:[]})},
+  './Entidad':{useEntidades:()=>({estados:[entidad]})},
+  '@/lib/entidades':{esAdministrador:()=>true},
+  '@/lib/resumen':{alcanceResumen:()=>[],calcularResumen:()=>({total:0,filas:[],sin30:0,sin90:0})},
+  './PanelResumen':{PanelResumen:()=>null},
+ });
+ const vista=html(Resumen);
+ const id=vista.match(/<label for="([^"]+)">Dependencia<\/label>/)?.[1];
+ assert.ok(id);
+ assert.ok(vista.includes(`<select id="${id}"`));
+ assert.match(vista,/Resumen por dependencia/);
+});
+test('abrir documentos de una actuación antigua inicia su consulta sin otro clic',async()=>{
+ const pedidos=[];
+ const real=cargar('lib/documentos-ficha.ts');
+ const {DocumentosDesplegables}=cargar('components/DocumentosDesplegables.tsx',{
+  '@/lib/documentos-ficha':{...real,cargarDocumentos:async p=>pedidos.push(p)},
+  './DocumentosConsulta':{DocumentosConsulta:()=>null},
+ });
+ const a={tipo:'Fijación de estado',fecha:'2026-01-02',codigoDespacho:radicado.slice(0,12)};
+ const detalle=DocumentosDesplegables({a,radicado,fuente:'CPNU'});
+ assert.equal(detalle.type,'details');
+ await detalle.props.onToggle({currentTarget:{open:false}});
+ assert.equal(pedidos.length,0);
+ await detalle.props.onToggle({currentTarget:{open:true}});
+ assert.deepEqual(JSON.parse(JSON.stringify(pedidos)),[{radicado,despacho:radicado.slice(0,12),fechas:['2026-01-02']}]);
+});
 test('dos días hábiles conservan Atención; el video conserva rojo',()=>{
  assert.equal(cargar('lib/terminos.ts').estado('2026-12-15','2026-12-11'),'amarillo');
  assert.equal(cargar('lib/video.ts').estadoSemaforo(2).color,'rojo');

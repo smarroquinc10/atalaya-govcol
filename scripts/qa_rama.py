@@ -560,6 +560,7 @@ def open_menu(s):
     menu = s.page.get_by_role("button", name="Menú", exact=True)
     if menu.count() and menu.is_visible():
         menu.click()
+        expect(s.page.get_by_role('dialog', name='Menú principal', exact=True)).to_be_visible()
 
 
 def click_links(s, selector, menu=False):
@@ -605,6 +606,12 @@ def click_links(s, selector, menu=False):
         s.run(f"Clic: {link['text'].strip() or link['href']}", follow)
     s.go(source)
     if secondary:
+        # La auditoría puede abrir el buscador y volver a la misma ruta sin
+        # desmontar la cabecera. Cierre el menú antes de buscar la barra inferior.
+        dialog = s.page.get_by_role('dialog', name='Menú principal', exact=True)
+        if dialog.is_visible():
+            dialog.get_by_role('button', name='Cerrar', exact=True).click()
+            expect(dialog).not_to_be_visible()
         click_links(s, 'nav:not([aria-label="Principal"]) a[href]:visible')
 
 
@@ -782,8 +789,9 @@ def entity(s, known):
 def validar_siembra_recorrido(texto, tonos):
     assert 'No se pudo completar la consulta' not in texto, 'La siembra muestra un fallo de consulta'
     assert tonos, 'El perfil no muestra semáforos de procesos'
-    calculables = sum(tono in {'verde', 'amarillo', 'rojo', 'vencido'} for tono in tonos)
-    assert calculables * 2 >= len(tonos), f'Solo {calculables} de {len(tonos)} procesos tienen plazo; se exige al menos la mitad'
+    assert all(tono in {'verde', 'amarillo', 'rojo', 'vencido', 'gris'} for tono in tonos), 'Semáforo con estado desconocido'
+    # Las fuentes no garantizan fechas de término en una proporción fija.
+    # real_cards y semaphore comprueban los datos recibidos y sus avisos.
 
 
 def siembra_recorrido(s):
@@ -792,7 +800,11 @@ def siembra_recorrido(s):
         s.go('/entidad/procesos')
     expand_cards(s)
     texto += s.page.locator('main').inner_text()
-    tonos = s.page.locator('article .semaforo-plazo[data-tono]').evaluate_all('els => els.map(e => e.dataset.tono)')
+    tarjetas = s.page.locator('article.tarjeta-profesional')
+    expect(tarjetas.first).to_be_visible(timeout=30000)
+    semaforos = tarjetas.locator(':scope > .semaforo-plazo[data-tono]')
+    expect(semaforos).to_have_count(tarjetas.count())
+    tonos = semaforos.evaluate_all('els => els.map(e => e.dataset.tono)')
     validar_siembra_recorrido(texto, tonos)
 
 
@@ -890,7 +902,7 @@ def evidencia_video(page, item):
     for nodo in page.locator(item['selector']).all():
         if nodo.is_visible() or trazo_video_visible(nodo):
             avisos = nodo.locator('.v-aviso')
-            visibles.append({'texto': ' '.join((nodo.text_content() or '').split()) if item['texto'] else '',
+            visibles.append({'texto': ' '.join(nodo.inner_text().split()) if item['texto'] else '',
                              'aviso': any(aviso.is_visible() for aviso in avisos.all())})
     validar_evidencia_video(item, visibles)
 
@@ -966,15 +978,35 @@ def semaforo_video(s):
 def sirna_video(s):
     s.page.goto(urljoin(s.base, 'presentacion/despacho'), wait_until='domcontentloaded')
     s.page.get_by_role('button', name='Verificar remitente', exact=True).click()
-    expect(s.page.locator('.v-sello-sirna')).to_contain_text('Verificado por SIRNA')
+    expect(s.page.locator('.v-sello-sirna')).to_contain_text('Simulación · no se consultó SIRNA')
     s.page.get_by_label('Remitente', exact=True).fill('otro@example.com')
     expect(s.page.locator('.v-sello-sirna')).to_have_count(0)
     s.page.get_by_role('button', name='Verificar remitente', exact=True).click()
     expect(s.page.locator('#sirna-video [role="status"]')).to_have_text('No figura · Resultado simulado')
 
 
+def requisitos_video(items):
+    """Versión vigente del guion; conserva la matriz histórica del video."""
+    textos = {
+        'V-080': 'Bandeja · ejemplo',
+        'V-085': 'Fuentes · sin consulta',
+        'V-092': '11 para revisar',
+        'V-094': '12 expedientes ficticios · sin consultas a las fuentes',
+        'V-102': 'Por revisar · 11',
+        'V-104': 'Hoy hay novedades en 2 de sus procesos. Fecha del ejemplo: 2026-12-12.',
+        'V-127': '00000 31 03 000 2025 90001 00',  # // FICTICIO
+        'V-129': 'DESPACHO FICTICIO DEL VIDEO',
+        'V-191': 'Consulta simulada',
+        'V-193': 'Abrir portal de CPNU',
+        'V-194': 'Texto ilustrativo del video (no es una huella SHA-256)',
+        'V-222': 'Simulación · no se consultó SIRNA',
+        'V-245': 'El texto transcrito es ilustrativo; no se calculó a partir de un documento.',
+    }
+    return [{**item, 'texto': textos.get(item['id'], item['texto'])} for item in items]
+
+
 def comprobar_video(s):
-    items = json.loads((ROOT / 'docs/implementacion/video-verificable.json').read_text(encoding='utf-8'))
+    items = requisitos_video(json.loads((ROOT / 'docs/implementacion/video-verificable.json').read_text(encoding='utf-8')))
     try:
         preparar_video(s)
     except Exception as error:

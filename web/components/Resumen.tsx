@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useCuenta } from './SesionCuenta';
 import { useCartera } from './CarteraLocal';
 import { useEntidades } from './Entidad';
@@ -17,6 +17,7 @@ function TablaDependencias({ entidad, hoy, dependencia }: { entidad: EstadoEntid
   </tbody></table></div>;
 }
 export function Resumen() {
+  const idDependencia = useId();
   const cuenta = useCuenta();
   const { procesos, error } = useCartera();
   const { estados, error: errorEntidad } = useEntidades();
@@ -28,7 +29,7 @@ export function Resumen() {
   const aviso = error || errorEntidad;
   return <div className="resumen-pagina"><p>{cuenta.rol === 'despacho_judicial' ? 'Estadísticas y tiempos de los procesos de su despacho.' : 'Estadísticas y tiempos para priorizar sus procesos.'}</p>
     {aviso && <p role="alert">{aviso}</p>}
-    {entidad && <label>Dependencia<select className="block border border-control p-3" value={dependencia} onChange={e => setDependencia(e.target.value)}><option value="">Todas las dependencias</option>{entidad.dependencias.map(d => <option value={d.id} key={d.id}>{d.nombre}</option>)}</select></label>}
+    {entidad && <div><label htmlFor={idDependencia}>Dependencia</label><select id={idDependencia} className="block border border-control p-3" value={dependencia} onChange={e => setDependencia(e.target.value)}><option value="">Todas las dependencias</option>{entidad.dependencias.map(d => <option value={d.id} key={d.id}>{d.nombre}</option>)}</select></div>}
     <PanelResumen procesos={propios} hoy={hoy} />
     {entidad && <TablaDependencias entidad={entidad} hoy={hoy} dependencia={dependencia} />}
   </div>;
