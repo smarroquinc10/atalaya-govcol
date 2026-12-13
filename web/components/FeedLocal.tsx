@@ -61,7 +61,9 @@ function ActualizacionesLocales({ items }: { items: { p: ProcesoLocal; n: Noveda
 function MiniFases({ tipo, fase }: { tipo: string; fase: string | null }) {
   const lista = [...(NORMATIVA[tipo.toLowerCase()] ?? [])].sort((a, b) => a.orden - b.orden);
   if (!lista.length) return <p className="text-meta">Fases de este tipo de proceso por definir</p>;
-  const i = lista.findIndex(f => f.fase === fase);
+  let i = lista.findIndex(f => f.fase === fase);
+  // Fases posteriores a la sentencia (ejecución, archivo) se agregan al final de la línea.
+  if (i < 0 && fase) { lista.push({ ...lista[lista.length - 1], id: `extra-${fase}`, fase, nombre: fase.charAt(0).toUpperCase() + fase.slice(1), orden: lista.length + 1 }); i = lista.length - 1; }
   const resumen = i >= 0 ? `Fase ${i + 1} de ${lista.length}: ${lista[i].nombre}` : `${lista.length} fases; fase actual por confirmar`;
   return <div className="fases-linea">
     <ol aria-label={`Línea de tiempo de fases. ${resumen}`}>{lista.map((f, k) => <li key={f.id} title={f.nombre} data-estado={i < 0 ? "futura" : k < i ? "pasada" : k === i ? "actual" : "futura"}><span className="sr-only">{f.nombre}</span></li>)}</ol>
