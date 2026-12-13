@@ -127,7 +127,7 @@ function Hoja() {
         <p className="versalitas text-texto-2">Resumen diario</p>
         <p className="titular mt-1 text-titulo-2">{capitalizar(fechaLarga(CORRIDA.fecha))}</p>
         <p className="cifras mt-2 text-meta text-texto-2">
-          Consulta ficticia terminada a las {hora24(CORRIDA.fin)}, hora de Colombia. {r.fuentesOk} de {r.fuentesTotal} fuentes {r.fuentesOk === 1 ? "respondió" : "respondieron"}. {r.actuaciones}{" "}
+          Consulta ficticia terminada a las {hora24(CORRIDA.fin)}, hora de Colombia. {r.fuentesOk} de {r.fuentesTotal} fuentes con consulta automática {r.fuentesOk === 1 ? "respondió" : "respondieron"}. {r.actuaciones}{" "}
           novedades en {r.conNovedad} procesos.
         </p>
         {fallida ? (

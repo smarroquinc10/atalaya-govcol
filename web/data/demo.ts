@@ -154,7 +154,7 @@ export const FUENTES: Fuente[] = [
     estado: "fallo",
     ultimoIntento: "2026-12-11T06:20:00-05:00",
     ultimoExito: "2026-12-10T18:05:00-05:00",
-    detalle: "La plataforma no respondió a las 06:00 ni al reintento de las 06:20. Próximo reintento: 06:50 · intento 2 de 5.",
+    detalle: "La plataforma no respondió a las 06:00 ni al reintento de las 06:20. Próximo reintento: 06:50 · intento 3 de 5.",
     intentos: ["2026-12-11T06:00:00-05:00", "2026-12-11T06:20:00-05:00"],
   },
   {
@@ -175,7 +175,7 @@ export const FUENTES: Fuente[] = [
     nombre: "Publicaciones Procesales",
     nombreCompleto: "Portal de Publicaciones Procesales",
     aporta: "Estados electrónicos, autos y traslados publicados por cada despacho.",
-    limite: "Se filtra por despacho y fecha, no por radicado. Cubre desde el 14 de mayo de 2024.",
+    limite: "No permite filtrar por radicado ni incluye publicaciones anteriores al 14 de mayo de 2024.",
     url: URL.publicaciones,
     estado: "consultada",
     ultimoIntento: "2026-12-11T06:24:00-05:00",
@@ -249,7 +249,7 @@ export const PROCESOS: Proceso[] = [
       {
         id: "a3",
         tipo: "Auto admisorio",
-        claro: "El juez aceptó estudiar la demanda.",
+        claro: "El juez admitió la demanda.",
         original: "Admítase la demanda verbal de mayor cuantía. Notifíquese a la parte demandada y córrase traslado por el término de veinte (20) días.",
         fecha: "2025-04-02",
         categoria: "auto",
@@ -269,7 +269,7 @@ export const PROCESOS: Proceso[] = [
       {
         id: "a5",
         tipo: "Envío de notificación personal",
-        claro: "La parte demandada quedó notificada.",
+        claro: "Se envió la notificación a la parte demandada.",
         original: "Notificación personal a la demandada mediante mensaje de datos (art. 8, Ley 2213 de 2022).",
         fecha: "2025-04-28",
         categoria: "notificacion",
@@ -317,7 +317,7 @@ export const PROCESOS: Proceso[] = [
       {
         id: "b1",
         tipo: "Auto admite demanda",
-        claro: "El juez aceptó estudiar la demanda.",
+        claro: "El juez admitió la demanda.",
         original: "Admítase la demanda ordinaria laboral de primera instancia.",
         fecha: "2024-08-12",
         categoria: "auto",
@@ -365,7 +365,7 @@ export const PROCESOS: Proceso[] = [
       {
         id: "c1",
         tipo: "Auto admite demanda",
-        claro: "El juez aceptó estudiar la demanda.",
+        claro: "El juez admitió la demanda.",
         original: "Admítase la demanda de nulidad y restablecimiento del derecho.",
         fecha: "2025-06-09",
         categoria: "auto",
@@ -558,7 +558,7 @@ export const PROCESOS: Proceso[] = [
       {
         id: "h1",
         tipo: "Auto admite demanda",
-        claro: "El juez aceptó estudiar la demanda.",
+        claro: "El juez admitió la demanda.",
         original: "Admítase la demanda de liquidación de sociedad conyugal.",
         fecha: "2025-07-14",
         categoria: "auto",
@@ -617,7 +617,7 @@ export const PROCESOS: Proceso[] = [
       {
         id: "j1",
         tipo: "Auto admite demanda",
-        claro: "El juez aceptó estudiar la demanda.",
+        claro: "El juez admitió la demanda.",
         original: "Admítase la demanda ordinaria laboral de única instancia.",
         fecha: "2026-11-05",
         categoria: "auto",
@@ -630,7 +630,7 @@ export const PROCESOS: Proceso[] = [
 // Versión de ejemplos con estados consecutivos: ninguna publicación se descarta por relevancia.
 const ESTADOS_FICTICIOS: Actuacion[] = [
   { id: "estado-09", tipo: "Fijación en estado", fecha: "2026-12-09", categoria: "notificacion", novedad: true,
-    lecturaEstado: "Menciona su proceso", original: "Ejemplo ficticio: se notifica el auto que fija audiencia para el proceso de esta ficha.", claro: "Este estado ficticio incluye su proceso.", procedencias: [p("publicaciones", "06:24", URL.publicaciones)],
+    lecturaEstado: "Menciona su proceso", original: "Ejemplo ficticio: se publica un estado que menciona el proceso de esta ficha.", claro: "Este estado ficticio incluye su proceso.", procedencias: [p("publicaciones", "06:24", URL.publicaciones)],
     anexos: [{ nombre: "Estado ficticio del 9 de diciembre", fecha: "2026-12-09", url: "https://example.com/estado-ficticio-09.pdf" }, { nombre: "Auto ficticio notificado por estado", fecha: "2026-12-09", url: "https://example.com/auto-ficticio-09.pdf" }] },
   { id: "estado-10", tipo: "Fijación en estado", fecha: "2026-12-10", categoria: "notificacion", novedad: true,
     lecturaEstado: "No menciona su proceso", original: "Estado ficticio de otro proceso, conservado para la revisión del despacho.", claro: "La lectura ficticia no encontró el radicado; el estado permanece visible.", procedencias: [p("publicaciones", "06:24", URL.publicaciones)],

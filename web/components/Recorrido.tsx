@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from 'react';
 import {cuentaDemo} from '@/lib/cuentas';
-const GUIAS={ciudadano:['Registre su cuenta y confirme su correo.','Agregue el radicado de su proceso.','Revise la fuente y la fecha de consulta.','Abra el documento oficial y conserve sus referencias.'],abogado:['Abra Por revisar para conocer las novedades.','Cargue su cartera desde Excel o CSV.','Revise cada actuación, estado y anexo.','Confirme los datos de sus términos y audiencias.','Marque lo revisado y consulte la bitácora.'],despacho:['Identifique su despacho y confirme el perfil.','Revise sus procesos y audiencias del día.','Abra cada solicitud y compruebe su soporte.','Decida qué expediente puede compartir por el canal oficial.']};
+const GUIAS={ciudadano:['Registre su cuenta y confirme su correo.','Agregue el radicado de su proceso.','Revise la fuente y la fecha de consulta.','Abra el documento oficial y conserve sus referencias.'],abogado:['Abra la sección de novedades por revisar.','Cargue su cartera desde Excel o CSV.','Revise cada actuación, estado y anexo.','Confirme los datos de sus términos y audiencias.','Marque lo revisado y consulte la bitácora.'],despacho:['Identifique su despacho y confirme el perfil.','Revise sus procesos y audiencias del día.','Abra cada solicitud y compruebe su soporte.','Decida qué expediente puede compartir por el canal oficial.']};
 export function Recorrido({perfilInicial='ciudadano',alTerminar}:{perfilInicial?:keyof typeof GUIAS;alTerminar?:()=>void}={}) {
  const [perfil,setPerfil]=useState<keyof typeof GUIAS>(perfilInicial);const [paso,setPaso]=useState(0);const [visible,setVisible]=useState(true);
  const cerrar=()=>{setVisible(false);alTerminar?.();};

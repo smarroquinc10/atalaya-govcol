@@ -44,7 +44,7 @@ export default function AgendaVista() {
 
   return (
     <div><div className="mx-auto max-w-pagina px-4 py-4" role="group" aria-label="Datos de la agenda"><button className="enlace-tactil" aria-pressed={!modoDemo} onClick={() => setModoDemo(false)}>Mi agenda</button><button className="enlace-tactil" aria-pressed={modoDemo} onClick={() => setModoDemo(true)}>Modo demostración</button></div>
-      {!modoDemo ? <div className="mx-auto max-w-pagina px-4 py-8"><h1 className="titular text-titulo-1">Mi agenda</h1><p>Fechas registradas por usted. Para revisar las audiencias publicadas, abra el expediente en su fuente oficial.</p><AudienciasConsulta /><Buscar valor={busqueda} cambiar={setBusqueda} /><MisFechas busqueda={busqueda} /><TableroTerminos compacto permitirDemo={false} busquedaExterna={busqueda} /></div> : <>
+      {!modoDemo ? <div className="mx-auto max-w-pagina px-4 py-8"><h1 className="titular text-titulo-1">Mi agenda</h1><p>Fechas registradas por usted. Para revisar las audiencias publicadas, abra el expediente en la fuente oficial.</p><AudienciasConsulta /><Buscar valor={busqueda} cambiar={setBusqueda} /><MisFechas busqueda={busqueda} /><TableroTerminos compacto permitirDemo={false} busquedaExterna={busqueda} /></div> : <>
       <header className="border-b border-filete bg-hoja">
         <div className="mx-auto flex max-w-pagina flex-col gap-6 px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:flex-row lg:items-end lg:justify-between lg:px-8">
           <div>
@@ -100,7 +100,7 @@ export default function AgendaVista() {
                   <p className="pt-0.5">
                     <span className="cifras block text-titulo-1 font-semibold text-texto-titular sm:text-cifra">{d.dia}</span>
                     <span className="versalitas mt-1.5 block text-texto-2">
-                      {d.mes} {anio}
+                      {d.mes}{d.mes === "mayo" ? "" : "."} {anio}
                     </span>
                     <span className="versalitas block text-texto-2 sm:hidden">{d.semana.slice(0, 3)}.</span>
                     <span className="versalitas hidden text-texto-2 sm:block">{d.semana}</span>
@@ -186,7 +186,7 @@ export default function AgendaVista() {
                         {fechaCorta(e.venceSegunFuente)}. Fecha transcrita de la fuente; confírmela antes de registrar el término.
                       </p>
                     ) : (
-                      <p className="mt-3 max-w-lectura text-ui text-texto-2">La fuente no publica fechas para este término. Registre la notificación confirmada y los días en Términos para calcular el vencimiento.</p>
+                      <p className="mt-3 max-w-lectura text-ui text-texto-2">La fuente no publica fechas para este término. Para calcular el vencimiento, abra el tablero de términos y registre la fecha de notificación confirmada y el número de días.</p>
                     )}
                     <Sello procedencias={[e.procedencia]} />
                   </div>

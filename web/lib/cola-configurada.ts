@@ -7,8 +7,8 @@ export function colaConfigurada() {
 }
 export async function ejecutarCola(id:string,fin=Infinity) {
   const cola=colaConfigurada();const servicio=servicioConfigurado();
-  try {await procesarCola(cola,id,async radicado=>{
-    const r=await servicio.individual(new Request('https://example.com/api/consulta',{method:'POST',headers:{origin:'https://example.com'},body:JSON.stringify({radicado})}));
+  try {const ip=cola.ipLote(id);await procesarCola(cola,id,async radicado=>{
+    const r=await servicio.individual(new Request('http://localhost/api/consulta',{method:'POST',headers:{origin:'http://localhost','x-real-ip':ip},body:JSON.stringify({radicado})}));
     return {...await r.json(),radicado};
   },fin);}finally{cola.cerrar();}
 }

@@ -1,4 +1,12 @@
 import {load} from 'cheerio';
+export function confirmarRadicadoSamai(html: string, radicado: string) {
+  const $=load(html);
+  $('script,style,input,textarea,[hidden]').remove();
+  const valores=$('[id*="Radicado"], [id*="radicado"], [id*="Radicacion"]').toArray()
+    .flatMap(e=>$(e).text().match(/(?<!\d)\d(?:[\s.-]*\d){22}(?![\s.-]*\d)/g)??[])
+    .map(v=>v.replace(/\D/g,''));
+  if(!valores.length || valores.some(v=>v!==radicado))throw Error('No se confirmó el radicado en la fuente');
+}
 export function urlDocumentosSamai(valor: string) {
   const u=new URL(valor);
   if(u.origin!=='https://samai.consejodeestado.gov.co'||u.pathname!=='/PaginasTransversales/DocumentosExpediente.aspx')throw Error('Página documental no válida');

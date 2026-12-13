@@ -18,7 +18,7 @@ La identificación completa de [ENTIDAD RESPONSABLE] y su naturaleza jurídica d
 
 **Sobre Atalaya GovCol:**
 
-- Es una propuesta oficial para el reto de la Rama Judicial en el GovTech Hackathon 2026. [VERIFICAR] (V23)
+- Es una propuesta independiente para el reto de la Rama Judicial en el GovTech Hackathon 2026. [VERIFICAR] (V23)
 - Está disponible en https://atalayagovcol.tech (sitio de respaldo: https://atalaya-govcol.vercel.app).
 - Su versión actual es un prototipo que funciona con datos ficticios de procesos. Esta política rige el tratamiento de datos reales desde su entrada en vigor (sección 19).
 

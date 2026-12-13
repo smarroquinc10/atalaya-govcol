@@ -54,7 +54,7 @@ export function ConsultaEnVivo() {
       <CampoRadicado value={radicado} disabled={ocupado} onChange={v => { setRadicado(v); setRes(null); }} />
       <Campo etiqueta="Alias (opcional)" value={alias} onChange={e => setAlias(e.target.value)} ayuda="Un nombre corto para reconocer este proceso en su cartera." />
       <button disabled={ocupado || !esRadicadoValido(radicado)} className="min-h-fila border border-control bg-hoja px-4 text-ui hover:bg-hoja-2">{ocupado ? "Consultando la Rama Judicial, puede tardar hasta un minuto" : "Consultar proceso"}</button>
-      <p className="text-meta text-texto-2">El servidor no guarda el radicado. Solo se guarda en este navegador cuando usted elige Guardar en mi cartera.</p>
+      <p className="text-meta text-texto-2">Al guardar el proceso en su cartera, se conserva una copia en este navegador. El servidor puede conservar capturas de consulta y los lotes pendientes, según la configuración del servicio. Consulte el detalle en Seguridad.</p>
     </form>
     <p role="status" className="mt-3 text-ui">{mensaje}</p>
     {res ? <ResultadoIndividual res={res} guardar={guardar} /> : null}

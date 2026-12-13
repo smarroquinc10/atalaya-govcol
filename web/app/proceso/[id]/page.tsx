@@ -211,12 +211,12 @@ async function ContenidoFicha({ params }: PageProps<"/proceso/[id]">) {
             <div className="border-t border-filete-fuerte pt-3">
               <p className="versalitas text-texto-2">Nota</p>
               <p className="mt-2 text-ui text-texto">
-                Atalaya no cuenta términos. Las fechas de esta ficha son las de las actuaciones y las de nuestras consultas; el cómputo de términos se hace sobre el expediente oficial.
+                Esta ficha distingue las fechas publicadas de las fechas de consulta. Para calcular un término, confirme la notificación y la norma aplicable en el expediente oficial.
               </p>
             </div>
             <div className="border-t border-filete pt-3">
               <p className="text-ui text-texto-2">
-                Atalaya no sirve para radicar memoriales. Preséntelos por el canal que indique el despacho.
+                Atalaya no permite radicar memoriales. Preséntelos por el canal que indique el despacho.
               </p>
             </div>
           </div>

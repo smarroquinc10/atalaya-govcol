@@ -164,7 +164,7 @@ export default function Fuentes() {
               <div className="lg:col-span-4 lg:self-end">
                 {caidas.map((f) => (
                   <p key={f.id} className="cifras text-titulo-3 text-noche-texto-2">
-                    <span className="font-semibold text-noche-falla">{f.nombre} no respondió</span>; lo que ve de {f.nombre} es de la consulta del {fechaHora24(f.ultimoExito)}.
+                    <span className="font-semibold text-noche-falla">{f.nombre} no respondió</span>; los datos de {f.nombre} corresponden a la consulta del {fechaHora24(f.ultimoExito)}.
                   </p>
                 ))}
               </div>
@@ -174,7 +174,7 @@ export default function Fuentes() {
           <Pista />
 
           <p className="mt-8 max-w-lectura text-ui text-noche-texto-2">
-            Sin novedades significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte.
+            Cuando se muestra Sin novedades, la fuente respondió y no se detectaron cambios. Si no respondió, se informa por separado.
           </p>
         </div>
       </header>
@@ -237,7 +237,7 @@ export default function Fuentes() {
                   </dl>
                   <p className="mt-4 max-w-lectura text-ui text-texto">{f.aporta}</p>
                   <p className="mt-1 max-w-lectura text-ui text-texto-2">
-                    <span className="font-medium text-texto">Límite conocido:</span> {f.limite}
+                    <span className="font-medium text-texto">Límite conocido.</span> {f.limite}
                   </p>
                   <p className="mt-1 max-w-lectura text-meta text-texto-2">{f.detalle}</p>
                 </div>

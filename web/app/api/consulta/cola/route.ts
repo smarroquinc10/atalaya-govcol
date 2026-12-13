@@ -1,7 +1,8 @@
+import {LimiteLotesError} from '../../../../lib/cola-servidor';
 import {after} from 'next/server';
 import {createHash} from 'node:crypto';
 import {colaConfigurada,ejecutarCola} from '../../../../lib/cola-configurada';
-import {leerCuerpoLimitado} from '../../../../lib/seguridad-consulta';
+import {ipCliente,leerCuerpoLimitado} from '../../../../lib/seguridad-consulta';
 export const maxDuration=60;
 function identidad(request:Request) {
   const token=request.headers.get('x-cola-token');
@@ -13,10 +14,10 @@ export async function POST(request:Request) {
   try {
     const {token,id}=identidad(request);const {radicados}=JSON.parse(await leerCuerpoLimitado(request));
     if(!Array.isArray(radicados)||!radicados.length||radicados.length>300)return Response.json({mensaje:'Importe hasta 300 procesos por lote'},{status:422});
-    const cola=colaConfigurada();try{cola.encolar(token,radicados,20);}finally{cola.cerrar();}
+    const cola=colaConfigurada();try{cola.encolar(token,radicados,20,ipCliente(request.headers));}finally{cola.cerrar();}
     after(()=>ejecutarCola(id,Date.now()+58000));
     return Response.json({ok:true,id},{headers:{'Cache-Control':'no-store'}});
-  } catch {return Response.json({mensaje:'No se pudo preparar la cola persistente; su cartera local se conserva'},{status:503});}
+  } catch (e) {if(e instanceof LimiteLotesError)return Response.json({mensaje:e.message},{status:429});if(e instanceof RangeError)return Response.json({mensaje:e.message},{status:413});return Response.json({mensaje:'No se pudo preparar la cola persistente; su cartera local se conserva'},{status:503});}
 }
 export async function GET(request:Request) {
   try {

@@ -36,7 +36,7 @@ export function BarraAccesibilidad() {
       <button type="button" aria-label="Contraste" title="Contraste" aria-pressed={p.contraste} onClick={() => cambiar(!p.contraste, p.escala)}><Icono tipo="contraste" /><span className="ayuda-barra">Contraste</span></button>
       <button type="button" aria-label="Reducir letra" title="Reducir letra" disabled={p.escala === 87.5} onClick={() => cambiar(p.contraste, cambiarEscala(p.escala, -1))}><Icono tipo="menos" /><span className="ayuda-barra">Reducir letra</span></button>
       <button type="button" aria-label="Aumentar letra" title="Aumentar letra" disabled={p.escala === 150} onClick={() => cambiar(p.contraste, cambiarEscala(p.escala, 1))}><Icono tipo="mas" /><span className="ayuda-barra">Aumentar letra</span></button>
-      <a href="https://centroderelevo.gov.co/" target="_blank" rel="noreferrer" aria-label="Centro de Relevo (otra pestaña)" title="Centro de Relevo (otra pestaña)"><Icono tipo="manos" /><span className="ayuda-barra">Centro de Relevo</span></a>
+      <a href="https://signosenred.gov.co/" target="_blank" rel="noreferrer" aria-label="Centro de Relevo: Signos en Red (otra pestaña)" title="Centro de Relevo: Signos en Red (otra pestaña)"><Icono tipo="manos" /><span className="ayuda-barra">Centro de Relevo: Signos en Red</span></a>
     </div>
     <span role="status" className="sr-only">{aviso}</span>
   </aside>;

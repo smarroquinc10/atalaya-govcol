@@ -1,8 +1,24 @@
-# Defensa ante el jurado: Atalaya GovCol (versión 2)
+# Defensa ante el jurado: Atalaya GovCol (versión 3)
 
 Atalaya GovCol es la propuesta que [ENTIDAD RESPONSABLE] presenta al reto de la Rama Judicial en el GovTech Hackathon 2026: una bandeja única de novedades de procesos que hoy están en seis lugares (correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y Gestor SIUGJ). Sitio: https://atalayagovcol.tech (respaldo: https://atalaya-govcol.vercel.app). El prototipo usa datos ficticios y no constituye un servicio operativo de la Rama Judicial.
 
 Las respuestas salen de los documentos del proyecto: el plan y el diseño que sustentaron la versión 1, el guion de presentación, la propuesta de arquitectura de indexación, el análisis de roles y la priorización del piloto. Cuando esos documentos no resuelven algo o no coinciden entre sí, la respuesta lo dice como riesgo o pendiente. “Hoy” se refiere a lo que muestra el prototipo; “el diseño” y “la propuesta”, a lo que no está construido o no consta como construido. Son 8 preguntas técnicas, 9 jurídicas y 8 de negocio, más la pregunta transversal de la sección 5.
+
+
+## Actualización operativa del 12 de diciembre de 2026
+
+Esta versión incorpora las decisiones posteriores del operador: espejo completo
+de datos públicos, cálculo de términos con datos confirmados y conservación de
+las funciones de perfiles, fases y semáforo. Los historiales de revisión al final
+del documento describen versiones anteriores y no modifican estas decisiones.
+
+La consulta individual conserva el respaldo público de CPNU. SAMAI entrega las
+actuaciones y los datos públicos disponibles; no se limita a ubicar un expediente.
+Las cuentas y la bandeja de despacho siguen siendo una demostración local.
+El formulario de solicitud de acceso prepara un borrador que el abogado envía
+desde su correo registrado en SIRNA al buzón institucional del despacho. No
+acredita identidad, representación ni control de un buzón. No crea un directorio
+de correos. Las verificaciones corresponden al despacho antes de decidir el acceso.
 
 ## 1. Preguntas y respuestas
 
@@ -37,7 +53,7 @@ Ningún resultado ambiguo se traduce en “sin novedades”. El motor solo compa
 
 **4. ¿Cómo deduplican y qué hacen si dos fuentes se contradicen?**
 
-“Una actuación, varias fuentes” es un objetivo pendiente de validación, no una función. La propuesta de arquitectura identifica cada actuación dentro del registro de una misma fuente y une los registros de dos plataformas solo por radicado exacto. No define todavía cómo reconocer que dos actuaciones de plataformas distintas son la misma. Mientras esa identidad sea incierta mostramos registros separados, cada uno con su fuente, porque fusionar de más podría ocultar una novedad. Si las fuentes difieren, mostramos las dos versiones y marcamos la diferencia; Atalaya no decide cuál es la correcta. La necesidad la vimos en un informe de una plataforma comercial, donde la misma actuación aparecía repetida en la consulta unificada y en SAMAI; es una sola observación. También falta cotejar con la norma la estructura del radicado, de la que dependen las reglas propuestas para recursos y cambios de despacho.
+“Una actuación, varias fuentes” es un objetivo pendiente de validación, no una función. La propuesta de arquitectura identifica cada actuación dentro del registro de una misma fuente y une los registros de dos plataformas solo por radicado exacto. No define todavía cómo reconocer que dos actuaciones de plataformas distintas son la misma. Mientras esa identidad sea incierta, mostramos registros separados, cada uno con su fuente, porque fusionar de más podría ocultar una novedad. Si las fuentes difieren, mostramos las dos versiones y marcamos la diferencia; Atalaya no decide cuál es la correcta. La necesidad la vimos en un informe de una plataforma comercial, donde la misma actuación aparecía repetida en la consulta unificada y en SAMAI; es una sola observación. También falta cotejar con la norma la estructura del radicado, de la que dependen las reglas propuestas para recursos y cambios de despacho.
 
 **5. Los estados vienen en PDF, algunos escaneados. ¿Y si la extracción omite un radicado?**
 
@@ -61,22 +77,22 @@ No pedimos acceso al buzón ni contraseñas. En el diseño, el usuario reenvía 
 
 **9. ¿Cómo garantizan que no se pierda un término?**
 
-No lo garantizamos. Atalaya no es canal de notificación y no calcula términos; cada aviso lleva el texto “Aviso informativo; no reemplaza la notificación del despacho”. Lo que buscamos es reducir la omisión silenciosa: fuente y hora de consulta en cada dato, fuentes fallidas visibles y marca “para revisar” en autos, sentencias y traslados. Esa marca depende de la clasificación por modelos de lenguaje, que es opcional y cuyo acierto no hemos medido; sin ella, la novedad aparece igual, pero sin prioridad. El riesgo de confianza excesiva existe y lo tenemos documentado. Los abogados con quienes hablamos coinciden en que la revisión de fondo sigue siendo de una persona.
+No lo garantizamos. Atalaya no es un canal de notificación; el cálculo de términos requiere datos confirmados y cada aviso lleva el texto “Aviso informativo; no reemplaza la notificación del despacho”. Lo que buscamos es reducir la omisión silenciosa: fuente y hora de consulta en cada dato, fuentes fallidas visibles y marca “para revisar” en autos, sentencias y traslados. Esa marca depende de la clasificación por modelos de lenguaje, que es opcional y cuyo acierto no hemos medido; sin ella, la novedad aparece igual, pero sin prioridad. El riesgo de confianza excesiva existe y lo tenemos documentado. Los abogados con quienes hablamos coinciden en que la revisión de fondo sigue siendo de una persona.
 
-**10. Habeas data: las partes de un proceso no les han dado autorización. ¿Con qué base tratan sus datos?**
+**10. Hábeas data: las partes de un proceso no les han dado autorización. ¿Con qué base tratan sus datos?**
 
 Es el punto jurídico menos resuelto. Partimos de que un dato consultable en una fuente pública no habilita cualquier uso. Las decisiones de diseño reducen el tratamiento:
 
 - No hay búsqueda por nombre ni por documento, ni se arman perfiles.
 - En CPNU y SAMAI solo se consultarían radicados registrados. La excepción es Publicaciones Procesales: ahí se lee el estado completo del despacho, que trae procesos de terceros. La arquitectura propone no guardar los radicados que nadie registró; no está decidido.
-- No se guardan nombres de partes, y los avisos no los llevan.
+- Las partes, anotaciones y documentos públicos se conservan como los publica la fuente, para todos los perfiles. Se excluye lo que la fuente marca como reservado.
 - No se copian los documentos del expediente.
 
 Qué sí se propone conservar:
 
 - Las actuaciones de cada radicado registrado, porque sin ellas no se puede comparar.
 - Los metadatos de cada consulta: fuente, hora, resultado y enlace.
-- Las respuestas de las fuentes en versión minimizada, sin campos de partes. Esta parte depende de una decisión todavía pendiente.
+- Las respuestas públicas de las fuentes, con sus partes y anotaciones completas. Los roles solo restringen las acciones de trabajo y los datos privados.
 
 Los plazos de retención son propuesta, no decisión.
 
@@ -88,7 +104,7 @@ Tal como estaba escrito el plan, la objeción es válida. El documento de polít
 
 **12. ¿Tienen permiso para consultar de forma automatizada CPNU, SAMAI y Publicaciones Procesales?**
 
-Hoy no tenemos autorización escrita de ninguna plataforma, y no conocemos términos de uso que permitan o prohíban la consulta automatizada. Que el archivo robots.txt de Publicaciones Procesales no restrinja rutas no equivale a un permiso. El de SAMAI veda las páginas de detalle, y la consulta de procesos del SIUGJ tiene captcha y queda manual. Nuestras reglas son cuatro:
+Hoy no tenemos autorización escrita de ninguna plataforma, y no conocemos términos de uso que permitan o prohíban la consulta automatizada. Que el archivo `robots.txt` de Publicaciones Procesales no restrinja rutas no equivale a un permiso. El de SAMAI veda las páginas de detalle, y la consulta de procesos del SIUGJ tiene captcha y queda manual. Nuestras reglas son cuatro:
 
 - Ninguna fuente recibe tráfico automatizado real sin aval escrito para esa fuente. Esto vale también para las pruebas del equipo.
 - Detenernos ante cualquier captcha o bloqueo, sin rodearlo.
@@ -119,17 +135,17 @@ Sí puede, y lo tenemos como riesgo. El nombre y una identidad parecida a la de 
 
 El régimen de responsabilidad y los términos de uso de Atalaya no están definidos; es trabajo pendiente con asesoría jurídica. Lo que sí está en el diseño es que cada aviso dice que no reemplaza la notificación del despacho e indica qué fuentes se consultaron, a qué hora y cuáles fallaron. En el piloto, además, la vigilancia paralela es obligatoria: nadie deja su proveedor ni su revisión manual durante la validación. No presentamos a Atalaya como sustituto de la revisión profesional; los tres abogados con quienes hablamos dijeron que esa revisión sigue siendo suya. El ciudadano en causa propia no tiene esa revisión de respaldo. Por eso no entra solo al piloto: participa por conducto de un consultorio jurídico, con un supervisor docente que mantiene la vigilancia. Cómo protegerlo en un uso directo sigue sin resolver. Antes de un piloto deben existir términos de uso.
 
-**17. Los usuarios piden vencimientos y ustedes dicen que no cuentan términos. ¿En qué quedan?**
+**17. ¿Cómo se presentan los vencimientos sin prometer resultados infalibles?**
 
-Atalaya no calcula términos. La agenda muestra solo las fechas que publica la fuente y, cuando no hay fecha publicada, lo dice. Así aparece en la demostración y así lo recoge la propuesta de arquitectura, que guarda esas fechas tal como las publica la fuente. Un abogado nos pidió un planeador que avise cuánto falta para contestar. Calcular una fecha estimada queda fuera del alcance vigente, porque contar mal un término puede hacer perder un plazo. Queda por validar con usuarios que una fecha publicada no se lea como un término calculado por Atalaya, y que la falta de fecha no se lea como ausencia de término.
+El tablero calcula términos a partir de la notificación, la norma y las suspensiones que confirma el usuario. Permite revisar los días incluidos y excluidos. La agenda distingue esos resultados de las fechas publicadas por la fuente. El semáforo acompaña cada color con una forma y un rótulo; no convierte una estimación en un plazo legal. El usuario debe contrastar el resultado con el expediente.
 
-*Nota para el equipo: la versión 1 dejaba tres opciones abiertas. El guion y la arquitectura coinciden en mostrar solo fechas publicadas; confirmen que es decisión aprobada. Si no lo es, preséntenla como abierta en todos los documentos.*
+*Actualización del 12 de diciembre: el operador mantuvo el tablero de términos, las fases y el semáforo. Esta respuesta sustituye la restricción anterior.*
 
 ### Jurado de negocio
 
 **18. ¿Por qué no usar Monolegal o Litiga?**
 
-Quien ya paga un servicio privado y le funciona puede seguir con él; en el piloto, de hecho, nadie deja su proveedor. No hemos hecho una comparación formal y no afirmamos nada sobre productos que no evaluamos. Tenemos dos observaciones, ninguna generalizable. Una firma nos contó que paga dos plataformas privadas y además le asigna la revisión diaria a un practicante. Y un informe comercial que revisamos repetía la misma actuación en dos fuentes. Ese informe incluye calendario de audiencias y agenda de términos; Atalaya solo muestra fechas publicadas por la fuente. No sabemos si esos productos ya muestran procedencia y fallos de consulta, así que no decimos que nadie más lo hace. Nuestra apuesta es otra: procedencia de cada dato, vacíos de consulta declarados, código abierto y un público que incluye a la ciudadanía, por ahora mediante consultorios jurídicos. El código abierto es un compromiso de la propuesta. Solo lo presentaremos como diferencia comprobada con el repositorio accesible y la licencia identificada.
+Quien ya paga un servicio privado y le funciona puede seguir con él; en el piloto, de hecho, nadie deja su proveedor. No hemos hecho una comparación formal y no afirmamos nada sobre productos que no evaluamos. Tenemos dos observaciones, ninguna generalizable. Una firma nos contó que paga dos plataformas privadas y además le asigna la revisión diaria a un practicante. Y un informe comercial que revisamos repetía la misma actuación en dos fuentes. Ese informe incluye calendario de audiencias y agenda de términos; Atalaya distingue las fechas publicadas de los vencimientos calculados con datos confirmados. No sabemos si esos productos ya muestran procedencia y fallos de consulta, así que no decimos que nadie más lo hace. Nuestra apuesta es otra: procedencia de cada dato, vacíos de consulta declarados, código abierto y un público que incluye a la ciudadanía, por ahora mediante consultorios jurídicos. El código abierto es un compromiso de la propuesta. Solo lo presentaremos como diferencia comprobada con el repositorio accesible y la licencia identificada.
 
 *Nota para el equipo: si el repositorio ya es público, lleven la dirección y el nombre de la licencia. Alineen también el guion de presentación: “la parte que nadie muestra” y su respuesta sobre competidores afirman más de lo que aquí podemos sostener.*
 
@@ -190,7 +206,7 @@ Unas 270 palabras; ensáyenlo con cronómetro. Si pasa de 90 segundos, recorten 
 >
 > Si una consulta falla o una fuente no cubre un proceso, lo decimos de forma expresa. “Sin novedades” nunca significa “no se pudo consultar”.
 >
-> También decimos qué no somos. Atalaya no es un servicio en operación de la Rama Judicial ni reemplaza sus plataformas. No notifica ni calcula términos: la agenda muestra solo las fechas que publica la fuente. No copia documentos del expediente, no evade captchas y no tiene búsqueda por nombre de persona.
+> También decimos qué no somos. Atalaya no es un servicio en operación de la Rama Judicial ni reemplaza sus plataformas. No notifica. La agenda distingue fechas publicadas y términos calculados con datos confirmados. No copia documentos del expediente, no evade captchas y no tiene búsqueda por nombre de persona.
 >
 > Los modelos de lenguaje son opcionales: clasifican el tipo de actuación y la explican en lenguaje claro, con el texto original al lado. El compromiso es publicar el código como abierto.
 >
@@ -212,7 +228,7 @@ Unas 535 palabras, sin contar los títulos. Los títulos en negrilla son guías 
 >
 > **Tres decisiones de diseño.** La primera es la procedencia: cada dato indica de qué fuente salió, cuándo se consultó y enlaza al original. La segunda es mostrar lo que no se pudo ver: cada consulta queda registrada con su resultado, y una consulta fallida nunca produce un “sin novedades”. La tercera es un objetivo por validar: que la misma actuación vista en dos plataformas se muestre una sola vez. Mientras la identidad sea incierta mostramos registros separados; si las fuentes difieren, mostramos las dos versiones.
 >
-> **Los límites.** Atalaya no es un servicio en operación de la Rama Judicial ni reemplaza sus plataformas. No es canal de notificación y no sirve para radicar memoriales. No calcula términos: la agenda muestra solo las fechas que publica la fuente. No copia los documentos del expediente, no guarda credenciales de plataformas oficiales y se detiene ante cualquier captcha. No hay búsqueda por nombre de persona ni se arman perfiles. Los modelos de lenguaje son opcionales: clasifican el tipo de actuación y la explican en lenguaje claro, con el texto original al lado.
+> **Los límites.** Atalaya no es un servicio en operación de la Rama Judicial ni reemplaza sus plataformas. No es canal de notificación y no permite radicar memoriales. El cálculo de términos exige confirmar la notificación, la norma y las suspensiones en el expediente. No copia los documentos del expediente, no guarda credenciales de plataformas oficiales y se detiene ante cualquier captcha. No hay búsqueda por nombre de persona ni se arman perfiles. Los modelos de lenguaje son opcionales: clasifican el tipo de actuación y la explican en lenguaje claro, con el texto original al lado.
 >
 > **El plan.** Son tres hitos que se cierran por criterio de salida, no por fecha. Primero, definiciones mínimas de tratamiento de datos y un proceso visible con su procedencia. Segundo, saber qué cambió y qué no se pudo ver. Tercero, un piloto en paralelo a la revisión habitual, con auditoría de accesibilidad y la política de tratamiento de datos completa. Empieza con litigantes que ya conocen sus radicados y un consultorio jurídico; una entidad pública entraría después, con cobertura confiable y acuerdo de tratamiento.
 >

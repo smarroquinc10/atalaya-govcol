@@ -4,7 +4,7 @@ BORRADOR – requiere revisión de abogado
 
 **Estado:** pendiente de revisión jurídica. Este documento no es un concepto jurídico. Los puntos dudosos llevan la marca [VERIFICAR] y un código (V0 a V32) que remite a la lista consolidada del final.
 
-**Contexto:** Atalaya GovCol es una propuesta oficial para el reto de la Rama Judicial en el GovTech Hackathon 2026. Ofrece una bandeja única de novedades de procesos que hoy están repartidas entre el correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y el Gestor SIUGJ. El prototipo funciona con datos ficticios; este análisis se refiere al tratamiento de datos reales en un eventual piloto u operación. El responsable se identifica con el marcador [ENTIDAD RESPONSABLE].
+**Contexto:** Atalaya GovCol es una propuesta independiente para el reto de la Rama Judicial en el GovTech Hackathon 2026. Ofrece una bandeja única de novedades de procesos que hoy están repartidas entre el correo, SGDE, SAMAI, CPNU, Publicaciones Procesales y el Gestor SIUGJ. El prototipo funciona con datos ficticios; este análisis se refiere al tratamiento de datos reales en un eventual piloto u operación. El responsable se identifica con el marcador [ENTIDAD RESPONSABLE].
 
 **Convención:** el texto distingue hechos (lo que establece el diseño actual o el texto normativo cotejado), supuestos (hipótesis por confirmar, marcadas [VERIFICAR]) y recomendaciones (propuestas para decisión del equipo y de [ENTIDAD RESPONSABLE]).
 
@@ -260,8 +260,8 @@ La función, la identidad jurídica y los datos que recibe cada proveedor de la 
 
 ## 16. Otros riesgos jurídicos conexos
 
-- **Consulta automatizada de plataformas de la Rama Judicial.** No conocemos términos de uso que la permitan o la prohíban. Hay además riesgo penal, que no se limita a evadir controles: el art. 269A del Código Penal (adicionado por la Ley 1273 de 2009) sanciona el acceso “sin autorización o por fuera de lo acordado” a un sistema informático “protegido o no con una medida de seguridad”, y el art. 269F sanciona a quien, sin estar facultado, obtenga o compile datos personales con provecho propio o de un tercero. Recomendación: formalizar con la Rama Judicial, en el marco de la propuesta oficial, una vía autorizada o un convenio antes de consultar con usuarios reales. [VERIFICAR] (V22)
-- **Nombre "GovCol", identidad visual y alcance del carácter oficial.** Hecho: Atalaya GovCol es una propuesta oficial para el reto de la Rama Judicial en el GovTech Hackathon 2026. Riesgo: que el usuario entienda un alcance mayor del que tiene en cada etapa (por ejemplo, que es un canal de notificación o que reemplaza a las plataformas de la Rama Judicial). Si la comunicación induce a error, la autorización puede quedar viciada: el art. 4, inciso final, del Decreto 1377 de 2013 prohíbe utilizar medios engañosos o fraudulentos para recolectar datos. También deben evaluarse la publicidad engañosa (Ley 1480 de 2011) y la competencia desleal (Ley 256 de 1996), según la naturaleza de [ENTIDAD RESPONSABLE]. Debe revisarse la regulación de la marca gov.co (entendemos que es la Resolución 2893 de 2020 de MinTIC) y validarse con [ENTIDAD RESPONSABLE] y la Rama Judicial el texto que describe el carácter oficial. [VERIFICAR] (V23)
+- **Consulta automatizada de plataformas de la Rama Judicial.** No conocemos términos de uso que la permitan o la prohíban. Hay además riesgo penal, que no se limita a evadir controles: el art. 269A del Código Penal (adicionado por la Ley 1273 de 2009) sanciona el acceso “sin autorización o por fuera de lo acordado” a un sistema informático “protegido o no con una medida de seguridad”, y el art. 269F sanciona a quien, sin estar facultado, obtenga o compile datos personales con provecho propio o de un tercero. Recomendación: formalizar con la Rama Judicial, en el marco de la propuesta independiente, una vía autorizada o un convenio antes de consultar con usuarios reales. [VERIFICAR] (V22)
+- **Nombre "GovCol", identidad visual y alcance del carácter oficial.** Hecho: Atalaya GovCol es una propuesta independiente para el reto de la Rama Judicial en el GovTech Hackathon 2026. Riesgo: que el usuario entienda un alcance mayor del que tiene en cada etapa (por ejemplo, que es un canal de notificación o que reemplaza a las plataformas de la Rama Judicial). Si la comunicación induce a error, la autorización puede quedar viciada: el art. 4, inciso final, del Decreto 1377 de 2013 prohíbe utilizar medios engañosos o fraudulentos para recolectar datos. También deben evaluarse la publicidad engañosa (Ley 1480 de 2011) y la competencia desleal (Ley 256 de 1996), según la naturaleza de [ENTIDAD RESPONSABLE]. Debe revisarse la regulación de la marca gov.co (entendemos que es la Resolución 2893 de 2020 de MinTIC) y validarse con [ENTIDAD RESPONSABLE] y la Rama Judicial el texto que describe el carácter oficial. [VERIFICAR] (V23)
 
 ## 17. Condiciones previas al piloto
 
@@ -307,8 +307,8 @@ La función, la identidad jurídica y los datos que recibe cada proveedor de la 
 - **V19 – Plazos de conservación.** Definir plazos por categoría y el período de las bases de datos. (DOC1 §6, §13 y §17; DOC2 §16 y §19; DOC4 num. 12)
 - **V20 – Incidentes de seguridad.** Plazo, canal y contenido del reporte a la SIC (art. 17, lit. n, y art. 18, lit. k, Ley 1581 de 2012; Circular Única). (DOC1 §13; DOC2 §15)
 - **V21 – Registro Nacional de Bases de Datos.** Determinar si [ENTIDAD RESPONSABLE] está obligada (Decreto 886 de 2014; Decreto 090 de 2018). (DOC1 §15)
-- **V22 – Consulta automatizada de fuentes.** Términos de uso de las plataformas de la Rama Judicial, necesidad de convenio o vía autorizada en el marco de la propuesta oficial, y alcance de los arts. 269A y 269F del Código Penal. (DOC1 §16 y §17; DOC3 §8)
-- **V23 – Nombre "GovCol" y alcance del carácter oficial.** Validar con [ENTIDAD RESPONSABLE] y la Rama Judicial el texto que describe a Atalaya GovCol como propuesta oficial para el reto de la Rama Judicial en el GovTech Hackathon 2026 y su alcance en cada etapa (prototipo, piloto, operación); regulación de la marca gov.co (confirmar la Resolución 2893 de 2020 de MinTIC) y uso del nombre y la identidad visual. (DOC1 §16 y §17; DOC2 §1; DOC3 §3)
+- **V22 – Consulta automatizada de fuentes.** Términos de uso de las plataformas de la Rama Judicial, necesidad de convenio o vía autorizada en el marco de la propuesta independiente, y alcance de los arts. 269A y 269F del Código Penal. (DOC1 §16 y §17; DOC3 §8)
+- **V23 – Nombre "GovCol" y alcance del carácter oficial.** Validar con [ENTIDAD RESPONSABLE] y la Rama Judicial el texto que describe a Atalaya GovCol como propuesta independiente para el reto de la Rama Judicial en el GovTech Hackathon 2026 y su alcance en cada etapa (prototipo, piloto, operación); regulación de la marca gov.co (confirmar la Resolución 2893 de 2020 de MinTIC) y uso del nombre y la identidad visual. (DOC1 §16 y §17; DOC2 §1; DOC3 §3)
 - **V24 – Cookies.** Inventario real de cookies y tecnologías similares y texto correspondiente. (DOC2 §17)
 - **V25 – Canales de atención.** Dirección, correo, teléfono y área encargada (art. 12, lit. d, Ley 1581 de 2012; art. 13, nums. 1 y 4, Decreto 1377 de 2013). (DOC1 §17; DOC2 §1; DOC3 §18; DOC4 num. 1)
 - **V26 – Capacidad de los usuarios.** Edad mínima, usuarios que actúan por una persona jurídica y régimen aplicable si el usuario es una entidad pública. (DOC1 §8; DOC2 §10; DOC3 §6)
@@ -371,12 +371,12 @@ No aplicado:
 
 ---
 
-## Anexo D. Actualización al estado de propuesta oficial ([FECHA])
+## Anexo D. Actualización al estado de propuesta independiente ([FECHA])
 
 Cambios aplicados en los cuatro documentos legales. No se hizo cotejo normativo adicional; las normas nuevas o reubicadas quedan marcadas [VERIFICAR].
 
 - Se eliminan las declaraciones de que Atalaya "no es un servicio oficial" (términos de uso §3, política §1, autorización num. 13 y condición 11 de este análisis).
-- Se describe a Atalaya GovCol como propuesta oficial para el reto de la Rama Judicial en el GovTech Hackathon 2026, con su sitio y su sitio de respaldo, y se precisa que el prototipo funciona con datos ficticios.
+- Se describe a Atalaya GovCol como propuesta independiente para el reto de la Rama Judicial en el GovTech Hackathon 2026, con su sitio y su sitio de respaldo, y se precisa que el prototipo funciona con datos ficticios.
 - El responsable pasa a identificarse con el marcador [ENTIDAD RESPONSABLE] en todos los documentos.
 - Se mantiene, sin cambios de fondo, la advertencia de que Atalaya no es canal de notificación y de que prevalece la información del despacho y de las plataformas de la Rama Judicial.
 - Sección 3: el punto previo se reescribe en función de la naturaleza de [ENTIDAD RESPONSABLE] (entidad pública o persona jurídica privada).

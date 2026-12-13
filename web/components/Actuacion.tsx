@@ -30,7 +30,7 @@ export function Explicacion({ a }: { a: TActuacion }) {
     <div className="mt-4 max-w-lectura">
       <p className="rotulo-voz">Explicación en lenguaje claro</p>
       <p className="mt-1 text-ui text-texto">{a.claro}</p>
-      <p className="mt-1 text-meta text-texto-2">Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original está al lado y es el que vale.</p>
+      <p className="mt-1 text-meta text-texto-2">Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original se muestra junto a la explicación y es el que prevalece.</p>
     </div>
   );
 }

@@ -16,10 +16,10 @@ import { fechaHora24 } from "@/lib/formato";
 */
 
 const CIFRAS = [
-  { prefijo: null, cifra: "6.234", unidad: null, texto: "despachos judiciales hay en el país." },
+  { prefijo: null, cifra: "6234", unidad: null, texto: "despachos judiciales hay en el país." },
   {
     prefijo: "Más de",
-    cifra: "4.800",
+    cifra: "4800",
     unidad: null,
     texto: "despachos tienen implementado el Sistema de Gestión de Documentos Electrónicos (SGDE).",
   },
@@ -98,7 +98,7 @@ export default function Portada() {
               </a>
             </div>
             <p className="mt-6 max-w-[34rem] text-ui text-noche-texto-2">
-              Ejemplos con datos ficticios. Atalaya no cuenta términos. Atalaya no es un canal de notificación. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley.
+              Ejemplos con datos ficticios. El cálculo de términos requiere que usted confirme la notificación y la norma aplicable. Atalaya no es un canal de notificación. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley.
             </p>
           </div>
           <div className="-mx-4 sm:mx-0 lg:col-span-6 lg:self-end">
@@ -131,12 +131,12 @@ export default function Portada() {
                     {c.prefijo ? <span className="block text-ui text-texto-2">{c.prefijo}</span> : null}
                     <span className="text-cifra font-semibold">
                       {c.cifra}
-                      {c.unidad ? null : <span className="llamada llamada-cifra">1</span>}
+                      {c.unidad ? null : <sup className="llamada llamada-cifra" aria-label="Fuente 1">¹</sup>}
                     </span>
                     {c.unidad ? (
                       <span className="ml-2 text-titulo-3 font-semibold">
-                        {c.unidad}
-                        <span className="llamada llamada-cifra">1</span>
+                        {" "}{c.unidad}
+                        <sup className="llamada llamada-cifra" aria-label="Fuente 1">¹</sup>
                       </span>
                     ) : null}
                   </dt>
@@ -186,7 +186,7 @@ export default function Portada() {
                 <div>
                   <p className="rotulo-voz">Explicación en lenguaje claro</p>
                   <p className="mt-1 text-cuerpo text-texto">{act.claro}</p>
-                  <p className="mt-2 text-meta text-texto-2">Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original está al lado y es el que vale.</p>
+                  <p className="mt-2 text-meta text-texto-2">Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original se muestra junto a la explicación y es el que prevalece.</p>
                 </div>
               </div>
 

@@ -13,7 +13,7 @@
 
 # Atalaya GovCol
 
-Atalaya GovCol es un prototipo de punto de consulta que reúne, para cada usuario, lo que cambió en sus procesos judiciales y lo lleva a la plataforma oficial donde reposa el expediente. Es la propuesta oficial presentada al reto de la Rama Judicial en el GovTech Hackathon 2026 y funciona solo con datos ficticios.
+Atalaya GovCol es un prototipo de punto de consulta que reúne, para cada usuario, lo que cambió en sus procesos judiciales y enlaza con la plataforma oficial donde reposa el expediente. Es la propuesta independiente presentada al reto de la Rama Judicial en el GovTech Hackathon 2026 La demostración usa datos ficticios; las consultas solicitadas a fuentes oficiales se presentan por separado.
 
 **Sitio:** [atalayagovcol.tech](https://atalayagovcol.tech) · **Repositorio:** [smarroquinc10/atalaya-govcol](https://github.com/smarroquinc10/atalaya-govcol)
 
@@ -49,8 +49,8 @@ Quien tiene procesos ante la justicia no cuenta con un lugar único para saber q
 ### La respuesta
 
 1. El usuario registra sus radicados una sola vez.
-2. Atalaya consulta las fuentes y muestra **solo lo que cambió** desde su última visita.
-3. Cada dato dice **de qué fuente salió, cuándo se consultó y lleva al original**.
+2. Atalaya consulta las fuentes y muestra **solo lo que cambió** desde la última visita del usuario.
+3. Cada dato identifica su fuente y la fecha de consulta, e incluye el enlace al original cuando está disponible.
 4. Si una fuente falló o no cubre un proceso, se dice de forma expresa.
 5. El expediente se abre con un enlace a la plataforma oficial donde reposa; Atalaya no guarda copia.
 
@@ -62,14 +62,14 @@ Atalaya es un punto de partida para detectar cambios dentro de una cobertura dec
 |---|---|---|
 | Cada dato con fuente, fecha y enlace | Ningún dato llega a la pantalla sin procedencia; si lo entregó un intermediario, se nombra | CA-01, CA-02 |
 | “Sin novedades” no es “no se pudo consultar” | Los estados nunca se mezclan: con novedades, no detectamos cambios, no pudimos consultar y fuera de cobertura. Una fuente caída siempre se muestra | CA-03 a CA-07 |
-| No notifica ni cuenta términos | Aviso permanente de que no reemplaza la notificación del despacho; la agenda solo muestra fechas publicadas por la fuente | CA-18 a CA-22 |
+| Cálculo de apoyo y notificación oficial | Atalaya no reemplaza la notificación del despacho. El cálculo de términos exige confirmar la notificación, la norma y las suspensiones | CA-18 a CA-22 |
 | Datos mínimos, Ley 1581 de 2012 | No hay búsqueda por nombre de persona ni perfiles; solo se consultan radicados registrados; los avisos llevan alias y radicado, sin nombres de partes | CA-20, CA-29 a CA-35 |
 
 En la primera versión no hay resúmenes generados por modelos de lenguaje: el texto de cada actuación se muestra tal como lo entrega la fuente.
 
 ## Estado actual
 
-**Verificado**: el componente está en el árbol versionado del repositorio. **En curso**: aparece como cambio pendiente sin commit. La columna de pruebas indica si el árbol incluye archivos de prueba asociados; la tabla no afirma sus resultados, que se comprueban con `uv run pytest`.
+**Verificado**: el componente está en el árbol versionado del repositorio. **En curso**: falta completar su implementación. La columna de pruebas indica si el árbol incluye archivos de prueba asociados; la tabla no afirma sus resultados, que se comprueban con `uv run pytest`.
 
 | Componente | Ubicación | Estado | Pruebas en el árbol |
 |---|---|---|---|
@@ -78,7 +78,7 @@ En la primera versión no hay resúmenes generados por modelos de lenguaje: el t
 | Adaptador del motor de novedades | `src/atalaya/novedades/` | Verificado | `tests/test_novedades.py` |
 | Esquema inicial de base de datos | `alembic/versions/0001_esquema_inicial.py` | Verificado | Sin archivo propio |
 | Control de datos ficticios | `scripts/verificar_datos_ficticios.py` | Verificado | `tests/test_verificar_datos_ficticios.py` |
-| Prototipo web (datos ficticios en `web/data/demo.ts`) | `web/` | Verificado | Sin archivos de prueba |
+| Prototipo web (datos ficticios en `web/data/demo.ts`) | `web/` | Verificado | `web/tests/` |
 | Sistema de diseño y marca | `docs/diseno/` | Verificado | Script `chequeo-plantilla.mjs` |
 | Integración continua | `.github/workflows/ci.yml` | Verificado | No aplica |
 | Documentación | `docs/` | Verificado | No aplica |
@@ -87,7 +87,7 @@ En la primera versión no hay resúmenes generados por modelos de lenguaje: el t
 | Capa de servicio | `src/atalaya/servicio/` | Verificado | Cubierta por `tests/test_api.py` y `tests/test_mcp.py` |
 | Conector SAMAI vía Croma | `src/atalaya/conectores/samai_croma.py` | Verificado | `tests/test_samai_croma.py` |
 
-La consulta de CPNU y SAMAI se hace a través de Croma. Los conectores de Publicaciones Procesales, Sistema de Audiencias y SIUGJ están en desarrollo. Al clonar el repositorio, `uv run atalaya-api` y `uv run atalaya-mcp` funcionan con los datos ficticios de `tests/fixtures/demo.json`.
+CPNU y SAMAI se consultan mediante Croma. La ruta individual de consulta (`/api/consulta`) conserva un respaldo directo a la API pública de CPNU. Publicaciones Procesales y el Sistema de Audiencias tienen conectores HTTP; SIUGJ mantiene acceso por enlace. Al clonar el repositorio, `uv run atalaya-api` y `uv run atalaya-mcp` funcionan con los datos ficticios de `tests/fixtures/demo.json`.
 
 ## Estructura del repositorio
 
@@ -105,10 +105,10 @@ atalaya-govcol/
 │   ├── modelo/                Modelo de datos común (datos.py, entidades.py)
 │   ├── conectores/            Contrato de conector (base.py) y conector Croma
 │   ├── novedades/             Adaptador del motor de novedades
-│   ├── api/                   API REST (en curso, sin commit)
-│   ├── mcp/                   Servidor MCP (en curso, sin commit)
-│   └── servicio/              Capa de servicio (en curso, sin commit)
-├── tests/                     Pruebas de modelo, Croma, novedades y datos ficticios; api y mcp en curso
+│   ├── api/                   API REST (implementado)
+│   ├── mcp/                   Servidor MCP (implementado)
+│   └── servicio/              Capa de servicio (implementado)
+├── tests/                     Pruebas de modelo, Croma, novedades y datos ficticios; API y MCP
 ├── scripts/                   Verificación de datos ficticios y capacidad de indexación
 ├── web/                       Prototipo web (Next.js, pnpm) con datos ficticios
 │   ├── app/                   Rutas: portada, bandeja, proceso/[id], agenda, fuentes, registrar, como-funciona, api/consulta
@@ -121,14 +121,14 @@ atalaya-govcol/
 │   ├── fuentes/               Matriz de fuentes y una ficha técnica por fuente
 │   ├── legal/                 Tratamiento de datos, autorización, términos y evaluación de impacto
 │   └── roles/                 Análisis de roles, conflictos, priorización y backlog
-├── .github/                   CODEOWNERS, plantillas de issues y de PR, flujo de integración continua
+├── .github/                   CODEOWNERS, plantillas de incidencias y de PR, flujo de integración continua
 ├── .devcontainer/             Entorno de desarrollo reproducible
 └── .editorconfig, .gitignore  Convenciones de edición y exclusiones
 ```
 
 ## Cómo correrlo
 
-Requiere [pnpm](https://pnpm.io/) para la web y Python 3.12 con [uv](https://docs.astral.sh/uv/) para el paquete Python. El repositorio incluye un entorno reproducible en `.devcontainer/`.
+Se requiere [pnpm](https://pnpm.io/) para la web y Python 3.12 con [uv](https://docs.astral.sh/uv/) para el paquete Python. El repositorio incluye un entorno reproducible en `.devcontainer/`.
 
 **Web (prototipo con datos ficticios)**
 
@@ -145,8 +145,8 @@ Los demás scripts están en `web/package.json`. Si necesita variables de entorn
 ```bash
 uv sync                 # instala dependencias
 uv run pytest           # corre las pruebas
-uv run atalaya-api      # API REST (componente en curso)
-uv run atalaya-mcp      # servidor MCP (componente en curso)
+uv run atalaya-api      # API REST (implementado)
+uv run atalaya-mcp      # servidor MCP (implementado)
 ```
 
 ## Documentación
@@ -177,7 +177,7 @@ Cada cambio se propone en una rama y se integra mediante *pull request*. El arch
 Antes de empezar:
 
 1. Lea [CONTRIBUTING.md](CONTRIBUTING.md).
-2. Use las plantillas de issues (`conector`, `diseno`) y la plantilla de *pull request* de `.github/`.
+2. Use las plantillas de incidencias (`conector`, `diseno`) y la plantilla de *pull request* de `.github/`.
 3. No incluya datos reales: ningún radicado, nombre ni correo reales, ni secretos.
 4. Verifique que la integración continua (`.github/workflows/ci.yml`) pase antes de pedir revisión.
 

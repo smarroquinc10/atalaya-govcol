@@ -17,7 +17,7 @@ import { FiguraComoFunciona } from "@/components/figura/Figura";
 const PASOS = [
   {
     titulo: "Usted registra sus radicados",
-    texto: "Una sola vez por proceso, con el radicado de 23 dígitos. Atalaya identifica qué fuentes aplican a cada uno.",
+    texto: "Una sola vez por proceso, con el radicado de 23 dígitos. Atalaya identifica qué fuentes corresponden a cada uno.",
     href: "/registrar",
     enlace: "Registrar un proceso",
   },
@@ -29,13 +29,13 @@ const PASOS = [
   },
   {
     titulo: "Atalaya conserva cada novedad",
-    texto: "Todas las novedades se muestran con su fuente y sus anexos. Si las versiones no coinciden, se conservan ambas. Los filtros permiten localizar actuaciones sin eliminar las demás.",
+    texto: "Todas las novedades se muestran con su fuente y sus anexos. Si las fuentes entregan versiones distintas de una actuación, se conservan ambas. Los filtros permiten localizar actuaciones sin eliminar las demás.",
     href: "/bandeja",
     enlace: "Ver la bandeja y el ejemplo del 11 de diciembre de 2026",
   },
   {
     titulo: "Le informa solo lo que cambió",
-    texto: "Cada novedad va con su fuente, la hora de consulta y el enlace al original en la plataforma oficial.",
+    texto: "Cada novedad indica su fuente y la hora de consulta, e incluye el enlace al original cuando está disponible.",
     href: "/bandeja",
     enlace: "Ver una novedad con su procedencia",
   },
@@ -79,7 +79,7 @@ export default function ComoFunciona() {
                   <p className="text-cuerpo font-semibold text-texto">{f.nombreCompleto}</p>
                   <p className="mt-1 text-cuerpo text-texto">{f.aporta}</p>
                   <p className="mt-2 text-ui text-texto-2">
-                    <span className="font-mono text-micro uppercase">No cubre · </span>
+                    <span className="font-mono text-micro uppercase">Limitaciones · </span>
                     {f.limite}
                   </p>
                 </dd>

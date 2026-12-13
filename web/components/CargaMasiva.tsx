@@ -10,7 +10,7 @@ import { claveCartera, estadoResultado, guardarCartera, novedadesResultado, urlS
 import { DocumentosConsulta } from "./DocumentosConsulta";
 
 const BOTON = "inline-flex min-h-fila items-center justify-center rounded-sello border border-control bg-hoja px-4 py-2 text-ui text-texto hover:bg-hoja-2 disabled:opacity-60";
-const USOS = ["Identifica el proceso; se consulta sin guiones.", "Nombre que usted verá en su cartera.", "Referencia privada guardada solo en este navegador.", "Se conserva como referencia; no se envían correos.", "Clasifica su cartera; no determina la fuente de consulta.", "Se guarda como referencia; no genera vencimientos.", "Se guarda como nota; Cálculo de apoyo con los datos que usted confirmó. No reemplaza la verificación en el expediente ni incluye suspensiones que no haya registrado.", "Observaciones privadas en este navegador."];
+const USOS = ["Identifica el proceso; se consulta sin guiones.", "Nombre que usted verá en su cartera.", "Referencia privada guardada solo en este navegador.", "Se conserva como referencia; no se envían correos.", "Clasifica su cartera; no determina la fuente de consulta.", "Se guarda como referencia; no genera vencimientos.", "Se guarda como nota. Para calcular un vencimiento, confirme los datos en el tablero de términos.", "Observaciones privadas en este navegador."];
 const mensajeError = (e: unknown) => e instanceof Error ? e.message : "No se pudo consultar. Revise su conexión; las filas siguen en cola.";
 
 export function CargaMasiva({ limite = 20 }: { limite?: number }) {

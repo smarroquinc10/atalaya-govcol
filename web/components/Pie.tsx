@@ -18,11 +18,11 @@ export function Pie() {
             Atalaya no es un canal de notificación. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley.
           </p>
           <p className="mt-3 max-w-lectura text-ui text-noche-texto-2">
-            Atalaya no reemplaza la revisión en las plataformas oficiales. Cada dato enlaza a la plataforma de donde salió.
+            Atalaya no reemplaza la revisión en las plataformas oficiales. Cada dato identifica su fuente y ofrece el enlace al original cuando está disponible.
           </p>
-          <p className="mt-3 text-ui text-noche-texto-2">Cálculo de términos según los datos registrados. Usted confirma la notificación y la norma; puede revisar cada día contado y excluido.</p>
-          <p className="mt-3 text-ui text-noche-texto-2">El estado Sin novedades indica que la fuente respondió y no se detectaron cambios en los datos recibidos. Las consultas fallidas se informan por separado.</p>
-          <p className="mt-3 text-ui text-noche-texto-2">Las partes, anotaciones y documentos públicos se muestran a todos los perfiles. Se excluye lo que la fuente marca como reservado.</p>
+          <p className="mt-3 text-ui text-noche-texto-2">Los términos se calculan según los datos registrados. Usted confirma la notificación y la norma; puede revisar los días contados y los días excluidos.</p>
+          <p className="mt-3 text-ui text-noche-texto-2">Cuando se muestra Sin novedades, significa que la fuente respondió y no se detectaron cambios en los datos recibidos. Las consultas fallidas se informan por separado.</p>
+          <p className="mt-3 text-ui text-noche-texto-2">Todos los perfiles pueden consultar la información pública de la fuente: partes, anotaciones y documentos. Se excluye lo que la fuente marca como reservado.</p>
         </div>
 
         <div className="lg:col-span-3">
@@ -47,7 +47,7 @@ export function Pie() {
       </div>
       <div className="border-t border-noche-filete">
         <p className="mx-auto max-w-pagina px-4 py-4 font-mono text-micro text-noche-texto-2 sm:px-6 lg:px-8">
-          Proyecto independiente. Los ejemplos están identificados como Modo demostración. Diciembre de 2026.
+          Proyecto independiente. Los ejemplos se identifican con el aviso de modo demostración. Diciembre de 2026.
         </p>
       </div>
     </footer>

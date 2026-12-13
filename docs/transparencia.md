@@ -1,15 +1,31 @@
-# Cómo verificar a Atalaya
+# Cómo verificar Atalaya
 
 Las novedades de un proceso judicial están hoy repartidas en seis lugares distintos. Atalaya propone reunir en una bandeja las novedades y los enlaces que puede obtener de esas fuentes, y decirle de dónde salió cada dato. No todas las fuentes se consultan igual ni con el mismo alcance: la sección “Qué fuentes consulta y cómo” lo detalla. Esta página explica cómo comprobar por su cuenta lo que Atalaya le muestra.
 
 > **Atalaya es un prototipo con datos ficticios.** Es una propuesta presentada al reto de la Rama Judicial en el GovTech Hackathon 2026. Todavía no es un servicio en operación. Los procesos, radicados y actuaciones que muestra hoy son ficticios.
 
+
+## Actualización del alcance — 12 de diciembre de 2026
+
+La demostración usa datos ficticios. Las consultas solicitadas a fuentes oficiales
+se muestran por separado. CPNU conserva un respaldo directo a su API pública;
+SAMAI entrega actuaciones y datos públicos. Atalaya muestra las partes, anotaciones
+completas y documentos para todos los perfiles, y excluye lo que la propia fuente
+marca como reservado. El tablero mantiene el cálculo de términos con datos
+confirmados y permite revisar los días incluidos y excluidos.
+
+Atalaya es un proyecto independiente, sin carácter oficial ni aval atribuido al
+Estado o a la Rama Judicial. El responsable sigue identificado como
+[ENTIDAD RESPONSABLE], pendiente del convenio. Las decisiones históricas y las
+comparaciones entre borradores que aparecen al final conservan su contexto;
+prevalecen las decisiones de esta actualización.
+
 ## Lo esencial
 
-1. Cada dato dice de qué fuente salió, cuándo se consultó y lleva al original.
+1. Cada dato identifica su fuente y la fecha de consulta, e incluye el enlace al original cuando está disponible.
 2. “Sin novedades” significa que la fuente respondió y no hubo cambios. Si una fuente no respondió, se lo decimos aparte. Ese resultado vale para los datos que Atalaya obtuvo en esa consulta, no para lo que ocurra después.
 3. Atalaya avisa. Quien notifica es el despacho.
-4. Atalaya no cuenta términos.
+4. Atalaya calcula términos de apoyo con los datos que usted confirma. La norma, la notificación y las suspensiones deben comprobarse en el expediente.
 5. Si lo que muestra Atalaya no coincide con el original, guíese por el original. Si dos fuentes oficiales no coinciden entre sí, Atalaya no decide cuál es la correcta.
 
 Esta página distingue cuatro cosas:
@@ -47,8 +63,8 @@ Esta sección describe cómo está diseñado Atalaya para trabajar con procesos 
 - **Sin sus credenciales.** Atalaya no usa ni guarda sus credenciales de las plataformas oficiales.
 - **No es en tiempo real.** Atalaya consulta en momentos programados. Entre una consulta y la siguiente puede haber actuaciones que Atalaya todavía no ha visto. Por eso cada dato lleva la fecha y la hora de consulta.
 - **Solo con autorización.**
-  - **Hecho:** el equipo todavía no ha revisado las condiciones de uso de estas fuentes ni tiene autorización de las entidades que las administran para consultarlas de forma automática. Que una consulta sea técnicamente posible no significa que esté autorizada.
-  - **Regla de diseño:** la consulta de cada fuente real se activa solo después de documentar las condiciones que la permiten. Si hay duda, se pide autorización y la consulta queda apagada hasta tenerla.
+  - **Hecho.** El equipo todavía no ha revisado las condiciones de uso de estas fuentes ni tiene autorización de las entidades que las administran para consultarlas de forma automática. Que una consulta sea técnicamente posible no significa que esté autorizada.
+  - **Regla de diseño.** La consulta de cada fuente real se activa solo después de documentar las condiciones que la permiten. Si hay duda, se pide autorización y la consulta queda apagada hasta tenerla.
   - Lo mismo vale para los datos que llegan por un intermediario. Las condiciones para obtenerlos, guardarlos, mostrarlos y borrarlos no se han revisado por escrito. Que el intermediario ya esté integrado en lo técnico no resuelve ese pendiente.
 
 ### Por dónde llega el dato
@@ -66,7 +82,7 @@ Esta sección describe cómo está diseñado Atalaya para trabajar con procesos 
 | Lo que Atalaya no hace | Qué significa para usted |
 |---|---|
 | **No notifica.** Atalaya no es un canal de notificación. Las notificaciones válidas son las que hace el despacho por los medios que señala la ley. | Un aviso de Atalaya no es una notificación. Que Atalaya no le haya avisado tampoco significa que no exista una. |
-| **No cuenta términos.** Atalaya no cuenta términos. | La agenda muestra audiencias y diligencias cuya fecha aparece en el texto de una actuación; no muestra vencimientos. La marca “Para revisar” indica que ese tipo de actuación suele exigir una acción; no dice cuánto tiempo tiene usted. |
+| **No garantiza vencimientos.** El cálculo depende de los datos confirmados. | La agenda distingue fechas publicadas y vencimientos calculados. Revise la notificación, la norma y las suspensiones antes de usar un resultado. |
 | **No reemplaza la revisión oficial.** Atalaya no reemplaza la revisión en las plataformas oficiales. | Atalaya le ayuda a saber dónde mirar. La revisión del expediente sigue siendo suya. |
 | **No guarda el expediente.** Atalaya no guarda copia del expediente. El enlace lo lleva a la plataforma oficial donde reposa. | Para leer una providencia o un documento, ábralo en la plataforma oficial. |
 | **No radica memoriales.** Atalaya no sirve para radicar memoriales. Preséntelos por el canal que indique el despacho. | Atalaya es solo de consulta. |
@@ -110,7 +126,7 @@ Esa segunda fecha es la que indica qué tan reciente es el dato. Si el intermedi
 | **Modificada** | El contenido de esta actuación cambió en la fuente. Atalaya usa esta etiqueta solo cuando puede identificar que se trata de la misma actuación. | Compare ambas versiones. |
 | **Cambio en las actuaciones** | Algo cambió, pero Atalaya no puede establecer qué actuación corresponde a cuál. Muestra el antes y el después, sin afirmar cuál corrigió a cuál. | Compare el antes y el después con el original. |
 | **Ya no aparece** | Esta actuación estaba en la consulta anterior y ya no figura en la fuente. Atalaya solo usa esta etiqueta cuando puede confirmar que recibió el historial completo del mismo registro del proceso que había consultado antes. No significa que la actuación haya quedado sin efectos. | Verifique en la plataforma oficial o en el despacho. |
-| **Para revisar** | Este tipo de actuación suele exigir una acción. Atalaya no cuenta términos. | Lea la providencia en la fuente. Contar el término le corresponde a usted. |
+| **Para revisar** | Este tipo de actuación suele exigir una acción. La marca no determina por sí sola un vencimiento. | Lea la providencia en la fuente. Contar el término le corresponde a usted. |
 | **Sin novedades** | La fuente respondió y Atalaya no detectó cambios en los datos que obtuvo, frente a la consulta anterior. Si el historial llegó parcial o de una copia guardada, el resultado vale solo para esos datos. | Mire la fecha de “Consultado el” y, si aparece, la de “Dato obtenido por el proveedor”. Lo ocurrido después todavía no está en Atalaya. |
 | **No se pudo consultar** | La fuente no respondió o respondió con un error. No sabemos si hubo cambios. | Consulte directamente en la fuente. |
 | **Las fuentes no coinciden** | Dos fuentes dicen cosas distintas sobre la misma actuación. Atalaya muestra ambas versiones. | Revise ambas en el original. Si la diferencia se mantiene, consulte al despacho. |
@@ -143,9 +159,9 @@ La arquitectura del proyecto documenta la página [Estado de las fuentes](/fuent
 
 | Etiqueta | Qué significa |
 |---|---|
-| **En funcionamiento** | Atalaya está pudiendo consultar esta fuente. |
+| **En funcionamiento** | Atalaya puede consultar esta fuente. |
 | **Con fallas** | Algunas consultas a esta fuente no están resultando. |
-| **Fuera de servicio** | Atalaya no está pudiendo consultar esta fuente. |
+| **Fuera de servicio** | Atalaya no puede consultar esta fuente. |
 | **Sin consulta automática** | Atalaya no consulta esta fuente. Usted la revisa directamente. |
 
 Estas etiquetas describen lo que Atalaya logra consultar, no el estado de la plataforma oficial. Cuando la consulta pasa por un intermediario, una respuesta suya no prueba que la plataforma oficial esté funcionando. Si Atalaya no conoce el origen de una falla, no se la atribuye a la plataforma oficial. Está pendiente que la página separe la respuesta del intermediario de la última obtención confirmada en la fuente oficial.
@@ -183,7 +199,7 @@ Estas etiquetas describen lo que Atalaya logra consultar, no el estado de la pla
 ### Límites que vienen del diseño
 
 - Atalaya no ve lo que ocurre entre una consulta y la siguiente.
-- Cuando alcanza su tope de consultas, Atalaya deja procesos sin consultar ese día y lo marca como “No consultado hoy”.
+- Cuando alcanza su tope de consultas, Atalaya deja procesos sin consultar ese día y los marca como “No consultado hoy”.
 - La lectura automática de un estado puede omitir un radicado o señalar una coincidencia equivocada. Por eso las coincidencias se muestran para que usted las confirme. Si espera una decisión, revise el estado completo.
 - Atalaya no consulta SGDE ni la consulta de procesos de SIUGJ.
 - En SAMAI, Atalaya ubica el proceso, pero no detecta novedades mientras no tenga acceso a las actuaciones.
@@ -255,7 +271,7 @@ Estas etiquetas describen lo que Atalaya logra consultar, no el estado de la pla
 
 El texto de una actuación puede incluir nombres de personas, porque así lo publica la fuente.
 
-**Pendiente.** No está decidido si Atalaya guarda los nombres de las partes ni en qué campos. Los documentos del proyecto no coinciden: uno compromete no guardarlos y otro prevé mostrarlos y conservar el texto original de la actuación, que puede incluirlos. Mientras no haya una decisión que se pueda comprobar, esta página no promete ninguna de las dos cosas.
+**Decisión del operador.** Se conservan y muestran las partes y las anotaciones públicas completas para todos los perfiles. Solo se excluye lo que la fuente marca como reservado. La finalidad y las condiciones del tratamiento siguen sujetas a la política de protección de datos; el carácter público no elimina esos deberes.
 
 ### Quiénes intervienen
 
@@ -311,7 +327,7 @@ Tenga en cuenta:
 
 - La detección de cambios resulta de comparar una consulta con la anterior. No la hace un modelo de lenguaje.
 - El texto de cada actuación se muestra tal como lo publicó la fuente.
-- Si una pantalla ofrece una “Explicación en lenguaje claro”, lleva esta marca: “Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original está al lado y es el que vale.”
+- Si una pantalla ofrece una “Explicación en lenguaje claro”, lleva esta marca: “Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original está al lado y es el que prevalece”.
 - Esa explicación no agrega términos, consejos ni consecuencias que no estén en el texto original.
 - Esta página y parte de la documentación técnica se redactaron o se revisaron con apoyo de modelos de lenguaje. [ENTIDAD RESPONSABLE] responde por su contenido.
 
@@ -336,7 +352,7 @@ Tenga en cuenta:
 3. **Explicación en lenguaje claro.** `lenguaje.md` la prevé; `arquitectura.md` la excluye de la primera versión. Quedó en condicional.
 4. **SAMAI.** `lenguaje.md` 3.4 y 3.6 dicen que Atalaya muestra actuaciones; `matriz.md` dice que solo ubica el proceso. Seguí `matriz.md`.
 5. **Etiquetas de estado.** Seguí `lenguaje.md`. De `arquitectura.md` vienen “Historial parcial”, “Primera consulta”, “No consultado hoy”, “Cambio en las actuaciones” y la línea “Dato obtenido por el proveedor el…”. Las definiciones de los cuatro estados de fuente son mías, porque `lenguaje.md` solo trae las etiquetas.
-6. **Nombres de partes.** `matriz.md` compromete no guardarlos; `arquitectura.md` los muestra tras confirmar el proceso y conserva el texto original. La página lo declara como pendiente y no promete ninguna de las dos cosas.
+6. **Nombres de partes.** `matriz.md` establecía que no debían guardarse; `arquitectura.md` los muestra tras confirmar el proceso y conserva el texto original. La página lo declara como pendiente y no promete ninguna de las dos cosas.
 7. **Correo.** `matriz.md` habla de leer el buzón institucional; `arquitectura.md` y `lenguaje.md`, de reenvío por el usuario. Seguí el reenvío.
 8. **“Sin novedades”.** AL-06 dice “la fuente respondió y no hubo cambios”; `arquitectura.md` 3.6 usa “No detectamos cambios en los datos obtenidos”. Mantuve AL-06 literal y añadí su alcance.
 9. **Fecha de consulta.** `lenguaje.md` fija “Consultado el”; `arquitectura.md` 3.3 usa “Obtenido” y, para copias guardadas, la hora de obtención del proveedor. La página mantiene “Consultado el” con un solo significado y añade la segunda línea.
