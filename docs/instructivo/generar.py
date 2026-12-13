@@ -15,14 +15,15 @@ def recorte(archivo, arriba, alto, ancho_mm):
 html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Atalaya GovCol: instructivo de uso</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=block" rel="stylesheet">
 <style>
-@page {{ size: A4; margin: 0; }}
+@page {{ size: A4 landscape; margin: 0; }}
 * {{ box-sizing: border-box; }}
 html, body {{ margin: 0; }}
 body {{ font-family: "IBM Plex Sans", sans-serif; color: #0E192E; font-size: 8.9pt; line-height: 1.38; }}
-.hoja {{ width: 210mm; height: 297mm; padding: 11mm 13mm 9mm; position: relative; overflow: hidden; page-break-after: always; }}
+.hoja {{ width: 297mm; height: 210mm; padding: 9mm 12mm 8mm; position: relative; overflow: hidden; page-break-after: always; }}
 .hoja:last-child {{ page-break-after: auto; }}
 .franja {{ position: absolute; left: 0; top: 0; right: 0; height: 2.2mm; background: #1B2A49; }}
-.franja:after {{ content: ""; position: absolute; left: 13mm; top: 0; width: 22mm; height: 2.2mm; background: #F2B704; }}
+.franja:after {{ content: ""; position: absolute; left: 12mm; top: 0; width: 22mm; height: 2.2mm; background: #F2B704; }}
+.cuerpo {{ column-count: 2; column-gap: 9mm; column-fill: auto; height: 168mm; }} .cuerpo h2, .cuerpo table, .cuerpo .cap, .cuerpo .sem, .cuerpo .aviso, .cuerpo li {{ break-inside: avoid; }} .cuerpo h2 {{ break-after: avoid; }}
 header {{ display: flex; align-items: center; justify-content: space-between; border-bottom: 0.7pt solid #D0D8E7; padding-bottom: 3mm; margin-bottom: 3.6mm; }}
 header svg {{ height: 12mm; width: auto; }}
 .tit {{ text-align: right; }}
@@ -53,11 +54,12 @@ td:first-child {{ font-weight: 700; color: #1B2A49; white-space: nowrap; }}
 .g {{ background: #EEF1F6; color: #374767; border-color: #8796B2 !important; }}
 .fases {{ display: flex; gap: 1mm; margin: 1.6mm 0 .6mm; }}
 .fases div {{ flex: 1; height: 3mm; border-radius: .8mm; }}
-footer {{ position: absolute; left: 13mm; right: 13mm; bottom: 7mm; border-top: 0.6pt solid #D0D8E7; padding-top: 1.6mm; display: flex; justify-content: space-between; font-size: 7.4pt; color: #4A5B7B; }}
+footer {{ position: absolute; left: 12mm; right: 12mm; bottom: 5mm; border-top: 0.6pt solid #D0D8E7; padding-top: 1.6mm; display: flex; justify-content: space-between; font-size: 7.4pt; color: #4A5B7B; }}
 </style></head><body>
 
 <section class="hoja"><div class="franja"></div>
 <header>{logo}<div class="tit"><h1>Instructivo de uso</h1><span class="url">atalayagovcol.tech/presentacion</span></div></header>
+<div class="cuerpo">
 
 <p>Atalaya reúne en una sola bandeja las novedades de procesos judiciales que hoy están dispersas en varias plataformas públicas de la Rama Judicial y del Consejo de Estado. Así se prueba en pocos minutos.</p>
 
@@ -70,7 +72,7 @@ footer {{ position: absolute; left: 13mm; right: 13mm; bottom: 7mm; border-top: 
 
 <h2><span class="n">2</span>Elegir el perfil</h2>
 <p>En la parte superior, en <b>Ver la plataforma como</b>, toque el perfil que quiere revisar. El botón oscuro indica el perfil activo. Puede cambiar de perfil en cualquier momento.</p>
-{recorte("cap-inicio.png", 82, 140, 184)}
+{recorte("cap-inicio.png", 82, 140, 130)}
 <table>
 <tr><th style="width:23mm">Perfil</th><th>Qué ve y qué puede hacer</th></tr>
 <tr><td>Ciudadano</td><td>Consulta pública sin cuenta: uno o varios radicados, o un archivo Excel. Abre la ficha de cada proceso. <span class="ruta">/consulta</span></td></tr>
@@ -86,18 +88,20 @@ footer {{ position: absolute; left: 13mm; right: 13mm; bottom: 7mm; border-top: 
 </ul>
 
 <h2><span class="n">4</span>Consultar varios procesos o un Excel</h2>
-{recorte("cap-consulta2.png", 240, 370, 176)}
+{recorte("cap-consulta2.png", 255, 355, 130)}
 <ul>
 <li>Escriba un radicado por renglón, pegue una columna copiada de Excel, toque <b>Subir Excel</b> o arrastre el archivo. No hay plantilla obligatoria: Atalaya encuentra la columna con radicados de 23 dígitos.</li>
 <li>Se consultan hasta 20 procesos por envío; los demás quedan listos para el siguiente. En Excel, formatee la columna de radicados como texto para que no se pierdan dígitos.</li>
 <li>La tabla muestra despacho, fuente con hora de consulta, última actuación y número de actuaciones. Toque el radicado para abrir la ficha.</li>
 </ul>
+</div>
 <footer><span>Atalaya GovCol · proyecto independiente presentado al reto de la Rama Judicial, GovTech Hackathon 2026</span><span>Página 1 de 2</span></footer>
 </section>
 
 <section class="hoja"><div class="franja"></div>
+<div class="cuerpo" style="height:180mm">
 <h2 style="margin-top:0"><span class="n">5</span>Leer la ficha: la línea de fases</h2>
-{recorte("cap-ficha.png", 190, 320, 184)}
+{recorte("cap-ficha.png", 190, 320, 130)}
 <p>Cada barra es una etapa del tipo de proceso. Las etapas cumplidas van en <b>azul noche</b>, la etapa actual en <b>azul resaltado</b> y las que faltan en <b>gris</b>. La píldora amarilla resume el avance: <i>Vas al inicio</i>, <i>Vas en la mitad</i> o <i>Vas cerca del final</i>. Debajo se lee «Fase 4 de 11», la etapa que sigue y cuántas faltan.</p>
 <p>Al abrir <b>Actuaciones que sustentan</b> se ven las actuaciones reales del despacho que llevaron a esa fase, con su fecha y su texto literal. Atalaya estima la fase a partir de esas actuaciones; siempre debe confirmarse en el expediente.</p>
 
@@ -111,7 +115,7 @@ footer {{ position: absolute; left: 13mm; right: 13mm; bottom: 7mm; border-top: 
 <div class="s"><span class="e g">○ Sin confirmar</span><span>La fuente no publica un dato de plazo para este proceso. Confirme en el portal oficial.</span></div>
 </div>
 
-<div class="dos">
+<div>
 <div>
 <h2><span class="n">7</span>De dónde sale cada dato</h2>
 <ul>
@@ -138,6 +142,7 @@ footer {{ position: absolute; left: 13mm; right: 13mm; bottom: 7mm; border-top: 
 <li>Las consultas se hacen en vivo contra las fuentes públicas. Si una fuente no responde, Atalaya lo informa y muestra la hora del último dato disponible.</li>
 <li>Hay un cupo diario de consultas para proteger el servicio.</li>
 </ul>
+</div>
 </div>
 <footer><span>Sergio Marroquín Cabrera · Dirección del proyecto Atalaya GovCol</span><span>Página 2 de 2</span></footer>
 </section>
