@@ -1,2 +1,3 @@
 import { Despacho } from '@/components/Despacho';
-export default function Pagina() {return <Despacho/>;}
+import { Dinamico } from '@/components/Dinamico';
+export default function Pagina() { return <Dinamico><Despacho /></Dinamico>; }

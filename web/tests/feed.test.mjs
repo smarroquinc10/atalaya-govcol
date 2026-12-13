@@ -12,7 +12,7 @@ for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (module, filename) 
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 test('la entrada ofrece tablero y estado vacío sin procesos inventados',()=>{
- const Bandeja=require('../app/bandeja/page.tsx').default;
+ const Bandeja=require('../components/TableroProfesional.tsx').TableroProfesional;
  const html=renderToStaticMarkup(React.createElement(Bandeja));
  assert.match(html,/Mis procesos/);assert.match(html,/No hay procesos para estos filtros/);
  assert.match(html,/Disponibilidad de las fuentes/);assert.doesNotMatch(html,/Fin estimado de demostración/);

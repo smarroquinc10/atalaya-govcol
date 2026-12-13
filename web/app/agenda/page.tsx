@@ -1,2 +1,3 @@
-import {AgendaConsolidada} from '@/components/AgendaConsolidada';
-export default function Pagina(){return <AgendaConsolidada/>;}
+import { AgendaConsolidada } from '@/components/AgendaConsolidada';
+import { Dinamico } from '@/components/Dinamico';
+export default function Pagina() { return <Dinamico><AgendaConsolidada /></Dinamico>; }

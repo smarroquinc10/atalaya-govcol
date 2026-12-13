@@ -1,3 +1,4 @@
+import { urlSegura } from './cartera';
 import type {ActuacionConsulta,ProcesoLocal} from './cartera';
 export const AVISO_COLORES='Los colores son una referencia visual sobre las fechas publicadas; no constituyen cómputo oficial de términos.';
 export function urgenciaFecha(fecha:string|null|undefined,hoy:string){
@@ -39,5 +40,5 @@ export function publicacionReciente(p:ProcesoLocal,hoy:string){
 }
 export function calendarioIcs(eventos:ReturnType<typeof eventosProcesos>){
  const escapar=(v:string)=>v.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
- return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Atalaya//Fechas publicadas//ES',...eventos.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@example.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),e.inicio?'DTSTART:'+new Date(e.inicio).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''):'DTSTART;VALUE=DATE:'+e.fecha.replaceAll('-',''),'SUMMARY:'+escapar(e.titulo),'DESCRIPTION:'+escapar(e.radicado+' · '+e.fuente),'URL:'+(e.enlace??''),'END:VEVENT']),'END:VCALENDAR'].join('\r\n')+'\r\n';
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Atalaya//Fechas publicadas//ES',...eventos.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@example.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),e.inicio?'DTSTART:'+new Date(e.inicio).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''):'DTSTART;VALUE=DATE:'+e.fecha.replaceAll('-',''),'SUMMARY:'+escapar(e.titulo),'DESCRIPTION:'+escapar(e.radicado+' · '+e.fuente),'URL:'+(urlSegura(e.enlace)?String(e.enlace).replace(/[\r\n]/g,''):''),'END:VEVENT']),'END:VCALENDAR'].join('\r\n')+'\r\n';
 }

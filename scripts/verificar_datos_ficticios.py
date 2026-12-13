@@ -97,7 +97,7 @@ def revisar_linea(linea: str, publicos: frozenset[str] = frozenset()) -> list[st
     for m in RE_CORREO.finditer(linea):
         if not dominio_permitido(m.group(1)):
             hallazgos.append(f"correo con dominio no permitido: {m.group(0)}")
-    if re.search(r'"(?:cedula|cédula|document_number)"\s*:\s*"?[1-9]\d{5,}', linea, re.I):
+    if re.search(r'"(?:cedula|cédula|document_number)"\s*:\s*"?[1-9]\d{5,}', linea, re.IGNORECASE):
         hallazgos.append('documento personal no permitido')
     return hallazgos
 
