@@ -36,7 +36,7 @@ function solicitud(radicado, ip = 'ficticia', origen = 'https://example.org') {
 test('la carga recupera consultas recientes antes de gastar el cupo restante y puede repetirse con cupo cero',async()=>{
  const {post,get,llamadas}=cargar({found:true,primary_case:{court:'Juzgado de prueba'},actions:[]});
  const {consultarCargaDirecta}=require('../lib/carga-directa.ts');
- const radicados=['17001310300520260010500','17001400300820260092700','11001310300120260000100'];
+ const radicados=['17001310300520260010500','17001400300820260092700','11001310300120260000100']; // FICTICIO
  const previo=await(await post(solicitud(radicados[0]))).json();
  await post(solicitud(radicados[1]));
  const pedir=async(url,op)=>(op?.method==='POST'?post:get)(new Request('https://example.org'+url,{...op,headers:{...op?.headers,origin:'https://example.org',host:'example.org','x-forwarded-for':'ficticia'}}));
