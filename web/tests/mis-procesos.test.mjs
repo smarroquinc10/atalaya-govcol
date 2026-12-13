@@ -80,7 +80,7 @@ test('fuentes consultadas excluye las que no tienen consulta y elige la última'
  const lista=[{resultado:{fuente:'Correo'}},{resultado:{fuente:'SAMAI',consultado:'2026-12-12T12:00:00Z'}},{resultado:{fuente:'SAMAI',consultado:'2026-12-13T12:00:00Z'}}];
  const fuentes=fuentesConsultadas(lista);assert.equal(fuentes.length,1);assert.equal(fuentes[0][0],'SAMAI');assert.equal(fuentes[0][1].consultado,'2026-12-13T12:00:00Z');
 });
-test('Abogado y Despacho comparten plazos, lenguaje y fuentes; sin filtros de jerga',()=>{
+test('Abogado y Juzgado comparten plazos, lenguaje y fuentes; sin filtros de jerga',()=>{
  const cartera=require('../components/CarteraLocal.tsx');const sesion=require('../components/SesionCuenta.tsx');
  const useCartera=cartera.useCartera, useCuenta=sesion.useCuenta;
  const {TableroProfesional}=require('../components/TableroProfesional.tsx');
@@ -92,7 +92,7 @@ test('Abogado y Despacho comparten plazos, lenguaje y fuentes; sin filtros de je
      const html=render(React.createElement(TableroProfesional));
      for(const texto of ['Vencidos · 0','Por vencerse · 0','Al día · 0','Sin dato · 1','Buscar por radicado, parte o juzgado','12 de diciembre de 2026','Correo, SGDE y SIUGJ: no se consultan automáticamente']) assert.ok(html.includes(texto),texto);
      assert.doesNotMatch(html,/type="checkbox"|Sin consulta exitosa registrada|Sin hora de consulta|Activo requiere|2026-12-13T|8 fases/);
-     assert.match(html,rol==='abogado'?/>Mis procesos</:/>Despacho</);
+     assert.match(html,rol==='abogado'?/>Mis procesos</:/>Juzgado</);
    }
    cartera.useCartera=()=>({procesos:[],error:'No se pudo leer la cartera.'});
    const html=render(React.createElement(TableroProfesional));
@@ -164,4 +164,33 @@ test('actuación conserva texto literal, ayuda de lectura y documentos de todas 
  proceso.resultado.actuaciones=[{orden:1,tipo:'Sentencia',fecha:'2026-12-12',anotacion:'Decisión literal publicada',conDocumentos:false}];
  const html=render(React.createElement(LineaTiempo,{proceso}));
  for(const texto of ['Texto del despacho','Decisión literal publicada','Explicación en lenguaje claro','El despacho publicó una sentencia.','Documentos y anexos']) assert.ok(html.includes(texto),texto);
+});
+
+
+test('selector público muestra cuatro perfiles ordenados y Ciudadano abre consulta sin cuenta',()=>{
+ const sesion=require('../components/SesionCuenta.tsx');
+ const anterior=sesion.useCuenta;
+ const {SelectorPerfil}=require('../components/SelectorPerfil.tsx');
+ try {
+  for(const cuenta of [null,{rol:'abogado',ficticio:true,perfiles:['despacho_judicial','entidad_admin','abogado']}]) {
+   sesion.useCuenta=()=>cuenta;
+   const html=render(React.createElement(SelectorPerfil));
+   const nombres=[...html.matchAll(/<strong[^>]*>(.*?)<\/strong>/g)].map(m=>m[1]);
+   assert.deepEqual(nombres,['Ciudadano','Abogado','Entidad','Juzgado']);
+   assert.match(html, /href="\/consulta"[^>]*><strong[^>]*>Ciudadano</);
+   assert.match(html,/Rama Judicial/);
+   assert.doesNotMatch(html,/Juez|>Despacho</);
+  }
+  assert.equal(require('../lib/acceso.ts').puedeRuta(null,'/seleccionar-perfil'),true);
+  assert.equal(require('../lib/acceso.ts').nombreRol('despacho_judicial'),'Juzgado');
+ } finally {sesion.useCuenta=anterior;}
+});
+
+
+test('portada ofrece los mismos cuatro perfiles y entrada pública Ciudadano',()=>{
+ const Portada=require('../app/page.tsx').default;
+ const html=render(React.createElement(Portada));
+ assert.deepEqual([...html.matchAll(/<strong[^>]*>(Ciudadano|Abogado|Entidad|Juzgado)<\/strong>/g)].map(m=>m[1]),['Ciudadano','Abogado','Entidad','Juzgado']);
+ assert.match(html,/href="\/consulta"[^>]*><strong[^>]*>Ciudadano</);
+ assert.match(html,/Rama Judicial/);
 });

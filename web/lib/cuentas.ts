@@ -14,7 +14,7 @@ export function permite(rol: string, accion: string, c: Contexto, hoy = hoyBogot
   const alcance = (matriz as Record<string,Record<string,string>>)[rol]?.[accion];
   return ({propios:!!c.propio,asignados:!!c.asignado,equipo:!!c.equipo,organizacion:true,entidad:!!c.entidad_id && c.entidad_id===c.entidad_recurso} as Record<string,boolean>)[alcance] ?? false;
 }
-export const PERFILES = {entidad_admin:['Entidad','Organice los procesos de sus dependencias.'],abogado:['Abogado','Organice sus procesos.'],despacho_judicial:['Juez/Despacho','Consulte los procesos a cargo de su despacho.']} as const;
+export const PERFILES = {abogado:['Abogado','Organice sus procesos.'],entidad_admin:['Entidad','Organice los procesos de sus dependencias.'],despacho_judicial:['Juzgado (Rama Judicial)','Consulte los procesos a cargo de su despacho.']} as const;
 export interface Registro { nombre:string; correo:string; perfil:keyof typeof PERFILES; organizacion?:string; ciudad?:string; participacion?:string; autoriza:boolean; rolOrganizacion?:Rol; tarjeta?:string; codigoDespacho?:string }
 export interface Cuenta { id:string; nombre:string; correo:string; rol:Rol; perfiles?:Rol[]; organizacion?:string; organizacionId?:string; autorizadoEn:string; verificacion?:EstadoVerificacion; ficticio?:boolean; tarjeta?:string; codigoDespacho?:string }
 export function validarRegistro(d: Registro): string[] {

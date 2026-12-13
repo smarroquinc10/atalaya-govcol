@@ -4,7 +4,7 @@ Esta versión recoge la decisión del operador de las ocho y cuarenta y cinco de
 
 ## Recorrido
 
-La persona entra o crea una cuenta de entidad. Elige una entidad de la lista o escribe Otra. El perfil Entidad abre el resumen de sus dependencias. Los ciudadanos consultan sin crear cuenta; Abogado y Juez/Despacho mantienen sus espacios.
+La persona entra o crea una cuenta de entidad. Elige una entidad de la lista o escribe Otra. El perfil Entidad abre el resumen de sus dependencias. Los ciudadanos consultan sin crear cuenta; Abogado y Juzgado (Rama Judicial) mantienen sus espacios.
 
 La navegación contiene Resumen, Dependencias, Procesos, Consultar, Agenda y Cerrar sesión. La bienvenida dice: Aquí ve los procesos de cada dependencia y quién los lleva. Sus enlaces son Vea el resumen por dependencia, Cree una dependencia y Asigne abogados.
 

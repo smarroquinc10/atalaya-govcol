@@ -26,11 +26,11 @@ const CONTENIDO: Record<Perfil, { texto: string[]; acciones: { texto: string; hr
   },
   despacho: {
     texto: [
-      "Aquí ve los procesos de su despacho.",
+      "Perfil Juzgado · Rama Judicial. Aquí ve los procesos de su juzgado.",
       "Puede abrir SIRNA para revisar la información profesional del abogado. El correo y su participación en el proceso se confirman por separado.",
     ],
     acciones: [
-      { texto: "Vea los procesos del despacho", href: "/despacho" },
+      { texto: "Vea los procesos del juzgado", href: "/despacho" },
       { texto: "Verifique al abogado en SIRNA", href: "/despacho#sirna" },
     ],
   },

@@ -50,19 +50,24 @@ Según [docs/roles/priorizacion.md](docs/roles/priorizacion.md) y [docs/arquitec
 - Se ponen en revisión los casos con indicadores de reserva en cualquier especialidad.
 - La Fase 1b se activa cuando la Fase 1a demuestre cobertura confiable y exista acuerdo de tratamiento.
 
-## 3. Acceso público y perfiles profesionales · versión del 12 de diciembre de 2026
+## 3. Acceso público y perfiles · versión del 12 de diciembre de 2026, 22:46
 
-La decisión del operador de las 20:12 sustituye los perfiles históricos. Solo existen
-`abogado` y `despacho_judicial`. Ciudadano es acceso público sin cuenta, no un perfil.
+Prevalece la decisión del operador de las 22:46. Los perfiles visibles son exactamente
+Ciudadano, Abogado, Entidad y Juzgado (subtítulo Rama Judicial), en ese orden.
+Ciudadano es acceso público sin cuenta; los roles internos profesionales siguen siendo
+`abogado`, `entidad_admin` y `despacho_judicial`.
 
 | Acceso | Navegación | Alcance |
 |---|---|---|
-| Público | Inicio, Consultar, Fuentes, Ayuda, Iniciar sesión | Consulta de uno o varios radicados y carga de Excel sin cuenta |
+| Ciudadano | Inicio, Consultar, Fuentes, Ayuda, Iniciar sesión | Consulta de uno o varios radicados y carga de Excel sin cuenta |
 | Abogado | Mis procesos, Consultar, Agenda, Términos, Cerrar sesión | Procesos registrados y vínculos acreditados como apoderado |
-| Juez/Despacho | Despacho, Consultar, Agenda, Cerrar sesión | Procesos del despacho autorizado |
+| Entidad | Resumen, Dependencias, Procesos, Consultar, Agenda, Cerrar sesión | Procesos de sus dependencias |
+| Juzgado (Rama Judicial) | Juzgado, Consultar, Agenda, Cerrar sesión | Procesos del despacho autorizado |
 
-El selector posterior al ingreso ofrece únicamente perfiles habilitados. Con uno
-solo se entra directamente. Mi cuenta y el aviso Está viendo como permiten cambiar.
+La portada y el selector público muestran las cuatro opciones en el orden indicado.
+Ciudadano lleva a `/consulta` sin pedir cuenta. Los perfiles profesionales requieren
+ingreso; con sesión, solo se pueden activar los habilitados para esa cuenta.
+Mi cuenta y el aviso Está viendo como permiten cambiar.
 Las cuentas locales @example.com no acreditan identidad ni representación real.
 La autenticación por correo y la acreditación profesional real son condiciones del
 servicio autenticado; un rol en almacenamiento local no las sustituye.
@@ -364,7 +369,7 @@ Puntos donde los documentos del repositorio no coinciden o falta una decisión d
 
 ## Versión Entidad — decisión del doce de diciembre de dos mil veintiséis
 
-Esta versión incorpora la decisión del operador de las ocho y cuarenta y cinco de la noche y conserva las versiones anteriores como antecedentes. Los perfiles con cuenta son Abogado, Juez/Despacho y Entidad (`entidad_admin`). Ciudadano es el acceso público a la información del aplicativo y a la consulta por número de proceso; no tiene registro de cuenta.
+Esta versión incorpora la decisión del operador de las ocho y cuarenta y cinco de la noche y conserva las versiones anteriores como antecedentes. Los perfiles con cuenta son Abogado, Juzgado (Rama Judicial) y Entidad (`entidad_admin`). Ciudadano es el acceso público a la información del aplicativo y a la consulta por número de proceso; no tiene registro de cuenta.
 
 La entidad elige su nombre al registrarse entre Fiscalía General de la Nación, Procuraduría General de la Nación, Defensoría del Pueblo, Contraloría General de la República, Agencia Nacional de Defensa Jurídica del Estado u Otra, con texto libre. Administra dependencias: crear, renombrar y eliminar con confirmación. Cada abogado pertenece a una dependencia; sus procesos asignados aparecen también en su perfil Abogado normal, con el rótulo Dependencia: X. El cambio de dependencia de un abogado traslada sus asignaciones. El retiro de una dependencia elimina esas asignaciones, sin eliminar información pública de las fuentes.
 
@@ -375,3 +380,7 @@ La demostración usa Entidad pública de ejemplo, las dependencias Dirección Ju
 Los permisos niegan el acceso a dependencias ajenas y a jueces sobre entidades. La migración `202612120005_entidades.sql`, preparada sin aplicar, añade entidades, dependencias, miembros y asignaciones de proceso, con claves foráneas compuestas, RLS, WITH CHECK y disparadores que impiden modificar entidad_id o usuario_id. La interfaz actual conserva estos datos en el navegador como demostración; la migración no supone una conexión de producción ni acredita identidad.
 
 Diseño y criterios de aceptación: [Perfil Entidad, versión nueva](docs/diseno/perfil-entidad-2026-12-12.md).
+
+### Decisión vigente del operador · 12 de diciembre de 2026, 22:46
+
+Esta versión prevalece sobre los antecedentes de las 20:12 y 20:45. Hay cuatro perfiles visibles: Ciudadano, Abogado, Entidad y Juzgado (Rama Judicial), en ese orden. Ciudadano permite conocer el aplicativo y consultar uno o varios números de proceso o un Excel sin cuenta. Entidad conserva su implementación. El nombre interno `despacho_judicial` no cambia.

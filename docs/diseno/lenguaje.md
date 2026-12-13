@@ -87,7 +87,7 @@ Principios del tono:
 | No se pudo consultar | Sin novedades, sin datos, error | No se confunde una falla con la ausencia de cambios. |
 | Abrir en [plataforma] | Descargar, ver expediente | Atalaya no guarda copia del expediente. |
 | Explicación en lenguaje claro | Resumen inteligente, análisis | No promete más de lo que hace. |
-| Despacho | Juzgado (como genérico) | Incluye juzgados, tribunales y altas cortes. |
+| Juzgado | Juzgado (como genérico) | Incluye juzgados, tribunales y altas cortes. |
 | Enlace | Link, URL | Español colombiano corriente. |
 
 ## 3. Biblioteca de microcopia
@@ -356,7 +356,7 @@ Son 60 términos, cada uno con una explicación de una línea. Las definiciones 
 | 23 | Demandante | Persona o entidad que presenta la demanda. |
 | 24 | Desistimiento | Renuncia de una parte a sus pretensiones o a un acto procesal que promovió. |
 | 25 | Desistimiento tácito | Terminación del proceso o de una actuación porque la parte no cumplió una carga procesal o lo dejó inactivo. |
-| 26 | Despacho | Juzgado, tribunal o corporación que conoce el proceso. |
+| 26 | Juzgado | Juzgado, tribunal o corporación que conoce el proceso. |
 | 27 | Diligencia | Acto que se practica dentro del proceso, en el despacho o fuera de él, como una inspección o un secuestro de bienes. |
 | 28 | Edicto | Aviso público que fija el despacho para notificar ciertas decisiones en los casos que señala la ley. |
 | 29 | Ejecutoria | Firmeza de una providencia: ya no admite recursos, no se interpusieron a tiempo o ya fueron resueltos. |
@@ -447,9 +447,9 @@ Los ejemplos permanecen rotulados como ficticios y usan el 11 de diciembre de
 2026 como referencia; los términos propios usan la fecha actual en Bogotá.
 
 
-## Versión de entrada y perfiles · 12 de diciembre de 2026, 20:12
+## Versión de entrada y perfiles · 12 de diciembre de 2026, 22:46
 
-Solo Abogado y Juez/Despacho son perfiles. La consulta pública no requiere cuenta.
+Versión vigente de las 22:46: los perfiles visibles son Ciudadano, Abogado, Entidad y Juzgado (subtítulo Rama Judicial), en ese orden. Ciudadano lleva a la consulta pública sin cuenta desde la portada y el selector.
 Se conservan los nombres de las seis fuentes y el diagrama de convergencia.
 Subir Excel inicia la consulta. Enter consulta todos; Alt+Enter o Shift+Enter
 agrega un renglón. Las tandas son de veinte y las listas se muestran de diez en diez.

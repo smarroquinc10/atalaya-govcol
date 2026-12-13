@@ -2,7 +2,7 @@
 
 Esta carpeta es de la diseñadora del proyecto. Aquí viven la investigación, los principios, los flujos, los prototipos y la guía de lenguaje.
 
-**Versión vigente de navegación:** [reestructura de roles del 12 de diciembre de 2026](reestructura-roles-2026-12-12.md). Sustituye las enumeraciones históricas de perfiles; conserva los principios siguientes.
+**Versión vigente de navegación (decisión de las 22:46):** [reestructura de roles del 12 de diciembre de 2026](reestructura-roles-2026-12-12.md). Sustituye las enumeraciones históricas de perfiles; conserva los principios siguientes.
 
 Primera lectura: [hallazgos iniciales de investigación](investigacion/hallazgos-iniciales.md).
 

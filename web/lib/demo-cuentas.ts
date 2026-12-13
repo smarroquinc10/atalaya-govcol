@@ -8,7 +8,7 @@ export const USUARIOS_DEMO:(Cuenta&{descripcion:string})[]=[
  {id:'entidad-abogado-1',nombre:'Abogado de ejemplo de Dirección Jurídica',correo:'juridica@example.com',rol:'abogado',autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:AVISO_ENTIDAD},
  {id:'entidad-abogado-2',nombre:'Abogado de ejemplo de Seccional Caldas',correo:'caldas@example.com',rol:'abogado',autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:AVISO_ENTIDAD},
  {id:'abogado-ejemplo',nombre:'Cuenta de ejemplo Abogado',correo:'abogado1@example.com',rol:'abogado',perfiles:['abogado'],autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:'Procesos públicos; no acredita representación en ellos.'},
- {id:'despacho-ejemplo',nombre:'Cuenta de ejemplo Juez/Despacho',correo:'despacho@example.com',rol:'despacho_judicial',perfiles:['despacho_judicial'],codigoDespacho:'170013103005',autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:'Juzgado 005 Civil del Circuito de Manizales. No acredita identidad del despacho.'}
+ {id:'despacho-ejemplo',nombre:'Cuenta de ejemplo Juzgado (Rama Judicial)',correo:'despacho@example.com',rol:'despacho_judicial',perfiles:['despacho_judicial'],codigoDespacho:'170013103005',autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:'Juzgado 005 Civil del Circuito de Manizales. No acredita identidad del despacho.'}
 ];
 export function procesosDemo(id:string){
  const despacho=id==='despacho-ejemplo';

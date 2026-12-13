@@ -1,6 +1,29 @@
 "use client";
+import Link from 'next/link';
 import {useCuenta} from './SesionCuenta';
 import {perfilesHabilitados,seleccionarPerfil} from '@/lib/seleccion-perfil';
-import {activarCuenta} from '@/lib/cuentas';
+import {activarCuenta, type Rol} from '@/lib/cuentas';
 import {nombreRol,rutaInicial} from '@/lib/acceso';
-export function SelectorPerfil(){const cuenta=useCuenta();if(!cuenta)return null;const perfiles=perfilesHabilitados(cuenta);return <section className="mx-auto max-w-lectura px-4 py-10"><h1 className="titular text-titulo-1">¿Con qué perfil quiere trabajar?</h1><p className="my-4">Solo aparecen los perfiles habilitados para su cuenta.</p><div className="grid gap-4 sm:grid-cols-2">{perfiles.map(rol=><button className="min-h-fila border border-control bg-hoja p-6 text-left" key={rol} onClick={()=>{activarCuenta(seleccionarPerfil(cuenta,rol));window.location.assign(rutaInicial(rol));}}><strong className="titular text-titulo-2">{nombreRol(rol)}</strong><p className="mt-2">{rol==='entidad_admin'?'Dependencias, abogados y procesos.':rol==='abogado'?'Mis procesos, agenda y términos.':'Procesos del despacho, carga y programación.'}</p></button>)}</div>{!perfiles.length&&<p role="status">La verificación de su perfil está pendiente. Mientras tanto, puede consultar procesos sin cuenta.</p>}</section>;}
+
+const PROFESIONALES: {rol: Rol; descripcion: string}[] = [
+ {rol:'abogado',descripcion:'Mis procesos, agenda y términos.'},
+ {rol:'entidad_admin',descripcion:'Dependencias, abogados y procesos.'},
+ {rol:'despacho_judicial',descripcion:'Procesos del juzgado, carga y programación.'},
+];
+const estilo='min-h-fila border border-control bg-hoja p-6 text-left';
+
+export function SelectorPerfil(){
+ const cuenta=useCuenta();
+ const habilitados=cuenta?perfilesHabilitados(cuenta):[];
+ return <section className="mx-auto max-w-lectura px-4 py-10">
+  <h2 className="titular text-titulo-1">¿Con qué perfil quiere trabajar?</h2>
+  <p className="my-4">Ciudadano permite consultar sin cuenta. Los perfiles profesionales requieren una cuenta habilitada.</p>
+  <div className="grid gap-4 sm:grid-cols-2">
+   <Link className={estilo} href="/consulta"><strong className="titular text-titulo-2">Ciudadano</strong><p className="mt-2">Información del aplicativo y consulta pública por número de proceso: uno, varios o un Excel. Sin cuenta.</p></Link>
+   {PROFESIONALES.map(({rol,descripcion})=>{
+    const contenido=<><strong className="titular text-titulo-2">{nombreRol(rol)}</strong>{rol==='despacho_judicial'&&<p>Rama Judicial</p>}<p className="mt-2">{descripcion}</p></>;
+    return cuenta?<button className={estilo} key={rol} disabled={!habilitados.includes(rol)} onClick={()=>{activarCuenta(seleccionarPerfil(cuenta,rol));window.location.assign(rutaInicial(rol));}}>{contenido}{!habilitados.includes(rol)&&<p>Este perfil no está habilitado para su cuenta.</p>}</button>:<Link className={estilo} key={rol} href="/ingresar">{contenido}</Link>;
+   })}
+  </div>
+ </section>;
+}

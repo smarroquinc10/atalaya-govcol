@@ -122,8 +122,9 @@ export function TableroProfesional() {
     finally { setOcupado(false); }
   }
   return <div className="tablero-profesional mx-auto max-w-pagina px-4 py-8">
-    <h1 className="titular text-titulo-1">{juez ? 'Despacho' : 'Mis procesos'}</h1>
+    <h1 className="titular text-titulo-1">{juez ? 'Juzgado' : 'Mis procesos'}</h1>
     <RotuloDependencia />
+    {juez && <p>Rama Judicial</p>}
     <IdentidadDespacho juez={juez} codigo={codigo} />
     <p className="my-3">{propios.length} procesos. Última consulta: {textoUltimaConsulta(ultima)}</p>
     <div className="acciones-proceso"><button disabled={ocupado || !propios.length} onClick={() => void actualizar()}>{ocupado ? 'Consultando…' : 'Actualizar'}</button><Link href="/registrar">Agregar radicado</Link></div>
