@@ -18,12 +18,13 @@ import { cerrarSesion } from '@/lib/cuentas';
   Cómo funciona se agrega cuando exista su página (plan-impacto 4.7).
 */
 const PUBLICOS=[{href:'/',texto:'Inicio'},{href:'/consulta',texto:'Consultar'},{href:'/fuentes',texto:'Fuentes'},{href:'/ayuda',texto:'Ayuda'},{href:'/ingresar',texto:'Iniciar sesión'}];
+const ENTIDAD=[{href:'/entidad',texto:'Resumen'},{href:'/entidad/dependencias',texto:'Dependencias'},{href:'/entidad/procesos',texto:'Procesos'},{href:'/consulta',texto:'Consultar'},{href:'/agenda',texto:'Agenda'}];
 const PROFESIONALES=[{href:'/bandeja',texto:'Mis procesos'},{href:'/despacho',texto:'Despacho'},{href:'/consulta',texto:'Consultar'},{href:'/agenda',texto:'Agenda'},{href:'/terminos',texto:'Términos'}];
 
 export function Navegacion() {
   const ruta = usePathname();const router=useRouter();
   const cuenta=useCuenta();
-  const enlaces=(cuenta?PROFESIONALES:PUBLICOS).filter(e=>puedeRuta(cuenta?.rol??null,e.href) && !(cuenta && e.href==='/ingresar'));
+  const enlaces=(cuenta?(cuenta.rol==='entidad_admin'?ENTIDAD:PROFESIONALES):PUBLICOS).filter(e=>puedeRuta(cuenta?.rol??null,e.href) && !(cuenta && e.href==='/ingresar'));
   const salir=()=>{cerrarSesion();setAbierto(false);router.push('/');};
   const tapa = ruta === "/" || ruta === "/como-funciona";
   const [abierto, setAbierto] = useState(false);
@@ -167,7 +168,7 @@ export function Navegacion() {
         </div>
       ) : null}
       {ruta !== "/" ? <nav aria-label="Accesos de audiencia" className="barra-inferior sobre-noche">
-        {enlaces.filter(e=>['/ingresar','/mi-cuenta',cuenta?.rol==='despacho_judicial'?'/despacho':'/bandeja'].includes(e.href)).map(e => <Link key={e.href} href={e.href} aria-current={activo(e.href) ? "page" : undefined}><span aria-hidden="true">{e.href === "/bandeja" ? "▤" : "+"}</span><span>{e.texto}</span></Link>)}
+        {enlaces.filter(e=>['/ingresar','/mi-cuenta',cuenta?.rol==='entidad_admin'?'/entidad':cuenta?.rol==='despacho_judicial'?'/despacho':'/bandeja'].includes(e.href)).map(e => <Link key={e.href} href={e.href} aria-current={activo(e.href) ? "page" : undefined}><span aria-hidden="true">{e.href === "/bandeja" ? "▤" : "+"}</span><span>{e.texto}</span></Link>)}
         <button type="button" aria-expanded={abierto} aria-controls="menu-principal" onClick={e => { origen.current = e.currentTarget; setAbierto(true); }}><span aria-hidden="true">···</span><span>Más</span></button>
       </nav> : null}
     </header>

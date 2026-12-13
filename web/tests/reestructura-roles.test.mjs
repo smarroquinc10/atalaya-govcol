@@ -5,11 +5,11 @@ import fs from 'node:fs';
 import ts from 'typescript';
 const require=createRequire(import.meta.url);
 require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
-test('consulta y ficha públicas; únicamente dos perfiles profesionales',()=>{
+test('consulta y ficha públicas; tres perfiles profesionales',()=>{
  const {puedeRuta}=require('../lib/acceso.ts');
  assert.equal(puedeRuta(null,'/consulta'),true);
  assert.equal(puedeRuta(null,'/proceso/123'),true);
- assert.deepEqual(Object.keys(require('../data/permisos.json')).sort(),['abogado','despacho_judicial']);
+ assert.deepEqual(Object.keys(require('../data/permisos.json')).sort(),['abogado','despacho_judicial','entidad_admin']);
  assert.equal(puedeRuta('despacho_judicial','/terminos'),false);
 });
 test('habilitación explícita y selección sin elevar permisos',()=>{

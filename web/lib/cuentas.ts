@@ -3,16 +3,18 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { EstadoVerificacion } from './verificacion-profesional';
 import {hoyBogota} from './fechas';
 
-export type Rol = 'abogado' | 'despacho_judicial';
-export interface Contexto { propio?: boolean; asignado?: boolean; equipo?: boolean; misma_organizacion?: boolean; reservado?: boolean; reserva_fuente?: boolean; revocado?: boolean; vence?: string }
+export type Rol = 'abogado' | 'despacho_judicial' | 'entidad_admin';
+export interface Contexto { entidad_id?:string; entidad_recurso?:string; dependencia_id?:string; dependencia_recurso?:string; propio?: boolean; asignado?: boolean; equipo?: boolean; misma_organizacion?: boolean; reservado?: boolean; reserva_fuente?: boolean; revocado?: boolean; vence?: string }
 export function permite(rol: string, accion: string, c: Contexto, hoy = hoyBogota()): boolean {
+  if(rol==='despacho_judicial' && c.entidad_recurso) return false;
+  if(c.dependencia_recurso && c.dependencia_id!==c.dependencia_recurso && rol!=='entidad_admin') return false;
   if(c.revocado || c.reserva_fuente || (c.vence && c.vence < hoy)) return false;
   if(c.misma_organizacion === false) return false;
   if(c.reservado && !c.asignado && !c.propio) return false;
   const alcance = (matriz as Record<string,Record<string,string>>)[rol]?.[accion];
-  return ({propios:!!c.propio,asignados:!!c.asignado,equipo:!!c.equipo,organizacion:true} as Record<string,boolean>)[alcance] ?? false;
+  return ({propios:!!c.propio,asignados:!!c.asignado,equipo:!!c.equipo,organizacion:true,entidad:!!c.entidad_id && c.entidad_id===c.entidad_recurso} as Record<string,boolean>)[alcance] ?? false;
 }
-export const PERFILES = {abogado:['Abogado','Organice sus procesos.'],despacho_judicial:['Juez/Despacho','Consulte los procesos a cargo de su despacho.']} as const;
+export const PERFILES = {entidad_admin:['Entidad','Organice los procesos de sus dependencias.'],abogado:['Abogado','Organice sus procesos.'],despacho_judicial:['Juez/Despacho','Consulte los procesos a cargo de su despacho.']} as const;
 export interface Registro { nombre:string; correo:string; perfil:keyof typeof PERFILES; organizacion?:string; ciudad?:string; participacion?:string; autoriza:boolean; rolOrganizacion?:Rol; tarjeta?:string; codigoDespacho?:string }
 export interface Cuenta { id:string; nombre:string; correo:string; rol:Rol; perfiles?:Rol[]; organizacion?:string; organizacionId?:string; autorizadoEn:string; verificacion?:EstadoVerificacion; ficticio?:boolean; tarjeta?:string; codigoDespacho?:string }
 export function validarRegistro(d: Registro): string[] {
@@ -25,6 +27,7 @@ export function validarRegistro(d: Registro): string[] {
   return errores;
 }
 function validarProfesional(d:Registro):string[] {
+  if(d.perfil==='entidad_admin' && !d.organizacion?.trim()) return ['Elija o escriba el nombre de la entidad.'];
   if(d.perfil==='abogado' && !d.tarjeta?.trim()) return ['Escriba su tarjeta profesional.'];
   if(d.perfil==='despacho_judicial' && !/^\d{12}$/.test(d.codigoDespacho??'')) return ['Escriba el código de despacho de 12 dígitos.'];
   return [];

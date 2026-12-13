@@ -95,3 +95,5 @@ Todo queda en `/docs/diseno`, con los archivos fuente enlazados y las decisiones
 14. ¿En qué dispositivo y en qué momento revisa, y usa lector de pantalla, ampliación u otra ayuda?
 
 **Método sugerido.** Entrevista, observación de la revisión diaria real y prueba de prototipo con tareas. Conviene incluir dependientes judiciales, personas que usan lector de pantalla y ciudadanos sin formación jurídica. No se registran datos reales de procesos en notas ni grabaciones.
+
+Versión posterior: [Perfil Entidad](perfil-entidad-2026-12-12.md), con dependencias, abogados, procesos compartidos con el perfil Abogado y criterios de aislamiento.

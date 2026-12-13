@@ -361,3 +361,17 @@ Puntos donde los documentos del repositorio no coinciden o falta una decisión d
 - [Roles y priorización](docs/roles/README.md)
 - [Lenguaje y sistema de diseño](docs/diseno/README.md)
 - [Documentos legales](docs/legal/politica-tratamiento.md)
+
+## Versión Entidad — decisión del doce de diciembre de dos mil veintiséis
+
+Esta versión incorpora la decisión del operador de las ocho y cuarenta y cinco de la noche y conserva las versiones anteriores como antecedentes. Los perfiles con cuenta son Abogado, Juez/Despacho y Entidad (`entidad_admin`). Ciudadano es el acceso público a la información del aplicativo y a la consulta por número de proceso; no tiene registro de cuenta.
+
+La entidad elige su nombre al registrarse entre Fiscalía General de la Nación, Procuraduría General de la Nación, Defensoría del Pueblo, Contraloría General de la República, Agencia Nacional de Defensa Jurídica del Estado u Otra, con texto libre. Administra dependencias: crear, renombrar y eliminar con confirmación. Cada abogado pertenece a una dependencia; sus procesos asignados aparecen también en su perfil Abogado normal, con el rótulo Dependencia: X. El cambio de dependencia de un abogado traslada sus asignaciones. El retiro de una dependencia elimina esas asignaciones, sin eliminar información pública de las fuentes.
+
+En `/entidad` se presentan los procesos por dependencia y abogado, con los mismos estados Vencidos, Por vencerse, Al día y Sin dato de Mis procesos. Cada dependencia abre su lista con las mismas tarjetas, filtro por abogado y exportación a Excel. La navegación es Resumen, Dependencias, Procesos, Consultar, Agenda y Cerrar sesión. La bienvenida dice: Aquí ve los procesos de cada dependencia y quién los lleva. Ofrece Vea el resumen por dependencia, Cree una dependencia y Asigne abogados.
+
+La demostración usa Entidad pública de ejemplo, las dependencias Dirección Jurídica y Seccional Caldas, y los correos juridica@example.com y caldas@example.com. Los procesos proceden de `web/data/casos-reales.json`. Se muestra: Asignación de ejemplo: estos procesos públicos no pertenecen a la entidad. Reingresar conserva las modificaciones del usuario.
+
+Los permisos niegan el acceso a dependencias ajenas y a jueces sobre entidades. La migración `202612120005_entidades.sql`, preparada sin aplicar, añade entidades, dependencias, miembros y asignaciones de proceso, con claves foráneas compuestas, RLS, WITH CHECK y disparadores que impiden modificar entidad_id o usuario_id. La interfaz actual conserva estos datos en el navegador como demostración; la migración no supone una conexión de producción ni acredita identidad.
+
+Diseño y criterios de aceptación: [Perfil Entidad, versión nueva](docs/diseno/perfil-entidad-2026-12-12.md).

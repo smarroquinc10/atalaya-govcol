@@ -1,6 +1,7 @@
 "use client";
 import Link from 'next/link';
 import { useState } from 'react';
+import {RotuloDependencia} from './Entidad';
 import { useCartera } from './CarteraLocal';
 import { useCuenta } from './SesionCuenta';
 import { hoyBogota } from '@/lib/fechas';
@@ -116,6 +117,7 @@ export function TableroProfesional() {
   }
   return <div className="tablero-profesional mx-auto max-w-pagina px-4 py-8">
     <h1 className="titular text-titulo-1">{juez ? 'Despacho' : 'Mis procesos'}</h1>
+    <RotuloDependencia />
     <IdentidadDespacho juez={juez} codigo={codigo} />
     <p className="my-3">{propios.length} procesos. Última consulta: {textoUltimaConsulta(ultima)}</p>
     <div className="acciones-proceso"><button disabled={ocupado || !propios.length} onClick={() => void actualizar()}>{ocupado ? 'Consultando…' : 'Actualizar'}</button><Link href="/registrar">Agregar radicado</Link></div>

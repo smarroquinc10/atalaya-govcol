@@ -1,11 +1,12 @@
 import matriz from '../data/permisos.json';
 import type { Cuenta } from './cuentas';
 
-export const NOMBRES: Record<string,string> = {abogado:'Abogado',despacho_judicial:'Juez/Despacho'};
+export const NOMBRES: Record<string,string> = {abogado:'Abogado',despacho_judicial:'Juez/Despacho',entidad_admin:'Entidad'};
 export const nombreRol=(rol:string)=>NOMBRES[rol] ?? 'Perfil no habilitado';
 export function tienePermiso(rol:string,accion:string):boolean {return Boolean((matriz as Record<string,Record<string,string>>)[rol]?.[accion]);}
-export function rutaInicial(rol:string):string {return rol==='despacho_judicial'?'/despacho':'/bandeja';}
+export function rutaInicial(rol:string):string {return rol==='entidad_admin'?'/entidad':rol==='despacho_judicial'?'/despacho':'/bandeja';}
 const reglas:Record<string,(rol:string)=>boolean>={
+ '/entidad':r=>r==='entidad_admin',
  '/cartera':()=>true,'/bandeja':r=>r==='abogado','/registrar':()=>true,
  '/terminos':r=>r==='abogado','/agenda':()=>true,'/despacho':r=>r==='despacho_judicial',
  '/mi-cuenta':()=>true,'/seleccionar-perfil':()=>true,

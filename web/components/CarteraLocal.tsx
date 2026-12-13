@@ -6,7 +6,7 @@ import { ProcedenciaConsulta } from "./ProcedenciaConsulta";
 import { DatosPublicos } from "./DatosPublicos";
 import { procesosDelModo } from "@/lib/modo";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { claveCartera, estadoResultado, marcarLeida, parsearCartera, PORTAL_CPNU, urlSegura, type NovedadLocal, type ProcesoLocal } from "@/lib/cartera";
+import { textoCartera, estadoResultado, marcarLeida, parsearCartera, PORTAL_CPNU, urlSegura, type NovedadLocal, type ProcesoLocal } from "@/lib/cartera";
 import { PestanasExpediente } from "./PestanasExpediente";
 import { LineaFechas } from "./FichaPestanas";
 import { DocumentosConsulta } from "./DocumentosConsulta";
@@ -21,7 +21,7 @@ function suscribir(callback: () => void) {
   window.addEventListener("storage", callback); window.addEventListener("atalaya-cartera", callback);
   return () => { window.removeEventListener("storage", callback); window.removeEventListener("atalaya-cartera", callback); };
 }
-function snapshot() { try { return localStorage.getItem(claveCartera()) ?? "[]"; } catch { return "error"; } }
+function snapshot() { try { return textoCartera(); } catch { return "error"; } }
 export function useCartera() {
   const texto = useSyncExternalStore(suscribir, snapshot, () => "[]");
   return useMemo(() => {

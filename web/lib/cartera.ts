@@ -2,6 +2,7 @@ import { revisarLote, deshacerLote, type EventoRevision } from './revisiones';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex } from '@noble/hashes/utils.js';
 import { permite, cuentaDemo } from './cuentas';
+import {procesosEntidad,guardarProcesosEntidad} from './entidades';
 export interface Anexo { nombre: string; url: string; fecha?: string | null; lectura?: string }
 export interface ActuacionConsulta {
   fechaEvento?:string|null; tipoEvento?:string|null; fuente?:string; consultado?:string; enlace?:string;
@@ -130,19 +131,28 @@ export function parsearCartera(texto: string): ProcesoLocal[] {
   if (!Array.isArray(valor) || !valor.every(esProceso)) throw new Error("No se pudo leer la cartera guardada. No se sobrescribieron sus datos.");
   return valor.filter(p=>!p.resultado?.reservado);
 }
-export function leerCartera(): ProcesoLocal[] { return parsearCartera(localStorage.getItem(claveCartera()) ?? "[]").filter(p=>!p.resultado?.reservado); }
+export function textoCartera():string {
+ const propios=parsearCartera(localStorage.getItem(claveCartera())??"[]");
+ return JSON.stringify([...new Map([...propios,...procesosEntidad(cuentaDemo())].map(p=>[p.radicado,p])).values()]);
+}
+export function leerCartera(): ProcesoLocal[] {return parsearCartera(textoCartera());}
+function persistirCartera(cartera:ProcesoLocal[]){
+ const c=cuentaDemo();const compartidos=new Set(procesosEntidad(c).map(p=>p.radicado));
+ if(c)guardarProcesosEntidad(c,cartera);
+ localStorage.setItem(claveCartera(),JSON.stringify(cartera.filter(p=>!compartidos.has(p.radicado))));
+}
 
 export function guardarCartera(entradas: ProcesoLocal[]) {
   exigirEscritura();
   const cartera = unirCartera(leerCartera(), entradas);
-  localStorage.setItem(claveCartera(), JSON.stringify(cartera));
+  persistirCartera(cartera);
   window.dispatchEvent(new Event("atalaya-cartera"));
 }
 
 export function marcarLeida(radicado: string, id: string) {
   exigirEscritura();
   const cartera = leerCartera().map(p => p.radicado !== radicado ? p : { ...p, novedades: p.novedades.map(n => n.id === id ? { ...n, leida: true } : n) });
-  localStorage.setItem(claveCartera(), JSON.stringify(cartera));
+  persistirCartera(cartera);
   window.dispatchEvent(new Event("atalaya-cartera"));
 }
 
@@ -159,5 +169,5 @@ export function revisarSeleccion(seleccion:Record<string,string[]>, deshacer?:Re
     eventos[p.radicado]=cambio.bitacora;
     return {...p,novedades:cambio.novedades,bitacora:[...(p.bitacora??[]),...cambio.bitacora]};
   });
-  localStorage.setItem(claveCartera(),JSON.stringify(cartera));window.dispatchEvent(new Event('atalaya-cartera'));return eventos;
+  persistirCartera(cartera);window.dispatchEvent(new Event('atalaya-cartera'));return eventos;
 }

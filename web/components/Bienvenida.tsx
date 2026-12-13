@@ -9,9 +9,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cuentaDemo } from "@/lib/cuentas";
 
-type Perfil = "abogado" | "despacho";
+type Perfil = "abogado" | "despacho" | "entidad";
 
 const CONTENIDO: Record<Perfil, { texto: string[]; acciones: { texto: string; href: string }[] }> = {
+  entidad: {texto:["Aquí ve los procesos de cada dependencia y quién los lleva."],acciones:[{texto:"Vea el resumen por dependencia",href:"/entidad"},{texto:"Cree una dependencia",href:"/entidad/dependencias"},{texto:"Asigne abogados",href:"/entidad/dependencias#abogados"}]},
   abogado: {
     texto: [
       "Aquí ve lo que publican la Rama Judicial, SAMAI y las Publicaciones Procesales sobre sus procesos.",
@@ -46,7 +47,7 @@ export function Bienvenida() {
       try {
         const c = cuentaDemo();
         if (!c || String(c.rol) === "ciudadano") return;
-        const perfil: Perfil = c.rol === "despacho_judicial" ? "despacho" : "abogado";
+        const perfil: Perfil = c.rol === "entidad_admin" ? "entidad" : c.rol === "despacho_judicial" ? "despacho" : "abogado";
         const forzar = new URLSearchParams(window.location.search).get("bienvenida") === "1";
         if (forzar || !localStorage.getItem(clave(c.id))) setEstado({ perfil, id: c.id });
       } catch {

@@ -15,5 +15,11 @@
     "cargar_procesos": "propios",
     "consolidado": "propios",
     "verificar_remitentes": "propios"
+  },
+  "entidad_admin": {
+    "ver": "entidad",
+    "exportar": "entidad",
+    "dependencias": "entidad",
+    "asignar": "entidad"
   }
 }

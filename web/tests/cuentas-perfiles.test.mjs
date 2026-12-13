@@ -73,13 +73,13 @@ test('consolidado de despacho cuenta cada radicado una sola vez',()=>{
  assert.ok(procesos.every(p=>p.radicado.startsWith('000003103000')));
  assert.deepEqual(procesosDespacho('000000000001'),[]);
 });
-test('cada correo de ejemplo entra sin elegir rol y conserva su cartera al volver',()=>{
+test('cada correo de ejemplo abre el selector y conserva su cartera al volver',()=>{
  navegador();const {USUARIOS_DEMO,ingresarCorreo}=require('../lib/demo-cuentas.ts');
  const {cuentaDemo}=require('../lib/cuentas.ts');
  const {claveCartera}=require('../lib/cartera.ts');
  for(const u of USUARIOS_DEMO) {
    assert.match(u.correo,/@example\.com$/);
-   assert.equal(ingresarCorreo(u.correo),u.rol==='ciudadano'?'/consulta':u.rol==='despacho_judicial'?'/despacho':'/bandeja');
+   assert.equal(ingresarCorreo(u.correo),'/seleccionar-perfil');
    assert.equal(cuentaDemo().rol,u.rol);
    localStorage.setItem(claveCartera(),'[]');ingresarCorreo(u.correo);
    assert.equal(localStorage.getItem(claveCartera()),'[]');
