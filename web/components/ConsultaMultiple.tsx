@@ -10,9 +10,9 @@ import {useCuenta} from './SesionCuenta';
 import {consultarPublico,recordarConsulta} from '@/lib/consulta-publica';
 
 const boton='min-h-fila rounded-sello border border-control bg-hoja px-4 py-2 text-texto';
-export function ConsultaMultiple(){
+export function ConsultaMultiple({inicial=""}:{inicial?:string}){
  const id=useId();const cuenta=useCuenta();const campo=useRef<HTMLTextAreaElement>(null);const archivo=useRef<HTMLInputElement>(null);const bloqueo=useRef(false);
- const [texto,setTexto]=useState('');const [importadas,setImportadas]=useState<FilaCarga[]|null>(null);
+ const [texto,setTexto]=useState(inicial);const [importadas,setImportadas]=useState<FilaCarga[]|null>(null);
  const [resultados,setResultados]=useState<Record<string,{estado:string;resultado?:ResultadoConsulta}>>({});
  const [ocupado,setOcupado]=useState(false);const [mensaje,setMensaje]=useState('');const [limite,setLimite]=useState(10);const [limiteResultados,setLimiteResultados]=useState(10);
  const filas=importadas??leerEntrada(texto);const validas=filas.filter(f=>f.estado==='valida');
@@ -38,13 +38,13 @@ export function ConsultaMultiple(){
  }
  function guardar(){try{const entradas=Object.entries(resultados).flatMap(([radicado,{resultado:r}])=>r?.ok&&r.encontrado&&!r.reservado?[{radicado,datos:{origen:'registrado'},resultado:r,novedades:novedadesResultado(r).map(n=>({...n,revisada:true}))}]:[]);guardarCartera(entradas);setMensaje(`${entradas.length} procesos guardados en su cartera. La primera consulta es el punto de partida.`);}catch{setMensaje('No se pudo guardar. Los resultados siguen disponibles en esta pantalla.');}}
  function renglon(){const el=campo.current;if(!el)return;const pos=el.selectionStart;const nuevo=texto.slice(0,pos)+'\n'+texto.slice(el.selectionEnd);flushSync(()=>{setImportadas(null);setTexto(nuevo);});el.focus();el.setSelectionRange(pos+1,pos+1);}
- return <section aria-label="Consulta múltiple" className="my-5 min-w-0 rounded-sello border border-filete bg-hoja p-4 text-texto" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();void subir(e.dataTransfer.files[0]);}}>
+ return <section aria-label="Consulta múltiple" className="consulta-multiple my-5 min-w-0 rounded-sello border border-filete bg-hoja p-4 text-texto" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();void subir(e.dataTransfer.files[0]);}}>
   <form onSubmit={e=>{e.preventDefault();void ejecutar(pendientes);}}>
    <label className="block font-semibold" htmlFor={id}>Radicados a consultar</label>
    <textarea ref={campo} id={id} rows={3} disabled={ocupado} value={texto} placeholder="Un radicado de 23 dígitos por renglón" aria-describedby={`${id}-ayuda`} className="mt-2 w-full min-w-0 rounded-sello border border-control bg-hoja p-3 font-mono text-ui" onChange={e=>{setTexto(e.target.value);setImportadas(null);}} onKeyDown={e=>{if(e.key!=='Enter'||e.nativeEvent.isComposing)return;e.preventDefault();if(e.altKey||e.shiftKey)renglon();else void ejecutar(pendientes);}}/>
-   <p id={`${id}-ayuda`} className="text-meta">Enter consulta todos. Alt+Enter o Shift+Enter agrega otro renglón. Puede pegar desde Excel con tabuladores, saltos de línea, comas o punto y coma.</p>
+   <p id={`${id}-ayuda`} className="text-meta">Escriba un radicado por renglón (23 dígitos). También puede copiar una columna desde Excel y pegarla aquí. <span className="atajos-teclado">Enter consulta todos. Alt+Enter o Shift+Enter agrega otro renglón.</span></p>
    <p role="status" className="my-2 font-semibold">{validas.length} {validas.length===1?'proceso listo':'procesos listos'}</p>
-   <div className="flex flex-wrap gap-3"><button className={boton} disabled={ocupado||!pendientes.length}>{ocupado?'Consultando de a tres procesos…':Object.keys(resultados).length&&pendientes.length?'Consultar los siguientes 20':'Consultar procesos'}</button><button type="button" className={boton} disabled={ocupado} onClick={()=>archivo.current?.click()}>Subir Excel</button><button type="button" className={boton} disabled={ocupado} onClick={renglon}>Agregar otro renglón</button></div>
+   <div className="flex flex-wrap gap-3"><button className="boton-primario" disabled={ocupado||!pendientes.length}>{ocupado?'Consultando de a tres procesos…':Object.keys(resultados).length&&pendientes.length?'Consultar los siguientes 20':'Consultar procesos'}</button><button type="button" className={boton} disabled={ocupado} onClick={()=>archivo.current?.click()}>Subir Excel</button><button type="button" className="boton-texto" disabled={ocupado} onClick={renglon}>Agregar otro renglón</button></div>
    <input ref={archivo} type="file" accept=".xlsx,.xls,.csv" aria-label="Subir Excel" className="sr-only" disabled={ocupado} onChange={e=>void subir(e.target.files?.[0])}/>
    <p className="mt-2 text-meta">También puede arrastrar el archivo aquí. Sin plantilla obligatoria. Hasta 20 procesos por envío; los restantes quedan listos para el siguiente.</p>
   </form>

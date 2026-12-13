@@ -27,8 +27,8 @@ export function Pie() {
 
         <div className="lg:col-span-3">
           <h2 className="text-meta font-semibold text-noche-texto">El proyecto</h2>
-          <p className="mt-3 text-ui">Responsable: [ENTIDAD RESPONSABLE]. Convenio pendiente.</p>
-          <p className="mt-3 text-ui">Contacto: [CORREO DE CONTACTO], [TELÉFONO] y [DIRECCIÓN]. Canales pendientes de habilitación.</p>
+          <p className="mt-3 text-ui">Proyecto independiente de Atalaya GovCol. No es un servicio de la Rama Judicial. Sin entidad responsable designada por convenio.</p>
+          <p className="mt-3 text-ui">Canales de contacto institucional pendientes de habilitación. No se reciben solicitudes oficiales por este prototipo.</p>
           <ul className="mt-2">
             {[["/privacidad", "Privacidad y tratamiento de datos"], ["/terminos-de-uso", "Términos de uso"], ["/accesibilidad", "Accesibilidad"], ["/mapa-del-sitio", "Mapa del sitio"], ["/estado-fuentes", "Estado de las fuentes"], ["/seguridad", "Seguridad"]].map(([url, texto]) => <li key={url}><a className="enlace-tactil" href={url}>{texto}</a></li>)}
             <li>

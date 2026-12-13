@@ -216,3 +216,13 @@
 .v-fuente::after { display:none; }
 @keyframes v-pulso { to { stroke-dashoffset:-415; } }
 @media(max-width:520px) { .v-conexiones { display:none; } }
+
+/* La advertencia permanece dentro de las piezas que pueden recortarse. */
+.video-ui .v-escena-titulo > span { white-space: nowrap; flex-shrink: 0; font-size: 1rem; }
+.video-ui .v-portales { cursor: default; }
+.video-ui .v-portales .v-button { cursor: default; }
+.video-ui .v-documento { position: relative; isolation: isolate; }
+.video-ui .v-marca-ficticio { position: absolute; inset: 35% 0 auto; transform: rotate(-25deg); color: #8e1b33; opacity: .28; font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 800; text-align: center; pointer-events: none; }
+.video-ui .v-sello-circular strong { font-size: 1rem; line-height: 1.3; }
+.video-ui .v-sello-sirna { background: #fff6d6; color: #654900; border-color: #654900; }
+.video-ui .v-aviso-semaforo { font-size: 1.25rem; font-weight: 700; padding: 12px; background: #fff6d6; color: #654900; }

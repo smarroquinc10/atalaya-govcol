@@ -78,3 +78,23 @@ test('la fase de un expediente ficticio es estable al filtrar', () => {
  assert.ok(a.includes(faseVideo(p.radicado).titulo));assert.ok(b.includes(faseVideo(p.radicado).titulo));
  assert.match(a,/expediente ficticio/);assert.ok(!a.includes('caso real'));
 });
+
+test('seis fuentes y contactos sin marcadores', () => {
+ const {ProblemaVideo}=require('../components/video/PresentacionVideo.tsx');
+ assert.match(render(React.createElement(ProblemaVideo)), /<h3>Correo<\/h3>/);
+ const {Pie}=require('../components/Pie.tsx');
+ assert.doesNotMatch(render(React.createElement(Pie)), /\[ENTIDAD|\[CORREO|\[TELÉFONO|\[DIRECCIÓN/);
+});
+test('documento y sello identifican la ficción dentro de la pieza', () => {
+ const {DocumentoVideo}=require('../components/video/ModulosVideo.tsx');
+ assert.match(render(React.createElement(DocumentoVideo)), /class="v-marca-ficticio">FICTICIO/);
+ const {EstampadoVideo}=require('../components/video/FichaVideo.tsx');
+ assert.match(render(React.createElement(EstampadoVideo)),/Ejemplo, no es constancia/);
+});
+test('fuentes distingue propuestas de consultas registradas', () => {
+ const {EstadoFuentes}=require('../components/EstadoFuentes.tsx');
+ const html=render(React.createElement(EstadoFuentes));
+ for(const nombre of ['SIUGJ','SGDE','Correo']) assert.ok(html.includes(nombre),nombre);
+ assert.match(html,/Sin conexión/);
+ assert.match(html,/Sin consultas registradas/);
+});

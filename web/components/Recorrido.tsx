@@ -12,8 +12,8 @@ export function BarraRecorrido(){
   return()=>window.removeEventListener('storage',reparar);
  },[]);
  function cambiar(rol:PerfilRecorrido){if(cuenta&&!cuenta.ficticio&&!window.confirm('¿Desea salir de su cuenta y entrar al modo demostración? Sus datos se conservan.'))return;try{router.push(cambiarPerfilRecorrido(rol));setError('');}catch{setError('No se pudo cambiar de perfil. Revise el almacenamiento de su navegador.');}}
- return <nav aria-label="Recorrido para revisores" className="border-b border-filete bg-hoja px-4 py-2">
-  <p className="mx-auto max-w-pagina text-meta">Modo demostración · cuentas de ejemplo, separadas de sus otras cuentas.</p><div className="mx-auto flex max-w-pagina items-center gap-3 overflow-x-auto"><span className="shrink-0 font-semibold">Ver la plataforma como:</span>{PERFILES_RECORRIDO.map(p=>{const activo=(cuenta?.rol??'ciudadano')===p.rol;return <button type="button" key={p.rol} aria-pressed={activo} onClick={()=>cambiar(p.rol)} className="min-h-11 shrink-0 rounded-sello border border-control px-4 py-2 text-ui">{activo?'Viendo como: ':''}{p.nombre}</button>;})}</div>
+ return <nav aria-label="Recorrido para revisores" className="barra-recorrido border-b border-filete px-4 py-2">
+  <p className="mx-auto max-w-pagina text-meta">Modo demostración · cuentas de ejemplo, separadas de sus otras cuentas.</p><div className="mx-auto flex max-w-pagina flex-wrap items-center gap-3"><span className="shrink-0 font-semibold">Ver la plataforma como:</span>{PERFILES_RECORRIDO.map(p=>{const activo=(cuenta?.rol??'ciudadano')===p.rol;return <button type="button" key={p.rol} aria-pressed={activo} onClick={()=>cambiar(p.rol)} className="min-h-11 shrink-0 rounded-sello border border-control px-4 py-2 text-ui">{activo?'Viendo como: ':''}{p.nombre}</button>;})}</div>
   {error&&<p role="alert">{error}</p>}
  </nav>;
 }

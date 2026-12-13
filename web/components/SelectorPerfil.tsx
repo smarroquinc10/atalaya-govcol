@@ -10,12 +10,12 @@ const PROFESIONALES: {rol: Rol; descripcion: string}[] = [
  {rol:'entidad_admin',descripcion:'Dependencias, abogados y procesos.'},
  {rol:'despacho_judicial',descripcion:'Procesos del juzgado, carga y programación.'},
 ];
-const estilo='min-h-fila border border-control bg-hoja p-6 text-left';
+const estilo='tarjeta-perfil min-h-fila border border-control bg-hoja p-6 text-left';
 
 export function SelectorPerfil(){
  const cuenta=useCuenta();
  const habilitados=cuenta?perfilesHabilitados(cuenta):[];
- return <section className="mx-auto max-w-lectura px-4 py-10">
+ return <section className="mx-auto max-w-pagina px-4 py-10">
   <h2 className="titular text-titulo-1">¿Con qué perfil quiere trabajar?</h2>
   <p className="my-4">Ciudadano permite consultar sin cuenta. Los perfiles profesionales requieren una cuenta habilitada.</p>
   <div className="grid gap-4 sm:grid-cols-2">
