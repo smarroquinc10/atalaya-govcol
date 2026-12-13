@@ -1,7 +1,8 @@
 "use client";
 import { fechaHora24 } from "@/lib/formato";
 import {useState} from 'react';
-import catalogo from '@/data/casos-reales.json';
+import * as catalogoJson from '@/data/casos-reales.json';
+const catalogo = ((catalogoJson as unknown as { default?: typeof catalogoJson }).default ?? catalogoJson);
 import {consultarPublico,recordarConsulta} from '@/lib/consulta-publica';
 import type {ResultadoConsulta} from '@/lib/cartera';
 import Link from 'next/link';
