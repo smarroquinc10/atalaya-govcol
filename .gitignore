@@ -39,3 +39,4 @@ web/.tmp-*
 qa_capturas/
 qa_resultado*.txt
 *_temporales/
+web/output/
