@@ -1,10 +1,11 @@
 import * as matriz from "../data/permisos.json";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { EstadoVerificacion } from './verificacion-profesional';
+import {hoyBogota} from './fechas';
 
 export type Rol = keyof typeof matriz;
 export interface Contexto { propio?: boolean; asignado?: boolean; equipo?: boolean; misma_organizacion?: boolean; reservado?: boolean; reserva_fuente?: boolean; revocado?: boolean; vence?: string }
-export function permite(rol: string, accion: string, c: Contexto, hoy = new Date().toISOString().slice(0,10)): boolean {
+export function permite(rol: string, accion: string, c: Contexto, hoy = hoyBogota()): boolean {
   if(c.revocado || c.reserva_fuente || (c.vence && c.vence < hoy)) return false;
   if(c.misma_organizacion === false && !['ciudadano','abogado_independiente'].includes(rol)) return false;
   if(c.reservado && !c.asignado && !['socio','jefe_juridico','director_legal','docente_supervisor'].includes(rol)) return false;
@@ -23,6 +24,16 @@ export const PERFILES = {
 export interface Registro { nombre:string; correo:string; perfil:keyof typeof PERFILES; organizacion?:string; ciudad?:string; participacion?:string; autoriza:boolean; rolOrganizacion?:Rol; tarjeta?:string; codigoDespacho?:string }
 export interface Cuenta { id:string; nombre:string; correo:string; rol:Rol; organizacion?:string; organizacionId?:string; autorizadoEn:string; verificacion?:EstadoVerificacion; ficticio?:boolean; tarjeta?:string; codigoDespacho?:string }
 export const ROLES_ORGANIZACION:Record<string,Rol[]>={firma:['socio','asociado','dependiente_judicial','auditor'],entidad_publica:['jefe_juridico','abogado_planta','contratista','auditor']};
+const ROLES_EQUIPO:Record<string,Rol[]>={
+  firma:[...ROLES_ORGANIZACION.firma,'administrador','practicante','cliente_invitado'],
+  entidad_publica:[...ROLES_ORGANIZACION.entidad_publica,'administrador_entidad','secretario_tecnico'],
+  empresa:['director_legal','abogado_interno','firma_externa','auditor','cliente_invitado'],
+  consultorio:['docente_supervisor','estudiante','auditor','cliente_invitado'],
+};
+export function rolesMiembros(cuenta:Cuenta):Rol[] {
+  const tipos:Record<string,string>={socio:'firma',jefe_juridico:'entidad_publica',director_legal:'empresa',docente_supervisor:'consultorio'};
+  return ROLES_EQUIPO[tipos[cuenta.rol]]??[];
+}
 export interface Miembro { id:string; correo:string; rol:Rol; suplente?:string; vence?:string; revocado?:boolean }
 export function validarRegistro(d: Registro): string[] {
   const errores: string[] = [];
@@ -95,7 +106,8 @@ export function cerrarSesion() {localStorage.removeItem(CLAVE_CUENTA);window.dis
 export function claveMiembros(cuenta:Cuenta):string { return `atalaya.demo.miembros.${cuenta.organizacionId}`; }
 export function guardarMiembros(cuenta:Cuenta, miembros:Miembro[]) {
   if(!cuenta.organizacionId || !permite(cuenta.rol,'administrar_miembros',{})) throw new Error('Su rol no permite administrar miembros.');
-  if(miembros.some(m=>!m.correo.endsWith('@example.com') || !(m.rol in matriz))) throw new Error('Revise el correo ficticio y el rol.');
+  const roles=rolesMiembros(cuenta);
+  if(miembros.some(m=>!m.correo.endsWith('@example.com') || !roles.includes(m.rol))) throw new Error('Revise el correo ficticio y el rol de la organización.');
   localStorage.setItem(claveMiembros(cuenta),JSON.stringify(miembros));window.dispatchEvent(new Event('atalaya-cuentas'));
 }
 export function registrarDemo(d:Registro,verificacion:EstadoVerificacion='pendiente'):Cuenta {

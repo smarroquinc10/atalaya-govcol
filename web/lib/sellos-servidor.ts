@@ -3,7 +3,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import type {ResultadoConsulta} from './cartera';
-const VERSION='nfc-v1';
+const VERSION='nfc-v2';
 function normalizar(v:unknown):unknown {
   if(typeof v==='string')return v.normalize('NFC').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').trim();
   if(Array.isArray(v))return v.map(normalizar);
@@ -20,7 +20,7 @@ export function crearRegistroSellos(archivo:string) {
     db.exec('BEGIN IMMEDIATE');
     try {
       const anterior=db.prepare('SELECT huella FROM sello WHERE proceso=? ORDER BY orden DESC LIMIT 1').get(hash(proceso));
-      const contenido=canonico({version:VERSION,datos});
+      const contenido=canonico({version:VERSION,proceso:hash(proceso),datos});
       const sello={anterior:anterior?String(anterior.huella):null,capturado,fuente,url,version:VERSION,contenido};
       const resultado={...sello,huella:hash(canonico(sello))};
       db.prepare('INSERT INTO sello(proceso,huella,datos) VALUES(?,?,?)').run(hash(proceso),resultado.huella,JSON.stringify(resultado));db.exec('COMMIT');return resultado;
@@ -30,18 +30,24 @@ export function crearRegistroSellos(archivo:string) {
   return {capturar,buscar,cerrar:()=>db.close()};
 }
 export function registroConfigurado() {
-  if(process.env.NODE_ENV==='production'&&!process.env.ATALAYA_SELLOS_DB)throw Error('Registro persistente de sellos no configurado');
+  if(avisoConfiguracionSellos())throw Error('Registro persistente de sellos no configurado');
   return crearRegistroSellos(process.env.ATALAYA_SELLOS_DB??resolve('.atalaya','sellos.sqlite'));
 }
-export function sellarColeccion<T>(datos:T[],contexto:(dato:T)=>{proceso:string;fuente:string;url:string},registro?:ReturnType<typeof crearRegistroSellos>):(T&{sello?:SelloCaptura})[] {
+export function avisoConfiguracionSellos():string|undefined {
+  return !process.env.ATALAYA_SELLOS_DB && process.env.NODE_ENV==='production'?'sin sello: almacenamiento no configurado':undefined;
+}
+export function avisoSinSello():string {
+  return avisoConfiguracionSellos()??'sin sello: almacenamiento no disponible';
+}
+export function sellarColeccion<T>(datos:T[],contexto:(dato:T)=>{proceso:string;fuente:string;url:string},registro?:ReturnType<typeof crearRegistroSellos>):(T&{sello?:SelloCaptura;avisoSello?:string})[] {
   let r:ReturnType<typeof crearRegistroSellos>;
-  try {r=registro??registroConfigurado();}catch{return datos.map(d=>({...d,sello:undefined}));}
+  try {r=registro??registroConfigurado();}catch{return datos.map(d=>({...d,sello:undefined,avisoSello:avisoSinSello()}));}
   try {return datos.map(d=>{const c=contexto(d);return {...d,sello:r.capturar(c.proceso,d,c.fuente,c.url)};});}
   finally {if(!registro)r.cerrar();}
 }
 export function sellarResultado<T extends ResultadoConsulta>(resultado:T):T {
   if(resultado.reservado||!resultado.actuaciones?.length)return resultado;
   let registro:ReturnType<typeof registroConfigurado>;
-  try {registro=registroConfigurado();}catch{return {...resultado,avisoSello:'No se pudo registrar el sello persistente de esta consulta'};}
+  try {registro=registroConfigurado();}catch{return {...resultado,avisoSello:avisoSinSello()};}
   try {return {...resultado,actuaciones:resultado.actuaciones.map(a=>({...a,sello:registro.capturar(resultado.radicado??'',a,resultado.fuente??'',a.documentosUrl??resultado.enlace??'',resultado.consultado)}))};}finally{registro.cerrar();}
 }

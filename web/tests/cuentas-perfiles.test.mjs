@@ -9,7 +9,8 @@ test('cada rol permite o bloquea cada ruta interna',()=>{
  const {puedeRuta}=require('../lib/acceso.ts');
  const rutas=['/consulta','/cartera','/bandeja','/registrar','/terminos','/agenda','/organizacion','/despacho','/mi-cuenta'];
  const casos={ciudadano:[1,1,0,0,0,0,0,0,1],abogado_independiente:[1,1,1,1,1,1,0,0,1],socio:[1,1,1,1,1,1,1,0,1],asociado:[1,1,1,1,1,1,0,0,1],jefe_juridico:[1,1,1,1,1,1,1,0,1],auditor:[1,1,1,0,0,1,0,0,1],despacho_judicial:[0,0,0,0,0,0,0,1,1]};
- for(const rol of ['administrador','director_legal','docente_supervisor','abogado_planta','contratista','abogado_interno','firma_externa','administrador_entidad']) casos[rol]=[1,1,1,1,1,1,0,0,1];
+ for(const rol of ['administrador','abogado_planta','contratista','abogado_interno','firma_externa','administrador_entidad']) casos[rol]=[1,1,1,1,1,1,0,0,1];
+ for(const rol of ['director_legal','docente_supervisor']) casos[rol]=[1,1,1,1,1,1,1,0,1];
  for(const rol of ['practicante','secretario_tecnico','cliente_invitado','dependiente_judicial','estudiante']) casos[rol]=[1,1,1,0,0,1,0,0,1];
  assert.deepEqual(Object.keys(casos).sort(),Object.keys(require('../data/permisos.json')).sort());
  for(const [rol,valores] of Object.entries(casos)) rutas.forEach((ruta,i)=>assert.equal(puedeRuta(rol,ruta),!!valores[i],`${rol} ${ruta}`));

@@ -15,7 +15,7 @@ const reglas:Record<string,(rol:string)=>boolean>={
   '/registrar':r=>tienePermiso(r,'cargar_procesos'),
   '/terminos':r=>tienePermiso(r,'revisar'),
   '/agenda':r=>r!=='ciudadano' && tienePermiso(r,'ver'),
-  '/organizacion':r=>['socio','jefe_juridico'].includes(r),
+  '/organizacion':r=>['socio','jefe_juridico','director_legal','docente_supervisor'].includes(r),
   '/despacho':r=>r==='despacho_judicial',
   '/mi-cuenta':()=>true,
 };
