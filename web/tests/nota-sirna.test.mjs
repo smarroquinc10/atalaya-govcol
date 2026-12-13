@@ -13,7 +13,7 @@ const React=require('react');const {renderToStaticMarkup}=require('react-dom/ser
 
 test('semáforo de ficha: tres luces, radicado real y días por confirmar sin inventar un cómputo',()=>{
  const {SemaforoProceso}=require('../components/SemaforoPlazo.tsx');
- const html=renderToStaticMarkup(React.createElement(SemaforoProceso,{proceso:{radicado:'17001310300520200000100',datos:{alias:'Proceso consultado'},novedades:[]},hoy:'2026-12-13'}));
+ const html=renderToStaticMarkup(React.createElement(SemaforoProceso,{proceso:{radicado:'17001310300520200000100',datos:{alias:'Proceso consultado'},novedades:[]},hoy:'2026-12-13'})); // FICTICIO
  assert.match(html,/Días por confirmar/);
  assert.match(html,/Proceso consultado/);
  assert.equal((html.match(/class="plazo-luz /g)??[]).length,3);
