@@ -43,10 +43,12 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
   useEffect(() => {
     const clave=claveCartera()+'.cola';
     const restaurar=setTimeout(()=>{try{const c=JSON.parse(localStorage.getItem(clave)??'null');if(c?.filas)setFilas(c.filas);}catch{setMensaje('No se pudo restaurar la cola local.');}},0);
+    let sinCola=false;
     async function refrescar() {
+      if(sinCola)return;
       try {
         const c=JSON.parse(localStorage.getItem(clave)??'null');if(!c?.token)return;
-        const r=await fetch('/api/consulta/cola',{headers:{'x-cola-token':c.token}});if(!r.ok)return;
+        const r=await fetch('/api/consulta/cola',{headers:{'x-cola-token':c.token}});if(r.status===503||r.status===404){sinCola=true;return;}if(!r.ok)return;
         const d=await r.json();const nuevas:Record<string,ResultadoConsulta>={};
         const actuales=new Set(c.filas.map((f:FilaCarga)=>f.radicado));
         for(const t of d.trabajos??[]) if(actuales.has(t.radicado))nuevas[t.radicado]=t.resultado??{ok:false,pendiente:true,mensaje:t.estado==='consultando'?'Consultando la Rama Judicial, puede tardar hasta un minuto':'En cola'};
@@ -66,7 +68,7 @@ export function CargaMasiva({ limite = 20 }: { limite?: number }) {
       const token=anterior?.token??crypto.randomUUID();
       localStorage.setItem(clave,JSON.stringify({token,filas}));
       const r=await fetch('/api/consulta/cola',{method:'POST',headers:{'Content-Type':'application/json','x-cola-token':token},body:JSON.stringify({radicados:validas.map(f=>f.radicado)})});
-      if(r.status===503||r.status===404){ await consultarDirecto(); return; }
+      if(r.status===503||r.status===404){ localStorage.setItem(clave,JSON.stringify({filas})); await consultarDirecto(); return; }
       const d=await r.json();if(!r.ok)throw Error(d.mensaje);
       setMensaje('Procesos guardados. Se consultan hasta 20; los demás quedan En cola. La cola conserva el progreso. Su continuación con el navegador cerrado requiere el trabajador del servidor en ejecución.');
     }catch(e){setMensaje(mensajeError(e));}finally{bloqueo.current=false;setOcupado(false);}

@@ -13,11 +13,14 @@ export function servicioConfigurado() {
 }
 
 // Cupo en memoria de la instancia: respaldo para la demostración cuando no hay base persistente.
+// Limitación conocida: cada instancia lleva su propio conteo; con la base persistente (ATALAYA_CUPO_DB) el conteo es único.
+// Límites acordados para la demostración: 20 por IP y 150 por día.
 const memoria = new Map<string, number>();
 function reservarEnMemoria(ip: string, n: number): boolean {
+  if (!Number.isSafeInteger(n) || n < 1) return false;
   const dia = new Date().toISOString().slice(0, 10);
   const limiteDia = limiteConfigurado(process.env.ATALAYA_LIMITE_DIA, 150);
-  const limiteIp = limiteConfigurado(process.env.ATALAYA_LIMITE_IP, 40);
+  const limiteIp = limiteConfigurado(process.env.ATALAYA_LIMITE_IP, 20);
   for (const k of memoria.keys()) if (!k.startsWith(dia)) memoria.delete(k);
   const kDia = `${dia}|total`, kIp = `${dia}|${ip}`;
   const total = memoria.get(kDia) ?? 0, propio = memoria.get(kIp) ?? 0;
