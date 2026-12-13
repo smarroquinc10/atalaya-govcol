@@ -1,4 +1,5 @@
-import semilla from '../data/semilla.json';
+import * as datosSemilla from '../data/semilla.json';
+const semilla = ((datosSemilla as unknown as { default?: typeof datosSemilla }).default ?? datosSemilla);
 import { activarCuenta, cuentasLocales, cuentaDemo, type Cuenta } from './cuentas';
 import { buscarCuenta, rutaInicial } from './acceso';
 import { claveCartera, novedadesResultado } from './cartera';

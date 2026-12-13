@@ -64,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={<div className="h-14" aria-label="Cargando navegación" />}><Navegacion /></Suspense>
         <main id="contenido" className="flex-1">
           <PrimerRecorrido />
-          <SesionCuenta>{children}</SesionCuenta>
+          <Suspense fallback={children}><SesionCuenta>{children}</SesionCuenta></Suspense>
         </main>
         <Pie />
         <BarraAccesibilidad />
