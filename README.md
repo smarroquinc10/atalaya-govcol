@@ -27,7 +27,8 @@ Atalaya GovCol es un prototipo de punto de consulta que reúne, para cada usuari
 |---|---|
 | Reto | Rama Judicial de Colombia, GovTech Hackathon 2026 |
 | Equipo responsable | Equipo Atalaya GovCol |
-| Naturaleza | Prototipo con datos ficticios; ningún radicado, nombre ni correo reales entran al repositorio |
+| Dirección del proyecto | Sergio Marroquín Cabrera ([@smarroquinc10](https://github.com/smarroquinc10)), líder del proyecto, producto y orquestación del desarrollo |
+| Naturaleza | Prototipo que consulta en vivo procesos públicos reales de la Rama Judicial; no guarda cédulas, correos personales ni datos reservados |
 | Para quién | Abogados litigantes y firmas, entidades públicas, ciudadanos en causa propia y demás intervinientes |
 | Diseño | [@camilaperdomog](https://github.com/camilaperdomog), responsable de `docs/diseno` |
 | Ingeniería | [@Manusaa0710](https://github.com/Manusaa0710), responsable de la arquitectura, `src` y `alembic` |
@@ -171,6 +172,7 @@ Cada cambio se propone en una rama y se integra mediante *pull request*. El arch
 
 | Área | Responsable |
 |---|---|
+| Dirección del proyecto y producto | Sergio Marroquín Cabrera ([@smarroquinc10](https://github.com/smarroquinc10)) |
 | `docs/diseno` | [@camilaperdomog](https://github.com/camilaperdomog) |
 | Arquitectura, `src`, `alembic` | [@Manusaa0710](https://github.com/Manusaa0710) |
 
