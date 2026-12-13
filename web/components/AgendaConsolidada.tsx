@@ -1,4 +1,5 @@
 "use client";
+import {despachoVigente} from '@/lib/resumen';
 import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import Link from 'next/link';
 import {SEMAFORO, type EstadoTermino} from '@/lib/terminos';
@@ -21,10 +22,6 @@ function diasSemana(fecha:string) {
  const inicio = new Date(fecha+'T12:00:00Z');
  inicio.setUTCDate(inicio.getUTCDate()-(inicio.getUTCDay()+6)%7);
  return Array.from({length:7}, (_,i)=> {const d=new Date(inicio);d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10);});
-}
-function tipoEvento(e:Evento) {
- if(/estado/i.test(e.titulo)) return 'estados';
- return e.esVencimiento || !e.inicio ? 'terminos' : 'audiencias';
 }
 function preferenciaGuardada():Vista {
  try {return localStorage.getItem(CLAVE)==='semana'?'semana':'lista';} catch {return 'lista';}
@@ -58,27 +55,27 @@ export function TarjetaAgenda({e,semana,hoy,despacho,anotacion}:{e:Evento;semana
  const radicado=formatoRadicado(e.radicado).replaceAll('-', ' ');
  const consulta=e.consultado&&Number.isFinite(Date.parse(e.consultado))?fechaHora24(e.consultado):'Sin fecha de consulta';
  return <article className="agenda-tarjeta" aria-label={`${e.titulo} · ${diaVisible(e.fecha)} · ${e.esVencimiento?SEMAFORO[u.tono].texto:u.texto}`}>
-  {!semana&&<p className="agenda-hora">{e.inicio?.includes('T')?hora24(e.inicio):'Todo el día'}</p>}
+  <p className="agenda-hora">{e.inicio?.includes('T')?hora24(e.inicio):e.esVencimiento?'Todo el día':'Hora no informada'}</p>
   <div className="agenda-contenido"><h3>{e.titulo}</h3>
    {!semana&&anotacion&&<p className="agenda-literal" aria-label="Texto del despacho">{anotacion}</p>}
-   <p className="agenda-radicado" aria-label={'Radicado '+radicado} title={radicado}>{semana?`${e.radicado.slice(0,5)} … ${e.radicado.slice(-7)}`:radicado}</p>
-   {!semana&&<p className="agenda-despacho">{despacho}</p>}
+   <p className="agenda-radicado" aria-label={'Radicado '+radicado} title={radicado}>{semana?`${e.radicado.slice(12,16)}-${e.radicado.slice(16,21)} · ${e.radicado.slice(-2)}`:radicado}</p>
+   <p className="agenda-despacho">{despacho}</p>
   </div>
   <div className="agenda-acciones">{e.esVencimiento?<SemaforoPlazo tono={u.tono} compacto/>:<span className="agenda-estado" title={u.texto}>{u.forma} {u.color==='rojo'?'Pasada o hoy':u.color==='ambar'?'Próxima':'Lejana'}</span>}
    <Link href={e.href} className="agenda-enlace" aria-label={'Ver proceso '+radicado}>Ver proceso</Link>
   </div>
-  {!semana&&<p className="agenda-fuente" title={`Fuente: ${e.fuente} · Consulta: ${consulta}`}>Fuente: {e.fuente} · Consulta: {consulta}</p>}
+  <p className="agenda-fuente" title={`Fuente: ${e.fuente} · Consulta: ${consulta}`}>Fuente: {e.fuente} · Consulta: {consulta}</p>
  </article>;
 }
 export function AgendaConsolidada() {
  const {procesos,error}=useCartera();const cuenta=useCuenta();const hoy=hoyBogota();
  const [fecha,setFecha]=useState(hoy);const [tipo,setTipo]=useState('');const [tono,setTono]=useState('');
- const propios=cuenta?.rol==='despacho_judicial'?procesos.filter(p=>p.radicado.startsWith(cuenta.codigoDespacho??'sin-codigo')):procesos;
+ const propios=cuenta?.rol==='despacho_judicial'?procesos.filter(p=>!!cuenta.codigoDespacho&&despachoVigente(p)===cuenta.codigoDespacho):procesos;
  const eventos=eventosProcesos(propios);const dias=diasSemana(fecha);
- const periodo=eventos.filter(e=>dias.includes(e.fecha)&&(!tipo||tipoEvento(e)===tipo));
- const visibles=periodo.filter(e=>!tono||urgenciaFecha(e.fecha,hoy).tono===tono);
- const fuera=eventos.filter(e=>!dias.includes(e.fecha)&&(!tipo||tipoEvento(e)===tipo)&&(!tono||urgenciaFecha(e.fecha,hoy).tono===tono)).sort((a,b)=>a.fecha.localeCompare(b.fecha));
- const proxima=fuera.find(e=>e.fecha>dias[6])??fuera[0];
+ const periodo=eventos.filter(e=>dias.includes(e.fecha)&&(!tipo||e.categoria===tipo));
+ const visibles=periodo.filter(e=>!tono||(e.esVencimiento&&urgenciaFecha(e.fecha,hoy).tono===tono));
+ const fuera=eventos.filter(e=>!dias.includes(e.fecha)&&(!tipo||e.categoria===tipo)&&(!tono||(e.esVencimiento&&urgenciaFecha(e.fecha,hoy).tono===tono))).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+ const proxima=fuera.find(e=>e.fecha>dias[6])??fuera.at(-1);
  const grupos=dias.map(dia=>({dia,eventos:visibles.filter(e=>e.fecha===dia).sort((a,b)=>(a.inicio??a.fecha).localeCompare(b.inicio??b.fecha))}));
  const minimo=grupos.reduce((s,g)=>s+(g.eventos.length?12.5:5),0)+3;
  const {contenedor,elegida,elegir,vista,adaptada}=useVistaAgenda(Math.max(48,minimo));
@@ -92,12 +89,12 @@ export function AgendaConsolidada() {
    <div role="group" aria-label="Semana de agenda"><button onClick={()=>mover(-1)}>Semana anterior</button><button onClick={()=>setFecha(hoy)}>Hoy</button><button onClick={()=>mover(1)}>Semana siguiente</button></div>
    <label>Fecha<input type="date" value={fecha} onChange={e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value))setFecha(e.target.value);}}/></label>
    <label>Tipo<select value={tipo} onChange={e=>setTipo(e.target.value)}><option value="">Todos</option><option value="audiencias">Audiencias</option><option value="estados">Estados</option><option value="terminos">Términos</option></select></label>
-   <label>Semáforo<select value={tono} onChange={e=>setTono(e.target.value)}><option value="">Todos</option>{TONOS.map(t=><option key={t} value={t}>{SEMAFORO[t].forma} {SEMAFORO[t].texto}</option>)}</select></label>
+   <label>Semáforo de vencimientos<select value={tono} onChange={e=>setTono(e.target.value)}><option value="">Todos</option>{TONOS.map(t=><option key={t} value={t}>{SEMAFORO[t].forma} {SEMAFORO[t].texto}</option>)}</select></label>
   </div>
   <p className="agenda-periodo">{diaVisible(dias[0])} — {diaVisible(dias[6])} de {dias[6].slice(0,4)}</p>
-  <ul className="agenda-conteos" aria-label="Eventos por estado">{TONOS.map(t=><li key={t}>{SEMAFORO[t].forma} {SEMAFORO[t].texto}: {periodo.filter(e=>urgenciaFecha(e.fecha,hoy).tono===t).length}</li>)}</ul>
-  <p role="status">{adaptada?'Vista en lista por el tamaño de la pantalla':`${visibles.length} eventos en esta semana`}</p>
-  {fuera.length>0&&<p>{fuera.length} eventos en otras semanas con los filtros elegidos. <button onClick={()=>setFecha(proxima.fecha)}>Ir a la próxima fecha con eventos</button></p>}
+  <ul className="agenda-conteos" aria-label="Vencimientos por estado">{TONOS.map(t=><li key={t}>{SEMAFORO[t].forma} {SEMAFORO[t].texto}: {periodo.filter(e=>e.esVencimiento&&urgenciaFecha(e.fecha,hoy).tono===t).length}</li>)}</ul>
+  <p role="status">{`${adaptada?'Vista en lista por el tamaño de la pantalla. ':''}${visibles.length} ${visibles.length===1?'evento':'eventos'} en esta semana`}</p>
+  {proxima&&<p>{fuera.length} eventos en otras semanas con los filtros elegidos. <button onClick={()=>setFecha(proxima.fecha)}>{proxima.fecha>dias[6]?'Ir a la próxima fecha con eventos':'Ir a la fecha anterior con eventos'}</button></p>}
   {!eventos.length&&<p>No hay fechas publicadas en las actuaciones consultadas. Esto no significa que no haya audiencias programadas. Registre procesos y consulte sus actuaciones.</p>}
   {!visibles.length&&eventos.length>0&&<p>No hay eventos en esta semana con los filtros elegidos.</p>}
   <div className={`agenda-dias agenda-${vista}`} data-vista={vista} style={vista==='semana'?{gridTemplateColumns:grupos.map(g=>g.eventos.length?'minmax(12.5rem, 1fr)':'minmax(5rem, .3fr)').join(' ')}:undefined}>

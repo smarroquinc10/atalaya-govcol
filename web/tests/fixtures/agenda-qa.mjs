@@ -10,7 +10,7 @@ const e={id:'prueba',radicado:'00000310300020269000100',fecha:'2026-12-02',titul
 const {AgendaConsolidada}=load('components/AgendaConsolidada.tsx',{
  '@/lib/terminos':{SEMAFORO:{vencido:{forma:'■',texto:'Vencido'}}},'./SemaforoPlazo':{SemaforoPlazo:()=>React.createElement('span',null,'■ Vencido')},
  '@/lib/formato':load('lib/formato.ts'),'next/link':{default:({children,...props})=>React.createElement('a',props,children)},
- '@/lib/cartera':{},'@/lib/integrar-audiencias':{},'./CarteraLocal':{useCartera:()=>({procesos:[{radicado:e.radicado,resultado:{despacho:'Juzgado de prueba — FICTICIO'}}]})},
+ '@/lib/resumen':{despachoVigente:()=>null},'@/lib/cartera':{},'@/lib/integrar-audiencias':{},'./CarteraLocal':{useCartera:()=>({procesos:[{radicado:e.radicado,resultado:{despacho:'Juzgado de prueba — FICTICIO'}}]})},
  './SesionCuenta':{useCuenta:()=>null},'@/lib/fechas':{hoyBogota:()=> '2026-12-02'},
  '@/lib/vistas-proceso':{eventosProcesos:()=>[e],urgenciaFecha:()=>({tono:'vencido',color:'rojo',forma:'■',texto:'Pasada o hoy'})},
  './AudienciasConsulta':{AudienciasConsulta:()=>null},

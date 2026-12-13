@@ -15,7 +15,7 @@ function preparar(eventos=[evento]) {
  const deps={react,
  '@/lib/terminos':{SEMAFORO:{verde:{texto:'A tiempo',forma:'●'}}},'./SemaforoPlazo':{SemaforoPlazo:()=>null},
  '@/lib/formato':cargar('lib/formato.ts'),'next/link':{default:'a'},
- '@/lib/cartera':{},'@/lib/integrar-audiencias':{},'./CarteraLocal':{useCartera:()=>({procesos:[]})},
+ '@/lib/resumen':{despachoVigente:()=>null},'@/lib/cartera':{},'@/lib/integrar-audiencias':{},'./CarteraLocal':{useCartera:()=>({procesos:[]})},
  './SesionCuenta':{useCuenta:()=>null},'@/lib/fechas':{hoyBogota:()=> '2026-12-02'},
  '@/lib/vistas-proceso':{eventosProcesos:()=>eventos,urgenciaFecha:()=>({tono:'verde',forma:'●',texto:'Fecha publicada lejana',color:'verde'})},
  './AudienciasConsulta':{AudienciasConsulta:()=>null}};
@@ -38,7 +38,7 @@ test('Semana pasa a Lista al reducir espacio y recupera la elección guardada al
  assert.equal(h.almacen.get('atalaya.agenda.vista'),'semana');
  h.resize(1280);tree=h.render();assert.ok(tree.some(n=>n.props?.['data-vista']==='semana'));
  h.resize(320);tree=h.render();assert.ok(tree.some(n=>n.props?.['data-vista']==='lista'));
- assert.ok(tree.some(n=>n.props?.role==='status'&&n.props.children==='Vista en lista por el tamaño de la pantalla'));
+ assert.ok(tree.some(n=>n.props?.role==='status'&&String(n.props.children).startsWith('Vista en lista por el tamaño de la pantalla')));
  h.resize(1280);tree=h.render();assert.ok(tree.some(n=>n.props?.['data-vista']==='semana'));
  tree.find(n=>n.type==='button'&&n.props.children==='Lista').props.onClick();
  h.resize(1600);assert.ok(h.render().some(n=>n.props?.['data-vista']==='lista'));
@@ -54,7 +54,7 @@ test('tarjeta conserva radicado completo agrupado, hora, despacho y enlace corto
  assert.equal(tree.find(n=>n.props?.className==='agenda-radicado').props.children,'00000 31 03 000 2026 90001 00'); // FICTICIO
  assert.equal(tree.find(n=>n.props?.className==='agenda-literal').props.children,'Se fija fecha para la audiencia inicial.');
  assert.equal(tree.find(n=>n.props?.className==='agenda-enlace').props.children,'Ver proceso');
- assert.equal(tree.find(n=>n.props?.className==='agenda-hora').props.children,'Todo el día');
+ assert.equal(tree.find(n=>n.props?.className==='agenda-hora').props.children,'Hora no informada');
  assert.ok(!tree.some(n=>n.type==='p'&&JSON.stringify(n.props.children).includes('miércoles')));
  const css=fs.readFileSync('components/agenda.css','utf8');
  assert.match(css,/\.agenda-radicado\s*\{[^}]*white-space:nowrap/);
@@ -67,3 +67,25 @@ test('tarjeta conserva radicado completo agrupado, hora, despacho y enlace corto
   assert.ok(boton);boton.props.onClick();tree=h.render();
   assert.ok(tree.some(n=>n.props?.e?.fecha==='2026-12-23'));
  });
+test('final: tarjetas semanales muestran hora, fuente y año; la fecha sola no afirma duración',()=>{
+ const h=preparar();const e={...evento,inicio:'2026-12-02T15:00:00Z',consultado:'2026-12-01T12:00:00Z'};
+ const tree=nodos(h.mod.TarjetaAgenda({e,semana:true,hoy:'2026-12-02',despacho:'Despacho'}));
+ assert.equal(tree.find(n=>n.props?.className==='agenda-hora')?.props.children,'10:00');
+ assert.ok(tree.some(n=>n.props?.className==='agenda-fuente'));
+ assert.match(tree.find(n=>n.props?.className==='agenda-radicado').props.children,/2026-90001/);
+ assert.equal(nodos(h.mod.TarjetaAgenda({e:evento,semana:false,hoy:'2026-12-02',despacho:'Despacho'})).find(n=>n.props?.className==='agenda-hora').props.children,'Hora no informada');
+});
+test('final: agenda filtra por categoría estructurada y semáforo solo para vencimientos',()=>{
+ const h=preparar([{...evento,titulo:'Audiencia ante el Consejo de Estado',categoria:'audiencias',esVencimiento:false}]);
+ let tree=h.render();tree.find(n=>n.type==='select'&&n.props.children.some(c=>c.props?.value==='audiencias')).props.onChange({target:{value:'audiencias'}});
+ tree=h.render();assert.ok(tree.some(n=>n.type===h.mod.TarjetaAgenda));
+ const semaforo=tree.find(n=>n.type==='select'&&n.props.children.some(c=>c.props?.value==='')); // El segundo selector tiene los tonos.
+ assert.ok(semaforo);
+ tree.filter(n=>n.type==='select').at(-1).props.onChange({target:{value:'verde'}});
+ assert.ok(!h.render().some(n=>n.type===h.mod.TarjetaAgenda));
+});
+test('final: navegación anterior toma la fecha más cercana y conserva conteo singular',()=>{
+ const h=preparar([{...evento,fecha:'2026-10-01'},{...evento,id:'b',fecha:'2026-11-26'}]);let tree=h.render();
+ const boton=tree.find(n=>n.type==='button'&&n.props.children==='Ir a la fecha anterior con eventos');assert.ok(boton);boton.props.onClick();
+ tree=h.render();assert.ok(tree.some(n=>n.props?.role==='status'&&JSON.stringify(n.props.children).includes('1 evento en esta semana')));
+});

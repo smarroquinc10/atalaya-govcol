@@ -111,11 +111,13 @@ test('Abogado y Juzgado comparten plazos, lenguaje y fuentes; sin filtros de jer
  const cartera=require('../components/CarteraLocal.tsx');const sesion=require('../components/SesionCuenta.tsx');
  const useCartera=cartera.useCartera, useCuenta=sesion.useCuenta;
  const {TableroProfesional}=require('../components/TableroProfesional.tsx');
- const proceso=p('11001310301220259045600');proceso.resultado.fuente='CPNU';proceso.resultado.consultado='2026-12-13T01:20:44Z';
+ const proceso=p('00000310300020269000100'); // FICTICIO
+ proceso.resultado.codigoDespacho='000003103000'; // FICTICIO
+ proceso.resultado.fuente='CPNU';proceso.resultado.consultado='2026-12-13T01:20:44Z';
  try {
    cartera.useCartera=()=>({procesos:[proceso],error:''});
    for(const rol of ['abogado','despacho_judicial']) {
-     sesion.useCuenta=()=>({rol,codigoDespacho:'110013103012'});
+     sesion.useCuenta=()=>({rol,codigoDespacho:'000003103000'});
      const html=render(React.createElement(TableroProfesional));
      for(const texto of ['Vencidos · 0','Vence pronto o Atención · 0','A tiempo · 0','Sin confirmar · 1','Buscar por radicado, parte o juzgado','12 de diciembre de 2026','Correo, SGDE y SIUGJ: no se consultan automáticamente']) assert.ok(html.includes(texto),texto);
      assert.doesNotMatch(html,/type="checkbox"|Sin consulta exitosa registrada|Sin hora de consulta|Activo requiere|2026-12-13T|8 fases/);

@@ -445,7 +445,7 @@ footer .enlace-tactil { color: var(--color-noche-texto, #fff); }
 .nota-sirna {margin:auto;width:min(28rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow-y:auto;}
 
 /* Mis procesos y Despacho: lectura y controles para uso táctil. */
-.tablero-profesional { font-size: 16px; line-height: 1.6; color: #202b36; }
+.tablero-profesional { overflow-wrap: anywhere; font-size: 16px; line-height: 1.6; color: #202b36; }
 .tablero-profesional .text-meta, .tablero-profesional .fases-resumen { font-size: 16px; }
 .tablero-profesional button, .tablero-profesional .acciones-proceso a, .tablero-profesional summary { min-height: 48px; padding: 10px 14px; cursor: pointer; }
 .tablero-profesional button, .tablero-profesional .acciones-proceso a { border: 1px solid #687586; border-radius: 4px; text-align: left; }
@@ -504,7 +504,7 @@ footer ul { padding-left: 0; list-style: none; }
  .barra-accesibilidad .ayuda-barra { right: auto; left: 0; top: 100%; }
 }
 @media (pointer: coarse) { .atajos-teclado { display: none; } }
-.cabecera-fila { position: relative; }
+.cabecera-fila { position: relative; flex-wrap: wrap; }
 .busqueda-global { position: relative; flex: 0 1 19rem; min-width: 13rem; }
 .busqueda-desplegar { display: none; }
 .busqueda-form { display: flex; }

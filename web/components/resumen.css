@@ -1,4 +1,4 @@
-.resumen-panel { container-type: inline-size; margin-block: 1.5rem; }
+.resumen-panel { container-type: inline-size; overflow-wrap: anywhere; margin-block: 1.5rem; }
 .resumen-composicion, .resumen-graficos { display: grid; gap: 1.25rem; align-items: start; }
 .resumen-tarjeta { background: var(--hoja); border-top: 3px solid var(--marca-noche); padding: 1.5rem; min-width: 0; }
 .resumen-tarjeta h2, .resumen-tarjeta h3 { font-family: var(--font-display); font-weight: 600; margin-bottom: 1rem; font-size: 1.35rem; }
@@ -8,7 +8,7 @@
 .resumen-fuentes { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 1.25fr); gap: 1rem; align-items: center; }
 .resumen-fuentes li { display: grid; grid-template-columns: 1rem 1fr auto; gap: .65rem; align-items: center; margin-block: .8rem; overflow-wrap: anywhere; }
 .resumen-cuadro { width: 1rem; height: 1rem; border-radius: 3px; }
-.resumen-prioridades ol { display: grid; gap: 1rem; list-style: none; padding: 0; }
+.resumen-prioridades ol { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; list-style: none; padding: 0; }
 .resumen-prioridades li { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; border: 1px solid var(--filete); padding: 1rem; border-radius: 5px; }
 .resumen-prioridades li[data-primero=true] { border: 2px solid var(--atencion-grafico); margin-top: .75rem; padding-top: 1.75rem; }
 .resumen-primero { position: absolute; right: .5rem; top: -1rem; background: var(--marca-ambar); color: var(--marca-noche); border-radius: 2rem; padding: .2rem .75rem; font-weight: 600; }
@@ -36,3 +36,9 @@
   .resumen-fuentes { grid-template-columns: 1fr; }
   .resumen-fuentes svg { max-width: 12rem; margin-inline: auto; }
 }
+
+.resumen-barras { list-style:none; padding:0; }
+.resumen-barras li { margin-block:1rem; }
+.resumen-barras li > div:first-child { display:flex; justify-content:space-between; gap:1rem; overflow-wrap:anywhere; }
+.resumen-barra { height:1.25rem; margin-top:.25rem; }
+.resumen-barra span { display:block; height:100%; background:var(--marca-noche); border-radius:2px; }

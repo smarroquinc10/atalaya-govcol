@@ -1,11 +1,12 @@
+import {esFuenteSamai} from './fuentes';
 import type {ActuacionConsulta} from './cartera';
 import {oficial} from './seguridad-consulta';
 
 export interface DocumentoPublicado {nombre:string;url:string;fecha?:string|null;sello?:ActuacionConsulta['sello'];avisoSello?:string}
-export interface EstadoPublicado {url:string;titulo:string;numero?:string;fechaEstado?:string|null;fechaPublicacion?:string|null;nota?:string;sello?:ActuacionConsulta['sello'];documentos:DocumentoPublicado[]}
-export interface RespuestaDocumental {estados?:EstadoPublicado[];documentos?:DocumentoPublicado[];mensaje?:string;parcial?:boolean;avisoSello?:string}
+export interface EstadoPublicado {url:string;titulo:string;numero?:string;avisoSello?:string;fechaEstado?:string|null;fechaPublicacion?:string|null;nota?:string;sello?:ActuacionConsulta['sello'];documentos:DocumentoPublicado[]}
+export interface RespuestaDocumental {consultado?:string;estados?:EstadoPublicado[];documentos?:DocumentoPublicado[];mensaje?:string;parcial?:boolean;avisoSello?:string}
 export interface PedidoDocumental {radicado:string;despacho:string;fechas:string[];url?:string}
-export const esEstado=(a:ActuacionConsulta)=>/estado|edicto|traslado/i.test(a.tipo??'');
+export const esEstado=(a:ActuacionConsulta)=>/fijaci[oó]n(?: en| de)? estado/i.test(a.tipo??'');
 function fechasDocumentales(a:ActuacionConsulta) {
  return [...new Set([a.fecha,a.fechaEvento].filter((f):f is string=>!!f).map(f=>f.slice(0,10)))];
 }
@@ -13,7 +14,7 @@ export function despachoDocumental(codigo:string|null|undefined) {
  return /^\d{12}$/.test(codigo??'')?codigo!:'';
 }
 export function pedidoDocumental(a:ActuacionConsulta,radicado:string,fuente=''):PedidoDocumental|null {
- const samai=/samai|consejo de estado/i.test(a.fuente??fuente);
+ const samai=esFuenteSamai(a.fuente??fuente);
  const despacho=despachoDocumental(a.codigoDespacho);
  if(samai)return a.documentosUrl?{radicado,despacho,fechas:[],url:a.documentosUrl}:null;
  const fechas=fechasDocumentales(a);
@@ -35,47 +36,65 @@ function validarRespuesta(valor:unknown):RespuestaDocumental {
  } else if(!r.documentos||!documentos(r.documentos))throw Error('No se pudo leer el listado oficial.');
  return r;
 }
-function leerCache(almacen:()=>Almacen|undefined,clave:string) {
- try {const texto=almacen()?.getItem(clave);const datos=texto?validarRespuesta(JSON.parse(texto)):undefined;return datos?.parcial?undefined:datos;}catch{return undefined;}
+export const VIGENCIA_DOCUMENTOS=15*60*1000;
+type EntradaCache={datos:RespuestaDocumental;guardado:number};
+function vigente(entrada:EntradaCache|undefined,ahora:number) {
+ return entrada && ahora>=entrada.guardado && ahora-entrada.guardado<VIGENCIA_DOCUMENTOS;
 }
-export function crearConsultaDocumental(fetcher:typeof fetch=fetch,almacen:()=>Almacen|undefined=()=>undefined) {
+function leerCache(almacen:()=>Almacen|undefined,clave:string,ahora:number) {
+ try {
+  const texto=almacen()?.getItem(clave);const entrada:EntradaCache|undefined=texto?JSON.parse(texto):undefined;
+  if(!vigente(entrada,ahora))return undefined;
+  const datos=validarRespuesta(entrada!.datos);return datos.parcial?undefined:entrada;
+ }catch{return undefined;}
+}
+export function crearConsultaDocumental(fetcher:typeof fetch=fetch,almacen:()=>Almacen|undefined=()=>undefined,reloj=Date.now) {
  let cola:Promise<unknown>=Promise.resolve();let cupoHasta=0;
  const pendientes=new Map<string,Promise<RespuestaDocumental>>();
- return (ruta:string,cuerpo:Record<string,string>):Promise<RespuestaDocumental>=>{
-  const clave='atalaya.documentos.v1.'+(ruta.endsWith('publicaciones')?`${cuerpo.despacho}:${cuerpo.fecha}`:`${cuerpo.radicado}:${cuerpo.url}`);
+ const memoria=new Map<string,EntradaCache>();
+ return (ruta:string,cuerpo:Record<string,string>,actualizar=false):Promise<RespuestaDocumental>=>{
+  const clave='atalaya.documentos.v2.'+JSON.stringify([ruta,cuerpo.radicado,cuerpo.despacho,cuerpo.fecha,cuerpo.url]);
   const previa=pendientes.get(clave);if(previa)return previa;
   const tarea=cola.catch(()=>{}).then(async()=>{
-   const cache=leerCache(almacen,clave);if(cache)return cache;
-   if(Date.now()<cupoHasta)throw Error('Se alcanzó el cupo de consultas. Puede abrir la fuente oficial.');
+   const cache=memoria.get(clave)??leerCache(almacen,clave,reloj());
+   if(!actualizar&&vigente(cache,reloj()))return cache!.datos;
+   if(reloj()<cupoHasta)throw Error('Se alcanzó el cupo de consultas. Puede abrir la fuente oficial.');
    const r=await fetcher(ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo),signal:AbortSignal.timeout(60000)}).catch(()=>{throw Error('El portal no respondió. Puede consultar los documentos en la fuente oficial.');});
-   if(r.status===429){cupoHasta=Date.now()+60000;throw Error('Se alcanzó el cupo de consultas. Puede abrir la fuente oficial.');}
+   if(r.status===429){cupoHasta=reloj()+60000;throw Error('Se alcanzó el cupo de consultas. Puede abrir la fuente oficial.');}
    if(!r.ok)throw Error('El portal no respondió. Puede consultar los documentos en la fuente oficial.');
-   const datos=validarRespuesta(await r.json().catch(()=>null));
+   const datos={...validarRespuesta(await r.json().catch(()=>null)),consultado:new Date(reloj()).toISOString()};
+   const entrada={datos,guardado:reloj()};
    // Solo metadatos y enlaces públicos; nunca se descargan los archivos.
-   try{if(!datos.parcial)almacen()?.setItem(clave,JSON.stringify(datos));}catch{/* La consulta funciona sin almacenamiento. */}
+   if(!datos.parcial&&((datos.estados?.length??0)+(datos.documentos?.length??0)>0)) {
+    memoria.set(clave,entrada);
+    try{almacen()?.setItem(clave,JSON.stringify(entrada));}catch{/* La consulta funciona sin almacenamiento. */}
+   } else {
+    memoria.delete(clave);
+    try{almacen()?.setItem(clave,'null');}catch{/* Sin almacenamiento. */}
+   }
    return datos;
   });
   pendientes.set(clave,tarea);cola=tarea;
-  void tarea.then(datos=>{if(datos.parcial)pendientes.delete(clave);},()=>pendientes.delete(clave));
+  void tarea.then(()=>pendientes.delete(clave),()=>pendientes.delete(clave));
   return tarea;
  };
 }
 export const consultaDocumental=crearConsultaDocumental((...args)=>fetch(...args),()=>typeof sessionStorage==='undefined'?undefined:sessionStorage);
-export interface VistaDocumental {ocupado:boolean;datos:RespuestaDocumental[];mensaje:string;consultado:boolean}
+export interface VistaDocumental {ocupado:boolean;datos:RespuestaDocumental[];mensaje:string;consultado:boolean;consultadoEn?:number}
 export const SIN_DOCUMENTOS:VistaDocumental={ocupado:false,datos:[],mensaje:'',consultado:false};
 const vistas=new Map<string,VistaDocumental>();const oyentes=new Set<()=>void>();
 export const claveDocumental=(p:PedidoDocumental)=>JSON.stringify(p.url?[p.radicado,p.url]:[p.radicado,p.despacho,p.fechas]);
 export const verDocumentos=(clave:string)=>vistas.get(clave)??SIN_DOCUMENTOS;
 export function escucharDocumentos(fn:()=>void){oyentes.add(fn);return()=>{oyentes.delete(fn);};}
 function publicar(clave:string,vista:VistaDocumental){vistas.set(clave,vista);oyentes.forEach(fn=>fn());}
-export async function cargarDocumentos(p:PedidoDocumental) {
- const clave=claveDocumental(p);const previa=verDocumentos(clave);if(previa.ocupado||previa.consultado)return;
+export async function cargarDocumentos(p:PedidoDocumental,actualizar=false) {
+ const clave=claveDocumental(p);const previa=verDocumentos(clave);if(previa.ocupado||(!actualizar&&previa.consultado&&Date.now()-(previa.consultadoEn??0)<VIGENCIA_DOCUMENTOS))return;
  publicar(clave,{...SIN_DOCUMENTOS,ocupado:true,mensaje:'Consultando documentos en la fuente oficial…'});
  const datos:RespuestaDocumental[]=[];const avisos:string[]=[];
  const cuerpos=p.url?[{url:p.url,radicado:p.radicado}]:p.fechas.map(fecha=>({fecha,despacho:p.despacho,radicado:p.radicado}));
  for(const cuerpo of cuerpos) {
-  try{datos.push(await consultaDocumental(p.url?'/api/documentos-samai':'/api/publicaciones',cuerpo));}
+  try{datos.push(await consultaDocumental(p.url?'/api/documentos-samai':'/api/publicaciones',cuerpo,actualizar));}
   catch(e){avisos.push(e instanceof Error?e.message:'El portal no respondió. Abra la fuente oficial.');}
  }
- publicar(clave,{ocupado:false,datos,mensaje:[...new Set(avisos)].join(' '),consultado:avisos.length===0&&!datos.some(d=>d.parcial)});
+ publicar(clave,{ocupado:false,datos,mensaje:[...new Set(avisos)].join(' '),consultadoEn:Math.min(Date.now(),...datos.map(d=>Date.parse(d.consultado??'')).filter(Number.isFinite)),consultado:avisos.length===0&&!datos.some(d=>d.parcial)});
 }

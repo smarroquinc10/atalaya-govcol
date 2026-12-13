@@ -12,7 +12,7 @@ for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (module, filename) 
 const proceso = (numero, fin, fecha='2026-12-01') => ({
   radicado:`00000310300020259000${numero}00`, // FICTICIO
   datos:{alias:`Proceso ${numero}`, 'tipo de proceso':'civil'}, novedades:[],
-  resultado:{ok:true, fuente:'CPNU', actuaciones:[{fecha,tipo:'Auto admite demanda',finTermino:fin,orden:1,conDocumentos:false}]},
+  resultado:{ok:true, codigoDespacho:'000003103000', fuente:'CPNU', actuaciones:[{fecha,tipo:'Auto admite demanda',finTermino:fin,orden:1,conDocumentos:false}]},
 });
 test('Resumen prioriza los cinco estados y cuenta días hábiles excluyendo el festivo', () => {
   const { calcularResumen } = require('../lib/resumen.ts');
@@ -45,9 +45,9 @@ test('Resumen presenta gráficos accesibles, prioridades y tiempos sin valores i
   const {renderToStaticMarkup}=require('react-dom/server');
   const {PanelResumen}=require('../components/PanelResumen.tsx');
   const html=renderToStaticMarkup(React.createElement(PanelResumen,{procesos:[proceso(1,'2026-12-09')],hoy:'2026-12-07'}));
-  for(const texto of ['Procesos por tipo','Procesos por fuente','Qué atender primero','Atiende este primero','Días hábiles','última actuación','fase actual','Próximas audiencias','Cálculo según datos registrados; confirme en el expediente'])assert.ok(html.includes(texto),texto);
-  assert.equal((html.match(/<svg /g)||[]).length,2);
-  assert.equal((html.match(/<desc /g)||[]).length,2);
+  for(const texto of ['Procesos por tipo','Procesos por fuente','Qué atender primero','Atienda este primero','Días hábiles','última actuación','fase actual','Próximas audiencias','Cálculo según datos registrados; confirme en el expediente'])assert.ok(html.includes(texto),texto);
+  assert.equal((html.match(/<svg /g)||[]).length,1);
+  assert.equal((html.match(/<desc /g)||[]).length,1);
   assert.ok((html.match(/<table/g)||[]).length>=2);
   assert.doesNotMatch(html,/NaN|undefined/);
 });

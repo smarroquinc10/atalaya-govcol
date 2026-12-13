@@ -1,11 +1,12 @@
 "use client";
+import {despachoVigente} from '@/lib/resumen';
 import {SemaforoPlazo} from './SemaforoPlazo';
 import {PanelResumen} from './PanelResumen';
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import {crearOperacionCarga} from '@/lib/operacion-carga';
 import { filtrarBandeja, SIN_FILTROS, tieneActuacionHoy, pendientesProceso } from '@/lib/bandeja';
-import { FiltrosDeBandeja, ResumenDelDia, EstadisticasBandeja } from './ResumenBandeja';
+import { FiltrosDeBandeja, ResumenDelDia } from './ResumenBandeja';
 import {RotuloDependencia} from './Entidad';
 import { useCartera } from './CarteraLocal';
 import { useCuenta } from './SesionCuenta';
@@ -154,7 +155,6 @@ export function TableroProfesional() {
     {visibles.length > limite && <button onClick={() => setLimite(n => n + 10)}>Ver más procesos</button>}
     <section className="my-6"><h2 className="titular text-titulo-2">Próximas actuaciones publicadas</h2><p>{eventosProcesos(propios).length} fechas publicadas. <Link href="/agenda">Abrir Agenda</Link></p></section>
     {juez && <details className="my-6"><summary>Tiempos observados por fase</summary><p>Días calendario entre actuaciones; no son términos legales.</p>{visibles.slice(0, limite).map(p => <TiemposProceso key={p.radicado} p={p} hoy={hoy} />)}</details>}
-    <EstadisticasBandeja procesos={propios} hoy={hoy} />
     <FuentesProfesionales procesos={propios} />
   </div>;
 }
@@ -181,7 +181,7 @@ function textoUltimaConsulta(fecha?: string) {
 }
 
 function procesosDelDespacho(procesos: ProcesoLocal[], juez: boolean, codigo?: string) {
-  return juez ? procesos.filter(p => p.radicado.startsWith(codigo ?? 'sin-codigo')) : procesos;
+  return juez ? procesos.filter(p => !!codigo && despachoVigente(p)===codigo) : procesos;
 }
 export function AvisoConsulta({ cantidad, ultima, ocupado, actualizar }: { cantidad: number; ultima?: string; ocupado: boolean; actualizar: () => Promise<void> }) {
   if (!cantidad) return null;

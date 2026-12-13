@@ -3,7 +3,7 @@ import type { ActuacionConsulta } from './cartera';
 
 export function emparejarEstados(actos: ActuacionConsulta[]): ActuacionConsulta[] {
   return actos.map(estado=>{
-    if(!/fijaci[oó]n( en)? estado/i.test(estado.tipo??'') || !estado.fecha)return estado;
+    if(!/fijaci[oó]n( en| de)? estado/i.test(estado.tipo??'') || !estado.fecha)return estado;
     const candidatas=actos.filter(a=>a!==estado && a.codigoDespacho===estado.codigoDespacho && a.fecha && a.fecha<=estado.fecha! && /auto|sentencia/i.test(a.tipo??''));
     const fecha=candidatas.map(a=>a.fecha!).sort().at(-1);
     return {...estado,decisiones:candidatas.filter(a=>a.fecha===fecha).map(a=>({idExterno:a.idExterno,tipo:a.tipo,fecha:a.fecha})),vinculoEstimado:true};
@@ -33,7 +33,7 @@ export function enlacePublicaciones(despacho: string, fecha?: string | null): st
 
 export function coincidenciaDocumento(nombre:string,radicado:string,despacho=radicado.slice(0,12)):'confirmada'|'probable, verifique'|null {
   const completos=[...nombre.matchAll(/(?<!\d)(\d{5}[.\s-]?\d{2}[.\s-]?\d{2}[.\s-]?\d{3}[.\s-]?\d{4}[.\s-]?\d{5}[.\s-]?\d{2})(?!\d)/g)].map(m=>m[1].replace(/\D/g,''));
-  if(completos.length) return completos.every(r=>r===radicado && r.startsWith(despacho))?'confirmada':null;
+  if(completos.length) return completos.every(r=>r===radicado)?'confirmada':null;
   const codigos=[...nombre.matchAll(/(?<!\d)(\d{5}[.\s-]?\d{2}[.\s-]?\d{2}[.\s-]?\d{3})(?!\d)/g)].map(m=>m[1].replace(/\D/g,''));
   if(codigos.some(c=>c!==despacho)) return null;
   const sinFechas=nombre.replace(/(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)/g,' / ');
@@ -42,5 +42,5 @@ export function coincidenciaDocumento(nombre:string,radicado:string,despacho=rad
   const inversos=[...sinFechas.matchAll(/(?<!\d)(\d{1,5})[.\s-]+(20\d{2})(?!\d)/g)];
   const coincide=pares.some(m=>m[1]===anio && Number(m[2])===consecutivo) || inversos.some(m=>m[2]===anio && Number(m[1])===consecutivo);
   if(!coincide) return null;
-  return codigos.length?'confirmada':'probable, verifique';
+  return 'probable, verifique';
 }

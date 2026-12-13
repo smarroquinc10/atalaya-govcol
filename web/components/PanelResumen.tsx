@@ -14,14 +14,11 @@ function TablaAlternativa({ titulo, datos }: { titulo: string; datos: Conteos })
   return <div className="sr-only"><table><caption>{titulo}</caption><thead><tr><th scope="col">Grupo</th><th scope="col">Procesos</th></tr></thead><tbody>{datos.map(([nombre, n]) => <tr key={nombre}><th scope="row">{nombre}</th><td>{n}</td></tr>)}</tbody></table></div>;
 }
 function Barras({ datos }: { datos: Conteos }) {
-  const id = useId();
   const maximo = Math.max(1, ...datos.map(([, n]) => n));
   return <section className="resumen-tarjeta" aria-label="Procesos por tipo"><h2>Procesos por tipo</h2>
     {!datos.length && <p>No hay procesos registrados.</p>}
-    <svg viewBox={`0 0 460 ${Math.max(40, datos.length * 34)}`} role="img" aria-labelledby={`${id}-titulo ${id}-desc`}>
-      <title id={`${id}-titulo`}>Procesos por tipo</title><desc id={`${id}-desc`}>Cantidad de procesos de cada tipo; también disponible en la tabla siguiente.</desc>
-      {datos.map(([nombre, n], i) => <g key={nombre}><text x="0" y={i * 34 + 23}>{nombre}</text><rect x="125" y={i * 34 + 7} width={n / maximo * 290} height="20" rx="2" fill="var(--marca-noche)" /><text x={133 + n / maximo * 290} y={i * 34 + 23}>{n}</text></g>)}
-    </svg><TablaAlternativa titulo="Cantidades por tipo" datos={datos} /></section>;
+    <ul className="resumen-barras">{datos.map(([nombre,n])=><li key={nombre}><div><span>{nombre}</span><strong>{n}</strong></div><div className="resumen-barra" aria-hidden="true"><span style={{width:`${n/maximo*100}%`}} /></div></li>)}</ul>
+    <TablaAlternativa titulo="Cantidades por tipo" datos={datos} /></section>;
 }
 function Dona({ resumen }: { resumen: Resumen }) {
   const id = useId();
@@ -41,7 +38,7 @@ function Prioridades({ filas, compacto }: { filas: Resumen['filas']; compacto: b
   return <section className="resumen-tarjeta resumen-prioridades" aria-label="Qué atender primero"><h2>Qué atender primero</h2>
     {!filas.length && <p>Agregue procesos para ver qué atender primero.</p>}
     <ol>{visibles.map((f, i) => <li key={f.proceso.radicado} data-primero={i === 0 && urgente}>
-      {i === 0 && urgente && <span className="resumen-primero">Atiende este primero</span>}
+      {i === 0 && urgente && <span className="resumen-primero">Atienda este primero</span>}
       <div><Link href={'/proceso/' + f.proceso.radicado}>{f.proceso.datos.alias || `${f.tipo} · ${f.proceso.resultado?.despacho || 'Despacho sin dato'}`}</Link><p className="resumen-radicado">{formatoRadicado(f.proceso.radicado)}</p></div>
       <SemaforoPlazo tono={f.tono} />
     </li>)}</ol><p className="text-meta">Vence pronto: hasta dos días calendario. Atención: de tres a cinco. Los días hábiles se muestran en Tiempos.</p></section>;
@@ -60,7 +57,7 @@ function Tiempos({ resumen, compacto }: { resumen: Resumen; compacto: boolean })
       <div><dt>Tiempo en la fase actual</dt><dd>{f.fase ? <><span data-resumen-numero>{f.fase.dias}</span> días · {f.fase.fase} · desde {fechaLarga(f.fase.inicio)}</> : 'Sin dato'}</dd></div>
     </dl></li>)}</ul>
     <h3>Próximas audiencias de los 7 días</h3><p className="text-meta">Desde hoy, inclusive. Solo fechas de audiencia registradas.</p>
-    {resumen.audiencias.length ? <ul>{resumen.audiencias.map(a => <li key={`${a.radicado}-${a.fecha}-${a.titulo}`}><Link href={'/proceso/' + a.radicado}>{fechaLarga(a.fecha)} · {a.titulo} · {formatoRadicado(a.radicado)}</Link></li>)}</ul> : <p>No hay audiencias registradas para estos siete días.</p>}
+    {resumen.audiencias.length ? <ul>{resumen.audiencias.map(a => <li key={`${a.radicado}-${a.inicio}-${a.titulo}`}><Link href={'/proceso/' + a.radicado}>{fechaLarga(a.fecha)} · {a.titulo} · {formatoRadicado(a.radicado)}</Link></li>)}</ul> : <p>No hay audiencias registradas para estos siete días.</p>}
   </section>;
 }
 export function PanelResumen({ procesos, hoy, compacto = false }: { procesos: ProcesoLocal[]; hoy: string; compacto?: boolean }) {

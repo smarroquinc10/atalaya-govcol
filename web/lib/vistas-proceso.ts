@@ -17,11 +17,16 @@ export function urgenciaFecha(fecha:string|null|undefined,hoy:string){
  return {tono,color:'verde',forma:'●',texto:'Fecha publicada lejana'};
 }
 export const idActuacion=(a:ActuacionConsulta,i:number)=>'act-'+encodeURIComponent(a.idExterno??String(a.orden??i));
+function categoriaEvento(a:ActuacionConsulta) {
+ if(/audiencia/i.test(a.tipoEvento??a.tipo??''))return 'audiencias' as const;
+ if(/fijaci[oó]n(?: en| de)? estado/i.test(a.tipo??''))return 'estados' as const;
+ return 'terminos' as const;
+}
 export function eventosProcesos(procesos:ProcesoLocal[]){
  return procesos.flatMap(p=>(p.resultado?.actuaciones??[]).flatMap((a,i)=>{
  const fecha=a.fechaEvento??a.finTermino??a.inicioTermino;
  if(!fecha)return [];
- return [{id:p.radicado+'-'+idActuacion(a,i),radicado:p.radicado,esVencimiento:!a.fechaEvento && !!a.finTermino,fecha:diaColombia(fecha),titulo:a.tipoEvento??a.tipo??'Fecha publicada',inicio:a.fechaEvento??undefined,fuente:a.fuente??p.resultado?.fuente??'Sin fuente',consultado:a.consultado??p.resultado?.consultado,enlace:a.enlace??p.resultado?.enlace,href:'/proceso/'+p.radicado+'#'+idActuacion(a,i)}];
+ return [{id:p.radicado+'-'+idActuacion(a,i),radicado:p.radicado,categoria:categoriaEvento(a),esVencimiento:!a.fechaEvento && !!a.finTermino,fecha:diaColombia(fecha),titulo:a.tipoEvento??a.tipo??'Fecha publicada',inicio:a.fechaEvento??undefined,fuente:a.fuente??p.resultado?.fuente??'Sin fuente',consultado:a.consultado??p.resultado?.consultado,enlace:a.enlace??p.resultado?.enlace,href:'/proceso/'+p.radicado+'#'+idActuacion(a,i)}];
  })).sort((a,b)=>a.fecha.localeCompare(b.fecha));
 }
 export function urgenciaProceso(p:ProcesoLocal,hoy:string){

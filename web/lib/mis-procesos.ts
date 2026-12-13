@@ -50,18 +50,18 @@ export function contarPlazos(procesos: ProcesoLocal[], hoy: string) {
   for (const p of procesos) cuenta[plazoProceso(p, hoy).id]++;
   return cuenta;
 }
-function prioridad(p: ProcesoLocal, hoy: string) {
-  const id = plazoProceso(p, hoy).id;
-  if (id === 'vencidos') return 0;
-  if (id === 'por_vencerse') return 1;
-  return p.novedades.some(n => !n.revisada) ? 2 : 3;
+export function compararPrioridad(a:ProcesoLocal,b:ProcesoLocal,hoy:string) {
+ const fin=(p:ProcesoLocal)=>plazoRegistrado(p,hoy)?.fin??'';
+ const pendiente=(p:ProcesoLocal)=>Number(p.novedades.some(n=>!n.revisada&&n.estadoPublicacion!=='ya_no_publicada'));
+ return SEMAFORO[tonoFecha(fin(a),hoy)].orden-SEMAFORO[tonoFecha(fin(b),hoy)].orden
+  || fin(a).localeCompare(fin(b)) || pendiente(b)-pendiente(a) || a.radicado.localeCompare(b.radicado);
 }
 export function filtrarPorPlazo(procesos: ProcesoLocal[], plazo: Plazo | '', buscar: string, hoy: string) {
   const consulta = normalizarBusqueda(buscar).trim();
   return procesos.filter(p => {
     const texto = [p.radicado, p.datos.alias, p.resultado?.despacho, ...Object.values(p.datos), ...(p.resultado?.partes ?? []).map(a => a.nombre), ...p.novedades.map(n => `${n.tipo} ${n.anotacion ?? ''}`), ...(p.resultado?.actuaciones ?? []).map(a => `${a.tipo ?? ''} ${a.anotacion ?? ''}`)].join(' ');
     return (!plazo || plazoProceso(p, hoy).id === plazo) && coincideBusqueda(consulta, [texto]);
-  }).sort((a, b) => prioridad(a, hoy) - prioridad(b, hoy));
+  }).sort((a, b) => compararPrioridad(a,b,hoy));
 }
 export function fuentesConsultadas(procesos: ProcesoLocal[]) {
   const fuentes = new Map<string, NonNullable<ProcesoLocal['resultado']>>();

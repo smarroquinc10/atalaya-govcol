@@ -15,6 +15,7 @@ export interface ActuacionConsulta {
   conDocumentos: boolean; anexos?: Anexo[]; documentosUrl?: string | null;
 }
 export interface ResultadoConsulta {
+  codigoDespacho?:string|null;
   cupoAgotado?:boolean;
   avisoSello?: string;
   tipo?: string | null; clase?: string | null; subclase?: string | null; ubicacion?: string | null; departamento?: string | null;
@@ -27,6 +28,7 @@ export interface ResultadoConsulta {
   ultimaActuacion?: string | null; totalActuaciones?: number; actuaciones?: ActuacionConsulta[];
 }
 export interface NovedadLocal {
+  fechaEvento?:string|null;tipoEvento?:string|null;
   decisiones?: ActuacionConsulta['decisiones'];
   sello?: ActuacionConsulta['sello'];
   codigoDespacho?: string | null; documentos?: number | null;
@@ -69,7 +71,7 @@ export function estadoResultado(r?: ResultadoConsulta): string {
 export function novedadesResultado(r: ResultadoConsulta): NovedadLocal[] {
   if (r.reservado) return [];
   return (r.actuaciones ?? []).map((a, i) => ({
-    decisiones:a.decisiones, sello:a.sello, codigoDespacho:a.codigoDespacho, documentos:a.documentos,
+    fechaEvento:a.fechaEvento,tipoEvento:a.tipoEvento,decisiones:a.decisiones, sello:a.sello, codigoDespacho:a.codigoDespacho, documentos:a.documentos,
     id: JSON.stringify([r.fuente, a.idExterno ?? a.orden ?? `sin-id:${i}`]), tipo: a.tipo ?? "Actuación", fecha: a.fecha ?? "Fecha no publicada",
     demostracion: r.demostracion, consultado: r.consultado, anotacion: a.anotacion, huella: bytesToHex(sha256(new TextEncoder().encode(JSON.stringify([a.fecha, a.tipo, a.anotacion, a.anexos, a.documentosUrl])))), estadoPublicacion: "publicada",
     fuente: r.fuente ?? "Fuente no indicada", enlace: urlSegura(r.enlace) ? r.enlace : PORTAL_CPNU,

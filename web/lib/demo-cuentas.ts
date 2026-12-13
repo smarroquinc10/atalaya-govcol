@@ -15,7 +15,7 @@ export const USUARIOS_DEMO:(Cuenta&{descripcion:string})[]=[
 export function procesosDemo(id:string){
  const despacho=id==='despacho-ejemplo';
  return catalogo.casos.filter(c=>!despacho||c.codigoDespacho==='170013103005').map(c=>{
- const resultado:ResultadoConsulta=c.resultado?{...c.resultado,ultimaConsultaExitosa:c.resultado.ok?c.resultado.consultado:undefined}:{ok:false,pendiente:true,radicado:c.radicado,fuente:c.radicado.slice(5,7)==='33'?'SAMAI':'CPNU',mensaje:'Pendiente de consulta en vivo'};
+ const resultado:ResultadoConsulta=c.resultado?{...c.resultado,codigoDespacho:c.codigoDespacho,ultimaConsultaExitosa:c.resultado.ok?c.resultado.consultado:undefined}:{ok:false,pendiente:true,radicado:c.radicado,fuente:c.radicado.slice(5,7)==='33'?'SAMAI':'CPNU',mensaje:'Pendiente de consulta en vivo'};
  return {radicado:c.radicado,datos:{origen:despacho?'despacho':'registrado','tipo de proceso':c.codigoDespacho==='170013103005'?'civil':'otro'},resultado,novedades:novedadesResultado(resultado).map(n=>({...n,revisada:true}))};
  });
 }

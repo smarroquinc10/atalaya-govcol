@@ -1,3 +1,4 @@
+import {esFuenteSamai} from '@/lib/fuentes';
 import { fechaHora as fechaVisible } from "@/lib/formato";
 import { ProcedenciaConsulta } from "./ProcedenciaConsulta";
 import { PORTAL_CPNU, urlSegura, type ActuacionConsulta, type Anexo } from "@/lib/cartera";
@@ -8,7 +9,7 @@ import { ListadoSamai } from './ListadoSamai';
 import { SelloCaptura } from './SelloCaptura';
 
 export function DocumentosConsulta({ a, radicado, despacho, fuente = "", consultado }: { a: ActuacionConsulta; radicado: string; despacho?: string | null; fuente?: string; consultado?: string }) {
-  const samai = /samai|consejo de estado/i.test(a.fuente??fuente);
+  const samai = esFuenteSamai(a.fuente??fuente);
   return <div className="mt-2 text-ui break-words">
     <SelloCaptura sello={a.sello} />
     {a.decisiones?.length ? <div><p>Decisiones vinculadas por fecha y despacho; verifique el estado:</p><ul>{a.decisiones.map((d,i)=><li key={d.idExterno??i}>{fechaVisible(d.fecha)} · {d.tipo}</li>)}</ul></div> : null}
@@ -31,7 +32,7 @@ function DocumentosSamai({ a }: { a: ActuacionConsulta }) {
 function BusquedaEstado({ a, radicado, despacho }: { a: ActuacionConsulta; radicado: string; despacho?: string | null }) {
   return <>
     <p className="mt-1 text-meta text-texto-2">Radicado: <span className="break-all">{radicado}</span>. Despacho: {despacho ?? "Código vigente no informado"}. Fecha de la actuación: {fechaVisible(a.fecha)}.</p>
-    <a className="inline-flex min-h-fila items-center" href={enlacePublicaciones(despachoDocumental(a.codigoDespacho), a.fecha)} target="_blank" rel="noreferrer">Buscar el estado en Publicaciones Procesales<span className="sr-only"> (otra pestaña)</span></a>
-    <p className="text-meta text-texto-2">Revise el despacho vigente, la fecha del estado y todos sus anexos en el portal oficial.</p>
+    <a className="inline-flex min-h-fila items-center" href={enlacePublicaciones(despachoDocumental(a.codigoDespacho), a.fecha)} target="_blank" rel="noreferrer">Buscar publicaciones en el portal oficial<span className="sr-only"> (otra pestaña)</span></a>
+    <p className="text-meta text-texto-2">Revise el despacho vigente, la categoría de publicación, la fecha y sus anexos en el portal oficial.</p>
   </>;
 }

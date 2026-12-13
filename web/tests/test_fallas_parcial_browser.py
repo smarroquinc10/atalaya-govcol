@@ -36,7 +36,7 @@ def test_resumen_no_desborda_con_nombres_largos(ancho):
         pagina.set_content(json.loads(resultado.stdout))
         pagina.add_style_tag(content='html,body{overflow-x:visible}')
         assert pagina.get_by_role('heading', name='Qué atender primero').first.is_visible()
-        assert pagina.locator('.resumen-panel svg').count() == 2
+        assert pagina.locator('.resumen-panel svg').count() == 1
         assert pagina.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert pagina.locator('.resumen-prioridades a').evaluate('e => e.scrollWidth <= e.clientWidth + 1')
         navegador.close()
@@ -68,11 +68,11 @@ def test_paginas_juzgado_sin_desbordamiento(ruta, datos, ancho):
         pagina = navegador.new_page(viewport={'width': ancho, 'height': 900})
         pagina.set_content(json.loads(resultado.stdout))
         pagina.add_style_tag(content='html,body{overflow-x:visible}')
-        assert pagina.locator('.resumen-panel svg').count() == 2
+        assert pagina.locator('.resumen-panel svg').count() == 1
         tabla = pagina.get_by_role('table', name='Cantidades por fuente')
         assert tabla.count() == 1  # La alternativa accesible del gráfico se conserva.
         if datos == 'fuente-directa':
-            assert 'Consulta de Procesos de la Rama Judicial' in tabla.inner_text()
+            assert 'CPNU' in tabla.inner_text()
         for desplegados in [False, True]:
             pagina.locator('details').evaluate_all('(els, abierto) => els.forEach(e => e.open = abierto)', desplegados)
             assert pagina.evaluate('document.documentElement.scrollWidth <= innerWidth')

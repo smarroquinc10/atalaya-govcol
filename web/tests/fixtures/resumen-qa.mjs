@@ -20,7 +20,7 @@ Module._load = function(id, ...args) {
 };
 const proceso = {radicado: '00000310300020269000100', // FICTICIO
   datos: {alias: 'DespachoFicticioConNombreSinEspacios'.repeat(4)}, novedades: [],
-  resultado: {fuente: 'Rama Judicial vía Croma', despacho: 'Despacho ficticio', tipo: 'Proceso declarativo de responsabilidad contractual', actuaciones: []}};
+  resultado: {codigoDespacho:'000003103000',fuente: 'Rama Judicial vía Croma', despacho: 'Despacho ficticio', tipo: 'Proceso declarativo de responsabilidad contractual', actuaciones: []}};
 if (process.argv[3] === 'fuente-directa') proceso.resultado.fuente = 'Consulta de Procesos de la Rama Judicial';
 require('../../components/CarteraLocal.tsx').useCartera = () => ({procesos: [proceso], error: ''});
 require('../../components/SesionCuenta.tsx').useCuenta = () => ({rol: 'despacho_judicial', codigoDespacho: '000003103000'}); // FICTICIO

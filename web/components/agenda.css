@@ -24,7 +24,7 @@
 .agenda-acciones { display:flex; flex-direction:column; align-items:start; gap:.25rem; }
 .agenda-enlace { display:inline-flex; align-items:center; white-space:nowrap; }
 .agenda-estado { font-size:.875rem; font-weight:600; }
-.agenda-fuente { grid-column:2 / -1; font-size:.8125rem; color:var(--texto-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.agenda-fuente { grid-column:2 / -1; font-size:.8125rem; color:var(--texto-2); white-space:normal; overflow-wrap:anywhere; }
 .agenda-semana { display:grid; gap:.5rem; }
 .agenda-semana h2 { font-size:1rem; }
 .agenda-semana .agenda-tarjeta { display:flex; flex-direction:column; padding:.75rem; }
