@@ -4,6 +4,7 @@ import type { ProcesoLocal, ResultadoConsulta } from './cartera';
 import {tonoFecha} from './vistas-proceso';
 import { normalizarBusqueda, coincideBusqueda } from './radicado';
 import { fechaLarga } from './formato';
+import { plazoRegistrado } from './plazo-registrado';
 
 // Ventana visual existente: cinco días calendario; no calcula términos legales.
 export const PLAZOS = [
@@ -35,13 +36,12 @@ export function ultimaActuacion(p: ProcesoLocal) {
 }
 export function plazoProceso(p: ProcesoLocal, hoy: string) {
   // Usa el último vencimiento publicado. No transforma audiencias ni inicios en vencimientos.
-  const acto = [...(p.resultado?.actuaciones ?? [])]
-    .filter(a => a.finTermino && Number.isFinite(Date.parse(a.finTermino)))
-    .sort((a, b) => (b.fecha ?? '').localeCompare(a.fecha ?? '') || (b.orden ?? 0) - (a.orden ?? 0))[0];
-  const fin = acto?.finTermino;
+  const plazo = plazoRegistrado(p,hoy);
+  const fin = plazo?.fin;
   if (!fin) return { ...PLAZOS[3], tono: tonoFecha(null,hoy), texto: 'Sin dato de plazo. Confirme en el portal oficial.' };
   const dias = (Date.parse(diaColombia(fin)) - Date.parse(hoy)) / 86400000;
   const indice = dias < 0 ? 0 : dias <= 5 ? 1 : 2;
+  if(plazo?.calculado)return {...PLAZOS[indice],tono:tonoFecha(fin,hoy),texto:`${fechaLarga(fin)}. Cálculo según datos registrados; confirme el término en el expediente`};
   const texto = SEMAFORO[tonoFecha(fin,hoy)].texto + ' según la fecha publicada';
   return { ...PLAZOS[indice], tono: tonoFecha(diaColombia(fin),hoy), texto: `${texto}: ${fechaLarga(fin)}. Confirme en el portal oficial.` };
 }
@@ -74,8 +74,13 @@ export function fuentesConsultadas(procesos: ProcesoLocal[]) {
 }
 
 export function conservarConsulta(anterior: ResultadoConsulta | undefined, nueva: ResultadoConsulta, intento: string): ResultadoConsulta {
-  if (nueva.ok || nueva.reservado || !anterior) return nueva;
+  if (nueva.ok || nueva.reservado) return nueva;
+  if (!anterior) return {...nueva,ultimoIntento:nueva.ultimoIntento??intento};
   return { ...anterior, ok: false, parcial: true, mensaje: nueva.mensaje, ultimoIntento: nueva.ultimoIntento ?? intento };
+}
+
+export function requiereAvisoConsulta(r?:ResultadoConsulta):boolean {
+  return !!r && !r.ok && !!r.ultimoIntento;
 }
 
 /** Una ayuda solo se muestra si el texto publicado confirma un tipo conocido. */

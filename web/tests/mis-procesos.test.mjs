@@ -12,6 +12,22 @@ for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (module, filename) 
 const React = require('react');
 const {renderToStaticMarkup:render} = require('react-dom/server');
 const p = (radicado, finTermino) => ({radicado, datos:{}, novedades:[], resultado:{ok:true, actuaciones:finTermino?[{fecha:'2026-12-10',tipo:'Traslado',finTermino}]:[]}});
+test('un traslado con duración registrada calcula hábiles y conserva la actuación posterior sin plazo',()=>{
+ const {plazoProceso}=require('../lib/mis-procesos.ts');
+ const proceso=p('00001310300020269000100'); // FICTICIO
+ proceso.datos['tipo de proceso']='civil';
+ proceso.resultado.actuaciones=[{fecha:'2026-12-07',tipo:'Traslado',anotacion:'Por el término de 3 días hábiles'}, {fecha:'2026-12-10',tipo:'Recibe memoriales online'}];
+ const plazo=plazoProceso(proceso,'2026-12-10');
+ assert.equal(plazo.tono,'rojo');assert.match(plazo.texto,/11 de diciembre/);
+ assert.match(plazo.texto,/Cálculo según datos registrados; confirme el término en el expediente/);
+});
+test('un historial parcial exitoso no muestra aviso de consulta fallida',()=>{
+ const {AvisoConsulta}=require('../components/TableroProfesional.tsx');
+ const {requiereAvisoConsulta}=require('../lib/mis-procesos.ts');
+ assert.equal(requiereAvisoConsulta({ok:true,parcial:true}),false);
+ const html=render(React.createElement(AvisoConsulta,{cantidad:1,ultima:'2026-12-13T01:20:44Z',ocupado:false,actualizar:async()=>{}}));
+ assert.doesNotMatch(html,/No se pudo completar/);assert.match(html,/12 de diciembre/);
+});
 test('el resumen de Entidad distingue los cuatro colores del video y los plazos sin confirmar',()=>{
  const {ResumenSemaforo}=require('../components/SemaforoPlazo.tsx');
  const procesos=['2026-12-11','2026-12-14','2026-12-17','2026-12-18',undefined].map((fecha,i)=>p(String(i),fecha));
@@ -84,6 +100,7 @@ test('una actualización fallida conserva los datos consultados y registra el in
  assert.equal(r.consultado,previo.consultado);assert.equal(r.ultimoIntento,'2026-12-13T12:00:00Z');
  assert.deepEqual(conservarConsulta(r,{ok:true,actuaciones:[]},'2026-12-13T13:00:00Z').actuaciones,[]);
  assert.deepEqual(conservarConsulta(previo,{ok:false,reservado:true},'2026-12-13T13:00:00Z'),{ok:false,reservado:true});
+ assert.equal(conservarConsulta(undefined,{ok:false},'2026-12-13T13:00:00Z').ultimoIntento,'2026-12-13T13:00:00Z');
 });
 test('fuentes consultadas excluye las que no tienen consulta y elige la última',()=>{
  const {fuentesConsultadas}=require('../lib/mis-procesos.ts');

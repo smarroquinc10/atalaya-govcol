@@ -110,3 +110,17 @@ def test_carga_reintenta_solo_un_reset_y_conserva_errores_reales():
         with pytest.raises(RuntimeError, match=mensaje):
             cargar(falla)
         assert len(intentos) == cantidad
+
+
+def test_recorrido_rechaza_fallo_falso_y_mayoria_sin_plazo():
+    import pytest
+    archivo = Path(__file__).resolve().parents[1] / 'scripts/qa_rama.py'
+    modulo = ast.parse(archivo.read_text(encoding='utf-8'))
+    funcion = next(n for n in modulo.body if isinstance(n, ast.FunctionDef) and n.name == 'validar_siembra_recorrido')
+    espacio = {}
+    exec(compile(ast.Module(body=[funcion], type_ignores=[]), str(archivo), 'exec'), espacio)
+    validar = espacio['validar_siembra_recorrido']
+    validar('Último dato disponible', ['verde', 'gris'])
+    for texto, tonos in [('No se pudo completar la consulta de 10 procesos', ['verde']), ('', ['gris', 'gris', 'verde']), ('', [])]:
+        with pytest.raises(AssertionError):
+            validar(texto, tonos)

@@ -658,9 +658,30 @@ def entity(s, known):
         s.check(True, "Entidad: exportación Excel", f"Dependencia {option}: {len(rows) - 1} filas")
 
 
+def validar_siembra_recorrido(texto, tonos):
+    assert 'No se pudo completar la consulta' not in texto, 'La siembra muestra un fallo de consulta'
+    assert tonos, 'El perfil no muestra semáforos de procesos'
+    calculables = sum(tono in {'verde', 'amarillo', 'rojo', 'vencido'} for tono in tonos)
+    assert calculables * 2 >= len(tonos), f'Solo {calculables} de {len(tonos)} procesos tienen plazo; se exige al menos la mitad'
+
+
+def siembra_recorrido(s):
+    texto = s.page.locator('main').inner_text()
+    if s.profile == 'Entidad':
+        s.go('/entidad/procesos')
+    expand_cards(s)
+    texto += s.page.locator('main').inner_text()
+    tonos = s.page.locator('article .semaforo-plazo[data-tono]').evaluate_all('els => els.map(e => e.dataset.tono)')
+    validar_siembra_recorrido(texto, tonos)
+
+
 def exercise(s, primary, all_cases, files):
     s.run("Portada", lambda: portada(s))
     s.run(f"Cambiar perfil a {s.profile}", s.choose)
+    if s.profile != 'Ciudadano':
+        inicio = s.page.url
+        s.run('Perfil recién sembrado: consulta y semáforos', lambda: siembra_recorrido(s))
+        s.go(inicio)
     s.run("Navegación completa del perfil", lambda: click_links(s, 'nav a[href]:visible', menu=True))
     if s.profile == "Ciudadano":
         for case in primary:

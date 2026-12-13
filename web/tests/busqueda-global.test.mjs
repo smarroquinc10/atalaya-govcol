@@ -94,7 +94,7 @@ test('la consulta toma el radicado de la dirección desde el primer render',()=>
 test('la sesión separa el árbol de cada dirección para no retener formularios ocultos',()=>{
  let ruta='/';let parametros=new URLSearchParams();
  const {SesionCuenta}=componente('components/SesionCuenta.tsx',{
-  react:{...require('react'),useSyncExternalStore:()=> 'null',useMemo:fn=>fn()},
+  react:{...require('react'),useEffect(){},useSyncExternalStore:()=> 'null',useMemo:fn=>fn()},
   'next/navigation':{usePathname:()=>ruta,useSearchParams:()=>parametros},
   '@/lib/cuentas':{parsearCuenta:()=>null},
   '@/lib/acceso':{esRutaInterna:()=>false},
@@ -158,7 +158,7 @@ test('una consulta pendiente por cupo permite volver a intentarlo',()=>{
 test('un filtro no remonta la sesión de la misma ruta',()=>{
  let parametros=new URLSearchParams();
  const {SesionCuenta}=componente('components/SesionCuenta.tsx',{
-  react:{...require('react'),useSyncExternalStore:()=> 'null',useMemo:fn=>fn()},
+  react:{...require('react'),useEffect(){},useSyncExternalStore:()=> 'null',useMemo:fn=>fn()},
   'next/navigation':{usePathname:()=>'/entidad',useSearchParams:()=>parametros},
   '@/lib/cuentas':{parsearCuenta:()=>null},'@/lib/acceso':{esRutaInterna:()=>false},
  });

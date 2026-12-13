@@ -94,7 +94,7 @@ test('toda ruta de navegación renderiza contenido con cada perfil del recorrido
     const Pagina=require(archivo).default;const html=render(contexto(React.createElement(SesionCuenta,null,React.createElement(Pagina)),ruta));
     assert.ok(html.replace(/<[^>]*>/g,'').trim().length>80,`${perfil.nombre}: ${ruta} muestra contenido`);
     assert.doesNotMatch(html,/Inicie sesión para continuar|No tiene procesos en esta lista|Cree una dependencia para empezar/,`${perfil.nombre}: ${ruta}`);
-    if(ruta===inicio){assert.match(html,/Qué está viendo:/);if(perfil.rol==='entidad_admin'){assert.match(html,/4 procesos/);assert.match(html,/Sin confirmar significa que la fuente consultada no incluye una fecha de vencimiento/);}else if(perfil.rol!=='ciudadano')assert.match(html,/17001/);else assert.match(html,/Consultar/);}
+    if(ruta===inicio){assert.match(html,/Qué está viendo:/);if(perfil.rol==='entidad_admin'){assert.match(html,/4 procesos/);assert.match(html,/Sin confirmar significa que faltan la fecha de vencimiento o los datos/);}else if(perfil.rol!=='ciudadano')assert.match(html,/17001/);else assert.match(html,/Consultar/);}
    }
   }
  }finally{React.useSyncExternalStore=original;dinamico.Dinamico=anterior;}

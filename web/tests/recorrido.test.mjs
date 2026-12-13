@@ -4,6 +4,50 @@ import {createRequire} from 'node:module';
 import fs from 'node:fs';
 import ts from 'typescript';
 const require=createRequire(import.meta.url);
+test('cada perfil consulta el cupo por API una vez y no envía radicados cuando está agotado',async()=>{
+ navegador();const memoria=new Map();globalThis.sessionStorage={getItem:k=>memoria.get(k)??null,setItem:(k,v)=>memoria.set(k,v)};
+ const {refrescarRecorrido}=require('../lib/refresco-recorrido.ts');
+ const r=require('../lib/recorrido.ts');const original=globalThis.fetch;const peticiones=[];
+ globalThis.fetch=async(url,opciones)=>{peticiones.push({url,cuerpo:JSON.parse(opciones.body)});return new Response(JSON.stringify({disponible:0,resultados:{}}));};
+ try{
+  for(const rol of ['abogado','entidad_admin','despacho_judicial']){
+   r.cambiarPerfilRecorrido(rol);await refrescarRecorrido();await refrescarRecorrido();
+  }
+  assert.equal(peticiones.length,3);
+  for(const p of peticiones){assert.equal(p.url,'/api/consulta');assert.equal(p.cuerpo.operacion,'preparar');}
+ }finally{globalThis.fetch=original;}
+});
+test('una respuesta tardía nunca pasa al perfil que se acaba de abrir',async()=>{
+ navegador();const memoria=new Map();globalThis.sessionStorage={getItem:k=>memoria.get(k)??null,setItem:(k,v)=>memoria.set(k,v)};
+ const {refrescarRecorrido}=require('../lib/refresco-recorrido.ts');const r=require('../lib/recorrido.ts');
+ r.cambiarPerfilRecorrido('abogado');
+ let resolver;const pendiente=refrescarRecorrido(()=>new Promise(resolve=>{resolver=resolve;}));
+ r.cambiarPerfilRecorrido('despacho_judicial');const cartera=require('../lib/cartera.ts');const antes=JSON.stringify(cartera.leerCartera());
+ resolver({ok:true,actuaciones:[]});await assert.rejects(pendiente,{name:'AbortError'});
+ assert.equal(JSON.stringify(cartera.leerCartera()),antes);
+});
+test('el refresco se realiza una vez por sesión y conserva la copia si falla',async()=>{
+ navegador();const memoria=new Map();globalThis.sessionStorage={getItem:k=>memoria.get(k)??null,setItem:(k,v)=>memoria.set(k,v)};
+ const {refrescarRecorrido}=require('../lib/refresco-recorrido.ts');
+ const r=require('../lib/recorrido.ts');r.cambiarPerfilRecorrido('abogado');
+ const cartera=require('../lib/cartera.ts');const antes=cartera.leerCartera();let llamadas=0;
+ const consultar=async()=>{llamadas++;return {ok:false,mensaje:'Fuente ocupada'};};
+ await Promise.all([refrescarRecorrido(consultar),refrescarRecorrido(consultar)]);
+ assert.equal(llamadas,antes.length);
+ const despues=cartera.leerCartera();
+ assert.deepEqual(despues[0].resultado.actuaciones,antes[0].resultado.actuaciones);
+ assert.equal(despues[0].resultado.consultado,antes[0].resultado.consultado);
+ assert.ok(despues[0].resultado.ultimoIntento);
+ await refrescarRecorrido(consultar);assert.equal(llamadas,antes.length);
+});
+test('la siembra conserva la hora y fuente del éxito aunque el historial sea parcial',()=>{
+ const {procesosDemo}=require('../lib/demo-cuentas.ts');
+ for(const id of ['abogado-ejemplo','entidad-ejemplo','despacho-ejemplo']){
+  const exitosos=procesosDemo(id).filter(p=>p.resultado.ok);
+  assert.ok(exitosos.length);
+  for(const {resultado:r} of exitosos){assert.equal(r.ultimaConsultaExitosa,r.consultado);assert.ok(r.fuente);}
+ }
+});
 require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
 function navegador(){const m=new Map();globalThis.localStorage={get length(){return m.size;},key:i=>[...m.keys()][i]??null,getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};globalThis.window={dispatchEvent(){}};return m;}
 test('recorrido directo, cuatro abogados con procesos públicos, persistencia y reinicio explícito',()=>{

@@ -17,7 +17,7 @@ import { LineaFases } from './LineaFases';
 import { lineaTemporal } from '@/lib/fases';
 import { NotaSirna } from './NotaSirna';
 import { eventosProcesos, AVISO_COLORES } from '@/lib/vistas-proceso';
-import { PLAZOS, conservarConsulta, contarPlazos, filtrarPorPlazo, fuentesConsultadas, lecturaActuacion, plazoProceso, ultimaActuacion, type Plazo } from '@/lib/mis-procesos';
+import { PLAZOS, requiereAvisoConsulta, conservarConsulta, contarPlazos, filtrarPorPlazo, fuentesConsultadas, lecturaActuacion, plazoProceso, ultimaActuacion, type Plazo } from '@/lib/mis-procesos';
 
 export function TarjetaProfesional({ p, hoy, juez = false }: { p: ProcesoLocal; hoy: string; juez?: boolean }) {
   return <article className="tarjeta-profesional linea-evento bg-hoja">
@@ -56,6 +56,7 @@ function TextoDespacho({ p }: { p: ProcesoLocal }) {
 }
 function FuenteTarjeta({ p }: { p: ProcesoLocal }) {
   return <>{p.resultado?.consultado && <p>Fuente: {p.resultado.fuente || 'No informada'} · Consultado el {fechaHora(p.resultado.consultado)}</p>}
+    {requiereAvisoConsulta(p.resultado) && <p role="status">La actualización está pendiente. Conservamos el último dato disponible: {fechaHora(p.resultado?.consultado)}.</p>}
     {p.resultado?.parcial && <p>La consulta está incompleta. Confirme la última actuación en el portal oficial.</p>}</>;
 }
 function AbogadosTarjeta({ p }: { p: ProcesoLocal }) {
@@ -107,7 +108,7 @@ export function TableroProfesional() {
   const visibles = filtrarBandeja(filtrarPorPlazo(propios, plazo, buscar, hoy), filtros, hoy);
   const cuentas = contarPlazos(propios, hoy);
   const ultima = propios.map(p => p.resultado?.consultado).filter(Boolean).sort().at(-1);
-  const fallidos = propios.filter(p => p.resultado && (!p.resultado.ok || p.resultado.parcial));
+  const fallidos = propios.filter(p => requiereAvisoConsulta(p.resultado));
   async function actualizar() {
     if (ocupado) return;
     const operacion=crearOperacionCarga(cancelacion.current.signal);
@@ -144,7 +145,7 @@ export function TableroProfesional() {
     <p className="text-meta">También puede buscar por alias o actuación, con tildes, mayúsculas y separadores del radicado.</p>
     <FiltrosDeBandeja procesos={propios} filtros={filtros} cambiar={f => { setFiltros(f); setLimite(10); }} />
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Filtrar por plazo">{PLAZOS.map(f => <button key={f.id} className="plazo-proceso" data-plazo={f.id} aria-pressed={plazo === f.id} onClick={() => { setPlazo(plazo === f.id ? '' : f.id); setLimite(10); }}>{f.forma} {f.nombre} · {cuentas[f.id]}</button>)}</div>
-    <p className="my-3">Según el último vencimiento publicado. Vence pronto: hoy o dentro de dos días calendario. Atención: de tres a cinco días. A tiempo: más de cinco días. Confirme en el expediente si el plazo sigue vigente.</p>
+    <p className="my-3">Según el vencimiento publicado o calculado con la duración registrada. Vence pronto: hoy o dentro de dos días calendario. Atención: de tres a cinco días. A tiempo: más de cinco días. Confirme en el expediente si el plazo sigue vigente.</p>
     {[plazo, buscar, ...Object.values(filtros)].some(Boolean) && <button onClick={() => { setPlazo(''); setBuscar(''); setFiltros(SIN_FILTROS); setLimite(10); }}>Mostrar todos los procesos</button>}
     <VacioProfesional propios={propios} visibles={visibles} error={error} />
     <div className="grid gap-4 lg:grid-cols-2">{visibles.slice(0, limite).map(p => <TarjetaProfesional key={p.radicado} p={p} hoy={hoy} juez={juez} />)}</div>
@@ -167,7 +168,7 @@ function VacioProfesional({ propios, visibles, error }: { propios: ProcesoLocal[
   return null;
 }
 function FuentesProfesionales({ procesos }: { procesos: ProcesoLocal[] }) {
-  return <section><h2 className="titular text-titulo-2">Disponibilidad de las fuentes</h2><ul className="grid gap-3 sm:grid-cols-2">{fuentesConsultadas(procesos).map(([fuente, r]) => <li key={fuente} className="border border-filete p-3"><strong>{fuente}</strong><p>{r.ok && !r.parcial ? 'Respondió a la consulta.' : 'No se pudo completar la consulta.'}</p><p>Datos consultados el {fechaHora(r.consultado)}</p>{r.ultimoIntento && <p>Último intento: {fechaHora(r.ultimoIntento)}</p>}</li>)}</ul><p className="my-3">Correo, SGDE y SIUGJ: no se consultan automáticamente</p></section>;
+  return <section><h2 className="titular text-titulo-2">Disponibilidad de las fuentes</h2><ul className="grid gap-3 sm:grid-cols-2">{fuentesConsultadas(procesos).map(([fuente, r]) => <li key={fuente} className="border border-filete p-3"><strong>{fuente}</strong><p>{r.ok ? 'Respondió a la consulta.' : r.ultimoIntento ? 'Conservamos los últimos datos disponibles; la actualización está pendiente.' : 'Pendiente de consulta.'}</p><p>Datos consultados el {fechaHora(r.consultado)}</p>{r.ultimoIntento && <p>Último intento: {fechaHora(r.ultimoIntento)}</p>}</li>)}</ul><p className="my-3">Correo, SGDE y SIUGJ: no se consultan automáticamente</p></section>;
 }
 
 function IdentidadDespacho({ juez, codigo }: { juez: boolean; codigo?: string }) {
@@ -180,9 +181,9 @@ function textoUltimaConsulta(fecha?: string) {
 function procesosDelDespacho(procesos: ProcesoLocal[], juez: boolean, codigo?: string) {
   return juez ? procesos.filter(p => p.radicado.startsWith(codigo ?? 'sin-codigo')) : procesos;
 }
-function AvisoConsulta({ cantidad, ultima, ocupado, actualizar }: { cantidad: number; ultima?: string; ocupado: boolean; actualizar: () => Promise<void> }) {
+export function AvisoConsulta({ cantidad, ultima, ocupado, actualizar }: { cantidad: number; ultima?: string; ocupado: boolean; actualizar: () => Promise<void> }) {
   if (!cantidad) return null;
-  return <div role="alert"><p>No se pudo completar la consulta de {cantidad} procesos. Los datos guardados pueden estar desactualizados. Última consulta: {fechaHora(ultima)}.</p><button disabled={ocupado} onClick={() => void actualizar()}>Volver a consultar</button></div>;
+  return <div role="alert"><p>Conservamos los últimos datos disponibles de {cantidad} procesos. La actualización está pendiente. Último dato: {fechaHora(ultima)}.</p><button disabled={ocupado} onClick={() => void actualizar()}>Volver a consultar</button></div>;
 }
 function ErrorCartera({ error }: { error: string }) {
   return error ? <p role="alert">{error}</p> : null;
