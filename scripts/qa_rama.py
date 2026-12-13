@@ -714,7 +714,7 @@ def evidencia_video(page, item):
     for nodo in page.locator(item['selector']).all():
         if nodo.is_visible() or trazo_video_visible(nodo):
             avisos = nodo.locator('.v-aviso')
-            visibles.append({'texto': ' '.join(nodo.inner_text().split()) if item['texto'] else '',
+            visibles.append({'texto': ' '.join((nodo.text_content() or '').split()) if item['texto'] else '',
                              'aviso': any(aviso.is_visible() for aviso in avisos.all())})
     validar_evidencia_video(item, visibles)
 
