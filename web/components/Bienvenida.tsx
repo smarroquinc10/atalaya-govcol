@@ -6,6 +6,8 @@
   Se vuelve a ver desde Ayuda con el enlace Ver la bienvenida (/ayuda?bienvenida=1).
 */
 import Link from "next/link";
+import {useSearchParams} from "next/navigation";
+import {useCuenta} from "./SesionCuenta";
 import { useEffect, useRef, useState } from "react";
 import { cuentaDemo } from "@/lib/cuentas";
 
@@ -39,6 +41,11 @@ const CONTENIDO: Record<Perfil, { texto: string[]; acciones: { texto: string; hr
 const clave = (id: string) => `atalaya.bienvenida.v2.${id}`;
 
 export function Bienvenida() {
+  const cuenta=useCuenta();const parametros=useSearchParams();
+  return cuenta?<TarjetaBienvenida key={cuenta.id+parametros.toString()}/>:null;
+}
+
+function TarjetaBienvenida() {
   const [estado, setEstado] = useState<{ perfil: Perfil; id: string } | null>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
 

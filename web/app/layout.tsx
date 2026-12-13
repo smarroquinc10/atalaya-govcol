@@ -1,3 +1,4 @@
+import { BarraRecorrido } from "@/components/Recorrido";
 import { Bienvenida } from "@/components/Bienvenida";
 import { BarraAccesibilidad } from "@/components/BarraAccesibilidad";
 import { INICIO_ACCESIBILIDAD } from "@/lib/accesibilidad";
@@ -57,11 +58,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Saltar al contenido
         </a>
         <BarraGovco />
+        <div className="sticky top-0 z-40">
         <p className="border-b border-filete bg-hundido">
           <span className="aviso-prototipo mx-auto block max-w-pagina text-texto-2">
             Atalaya es un proyecto independiente. No es un sitio oficial del Estado ni de la Rama Judicial.
           </span>
         </p>
+        <Suspense fallback={null}><BarraRecorrido /></Suspense>
+        </div>
         <Suspense fallback={<div className="h-14" aria-label="Cargando navegación" />}><Navegacion /></Suspense>
         <main id="contenido" className="flex-1">
           <Suspense fallback={null}><Bienvenida /></Suspense>

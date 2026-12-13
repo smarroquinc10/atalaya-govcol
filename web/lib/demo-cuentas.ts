@@ -2,11 +2,13 @@ import * as catalogo from '../data/casos-reales.json';
 import {activarCuenta,cuentasLocales,cuentaDemo,type Cuenta} from './cuentas';
 import {buscarCuenta} from './acceso';
 import {claveCartera,novedadesResultado,type ResultadoConsulta} from './cartera';
-import {AVISO_ENTIDAD,leerEntidades,guardarEntidad,crearEstadoEntidad,cambiarDependencia,asignarAbogado,asignarProceso} from './entidades';
+import {AVISO_ENTIDAD,leerEntidades,guardarEntidad,crearEstadoEntidad,cambiarDependencia,asignarAbogado,asignarProceso,type EstadoEntidad} from './entidades';
 export const USUARIOS_DEMO:(Cuenta&{descripcion:string})[]=[
  {id:'entidad-ejemplo',nombre:'Entidad pública de ejemplo',organizacion:'Entidad pública de ejemplo',organizacionId:'entidad-ejemplo',correo:'entidad@example.com',rol:'entidad_admin',perfiles:['entidad_admin'],autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:AVISO_ENTIDAD},
  {id:'entidad-abogado-1',nombre:'Abogado de ejemplo de Dirección Jurídica',correo:'juridica@example.com',rol:'abogado',autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:AVISO_ENTIDAD},
  {id:'entidad-abogado-2',nombre:'Abogado de ejemplo de Seccional Caldas',correo:'caldas@example.com',rol:'abogado',autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:AVISO_ENTIDAD},
+ {id:'entidad-abogado-3',nombre:'Segundo abogado de Dirección Jurídica',correo:'juridica2@example.com',rol:'abogado',autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:AVISO_ENTIDAD},
+ {id:'entidad-abogado-4',nombre:'Segundo abogado de Seccional Caldas',correo:'caldas2@example.com',rol:'abogado',autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:AVISO_ENTIDAD},
  {id:'abogado-ejemplo',nombre:'Cuenta de ejemplo Abogado',correo:'abogado1@example.com',rol:'abogado',perfiles:['abogado'],autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:'Procesos públicos; no acredita representación en ellos.'},
  {id:'despacho-ejemplo',nombre:'Cuenta de ejemplo Juzgado (Rama Judicial)',correo:'despacho@example.com',rol:'despacho_judicial',perfiles:['despacho_judicial'],codigoDespacho:'170013103005',autorizadoEn:'2026-12-12T00:00:00Z',ficticio:true,descripcion:'Juzgado 005 Civil del Circuito de Manizales. No acredita identidad del despacho.'}
 ];
@@ -23,14 +25,37 @@ function sembrarCuenta(cuenta:Cuenta){
  localStorage.setItem(claveCartera(),JSON.stringify(procesosDemo(cuenta.id)));
  window.dispatchEvent(new Event('atalaya-cartera'));
 }
-function sembrarEntidad(){
+const DEPENDENCIAS_DEMO=[['juridica','Dirección Jurídica',['juridica@example.com','juridica2@example.com']],['caldas','Seccional Caldas',['caldas@example.com','caldas2@example.com']]] as const;
+const MIEMBROS_DEMO=DEPENDENCIAS_DEMO.flatMap(([id,,correos])=>correos.map(correo=>({id,correo})));
+function completarEquipo(estado:EstadoEntidad,cuenta:Cuenta){
+ for(const [id,nombre,correos] of DEPENDENCIAS_DEMO){
+  if(!estado.dependencias.some(d=>d.id===id))estado=cambiarDependencia(estado,cuenta,id,nombre);
+  for(const correo of correos)if(!estado.miembros.some(m=>m.correo===correo))estado=asignarAbogado(estado,cuenta,id,correo);
+ }
+ return estado;
+}
+function completarAsignaciones(estado:EstadoEntidad,cuenta:Cuenta){
+ procesosDemo(cuenta.id).filter(p=>p.resultado.ok).forEach((proceso,i)=>{
+  if(estado.asignaciones.some(a=>a.proceso.radicado===proceso.radicado))return;
+  const {id,correo}=MIEMBROS_DEMO[i%MIEMBROS_DEMO.length];estado=asignarProceso(estado,cuenta,id,correo,proceso);
+ });
+ return estado;
+}
+function completarAbogadosSinProcesos(estado:EstadoEntidad,cuenta:Cuenta){
+ // Migre también la siembra anterior de dos abogados, conservando los datos de cada proceso.
+ for(const {id,correo} of MIEMBROS_DEMO){
+  if(estado.asignaciones.some(a=>a.correo===correo))continue;
+  const cedible=estado.asignaciones.find(a=>a.dependenciaId===id&&estado.asignaciones.filter(b=>b.correo===a.correo).length>1);
+  if(cedible)estado=asignarProceso(estado,cuenta,id,correo,cedible.proceso);
+ }
+ return estado;
+}
+export function sembrarEntidad(){
  const cuenta=USUARIOS_DEMO.find(c=>c.id==='entidad-ejemplo')!;
- if(leerEntidades().some(e=>e.id===cuenta.organizacionId))return;
- let estado=crearEstadoEntidad(cuenta);
- const dependencias=[['juridica','Dirección Jurídica','juridica@example.com'],['caldas','Seccional Caldas','caldas@example.com']];
- for(const [id,nombre,correo] of dependencias){estado=cambiarDependencia(estado,cuenta,id,nombre);estado=asignarAbogado(estado,cuenta,id,correo);}
- procesosDemo(cuenta.id).forEach((proceso,i)=>{const [id,,correo]=dependencias[i%2];estado=asignarProceso(estado,cuenta,id,correo,proceso);});
- guardarEntidad(estado,cuenta);
+ const previo=leerEntidades().find(e=>e.id===cuenta.organizacionId);
+ const equipo=completarEquipo(previo??crearEstadoEntidad(cuenta),cuenta);
+ const estado=completarAbogadosSinProcesos(completarAsignaciones(equipo,cuenta),cuenta);
+ if(JSON.stringify(previo)!==JSON.stringify(estado))guardarEntidad(estado,cuenta);
 }
 export function iniciarCuenta(cuenta:Cuenta):string{
  activarCuenta(cuenta);sembrarCuenta(cuenta);

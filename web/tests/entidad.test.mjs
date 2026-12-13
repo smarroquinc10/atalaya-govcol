@@ -39,7 +39,7 @@ test('la entidad de ejemplo conserva sus asignaciones al volver a ingresar',()=>
  const demo=require('../lib/demo-cuentas.ts');const e=require('../lib/entidades.ts');
  const cuenta=demo.USUARIOS_DEMO.find(c=>c.rol==='entidad_admin');assert.ok(cuenta);
  demo.iniciarCuenta(cuenta);const s=e.leerEntidades()[0];
- assert.equal(s.nombre,'Entidad pública de ejemplo');assert.equal(s.dependencias.length,2);assert.equal(s.miembros.length,2);
+ assert.equal(s.nombre,'Entidad pública de ejemplo');assert.equal(s.dependencias.length,2);assert.equal(s.miembros.length,4);
  const reales=JSON.parse(fs.readFileSync(new URL('../data/casos-reales.json',import.meta.url))).casos;
  assert.ok(s.asignaciones.length>=2);assert.ok(s.asignaciones.every(a=>reales.some(p=>p.radicado===a.proceso.radicado)));
  const abogado={id:'a',correo:s.miembros[0].correo,rol:'abogado'};
