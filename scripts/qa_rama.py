@@ -149,6 +149,7 @@ class Session:
         self.received = {}
         self.queue_active = False
         self.discovered, self.visited = set(), set()
+        self.busquedas_verificadas = set()
         self.context.route("**/*", self.route)
         self.context.on("page", self.attach)
         self.attach(self.page)
@@ -250,6 +251,18 @@ class Session:
         errors, self.errors = self.errors, []
         self.check(not errors, "Consola y excepciones", json.dumps(errors, ensure_ascii=False) if errors else "Sin errores")
         self.discover()
+        target = self.page.url
+        if target not in self.busquedas_verificadas:
+            self.busquedas_verificadas.add(target)
+            try:
+                verificar_busqueda_y_regreso(self)
+                self.check(True, "Buscar proceso y Volver", "Consulta ejecutada desde la cabecera y regreso a la página de origen")
+            except Exception as error:
+                self.check(False, "Buscar proceso y Volver", str(error))
+            finally:
+                if self.page.url != target:
+                    self.page.goto(target, wait_until="domcontentloaded")
+                    self.settle()
 
     def choose(self):
         bar = self.page.get_by_role("navigation", name="Recorrido para revisores")
@@ -282,6 +295,55 @@ class Session:
                 self.pending.append(redirect)
         if "text/html" in content_type:
             self.go(target)
+
+
+def verificar_busqueda_y_regreso(s):
+    page = s.page
+    origen = page.url
+    abrir = page.get_by_role("button", name="Buscar proceso", exact=True)
+    if abrir.is_visible() and abrir.get_attribute("aria-expanded") != "true":
+        abrir.click()
+    campo = page.get_by_role("search", name="Buscar proceso").get_by_role("textbox", name="Buscar proceso", exact=True)
+    expect(campo).to_be_visible()
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    caja = campo.bounding_box()
+    assert caja and caja["y"] >= 0 and caja["y"] + caja["height"] <= page.viewport_size["height"], "La búsqueda no permanece visible"
+    assert caja["height"] >= 44, "Campo menor de 44 px"
+    boton = page.get_by_role("search", name="Buscar proceso").get_by_role("button", name="Buscar", exact=True)
+    assert boton.bounding_box()["height"] >= 44, "Botón menor de 44 px"
+    radicado = read_cases()[0][0]
+    campo.fill(radicado[:5] + "-" + radicado[5:12] + " " + radicado[12:])
+    with page.expect_request(lambda request: request.method == "POST" and urlsplit(request.url).path == "/api/consulta" and radicado in (request.post_data or ""), timeout=s.timeout * 1000):
+        campo.press("Enter")
+    expect(page).to_have_url(urljoin(s.base, "consulta?radicado=" + radicado))
+    expect(page.get_by_label("Radicados a consultar", exact=True)).to_have_value(radicado)
+    fila = page.get_by_role("row").filter(has=page.get_by_role("link", name=radicado, exact=True))
+    expect(fila).to_be_visible(timeout=s.timeout * 1000)
+    expect(fila.get_by_role("status")).not_to_have_text(PENDING, timeout=s.timeout * 1000)
+    consulta = page.url
+    fila.get_by_role("link", name=radicado, exact=True).click()
+    expect(page).to_have_url(urljoin(s.base, "proceso/" + radicado))
+    regreso = page.get_by_role("navigation", name="Regreso")
+    expect(regreso.get_by_role("link", name="Buscar otro proceso", exact=True)).to_be_visible()
+    regreso.get_by_role("button", name="Volver", exact=True).click()
+    expect(page).to_have_url(consulta)
+    volver = page.get_by_role("navigation", name="Regreso").get_by_role("button", name="Volver", exact=True)
+    volver.click()
+    expect(page).to_have_url(origen)
+    s.settle()
+    if re.search(r"/(?:proceso|despacho)/.+", urlsplit(origen).path):
+        verificar_regreso_directo(s, origen)
+
+
+def verificar_regreso_directo(s, origen):
+    page = s.context.new_page()
+    try:
+        page.goto(origen, wait_until="domcontentloaded")
+        page.get_by_role("navigation", name="Regreso").get_by_role("button", name="Volver", exact=True).click()
+        principal = {"Ciudadano": "consulta", "Abogado": "bandeja", "Entidad": "entidad", "Juzgado": "despacho"}[s.profile]
+        expect(page).to_have_url(urljoin(s.base, principal))
+    finally:
+        page.close()
 
 
 def portada(s):

@@ -22,7 +22,7 @@ export function ConsultaMultiple({inicial=""}:{inicial?:string}){
   try{await consultarTanda(radicados,consultarPublico,(r,estado,resultado)=>{setResultados(prev=>({...prev,[r]:{estado,resultado}}));if(resultado)recordarConsulta(resultado);});}
   finally{bloqueo.current=false;setOcupado(false);}
  }
- useEffect(()=>{const r=new URLSearchParams(window.location.search).get('radicado');if(!r)return;const timer=setTimeout(()=>{setTexto(r);void ejecutar(leerEntrada(r).filter(f=>f.estado==='valida').map(f=>f.radicado));},0);return()=>clearTimeout(timer);},[]);
+ useEffect(()=>{const parametros=new URLSearchParams(window.location.search);const r=parametros.get('radicado');const otro=parametros.get('buscar')==='otro';if(!r&&!otro)return;const timer=setTimeout(()=>{setTexto(r??'');if(otro)campo.current?.focus();else void ejecutar(leerEntrada(r??'').filter(f=>f.estado==='valida').map(f=>f.radicado));},0);return()=>clearTimeout(timer);},[]);
  async function subir(f?:File){
   if(!f||bloqueo.current)return;
   bloqueo.current=true;setOcupado(true);setMensaje(`Leyendo ${f.name}…`);

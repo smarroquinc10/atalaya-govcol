@@ -138,10 +138,10 @@ test('bandeja combina hoy, pendientes, especialidad y fuente sin confundir consu
  assert.equal(resumenBandeja([a],'2026-12-12').hoy,0);
 });
 
-test('ficha muestra metadatos, procedencia y regreso; nunca inventa especialidad civil',()=>{
+test('ficha muestra metadatos y procedencia; nunca inventa especialidad civil',()=>{
  const {CabeceraFicha}=require('../components/CabeceraFicha.tsx');
  const html=render(React.createElement(CabeceraFicha,{proceso:p('11001310301220259045600')}));
- for(const texto of ['Volver a Consultar','Copiar radicado','Clase de proceso','Especialidad','Sin dato en la fuente','Fuentes de este proceso']) assert.ok(html.includes(texto),texto);
+ for(const texto of ['Copiar radicado','Clase de proceso','Especialidad','Sin dato en la fuente','Fuentes de este proceso']) assert.ok(html.includes(texto),texto);
  assert.doesNotMatch(html,/>civil</);
 });
 

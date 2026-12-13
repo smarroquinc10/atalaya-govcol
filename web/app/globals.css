@@ -509,3 +509,12 @@ footer ul { padding-left: 0; list-style: none; }
  .barra-accesibilidad .ayuda-barra { right: auto; left: 0; top: 100%; }
 }
 @media (pointer: coarse) { .atajos-teclado { display: none; } }
+.busqueda-desplegar { display: none; }
+.busqueda-form { display: flex; flex-wrap: wrap; }
+.busqueda-global :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (max-width: 767px) {
+  .busqueda-desplegar { display: flex; }
+  .busqueda-form { display: none; }
+  .busqueda-form[data-abierto="true"] { display: flex; }
+  .busqueda-form label { flex-basis: 100%; }
+}
