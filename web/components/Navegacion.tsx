@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BusquedaGlobal } from "./BusquedaGlobal";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MarcaCompacta, MarcaGovcol } from "./marca/Marca";
@@ -73,12 +74,14 @@ export function Navegacion() {
 
   return (
     <header className={`cabecera-app border-b ${fondo}`}>
-      <div className="mx-auto flex min-h-14 max-w-pagina items-center justify-between gap-6 px-4 py-2 sm:px-6 lg:min-h-18 lg:px-8">
+      <div className="cabecera-fila mx-auto flex min-h-14 max-w-pagina items-center justify-between gap-6 px-4 py-2 sm:px-6 lg:min-h-18 lg:px-8">
         <Link href="/" className="inline-flex min-h-11 items-center no-underline" aria-label="Atalaya GovCol, ir a la portada">
           {/* Celular: compacta (DESIGN.md 11.2). Escritorio: marca completa con el descriptor GOVCOL de la lámina. */}
           <MarcaCompacta tono={tapa ? "negativo" : "claro"} decorativa className="block h-6 w-auto lg:hidden" />
           <MarcaGovcol tono={tapa ? "negativo" : "claro"} decorativa className="hidden h-12 w-auto lg:block" />
         </Link>
+
+        <BusquedaGlobal key={ruta} />
 
         <nav aria-label="Principal" className="hidden min-w-0 md:block">
           <ul className="flex flex-wrap items-stretch justify-end gap-1">

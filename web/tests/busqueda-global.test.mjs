@@ -8,10 +8,44 @@ const require=createRequire(import.meta.url);
 
 function componente(archivo, dependencias, contexto={}){
  const exports={};
- vm.runInNewContext(ts.transpileModule(fs.readFileSync(archivo,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,URL,...contexto,require:id=>dependencias[id]??require(id)});
+ vm.runInNewContext(ts.transpileModule(fs.readFileSync(archivo,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,URL,...contexto,require:id=>dependencias[id]??(id==='next/navigation'?{usePathname:()=>'/fuentes'}:require(id))});
  return exports;
 }
 function nodos(elemento){return !elemento||typeof elemento!=='object'?[]:[elemento,...[elemento.props?.children].flat(Infinity).flatMap(nodos)];}
+
+test('la búsqueda de cabecera desaparece donde ya hay consulta principal',()=>{
+ for(const ruta of ['/','/consulta','/registrar','/fuentes','/bandeja']){
+  const {BusquedaGlobal}=componente('components/BusquedaGlobal.tsx',{
+   react:{useRef:()=>({current:null}),useState:()=>[false,()=>{}]},
+   'next/navigation':{usePathname:()=>ruta},'next/form':{default:'form-interno'},
+   '@/lib/busqueda-global':cargar(),
+  });
+  assert.equal(nodos(BusquedaGlobal()).some(n=>n.type==='input'),!['/','/consulta','/registrar'].includes(ruta),ruta);
+ }
+});
+
+test('consulta abre vacía y el ejemplo se llena únicamente al activarlo',()=>{
+ const ejemplo='00000310300020259000100'; // FICTICIO
+ const {default:Pagina}=componente('app/consulta/page.tsx',{
+  '@/lib/catalogo':{catalogo:{casos:[{radicado:ejemplo}]}},
+  '@/components/ConsultaMultiple':{ConsultaMultiple:'consulta'},
+ });
+ const props=nodos(Pagina()).find(n=>n.type==='consulta').props;
+ const cambios=[];
+ const {ConsultaMultiple}=componente('components/ConsultaMultiple.tsx',{
+  react:{...require('react'),useId:()=> 'radicado',useRef:()=>({current:null}),useEffect(){},useState:v=>[v,n=>cambios.push(n)]},
+  'next/navigation':{useSearchParams:()=>new URLSearchParams()},
+  '@/lib/formato':{},'@/lib/consulta-multiple':{leerEntrada:()=>[]},'@/lib/cartera':{},'./SesionCuenta':{useCuenta:()=>null},'@/lib/consulta-publica':{},
+ });
+ const direccion=ConsultaMultiple(props).props.children;
+ const formulario=direccion.type(direccion.props);
+ const vista=nodos(formulario.type(formulario.props));
+ assert.equal(vista.find(n=>n.type==='textarea').props.value,'');
+ assert.ok(vista.find(n=>n.type==='textarea').props.placeholder.includes(ejemplo));
+ assert.deepEqual(cambios,[]);
+ vista.find(n=>n.type==='button'&&n.props.children==='Probar con un radicado de ejemplo').props.onClick();
+ assert.ok(cambios.includes(ejemplo));
+});
 
 test('la cabecera envía el radicado normalizado y bloquea una entrada inválida',()=>{
  const cancelados=[];const errores=[];const campo={current:{value:'17001-3103005 20260010500',focus(){}}};

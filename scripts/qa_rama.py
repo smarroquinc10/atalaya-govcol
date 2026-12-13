@@ -254,11 +254,12 @@ class Session:
         self.check(not errors, "Consola y excepciones", json.dumps(errors, ensure_ascii=False) if errors else "Sin errores")
         self.discover()
         target = self.page.url
+        verificar_campo_unico(self.page)
         if target not in self.busquedas_verificadas:
             self.busquedas_verificadas.add(target)
             try:
                 verificar_busqueda_y_regreso(self)
-                self.check(True, "Buscar proceso y Volver", "Consulta ejecutada desde la cabecera y regreso a la página de origen")
+                self.check(True, "Buscar proceso y Volver", "Buscador único; cabecera y regreso verificados donde corresponde")
             except Exception as error:
                 self.check(False, "Buscar proceso y Volver", str(error))
             finally:
@@ -299,14 +300,27 @@ class Session:
             self.go(target)
 
 
+def verificar_campo_unico(page):
+    campos = page.locator('input:not([type="file"]):not([type="search"]):visible, textarea:visible').evaluate_all("""els => els.filter(e =>
+        /radicado|buscar proceso/i.test([e.name, e.getAttribute('aria-label'),
+        ...Array.from(e.labels || [], l => l.textContent)].join(' '))).length""")
+    assert campos <= 1, f"Hay {campos} campos de radicado visibles"
+
+
 def verificar_busqueda_y_regreso(s):
     page = s.page
     origen = page.url
+    if urlsplit(origen).path in ("/", "/consulta", "/registrar"):
+        expect(page.get_by_role("search", name="Buscar proceso")).to_have_count(0)
+        expect(page.get_by_role("button", name="Buscar proceso", exact=True)).to_have_count(0)
+        return
     abrir = page.get_by_role("button", name="Buscar proceso", exact=True)
     if abrir.is_visible() and abrir.get_attribute("aria-expanded") != "true":
         abrir.click()
     campo = page.get_by_role("search", name="Buscar proceso").get_by_role("textbox", name="Buscar proceso", exact=True)
     expect(campo).to_be_visible()
+    expect(page.locator("header").get_by_role("textbox", name="Buscar proceso", exact=True)).to_be_visible()
+    verificar_campo_unico(page)
     page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
     caja = campo.bounding_box()
     assert caja and caja["y"] >= 0 and caja["y"] + caja["height"] <= page.viewport_size["height"], "La búsqueda no permanece visible"
@@ -319,6 +333,8 @@ def verificar_busqueda_y_regreso(s):
         campo.press("Enter")
     expect(page).to_have_url(urljoin(s.base, "consulta?radicado=" + radicado))
     expect(page.get_by_label("Radicados a consultar", exact=True)).to_have_value(radicado)
+    verificar_campo_unico(page)
+    expect(page.get_by_role("search", name="Buscar proceso")).to_have_count(0)
     fila = page.get_by_role("row").filter(has=page.get_by_role("link", name=radicado, exact=True))
     expect(fila).to_be_visible(timeout=s.timeout * 1000)
     expect(fila.get_by_role("status")).not_to_have_text(PENDING, timeout=s.timeout * 1000)
@@ -432,6 +448,10 @@ def verify_row(s, case, network_start, bulk=False):
 def citizen_query(s, cases, mode):
     s.go("/consulta")
     field = s.page.get_by_label("Radicados a consultar", exact=True)
+    expect(field).to_have_value("")
+    s.page.get_by_role("button", name="Probar con un radicado de ejemplo", exact=True).click()
+    catalogo = json.loads((ROOT / "web/data/casos-reales.json").read_text(encoding="utf-8-sig"))
+    expect(field).to_have_value(catalogo["casos"][0]["radicado"])
     if mode == "Alt+Enter":
         field.fill(cases[0])
         field.press("End")

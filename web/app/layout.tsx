@@ -8,7 +8,6 @@ import type { Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import { BarraGovco } from "@/components/BarraGovco";
 import { Navegacion } from "@/components/Navegacion";
-import { BusquedaGlobal } from "@/components/BusquedaGlobal";
 import { Regreso } from "@/components/Regreso";
 import { Pie } from "@/components/Pie";
 import { SesionCuenta } from '@/components/SesionCuenta';
@@ -67,9 +66,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </span>
         </p>
         <Suspense fallback={null}><BarraRecorrido /></Suspense>
-        <BusquedaGlobal />
-        </div>
         <Suspense fallback={<div className="h-14" aria-label="Cargando navegación" />}><Navegacion /></Suspense>
+        </div>
         <main id="contenido" className="flex-1">
           <Suspense fallback={null}><Regreso /></Suspense>
           <Suspense fallback={null}><Bienvenida /></Suspense>

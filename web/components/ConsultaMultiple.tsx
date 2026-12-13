@@ -11,14 +11,14 @@ import {useCuenta} from './SesionCuenta';
 import {consultarPublico,recordarConsulta} from '@/lib/consulta-publica';
 
 const boton='min-h-fila rounded-sello border border-control bg-hoja px-4 py-2 text-texto';
-export function ConsultaMultiple({inicial=""}:{inicial?:string}){
- return <Suspense fallback={<p>Cargando consulta…</p>}><ConsultaPorDireccion inicial={inicial}/></Suspense>;
+export function ConsultaMultiple({inicial="",ejemplo=""}:{inicial?:string;ejemplo?:string}){
+ return <Suspense fallback={<p>Cargando consulta…</p>}><ConsultaPorDireccion inicial={inicial} ejemplo={ejemplo}/></Suspense>;
 }
-function ConsultaPorDireccion({inicial}:{inicial:string}){
+function ConsultaPorDireccion({inicial,ejemplo}:{inicial:string;ejemplo:string}){
  const parametros=useSearchParams();
- return <FormularioConsulta key={parametros.toString()} inicial={parametros.get('radicado')??(parametros.get('buscar')==='otro'?'':inicial)}/>;
+ return <FormularioConsulta ejemplo={ejemplo} key={parametros.toString()} inicial={parametros.get('radicado')??(parametros.get('buscar')==='otro'?'':inicial)}/>;
 }
-function FormularioConsulta({inicial}:{inicial:string}){
+function FormularioConsulta({inicial,ejemplo}:{inicial:string;ejemplo:string}){
  const id=useId();const cuenta=useCuenta();const campo=useRef<HTMLTextAreaElement>(null);const archivo=useRef<HTMLInputElement>(null);const bloqueo=useRef(false);
  const iniciada=useRef(false);
  const [texto,setTexto]=useState(inicial);const [importadas,setImportadas]=useState<FilaCarga[]|null>(null);
@@ -50,7 +50,8 @@ function FormularioConsulta({inicial}:{inicial:string}){
  return <section aria-label="Consulta múltiple" className="consulta-multiple my-5 min-w-0 rounded-sello border border-filete bg-hoja p-4 text-texto" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();void subir(e.dataTransfer.files[0]);}}>
   <form onSubmit={e=>{e.preventDefault();void ejecutar(pendientes);}}>
    <label className="block font-semibold" htmlFor={id}>Radicados a consultar</label>
-   <textarea ref={campo} id={id} rows={3} disabled={ocupado} value={texto} placeholder="Un radicado de 23 dígitos por renglón" aria-describedby={`${id}-ayuda`} className="mt-2 w-full min-w-0 rounded-sello border border-control bg-hoja p-3 font-mono text-ui" onChange={e=>{setTexto(e.target.value);setImportadas(null);}} onKeyDown={e=>{if(e.key!=='Enter'||e.nativeEvent.isComposing)return;e.preventDefault();if(e.altKey||e.shiftKey)renglon();else void ejecutar(pendientes);}}/>
+   <textarea ref={campo} id={id} rows={3} disabled={ocupado} value={texto} placeholder={ejemplo?`Ejemplo: ${ejemplo}`:"Un radicado de 23 dígitos por renglón"} aria-describedby={`${id}-ayuda`} className="mt-2 w-full min-w-0 rounded-sello border border-control bg-hoja p-3 font-mono text-ui" onChange={e=>{setTexto(e.target.value);setImportadas(null);}} onKeyDown={e=>{if(e.key!=='Enter'||e.nativeEvent.isComposing)return;e.preventDefault();if(e.altKey||e.shiftKey)renglon();else void ejecutar(pendientes);}}/>
+   {ejemplo&&<button type="button" disabled={ocupado} className="boton-texto text-meta" onClick={()=>{setImportadas(null);setTexto(ejemplo);campo.current?.focus();}}>Probar con un radicado de ejemplo</button>}
    <p id={`${id}-ayuda`} className="text-meta">Escriba un radicado por renglón (23 dígitos). También puede copiar una columna desde Excel y pegarla aquí. <span className="atajos-teclado">Enter consulta todos. Alt+Enter o Shift+Enter agrega otro renglón.</span></p>
    <p role="status" className="my-2 font-semibold">{validas.length} {validas.length===1?'proceso listo':'procesos listos'}</p>
    <div className="flex flex-wrap gap-3"><button className="boton-primario" disabled={ocupado||!pendientes.length}>{ocupado?'Consultando de a tres procesos…':Object.keys(resultados).length&&pendientes.length?'Consultar los siguientes 20':'Consultar procesos'}</button><button type="button" className={boton} disabled={ocupado} onClick={()=>archivo.current?.click()}>Subir Excel</button><button type="button" className="boton-texto" disabled={ocupado} onClick={renglon}>Agregar otro renglón</button></div>

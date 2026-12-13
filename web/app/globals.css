@@ -380,7 +380,7 @@ body:has(.portada) .pie-marca {
 }
 .banda-falla a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
 .revision-masiva button:disabled { opacity: .6; cursor: default; }
-@media (max-width: 767px) { .cabecera-app:has(.menu-movil) ~ main, .cabecera-app:has(.menu-movil) ~ footer { pointer-events: none; } }
+@media (max-width: 767px) { body:has(.menu-movil) main, body:has(.menu-movil) footer { pointer-events: none; } }
 @media (max-width: 767px) { .barra-inferior { box-sizing: border-box; height: calc(64px + env(safe-area-inset-bottom)); } }
 
 /* Ajustes de lectura: el ancho reservado evita cubrir controles. */
@@ -500,14 +500,21 @@ footer ul { padding-left: 0; list-style: none; }
  .barra-accesibilidad .ayuda-barra { right: auto; left: 0; top: 100%; }
 }
 @media (pointer: coarse) { .atajos-teclado { display: none; } }
+.cabecera-fila { position: relative; }
+.busqueda-global { position: relative; flex: 0 1 19rem; min-width: 13rem; }
 .busqueda-desplegar { display: none; }
-.busqueda-form { display: flex; flex-wrap: wrap; }
-.busqueda-global :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-@media (max-width: 767px) {
+.busqueda-form { display: flex; }
+.busqueda-enviar { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.busqueda-error { position: absolute; top: 100%; left: 0; right: 0; box-shadow: var(--shadow-flotante); }
+.busqueda-global :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+@media (max-width: 1199px) {
+  .busqueda-global { position: static; flex: 0 0 auto; min-width: 0; margin-left: auto; }
   .busqueda-desplegar { display: flex; }
-  .busqueda-form { display: none; }
+  .busqueda-form { display: none; position: absolute; top: 100%; right: .5rem; left: .5rem; padding: .5rem; box-shadow: var(--shadow-flotante); }
   .busqueda-form[data-abierto="true"] { display: flex; }
-  .busqueda-form label { flex-basis: 100%; }
+}
+@media (max-width: 359px) {
+  .cabecera-app .cabecera-fila > a { max-width: 25%; }
 }
 .linea-fases { min-width:0; margin:16px 0; padding:24px; border:1px solid #cbd5e1; border-top:3px solid #1f3a5f; background:white; color:#0f172a; }
 .linea-fases-desplazamiento { overscroll-behavior-x:contain; overflow-x:auto; padding:48px 4px 10px; }
