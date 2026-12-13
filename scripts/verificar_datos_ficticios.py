@@ -49,6 +49,11 @@ RADICADOS_FICTICIOS: frozenset[str] = frozenset(
 RADICADOS_FICTICIOS |= frozenset(
     f"00000{'33' if 3 <= i < 6 else '31'}030002025{90001+i:05d}00" for i in range(12)
 )
+# Variantes de los guiones de video; municipio inexistente, fuera de la semilla.
+RADICADOS_FICTICIOS |= frozenset({
+    "00000310300020259000500",  # FICTICIO: bandeja del primer video
+    "00000330300020259001200",  # FICTICIO: panel contencioso
+})
 # Serie cerrada para verificar la cola de trescientos procesos sin municipios reales.
 RADICADOS_FICTICIOS |= frozenset(f"0000000000002099{90001+i:05d}00" for i in range(300))
 

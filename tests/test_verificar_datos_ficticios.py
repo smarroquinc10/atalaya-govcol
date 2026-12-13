@@ -25,6 +25,15 @@ def test_radicado_no_declarado_falla():
     assert len(vdf.revisar_linea(NO_DECLARADO_CON_GUIONES)) == 1
 
 
+def test_radicados_de_los_videos_son_ficticios_sin_autorizar_toda_la_serie():
+    for especialidad, numero in (("31", "90005"), ("33", "90012")):
+        partes = ["00000", especialidad, "03", "000", "2025", numero, "00"]
+        for separador in ("", " ", "-", "."):
+            assert vdf.revisar_linea(separador.join(partes)) == []
+    no_declarado = "00000" + "33030002025" + "90013" + "00"
+    assert len(vdf.revisar_linea(no_declarado)) == 1
+
+
 def test_marca_en_la_linea_lo_admite():
     assert vdf.revisar_linea(f"{NO_DECLARADO}  # " + "FICTICIO") == []
 
