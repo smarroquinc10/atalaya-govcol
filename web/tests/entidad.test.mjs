@@ -19,7 +19,7 @@ test('dependencias, abogados y procesos se asignan sin duplicar ni cruzar entida
  s=e.cambiarDependencia(s,admin,'d','Seccional Caldas');
  assert.equal(s.dependencias.length,1);
  s=e.asignarAbogado(s,admin,'d','uno@example.com');
- const p={radicado:'17001310300520200000100',datos:{},novedades:[]};
+ const p={radicado:'17001310300520200000100',datos:{},novedades:[]}; // FICTICIO
  s=e.asignarProceso(s,admin,'d','uno@example.com',p);
  s=e.asignarProceso(s,admin,'d','uno@example.com',p);
  assert.equal(e.procesosVisibles(s,admin).length,1);
@@ -28,7 +28,7 @@ test('dependencias, abogados y procesos se asignan sin duplicar ni cruzar entida
  assert.equal(e.procesosVisibles(s,{...admin,organizacionId:'otra'}).length,0);
  assert.equal(e.procesosVisibles(s,{...admin,rol:'despacho_judicial'}).length,0);
  assert.throws(()=>e.cambiarDependencia(s,{...admin,organizacionId:'otra'},'d','Cambio'));
- assert.throws(()=>e.asignarAbogado(s,admin,'d','real@correo.co'));
+ assert.throws(()=>e.asignarAbogado(s,admin,'d','real@correo.co')); // FICTICIO
  assert.throws(()=>e.eliminarDependencia(s,admin,'d',false));
  s=e.eliminarDependencia(s,admin,'d',true);
  assert.equal(s.miembros.length,0);assert.equal(s.asignaciones.length,0);

@@ -32,3 +32,4 @@ output/verificacion/
 # Plantillas normativas públicas versionables
 !web/data/
 !web/data/fases-normativas.json
+tmp/
