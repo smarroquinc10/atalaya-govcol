@@ -35,3 +35,21 @@ test('una caída no impide reintentar y la memoria tiene límite',async()=>{
  for(let i=0;i<100;i++)await consultar(String(i),async()=>respuesta());
  let llamadas=0;await consultar('a',async()=>{llamadas++;return respuesta();});assert.equal(llamadas,1);
 });
+
+test('recuperar no consulta la fuente, aísla clientes y descarta copias caducadas',async()=>{
+ let reloj=0;const consultar=crearConsultasRecientes(()=>reloj);
+ assert.equal(await consultar.recuperar('a:1'),undefined);
+ await consultar('a:1',async()=>respuesta());
+ const copia=await consultar.recuperar('a:1');
+ assert.equal((await copia.json()).consultado,'2026-12-13T01:00:00Z');
+ assert.equal(await consultar.recuperar('b:1'),undefined);
+ reloj=300000;assert.equal(await consultar.recuperar('a:1'),undefined);
+});
+
+test('recuperar no expone una respuesta reservada que todavía está en vuelo',async()=>{
+ const consultar=crearConsultasRecientes();let resolver;
+ const vuelo=consultar('a',()=>new Promise(r=>{resolver=r;}));
+ await Promise.resolve();const copia=consultar.recuperar('a');
+ resolver(Response.json({ok:true,encontrado:true,reservado:true,despacho:'Reservado'}));
+ await vuelo;assert.equal(await copia,undefined);
+});

@@ -9,11 +9,29 @@ function leerCapacidad(dato: unknown) {
   return dato;
 }
 
-export async function disponibilidadConsulta(pedir: typeof fetch = fetch) {
-  const respuesta = await pedir('/api/consulta', { signal: AbortSignal.timeout(15000) });
+export async function disponibilidadConsulta(pedir: typeof fetch = fetch, radicados: string[] = []) {
+  const respuesta = await pedir('/api/consulta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ operacion: 'preparar', radicados }), signal: AbortSignal.timeout(15000) });
   if (!respuesta.ok) throw Error('No se pudo comprobar el cupo de consultas.');
   const dato = leerCapacidad(await respuesta.json());
-  return { disponible: Number(dato.disponible), mensaje: 'mensaje' in dato && typeof dato.mensaje === 'string' ? dato.mensaje : PAUSA };
+  const resultados = leerRecientes('resultados' in dato ? dato.resultados : {}, radicados);
+  return { disponible: Number(dato.disponible), mensaje: 'mensaje' in dato && typeof dato.mensaje === 'string' ? dato.mensaje : PAUSA, resultados };
+}
+
+function leerRecientes(dato: unknown, radicados: string[]): Resultados {
+  if (!dato || typeof dato !== 'object' || Array.isArray(dato)) throw Error('Los resultados recientes no tienen un formato válido.');
+  const resultados: Resultados = {};
+  for (const [radicado, resultado] of Object.entries(dato)) {
+    if (!radicados.includes(radicado)) continue;
+    resultados[radicado] = leerReciente(resultado, radicado);
+  }
+  return resultados;
+}
+
+function leerReciente(resultado: unknown, radicado: string): ResultadoConsulta {
+  if (!resultado || typeof resultado !== 'object') throw Error('La consulta reciente no tiene un formato válido.');
+  const dato = resultado as Record<string, unknown>;
+  if (dato.ok !== true || dato.encontrado !== true || dato.reservado || dato.parcial || dato.radicado !== radicado) throw Error('La consulta reciente no es un resultado público completo.');
+  return { ...dato, ok: true, radicado, pendiente: false };
 }
 
 async function consultarFila(radicado: string, pedir: typeof fetch): Promise<ResultadoConsulta> {
@@ -41,9 +59,14 @@ function mensajeCarga(resumen: string, pausa: boolean, motivo: string, hayMas: b
 /** Una tanda conserva sus resultados; el cupo limita las solicitudes, no las filas importadas. */
 export async function consultarCargaDirecta(radicados: string[], previos: Resultados, progreso: Progreso, pedir: typeof fetch = fetch, limite = 20) {
   const resultados: Resultados = Object.fromEntries(radicados.filter(r => previos[r]).map(r => [r, previos[r]]));
-  const pendientes = radicados.filter(r => !resultados[r] || resultados[r].pendiente);
+  let pendientes = radicados.filter(r => !resultados[r] || resultados[r].pendiente);
   if (!pendientes.length) return { resultados, mensaje: `Listo: ${resumenCarga(radicados, resultados)}` };
-  const capacidad = await disponibilidadConsulta(pedir);
+  const capacidad = await disponibilidadConsulta(pedir, pendientes);
+  for (const [radicado, resultado] of Object.entries(capacidad.resultados)) {
+    resultados[radicado] = resultado;
+    progreso(radicado, resultado);
+  }
+  pendientes = pendientes.filter(r => !resultados[r] || resultados[r].pendiente);
   const tanda = pendientes.slice(0, Math.min(limite, capacidad.disponible));
   let indice = 0, suspendido = false;
   async function trabajador() {

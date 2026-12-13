@@ -168,9 +168,13 @@ class Session:
         if response.request.method == "POST" and urlsplit(response.url).path == "/api/consulta" and response.ok:
             try:
                 data = response.json()
-                case = json.loads(response.request.post_data)["radicado"]
-                if data.get("ok") and not data.get("reservado"):
-                    self.received[case] = data
+                request = json.loads(response.request.post_data)
+                # La preparación devuelve copias públicas con fecha y sello originales.
+                # También son evidencia recibida del servidor en esta sesión.
+                results = data.get("resultados", {}) if request.get("operacion") == "preparar" else {request["radicado"]: data}
+                for case, result in results.items():
+                    if result.get("ok") and not result.get("reservado"):
+                        self.received[case] = result
             except (ValueError, KeyError, TypeError, PlaywrightError):
                 pass  # La validación de la fila reporta una respuesta mal formada.
 

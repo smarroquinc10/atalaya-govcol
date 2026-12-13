@@ -6,10 +6,10 @@ import ts from 'typescript';
 const require=createRequire(import.meta.url);
 require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
 
-test('cupo agotado no genera POST ni resultados inventados y deja todas las filas en pausa',async()=>{
+test('cupo agotado no consulta fuentes ni inventa resultados y deja todas las filas en pausa',async()=>{
  const {consultarCargaDirecta}=require('../lib/carga-directa.ts');const peticiones=[];
  const r=await consultarCargaDirecta(['a','b'],{},()=>{},async(url,op)=>{peticiones.push([url,op?.method]);return Response.json({disponible:0,mensaje:'Cupo agotado'});});
- assert.equal(peticiones.length,1);assert.equal(peticiones[0][1],undefined);
+ assert.equal(peticiones.length,1);assert.equal(peticiones[0][1],'POST');
  assert.match(r.mensaje,/Carga en pausa/);assert.equal(r.resultados.a.pendiente,true);assert.equal(r.resultados.b.pendiente,true);
  assert.equal(r.resultados.a.despacho,undefined);
 });
@@ -17,7 +17,7 @@ test('solo consulta el cupo disponible y conserva el progreso previo con su fech
  const {consultarCargaDirecta}=require('../lib/carga-directa.ts');const posts=[],guardados=[];
  const previo={ok:true,radicado:'a',consultado:'2026-12-13T12:00:00Z',despacho:'Juzgado de prueba'};
  const r=await consultarCargaDirecta(['a','b','c'],{a:previo},(rad,resultado)=>guardados.push([rad,resultado]),async(url,op)=>{
-  if(!op?.method)return Response.json({disponible:1,mensaje:''});
+  if(JSON.parse(op.body).operacion==='preparar')return Response.json({disponible:1,mensaje:''});
   const {radicado}=JSON.parse(op.body);posts.push(radicado);return Response.json({ok:true,despacho:'Juzgado de prueba'});
  });
  assert.deepEqual(posts,['b']);assert.deepEqual(r.resultados.a,previo);assert.equal(r.resultados.b.ok,true);assert.equal(r.resultados.c.pendiente,true);
@@ -26,16 +26,16 @@ test('solo consulta el cupo disponible y conserva el progreso previo con su fech
 test('429 concurrente detiene nuevas consultas, conserva las filas y permite reanudar',async()=>{
  const {consultarCargaDirecta}=require('../lib/carga-directa.ts');let posts=0;
  const r=await consultarCargaDirecta(['a','b','c','d','e'],{},()=>{},async(url,op)=>{
-  if(!op?.method)return Response.json({disponible:5,mensaje:''});posts++;return Response.json({ok:false,mensaje:'Cupo agotado'},{status:429});
+  if(JSON.parse(op.body).operacion==='preparar')return Response.json({disponible:5,mensaje:''});posts++;return Response.json({ok:false,mensaje:'Cupo agotado'},{status:429});
  });
  assert.ok(posts<=3);assert.ok(Object.values(r.resultados).every(r=>r.pendiente));
- const reanudado=await consultarCargaDirecta(['a','b','c','d','e'],r.resultados,()=>{},async(url,op)=>Response.json(op?.method?{ok:true,despacho:'Juzgado de prueba'}:{disponible:5,mensaje:''}));
+ const reanudado=await consultarCargaDirecta(['a','b','c','d','e'],r.resultados,()=>{},async(url,op)=>Response.json(JSON.parse(op.body).operacion==='preparar'?{disponible:5,mensaje:''}:{ok:true,despacho:'Juzgado de prueba'}));
  assert.match(reanudado.mensaje,/Listo: 5 de 5/);assert.ok(Object.values(reanudado.resultados).every(r=>r.ok));
 });
 test('no confunde fallas de fuente con éxito y rechaza capacidades mal formadas',async()=>{
  const {consultarCargaDirecta}=require('../lib/carga-directa.ts');
  await assert.rejects(()=>consultarCargaDirecta(['a'],{},()=>{},async()=>Response.json({disponible:-1})),/formato/);
- const r=await consultarCargaDirecta(['a'],{},()=>{},async(url,op)=>op?.method?Response.json({ok:false,mensaje:'Fuente sin respuesta'},{status:502}):Response.json({disponible:1}));
+ const r=await consultarCargaDirecta(['a'],{},()=>{},async(url,op)=>JSON.parse(op.body).operacion==='preparar'?Response.json({disponible:1}):Response.json({ok:false,mensaje:'Fuente sin respuesta'},{status:502}));
  assert.match(r.mensaje,/0 consultas respondidas y 1 sin respuesta/);assert.equal(r.resultados.a.ok,false);
 });
 

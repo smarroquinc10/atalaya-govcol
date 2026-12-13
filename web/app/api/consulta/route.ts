@@ -7,7 +7,7 @@ import { oficial, ipCliente, leerCuerpoLimitado } from "../../../lib/seguridad-c
 import { cupoDisponibleConfigurado, reservarCupoConfigurado } from "../../../lib/consulta-configurada";
 /*
   Consulta en vivo de un radicado contra la API de Croma (Rama Judicial).
-  - No guarda nada: ni el radicado ni la respuesta.
+  - Reutiliza resultados públicos completos por IP durante cinco minutos en memoria.
   - Conserva los datos públicos de la fuente; excluye estrictamente la reserva de origen.
   - La clave vive en CROMA_API_KEY (variable de entorno) y nunca se envía al navegador.
 */
@@ -151,12 +151,27 @@ export async function POST(request: Request) {
   }
 
   if (!objeto(cuerpo)) return error(400, "La solicitud debe ser un objeto JSON.");
+  if (cuerpo.operacion === 'preparar') return prepararCarga(request, cuerpo.radicados);
   const radicado = String(cuerpo.radicado ?? cuerpo.registration_number ?? "").replace(/[\s.-]/g, "");
   if (!/^\d{23}$/.test(radicado)) {
     return error(422, `El radicado debe tener 23 dígitos. Recibimos ${radicado.length}.`);
   }
 
   return consultaReciente(`${ipCliente(request.headers)}:${radicado}`, () => consultarRadicado(request, radicado));
+}
+
+async function prepararCarga(request: Request, radicados: unknown) {
+  if (!Array.isArray(radicados) || radicados.length > 300 || !radicados.every(r => typeof r === 'string' && /^\d{23}$/.test(r))) {
+    return error(422, 'Envíe hasta 300 radicados de 23 dígitos.');
+  }
+  const ip = ipCliente(request.headers);
+  const resultados: Record<string, unknown> = {};
+  for (const radicado of new Set(radicados)) {
+    const reciente = await consultaReciente.recuperar(`${ip}:${radicado}`);
+    if (reciente) resultados[radicado] = await reciente.json();
+  }
+  const capacidad = await GET(request);
+  return Response.json({ ...await capacidad.json(), resultados }, { headers: capacidad.headers });
 }
 
 async function consultarRadicado(request: Request, radicado: string) {
