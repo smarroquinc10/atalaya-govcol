@@ -142,11 +142,12 @@ test('sello expone huella completa y alcance sin garantía probatoria',()=>{
  for(const texto of ['Sello de procedencia','SHA-256',huella,'no acredita','CPNU']) assert.ok(html.includes(texto),texto);
 });
 
-test('URL del video explica su carácter ilustrativo y ofrece consulta pública',()=>{
+test('URL del video reproduce la ficha y distingue el caso real de la actuación ilustrativa',()=>{
  const Pagina=require('../app/proceso/tutela-cartagena-003/page.tsx').default;
  const html=render(React.createElement(Pagina));
- assert.match(html,/El proceso del video era ilustrativo/);
- assert.match(html,/href="\/consulta"/);
+ assert.match(html,/Ejemplo ilustrativo/);
+ assert.match(html,/Abrir ficha real completa/);
+ assert.match(html,/Sello de procedencia/);
  assert.doesNotMatch(html,/Marta Demo|90021|EPS Ficticia/);
 });
 

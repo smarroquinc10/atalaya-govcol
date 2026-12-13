@@ -10,6 +10,7 @@ import { Navegacion } from "@/components/Navegacion";
 import { Pie } from "@/components/Pie";
 import { SesionCuenta } from '@/components/SesionCuenta';
 import "./globals.css";
+import "./video.css";
 
 /*
   Tres voces (DESIGN.md 3.1): Source Serif 4 para el despacho y los titulares de documento,
