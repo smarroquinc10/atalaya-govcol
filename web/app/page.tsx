@@ -2,10 +2,9 @@ import { metadataForRoute, jsonLdForRoute, serializeJsonLd } from "@/lib/seo";
 export const metadata = metadataForRoute("/");
 import Link from "next/link";
 import { Convergencia } from "@/components/portada/Convergencia";
-import { SelloRevisar } from "@/components/portada/SelloRevisar";
 import { SIGLA } from "@/components/portada/siglas";
 import { MarcaGovcol } from "@/components/marca/Marca";
-import { PROCESOS, fuente } from "@/data/demo";
+
 import { fechaHora24 } from "@/lib/formato";
 
 /*
@@ -64,14 +63,8 @@ function BotonBandeja({ sobreNoche = false }: { sobreNoche?: boolean }) {
 }
 
 export default function Portada() {
-  // Ítem real de la demostración para la anatomía del sello.
-  const proc = PROCESOS.find((p) => p.actuaciones.some((a) => a.novedad && a.procedencias.length > 1 && a.paraRevisar)) ?? PROCESOS[0];
-  const act = proc.actuaciones.find((a) => a.novedad && a.procedencias.length > 1 && a.paraRevisar) ?? proc.actuaciones[0];
-  const proc0 = act.procedencias[0];
-  const fuente0 = fuente(proc0.fuente);
-
   return (
-    <div className="portada"><Link className="enlace-tactil" href="/registrar#varios">Cargar varios procesos (Excel o CSV)</Link><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLdForRoute("/"))}} />
+    <div className="portada"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLdForRoute("/"))}} />
       {/* S1 · Tapa */}
       <section aria-labelledby="titulo-tapa" className="sobre-noche overflow-hidden bg-noche text-noche-texto">
         <div className="mx-auto grid max-w-pagina gap-10 px-4 pt-12 sm:px-6 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pt-16">
@@ -93,7 +86,7 @@ export default function Portada() {
             </form>
             <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
               <BotonBandeja sobreNoche />
-              <a href="#procedencia" className="inline-flex min-h-11 items-center text-cuerpo text-noche-texto">
+              <a href="#titulo-escala" className="inline-flex min-h-11 items-center text-cuerpo text-noche-texto">
                 Cómo se cita cada dato
               </a>
             </div>
@@ -152,83 +145,7 @@ export default function Portada() {
         </div>
       </section>
 
-      {/* S3 · Anatomía de la procedencia */}
-      <section id="procedencia" aria-labelledby="titulo-procedencia" className="scroll-mt-4 border-y border-filete bg-hoja">
-        <div className="anatomia mx-auto grid max-w-pagina gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-24">
-          <div className="lg:col-span-12">
-            <h2 id="titulo-procedencia" className="titular max-w-[22ch] text-titulo-1">
-              Cada dato dice de dónde salió
-            </h2>
-          </div>
 
-          <div className="lg:col-span-7">
-            <div className="border-t-2 border-filete-fuerte pt-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-titulo-3 font-semibold text-texto">{act.tipo}</p>
-                {act.paraRevisar ? <SelloRevisar /> : null}
-              </div>
-              <p className="mt-1 text-meta text-texto-2">
-                {proc.despacho}, {proc.ciudad}
-              </p>
-
-              <div data-parte="1" className="parte mt-6 grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4">
-                <Numero n="1" />
-                <div>
-                  <p className="rotulo-voz">Texto del despacho</p>
-                  <blockquote className="mt-1 font-display text-titulo-2 font-normal text-texto">
-                    {act.original}<span className="llamada text-texto-titular">1</span>
-                  </blockquote>
-                </div>
-              </div>
-
-              <div data-parte="2" className="parte mt-6 grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4">
-                <Numero n="2" />
-                <div>
-                  <p className="rotulo-voz">Explicación en lenguaje claro</p>
-                  <p className="mt-1 text-cuerpo text-texto">{act.claro}</p>
-                  <p className="mt-2 text-meta text-texto-2">Explicación redactada por un modelo de lenguaje. Puede contener errores. El texto original se muestra junto a la explicación y es el que prevalece.</p>
-                </div>
-              </div>
-
-              <div className="mt-6 border-t border-dashed border-filete pt-4">
-                <div data-parte="3" className="parte grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4">
-                  <Numero n="3" />
-                  <p className="cifras text-ui text-texto-2">
-                    <span className="font-display font-semibold text-texto-titular">1</span> <span className="sigla text-texto">{SIGLA[proc0.fuente]}</span>{" "}
-                    {fuente0.nombreCompleto}. Consultado el {fechaHora24(proc0.consultado)}, hora de Colombia.
-                    {act.procedencias.length > 1 ? ` La misma actuación aparece en ${act.procedencias.length} fuentes y se muestra una sola vez.` : ""}
-                  </p>
-                </div>
-                <div data-parte="4" className="parte mt-3 grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4">
-                  <Numero n="4" />
-                  {proc0.url ? (
-                    <a href={proc0.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-ui font-medium">
-                      Abrir portal oficial de {fuente0.nombre} (fuente externa)
-                    </a>
-                  ) : (
-                    <p className="text-ui text-texto-2">El original está en su buzón de correo.</p>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-4 lg:col-start-9">
-            <h3 className="versalitas text-texto-2">Cómo leerlo</h3>
-            <ol className="mt-3 border-t border-filete-fuerte">
-              {LEYENDA.map((l) => (
-                <li key={l.n} data-ley={l.n} className="flex gap-4 border-b border-filete py-4">
-                  <Numero n={l.n} />
-                  <span className="text-cuerpo text-texto">{l.texto}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 text-ui text-texto-2">
-              Cada dato lleva su fuente y la hora de consulta, y el enlace al original cuando la fuente lo tiene.
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* S5 · Cierre */}
       <section aria-labelledby="titulo-cierre" className="sobre-noche bg-noche-2 text-noche-texto">
