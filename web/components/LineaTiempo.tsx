@@ -1,4 +1,5 @@
 "use client";
+import {cargarDocumentos,planDocumentos} from '@/lib/documentos-ficha';
 import {SemaforoPlazo} from './SemaforoPlazo';
 import { fechaHora as fechaVisible } from "@/lib/formato";
 import {useEffect,useState,useSyncExternalStore} from 'react';
@@ -11,6 +12,8 @@ import {DocumentosConsulta} from './DocumentosConsulta';
 import {plazoProceso,lecturaActuacion,explicaActuacion} from '@/lib/mis-procesos';
 function escucharFragmento(fn:()=>void){window.addEventListener('hashchange',fn);return()=>window.removeEventListener('hashchange',fn);}
 export function LineaTiempo({proceso:p,hoy=hoyBogota()}:{proceso:ProcesoLocal;hoy?:string}){
+ const plan=JSON.stringify(planDocumentos(p.resultado?.actuaciones??[],p.radicado,p.resultado?.fuente??''));
+ useEffect(()=>{let activo=true;void(async()=>{for(const pedido of JSON.parse(plan)){if(!activo)break;await cargarDocumentos(pedido);}})();return()=>{activo=false;};},[plan]);
  const fragmento=useSyncExternalStore(escucharFragmento,()=>window.location.hash.slice(1),()=> '');
  const [soloDocumentos,setSoloDocumentos]=useState(false);
  const [tipo,setTipo]=useState('');const [fuente,setFuente]=useState('');const [limite,setLimite]=useState(10);

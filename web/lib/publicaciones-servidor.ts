@@ -1,3 +1,5 @@
+import {coincidenciaDocumento} from './publicaciones';
+export {coincidenciaDocumento} from './publicaciones';
 import { load } from 'cheerio';
 import { enlacePublicaciones } from './publicaciones';
 import { oficial } from './seguridad-consulta';
@@ -5,19 +7,6 @@ import {fechaValida} from './fechas';
 import {EntradaInvalida} from './entrada-consulta';
 
 const HOST = 'https://publicacionesprocesales.ramajudicial.gov.co';
-export function coincidenciaDocumento(nombre:string,radicado:string,despacho=radicado.slice(0,12)):'confirmada'|'probable, verifique'|null {
-  const completos=[...nombre.matchAll(/(?<!\d)(\d{5}[.\s-]?\d{2}[.\s-]?\d{2}[.\s-]?\d{3}[.\s-]?\d{4}[.\s-]?\d{5}[.\s-]?\d{2})(?!\d)/g)].map(m=>m[1].replace(/\D/g,''));
-  if(completos.length) return completos.every(r=>r===radicado && r.startsWith(despacho))?'confirmada':null;
-  const codigos=[...nombre.matchAll(/(?<!\d)(\d{5}[.\s-]?\d{2}[.\s-]?\d{2}[.\s-]?\d{3})(?!\d)/g)].map(m=>m[1].replace(/\D/g,''));
-  if(codigos.some(c=>c!==despacho)) return null;
-  const sinFechas=nombre.replace(/(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)/g,' / ');
-  const anio=radicado.slice(12,16), consecutivo=Number(radicado.slice(16,21));
-  const pares=[...sinFechas.matchAll(/(?<!\d)(20\d{2})[.\s-]+(\d{1,5})(?!\d)/g)];
-  const inversos=[...sinFechas.matchAll(/(?<!\d)(\d{1,5})[.\s-]+(20\d{2})(?!\d)/g)];
-  const coincide=pares.some(m=>m[1]===anio && Number(m[2])===consecutivo) || inversos.some(m=>m[2]===anio && Number(m[1])===consecutivo);
-  if(!coincide) return null;
-  return codigos.length?'confirmada':'probable, verifique';
-}
 export function coincideDocumento(nombre:string,radicado:string):boolean {
   return coincidenciaDocumento(nombre,radicado)!==null;
 }

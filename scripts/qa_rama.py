@@ -454,6 +454,42 @@ def citizen_query(s, cases, mode):
         s.run(f"Ciudadano {mode}: {case}", lambda case=case: verify_row(s, case, start))
 
 
+def validar_documentos_estado(enlaces, aviso_visible):
+    assert enlaces or aviso_visible, 'Estado sin documentos ni aviso visible de fallo del portal'
+    for enlace in enlaces:
+        url = urlsplit(enlace)
+        assert url.scheme == 'https' and url.hostname == 'publicacionesprocesales.ramajudicial.gov.co', 'Documento sin enlace oficial'
+
+
+def documentos_estado_publico(s):
+    """Catálogo público: la ficha carga los enlaces sin pulsar Traer documentos."""
+    s.go('/proceso/17001310300520260010200')
+    estado = s.page.locator('[data-documentos-estado="2026-05-20"]')
+    for _ in range(30):
+        if estado.count():
+            break
+        mas = s.page.get_by_role('button', name='Ver 10 actuaciones más', exact=True)
+        if not mas.count():
+            break
+        mas.click()
+    expect(estado).to_have_count(1, timeout=30000)
+    detalle = estado.locator('xpath=ancestor::details[1]')
+    if detalle.get_attribute('open') is None:
+        detalle.locator(':scope > summary').click()
+    enlaces = estado.get_by_role('link', name='Abrir documento oficial ↗', exact=True)
+    aviso = estado.get_by_role('status').filter(has_text=re.compile(r'portal no respondió|no pudimos leer', re.I))
+    parcial = estado.get_by_text(re.compile(r'No se pudo leer|no se pudieron consultar', re.I))
+    expect(enlaces.or_(aviso).or_(parcial).first).to_be_visible(timeout=180000)
+    validar_documentos_estado(
+        [enlace.get_attribute('href') for enlace in enlaces.all() if enlace.is_visible()],
+        any(nodo.is_visible() for nodo in aviso.or_(parcial).all()),
+    )
+    if enlaces.count():
+        s.check(True, 'Documentos del estado del 20 de mayo de 2026', f'{enlaces.count()} enlaces oficiales visibles')
+    else:
+        s.check(True, 'Documentos: aviso de fuente no disponible', 'Aviso visible; se conserva el enlace al portal oficial')
+
+
 def bulk_upload(s, cases, path):
     s.go("/registrar")
     s.queue_active = False
@@ -697,6 +733,8 @@ def exercise(s, primary, all_cases, files):
     if s.profile == "Abogado":
         for path in files:
             s.run(f"Carga masiva {path.name}", lambda path=path: bulk_upload(s, all_cases, path))
+    if s.profile == "Ciudadano":
+        s.run("Documentos automáticos del estado público", lambda: documentos_estado_publico(s))
     s.crawl()
 
 
