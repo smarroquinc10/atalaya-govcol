@@ -156,7 +156,9 @@ test('la ficha del video permanece aislada en presentación',()=>{
  const {FichaVideo}=require('../components/video/FichaVideo.tsx');
  const html=render(React.createElement(FichaVideo));
  assert.match(html,/Expediente ficticio/);assert.match(html,/Sello de procedencia/);
- assert.doesNotMatch(html,/href="\/proceso\/|Manizales|76fa1be/);
+ assert.doesNotMatch(html,/Manizales/);
+ for(const enlace of html.matchAll(/href="(\/proceso\/[^"]+)"/g)) assert.equal(enlace[1],'/proceso/tutela-cartagena-003');
+ assert.match(html,/Huella, fuente y hora reproducidas del video; no certifica/);
 });
 
 test('despacho ofrece revisión manual, sin fingir verificación del correo',()=>{

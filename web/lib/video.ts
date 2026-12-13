@@ -24,7 +24,11 @@ export const ESCENAS = [
   { id: 'sirna', inicio: 76, fin: 80, titulo: 'Verificar correo entrante' },
   { id: 'cierre', inicio: 80, fin: 89, titulo: 'Menos tiempo buscando. Más tiempo resolviendo.' },
 ] as const;
-export function escenaEn(segundo: number) { return ESCENAS.find(e => segundo < e.fin) ?? ESCENAS[16]; }
+const TIEMPOS_SEGUNDO = [0,8,19,24,33,36,40,44,45,48,53,56,60,63,70,75,80,89];
+export function escenasVideo(version:1|2) {
+  return ESCENAS.map((e,i)=>version===1 ? e : {...e,inicio:TIEMPOS_SEGUNDO[i],fin:TIEMPOS_SEGUNDO[i+1]});
+}
+export function escenaEn(segundo: number, version:1|2=1) { return escenasVideo(version).find(e => segundo < e.fin) ?? ESCENAS[16]; }
 export function estadoSemaforo(dias: number): {color:EstadoTermino;texto:string} {
   const color=tonoDias(dias);
   const {forma,texto}=SEMAFORO[color];
@@ -35,21 +39,24 @@ export function verificarSirnaIlustrativo(correo: string, radicado: string) {
   return correo.trim().toLowerCase() === 'abogado1@example.com' ? 'vigente' : 'no_figura';
 }
 // Identificadores sintéticos, estables y sin municipio real (00000).
-export function procesosVideo() {
-  return Array.from({length:12},(_,i)=>({
-    radicado:`0000031030002099${String(i+1).padStart(5,'0')}00`,
-    resultado:{ok:true,encontrado:true,demostracion:true,despacho:`Despacho ficticio ${i+1}`,
-      fuente:i%2?'SAMAI (simulado)':'CPNU (simulado)',consultado:'2026-12-11T11:15:00Z',
-      actuaciones:[{tipo:'Auto de ejemplo',fecha:'2026-12-11'}]},
-    especialidad:i%2?'contencioso':'civil',cambio:i===1||i===2,revisado:i===0,
+export function procesosVideo(version:1|2=2) {
+  const numeros = version===1 ? [90001,90003,90005,90006,90008,90009,90002,90004,90007,90010,90011,90012] : Array.from({length:12},(_,i)=>90001+i);
+  const especialidades = ['civil','civil','civil','contencioso','contencioso','contencioso','civil','civil','familia','laboral','tutela','civil'];
+  return especialidades.map((especialidad,i)=>({
+    radicado:`00000${especialidad==='contencioso'?'3303':especialidad==='familia'?'3110':especialidad==='laboral'?'3105':'3103'}0002025${numeros[i]}00`,
+    alias:`Ejemplo · ${especialidad}`,
+    resultado:{ok:true,encontrado:true,demostracion:true,despacho:`Despacho Ficticio de Ejemplo ${numeros[i]-90000}`,
+      fuente:['CPNU','SAMAI','Publicaciones','Audiencias'][Math.floor(i/3)],consultado:'2026-12-12T11:15:00Z',
+      actuaciones:[{tipo:'Auto de ejemplo',fecha:'2026-12-12'}]},
+    especialidad,version,cambio:i===1||i===2,revisado:i===0,
   }));
 }
 export type ProcesoVideo = ReturnType<typeof procesosVideo>[number];
 export type FiltroVideo = { buscar: string; hoy: boolean; noRevisados: boolean; especialidad: string; fuente: string };
-const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f\s.-]/g, '').toLowerCase();
+const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f\s.·-]/g, '').toLowerCase();
 export function filtrarVideo(procesos: ProcesoVideo[], f: FiltroVideo) {
   return procesos.filter(p => {
-    const texto = normalizar([p.radicado, p.resultado.despacho, ...p.resultado.actuaciones.map(a => a.tipo)].join(' '));
+    const texto = normalizar([p.radicado, p.alias, p.resultado.despacho, ...p.resultado.actuaciones.map(a => a.tipo)].join(' '));
     const criterios = [!f.hoy || p.cambio, !f.noRevisados || !p.revisado, !f.especialidad || p.especialidad === f.especialidad, !f.fuente || p.resultado.fuente === f.fuente, texto.includes(normalizar(f.buscar))];
     return criterios.every(Boolean);
   });

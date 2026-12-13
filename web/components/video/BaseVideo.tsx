@@ -7,11 +7,11 @@ export function AvisoVideo({ children }: { children?: ReactNode }) {
   return <p className="v-aviso"><strong>Ejemplo ilustrativo</strong>{children && <> · {children}</>}</p>;
 }
 export function MarcoVideo({ ruta, children }: { ruta: string; children: ReactNode }) {
-  return <section className="v-browser"><div className="v-browser-bar"><span aria-hidden="true">● ● ●</span><Link href={ruta}>atalayagovcol.tech{ruta}</Link></div><p className="v-etiqueta-prototipo">Pantallas del prototipo · Ejemplo ilustrativo</p>{children}</section>;
+  return <section className="v-browser"><div className="v-browser-bar"><span aria-hidden="true">● ● ●</span><Link href={ruta}>atalayagovcol.tech{ruta}</Link></div><p className="v-etiqueta-prototipo">Pantallas del prototipo · datos ficticios</p>{children}</section>;
 }
 export function CabeceraVideo() {
-  const links = [['/presentacion', 'Presentación'], ['/presentacion/bandeja', 'Bandeja de ejemplo'], ['/presentacion/despacho', 'Despacho de ejemplo'], ['/consulta', 'Ir a la consulta pública']];
-  return <><header className="v-header"><Link href="/" aria-label="Atalaya GovCol"><MarcaGovcol /></Link><nav aria-label="Navegación de la presentación">{links.map(([href, texto]) => <Link key={href} href={href}>{texto}</Link>)}</nav></header><div className="v-role">Está viendo como: Abogado · Cartera personal · <Link href="/seleccionar-perfil">Cambiar</Link><AvisoVideo>Expedientes ficticios; sin acceso a su cartera.</AvisoVideo></div></>;
+  const links = [['/ingresar','Ingresar'],['/consulta','Consulta'],['/ayuda','Ayuda'],['/presentacion/bandeja','Bandeja · 82'],['/cartera','Mi cartera'],['/mi-cuenta','Mi cuenta'],['/agenda','Agenda'],['/terminos','Términos'],['/fuentes','Fuentes · 0 sin respuesta'],['/registrar','Registrar'],['/como-funciona','Cómo funciona']];
+  return <><header className="v-header"><Link href="/" aria-label="Atalaya GovCol"><MarcaGovcol /></Link><nav aria-label="Navegación de la presentación">{links.map(([href, texto]) => <Link key={href} href={href}>{texto}</Link>)}</nav></header><div className="v-role">Está viendo como: Abogado independiente · Cartera personal · <Link href="/seleccionar-perfil">Cambiar</Link><AvisoVideo>Cifras y rol de la presentación; no acreditan consultas. Los enlaces abren las funciones del sitio.</AvisoVideo></div></>;
 }
 export function ModalVideo({ titulo, boton, children, desdeNovedad = false }: { titulo: string; boton: string; children: ReactNode; desdeNovedad?: boolean }) {
   const dialogo = useRef<HTMLDialogElement>(null);

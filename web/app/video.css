@@ -227,3 +227,34 @@
 
 .v-semaforo > .v-panel { flex:1; min-width:0; }
 .video-ui .v-semaforo h2 { font-family:var(--font-source-serif),Georgia,serif; }
+
+/* Versión 3: piezas literales del video con advertencia dentro de la pieza. */
+.video-ui .v-sello-procedencia { border-top: 5px solid #F5B82E; }
+.video-ui .v-huella { background:#F8FAFC; padding:16px; border:1px solid #E2E8F0; }
+.video-ui .v-huella code { overflow-wrap:anywhere; }
+.video-ui .v-sello-sirna { background:#15803D; color:white; border-color:#22C55E; }
+.video-ui .v-sello-sirna small { display:block; font-size:14px; }
+.v-reloj { position:relative; width:180px; height:180px; margin:20px auto; border:8px solid #CBD5E1; border-radius:50%; background:white; color:#0F172A; }
+.v-reloj span { position:absolute; font-size:22px; }
+.v-reloj span:nth-child(1) { top:0; left:43%; }.v-reloj span:nth-child(2) { right:4px; top:41%; }
+.v-reloj span:nth-child(3) { bottom:0; left:46%; }.v-reloj span:nth-child(4) { left:4px; top:41%; }
+.v-reloj i,.v-reloj b { position:absolute; left:50%; bottom:50%; width:3px; height:60px; background:#0F172A; transform-origin:bottom; }
+.v-reloj i { animation:v-segundero 6s linear infinite; }.v-reloj b { height:40px; transform:rotate(120deg); }
+@keyframes v-segundero { to { transform:rotate(360deg); } }
+.v-dia-tachado { position:relative; }.v-dia-tachado b { position:absolute; inset:-4px; color:#64748B; }
+
+.v-calendario { position:relative; }
+.v-calendario-portales { position:absolute; inset:35% -10px auto; display:grid; gap:5px; transform:rotate(-6deg); }
+.v-calendario-portales span { display:block; padding:8px 12px; background:#fff; color:#0F2042; box-shadow:0 4px 12px #0F204244; animation:v-aparecer 1s both; }
+.video-ui .v-dias-completos { display:flex; flex-wrap:wrap; gap:12px; height:auto; }
+.video-ui .v-dias-completos h2 { display:block; position:static; opacity:1; animation:none; }
+.video-ui .v-campana { background:#FEF3C7; color:#92400E; padding:18px; border-radius:12px; }
+.video-ui .v-montajes { margin-top:32px; }
+.video-ui .v-montajes .v-tarjetas { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media(max-width:800px) { .video-ui .v-montajes .v-tarjetas { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .video-ui .v-montajes .v-tarjetas { grid-template-columns:1fr; } }
+
+.v-calendario .v-calendario-portales { grid-template-columns:1fr; }
+.v-dispersion { background:#000; min-height:180px; perspective:600px; display:flex; align-items:center; justify-content:center; gap:10px; overflow:hidden; }
+.v-dispersion span { padding:12px; color:#0F2042; background:white; animation:v-dispersar 2s ease-in-out infinite alternate; }
+@keyframes v-dispersar { from { transform:translateZ(-100px) rotateY(0); } to { transform:translateZ(100px) rotateY(50deg) rotateZ(20deg); opacity:.25; } }

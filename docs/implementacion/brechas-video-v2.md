@@ -1,0 +1,71 @@
+# Brechas frente al video de presentación
+
+Versión 2 · Segunda pasada · decisión del operador del 12 de diciembre de 2026, 22:48 (Colombia). Trabajo local, sin commit, push ni despliegue. La versión anterior se conserva en `brechas-video-v1.md`.
+
+La decisión del operador prevalece: reproducir las pantallas y conservar las promesas ilustrativas con un aviso junto a cada elemento. Las omisiones deliberadas de la primera pasada se reemplazaron por componentes de presentación. Se mantuvieron las funciones existentes, los permisos y Entidad.
+
+## Fuentes y alcance de la comparación
+
+Se revisaron `video_spec.md`, las propuestas de `consejo_video.md` y el plan arbitral `plan_video_final.md` del directorio temporal indicado. El plan estaba vacío al comenzar; apareció durante el trabajo con 31.858 bytes y se leyó completo antes de ajustar las pantallas. Prevalecieron sus decisiones de orden, textos, colores y estados, salvo las contradicciones con el encargo del operador.
+
+Los procesos visibles proceden de `web/data/casos-reales.json`. Las fases, plazos, cifras y actuaciones ficticias se identifican como **Ejemplo ilustrativo**; no se agregan al resultado del caso real ni a la cartera guardada. Ciudadano sigue siendo público y sin cuenta. Se conservan Abogado, Entidad y Juzgado (Rama Judicial). Las frases de segunda persona se adaptan a usted. Los enlaces y servicios existentes siguen funcionando, aunque el plan sugería convertirlos en rótulos sin acción.
+
+**Esta matriz compara la implementación con la descripción y el plan, no certifica igualdad píxel a píxel con el video.** No se suministraron el archivo audiovisual, fotogramas, fotografías ni fuentes tipográficas originales. El plan tampoco fija familia tipográfica ni medidas. Las celdas sí y sí con aviso se refieren al componente, contenido o comportamiento descrito; las limitaciones visuales globales están al final de la tabla.
+
+## Matriz de segunda pasada
+
+| Pantalla o elemento | Brecha de primera pasada | Implementación de segunda pasada y alcance | igual al video: sí / sí con aviso / no (motivo) |
+|---|---|---|---|
+| Relato en `/`, escenas 1–17 | No había recorrido completo. | Diecisiete secciones numeradas en orden, reloj de 89 segundos, reproducir, pausar, selector y vista de todas las escenas. Las tomas iniciales cambian por tiempo. | sí con aviso |
+| Fragmentación, correos, páginas y calendario | No se mostraban. | Cinco tarjetas bajo 6 plataformas, diez avisos bajo 20 correos sin leer, hojas animadas, diciembre de 2026, días 1–14 tachados y 15 marcado. | sí con aviso |
+| Facturas, revisión diaria y dudas del ciudadano | No se mostraban. | Enero a junio, checklist de lunes a viernes y las seis preguntas del guion. Sin fotografías sustitutas. | sí con aviso |
+| Manifiesto y revelación de marca | Se conservaba solo la portada anterior. | Fondo negro, tres cortes tipográficos; marca sobre azul, nube de radicados reales, haz amarillo animado y Novedad. | sí con aviso |
+| `/registrar`, orden de contenido | La consulta individual precedía la carga múltiple. | Registrar varios procesos es el H1 y el primer formulario. Consulta individual permanece en desplegable. | sí |
+| Excel, XLS, CSV, dos columnas y plantillas | Faltaba presentación de importación. | Se conserva el lector, validación, plantillas y controles reales; se agrega la escena de archivo y radicados animados. Las plantillas existentes conservan sus columnas para no romper la carga aprobada. | sí con aviso |
+| Texto de 20 consultas, 300 guardados y cola | Se había sustituido el relato de la cola. | Se conserva el anuncio de capacidad y se repone el texto del video sobre tandas y cola, con disponibilidad inmediatamente debajo. La animación de 300 lleva rótulo ilustrativo. | sí con aviso |
+| Privacidad de alias y notas | Ya implementada. | Se conserva el envío de radicados y el almacenamiento local de metadatos; no se agrega transmisión de archivos a terceros. | sí |
+| Diagrama de seis fuentes | Los checks se habían omitido. | Tres tarjetas por lado, núcleo de marca, curvas SVG con pulsos y checks secuenciales. Aviso: representan la escena, no consultas acreditadas ni acceso a correo. | sí con aviso |
+| Bandeja y cabecera | No se copiaban 82 y 12. | Mi bandeja, navegación, barra de perfil, 82 para revisar, 12 de 12 y dos actualizaciones, cada cifra ilustrativa explicada. Las tarjetas usan casos reales. | sí con aviso |
+| Mis procesos y cartera existente | Se había conservado solo el tablero anterior. | Tres tarjetas de presentación, bordes amarillos, ficha y revisión; la cartera guardada conserva su tablero operativo en un bloque abierto separado. Los ejemplos no sobrescriben ni simulan consultas de esa cartera. | sí con aviso |
+| Filtros Hoy y No revisados | Estaban solo sobre la cartera real. | Se agregan al prototipo, con estado seleccionado y alternancia excluyente según el plan. Hoy muestra una tarjeta; No revisados hasta cuatro. El tablero operativo conserva sus filtros combinables. | sí con aviso |
+| Especialidad y Fuente | El plan proponía selectores sin acción. | Se conservan selectores funcionales derivados de los casos y combinables con búsqueda. | sí con aviso |
+| Búsqueda instantánea | Ya implementada en la cartera. | También en la presentación; ignora tildes, mayúsculas y separadores. Se conserva el literal Resultados instantáneos.Puede. | sí |
+| 06:15 y Cambió hoy | Se omitían para no prometer vigilancia. | Hora visible, dos tarjetas iluminadas y resumen. Se aclara que no hay vigilancia programada. | sí con aviso |
+| 1.000 procesos | Se omitía el contador. | Mosaico en perspectiva y contador de 566 a 1.000 en el recorrido. Rótulo junto a la cifra; no se crean mil expedientes. | sí con aviso |
+| Gráficos y prioridad | Se habían sustituido por filas calculadas. | Barras 6/3/1/1/1, dona 12 con cuatro fuentes de 3 y cuatro filas de prioridad. Radicados reales, estados ilustrativos. Atienda este primero respeta el trato de usted. | sí con aviso |
+| Ficha `/proceso/tutela-cartagena-003` | Era una explicación sin ficha. | Marco, cabecera de dos columnas, copiar, metadatos de un caso real, enlace a ficha real y tabla del ejemplo de tutela claramente separada. No se atribuye la tutela a Manizales. | sí con aviso |
+| Texto y explicación clara | Se había omitido el ejemplo de tutela. | Se reproduce el extracto, explicación fija y advertencia del modelo de lenguaje; mantiene el original al lado. | sí con aviso |
+| Novedad y visor de auto | Solo había enlaces externos. | Aviso con hora, radicado ilustrativo y Abrir documento; modal nativo con texto literal, resalte de audiencia y tres tarjetas de anexos. `/bandeja?novedad=1` solicita abrirlo al montar. Escape y foco usan el diálogo nativo. | sí con aviso |
+| Tres anexos PDF | No se fabricaban anexos. | Las tres tarjetas están presentes con sus títulos. No se inventan archivos: el plan confirma que solo se vieron tarjetas. | sí con aviso |
+| Fases en tarjetas y etapa siguiente | No se replicaban las fases ilustrativas. | Segmentos 6/8 y 8/8, referencias, inicio, duración, fin estimado y avisos del video; variantes 6/9 y Vencido al filtrar. Se separan explícitamente del estado real. | sí con aviso |
+| Nueve etapas, escena 11 | Se mostraban únicamente inferencias de datos reales. | Demanda a Recursos, Audiencia inicial en azul, Fase 5 de 9 y siguiente etapa. Va en la mitad sustituye el tuteo por orden del operador. | sí con aviso |
+| Semáforo de días hábiles | Se omitía la secuencia 20/7/5/2. | Luces y contador sincronizados, verdes/amarillo/rojo, reproducir y pausar. No es un cómputo oficial aparece junto al contador. La metodología de términos existente no se modifica. | sí con aviso |
+| Agenda | Ya implementada. | Se conserva agenda, navegación, fechas publicadas y exportación ICS. El plan no contiene una pantalla de agenda con la cual comparar geometría. | sí con aviso |
+| Misma actuación en dos fuentes y correo | Se omitía la conciliación simulada. | Desplegable CPNU y CORREO con fechas simuladas y botón del buzón. El botón explica que no existe correo disponible ni acceso al buzón. | sí con aviso |
+| Sello SHA-256 y estampado | Solo se mostraban sellos reales. | Modal con huella literal del video, fuente, hora y enlace oficial; estampado circular amarillo con FUente literal. Se aclara que la huella no corresponde al expediente real ni certifica origen. Sellos reales existentes se conservan. | sí con aviso |
+| Cuatro perfiles | Debían conservarse los nombres aprobados. | Abogado, Ciudadano, Entidad y Juzgado. Ciudadano abre consulta pública sin cuenta; se mantienen permisos de los demás. | sí con aviso |
+| Entidad y trabajo por dependencias | Ya implementado. | Componentes, rutas, asignación, exportación y almacenamiento de Entidad no se modifican. Los estilos del video están acotados a sus propios contenedores. | sí |
+| Proceso reservado | Se omitía la fila ilustrativa. | Fila azul #0F2942, máscara y candado. No contiene información reservada; la exclusión real se conserva. | sí con aviso |
+| `/despacho`, formulario y SIRNA | Solo había revisión manual. | Remitente, radicado ficticio, solicitud y resultado simulado. Caso positivo con sello verde; negativo No figura · Resultado simulado. Se valida entrada y se limpia resultado al editar. Todo vive en memoria. La revisión manual sigue disponible debajo. | sí con aviso |
+| Cierre y promesas absolutas | Se habían omitido. | Todo su proceso, Un solo lugar y Ningún plazo perdido en amarillo, con aviso inmediato de que no garantiza novedades ni plazos. Pie del video y aclaración de los casos reales. | sí con aviso |
+| Marco, colores y tipografía | Se mantenía exclusivamente el diseño anterior. | Marco claro, sans de sistema, radicados monoespaciados con espacios, paleta canónica, tarjetas, badges, sombras y reglas adaptables. | sí con aviso |
+| Fotografía, voz y pista original | No disponibles en las fuentes suministradas. | Fondo neutro para perfiles y escenas con personas, según el plan. Subtítulos presentes; no se fabrica voz ni material sustituto. | no (faltan los recursos audiovisuales originales) |
+| Igualdad exacta de cada fotograma, medidas y animaciones | No existía comparación contra el video. | Se recrearon las animaciones descritas y el orden. No se puede certificar ritmo, geometría, encuadre o familia original a partir de texto y colores aproximados. | no (faltan video o fotogramas de referencia para calibración) |
+| Validación completa en navegador y móvil | No se había ejecutado. | Revisión de lectura y capturas estáticas de bandeja, ficha y despacho en escritorio. La selección de escena y el cambio de tamaño fueron rechazados por la política de aprobación. | no (interacciones y móvil no verificados en navegador) |
+
+## Registro de cambios y verificaciones
+
+1. Lectura de `ub-mode`, reglas de `web/AGENTS.md` y guía instalada de Server/Client Components de Next. No se hicieron cambios de versión de dependencias.
+2. Se escribieron primero seis pruebas para bandeja, semáforo, SIRNA, documento, secuencia y filtros; fallaron por ausencia de los componentes. Pasaron después de implementarlos. Se agregaron comprobaciones del render de las diecisiete escenas, vocabulario y fases ilustrativas: ocho pruebas nuevas aprobadas.
+3. Se añadió `web/lib/video.ts` y componentes en `web/components/video/`. Los datos reales se leen del catálogo existente; los estados ilustrativos viven solo en los componentes y no se guardan en la cartera.
+4. Se añadió `web/app/video.css`, se incorporó el recorrido en la portada y se ajustaron las cuatro rutas del video. Se conservan la consulta individual, el tablero operativo, la agenda, los servicios, las reglas de acceso y Entidad.
+5. Se actualizó la expectativa anterior que exigía omitir la ficha del video. Ahora verifica la ficha, su procedencia y la separación entre caso real y ejemplo, sin relajar la prohibición de presentar partes ficticias como datos reales.
+6. `pnpm lint`: aprobado. pnpm informa que su ejecutable usa Node 20, frente al mínimo 24 del proyecto; el comando `node` empleado en las pruebas admite `--test-isolation=none`.
+7. `pnpm exec tsc --noEmit`: aprobado.
+8. `node --test --test-isolation=none tests/*.test.mjs`: la ejecución conjunta detectó 9 fallos de interferencia entre cargadores TypeScript, módulos compartidos y pruebas SQL, ya descritos en la primera pasada. Los 29 archivos, con 149 pruebas, pasaron individualmente con la misma opción. Después de los últimos ajustes se repitieron las pruebas intervenidas y las de carga. No se afirma que el comando conjunto esté aprobado.
+9. `uv run pytest`: bloqueado inicialmente por la caché global de uv. Con `UV_CACHE_DIR` dentro de `tmp/`, ejecución offline sin sincronizar y temporales fuera del repositorio, las **162 pruebas pasaron**. Windows rechazaba directorios temporales creados con modo 0700; únicamente en el proceso de verificación se sustituyó ese modo por 0777. No se modificaron pruebas ni código Python.
+10. Revisión visual: se usó la skill `playwright`. El inicio habitual de Next falló por `spawn EPERM`. Se levantó una instancia local sin carga de archivos de entorno y con el lector TypeScript en proceso; webpack no procesó los estilos Tailwind configurados para Turbopack. Se revisó la ficha de esa instancia y se generó además una vista estática con React y el CSS de los componentes para revisar bandeja y despacho. Estas capturas no equivalen a una prueba integrada de producción.
+11. Evidencias locales: `output/playwright/video-bandeja.png`, `video-ficha.png` y `video-despacho.png`. El inicio capturado durante la alternativa webpack no sirve como certificación de la portada completa. La lectura del DOM verificó 17 escenas y ausencia de desbordamiento horizontal en la bandeja de escritorio a 1.038 px.
+12. La revisión automática rechazó las acciones de seleccionar una escena y redimensionar el navegador: requieren aprobación, pero la política de esta sesión es `never`. No se eludió ese rechazo ni se marcaron esas verificaciones como aprobadas.
+
+No hubo commit, push ni despliegue. No se accedió explícitamente a `.env`, al directorio personal excluido ni al repositorio excluido. No se certifica ningún cambio en `atalayagovcol.tech`: todo corresponde al árbol local.

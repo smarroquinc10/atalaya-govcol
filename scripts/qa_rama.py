@@ -688,6 +688,128 @@ def validate_arguments(args):
     return f"{parsed.scheme}://{parsed.netloc}/"
 
 
+def validar_evidencia_video(item, visibles):
+    """Solo recibe nodos visibles; el texto oculto nunca acredita presencia."""
+    assert len(visibles) >= item['minimo'], f"{item['id']}: faltan elementos visibles"
+    coincidencias = [n for n in visibles if item['texto'] in n['texto']]
+    assert coincidencias, f"{item['id']}: falta texto {item['texto']}"
+    assert not item['aviso'] or any(n['aviso'] for n in coincidencias), f"{item['id']}: falta aviso junto al elemento"
+
+
+def evidencia_video(page, item):
+    visibles = []
+    for nodo in page.locator(item['selector']).all():
+        if nodo.is_visible():
+            avisos = nodo.locator('.v-aviso')
+            visibles.append({'texto': ' '.join(nodo.inner_text().split()),
+                             'aviso': any(aviso.is_visible() for aviso in avisos.all())})
+    validar_evidencia_video(item, visibles)
+
+
+def paso_video(s, nombre, accion):
+    try:
+        accion()
+        s.check(True, nombre, 'Comprobado en la página recibida del servidor')
+    except Exception as error:
+        s.check(False, nombre, str(error))
+
+
+def preparar_video(s):
+    response = s.page.goto(urljoin(s.base, 'presentacion'), wait_until='domcontentloaded')
+    assert response and response.status == 200, 'Presentación sin respuesta HTTP 200'
+    s.page.get_by_role('button', name='Ver todas las escenas', exact=True).click()
+    expect(s.page.locator('[data-escena]:visible')).to_have_count(17)
+    for summary in s.page.locator('[data-escena="14"] details:not([open]) > summary').all():
+        summary.click()
+
+
+def interacciones_video(s):
+    bandeja = s.page.locator('[data-escena="7"]')
+    buscar = bandeja.get_by_role('searchbox')
+    buscar.fill('00000-31-03-000-2025-90002-00')  # FICTICIO
+    expect(bandeja.locator('.v-tarjeta')).to_have_count(1)
+    buscar.fill('sin coincidencias en el guion')
+    expect(bandeja.get_by_role('status')).to_have_text('No hay procesos que coincidan con los filtros.')
+    buscar.fill('')
+    bandeja.get_by_role('button', name='Hoy', exact=True).click()
+    expect(bandeja.locator('.v-tarjeta')).to_have_count(1)
+    bandeja.get_by_role('button', name='No revisados', exact=True).click()
+    expect(bandeja.locator('.v-tarjeta')).to_have_count(4)
+
+
+def documento_video(s):
+    escena = s.page.locator('[data-escena="10"]')
+    escena.get_by_role('button', name='Abrir documento', exact=True).click()
+    dialogo = escena.get_by_role('dialog', name='Auto que fija fecha de audiencia')
+    expect(dialogo).to_be_visible()
+    expect(dialogo.locator('.v-documentos aside article')).to_have_count(3)
+    s.page.keyboard.press('Escape')
+    expect(dialogo).not_to_be_visible()
+
+
+def versiones_video(s):
+    selector = s.page.get_by_label('Video de referencia', exact=True)
+    selector.select_option('1')
+    bandeja = s.page.locator('[data-escena="7"]')
+    expect(bandeja).to_contain_text('5 meses y 28 días')
+    expect(bandeja).to_contain_text('10 meses y 25 días')
+    selector.select_option('2')
+    expect(bandeja).to_contain_text('5 meses y 29 días')
+    montaje = s.page.locator('.v-montajes')
+    montaje.get_by_role('button', name='Hoy', exact=True).click()
+    expect(montaje.locator('[data-montaje="video1"] article')).to_have_count(1)
+    expect(montaje.locator('[data-montaje="video2"] article')).to_have_count(4)
+
+
+def semaforo_video(s):
+    escena = s.page.locator('[data-escena="12"]')
+    escena.get_by_role('button', name='Reproducir semáforo', exact=True).click()
+    for dias, color in [(20, 'verde'), (7, 'verde'), (5, 'amarillo'), (2, 'rojo'), (1, 'rojo')]:
+        expect(escena.locator('.v-contador strong')).to_have_text(str(dias), timeout=10000)
+        expect(escena.locator('.v-semaforo')).to_have_attribute('data-color', color)
+        expect(escena.locator('.v-luz[data-encendida="true"]')).to_have_count(1)
+    s.page.wait_for_timeout(2500)
+    expect(escena.locator('.v-contador strong')).to_have_text('1')
+    escena.get_by_role('button', name='Pausar semáforo', exact=True).click()
+    expect(escena.locator('.v-contador strong')).to_have_text('1')
+
+
+def sirna_video(s):
+    s.page.goto(urljoin(s.base, 'presentacion/despacho'), wait_until='domcontentloaded')
+    s.page.get_by_role('button', name='Verificar remitente', exact=True).click()
+    expect(s.page.locator('.v-sello-sirna')).to_contain_text('Verificado por SIRNA')
+    s.page.get_by_label('Remitente', exact=True).fill('otro@example.com')
+    expect(s.page.locator('.v-sello-sirna')).to_have_count(0)
+    s.page.get_by_role('button', name='Verificar remitente', exact=True).click()
+    expect(s.page.locator('#sirna-video [role="status"]')).to_have_text('No figura · Resultado simulado')
+
+
+def comprobar_video(s):
+    items = json.loads((ROOT / 'docs/implementacion/video-verificable.json').read_text(encoding='utf-8'))
+    try:
+        preparar_video(s)
+    except Exception as error:
+        for item in items:
+            s.check(False, f"Video {item['id']}: {item['elemento']}", f'Preparación fallida: {error}')
+        return
+    for item in items:
+        paso_video(s, f"Video {item['id']}: {item['elemento']}", lambda item=item: evidencia_video(s.page, item))
+    paso_video(s, 'Video: buscar y filtrar', lambda: interacciones_video(s))
+    paso_video(s, 'Video: abrir y cerrar documento', lambda: documento_video(s))
+    paso_video(s, 'Video: versiones y montaje Hoy', lambda: versiones_video(s))
+    paso_video(s, 'Video: contador, luces y pausa del semáforo', lambda: semaforo_video(s))
+    paso_video(s, 'Video: SIRNA positivo, edición y negativo', lambda: sirna_video(s))
+
+
+def run_video_sessions(browser, report, base, timeout):
+    for size in SIZES:
+        session = Session(browser, report, base, size, 'Ciudadano', Pace(), timeout)
+        try:
+            comprobar_video(session)
+        finally:
+            session.context.close()
+
+
 def run_sessions(browser, report, base, cases, files, timeout):
     primary, all_cases = cases
     pace = Pace()
@@ -709,18 +831,21 @@ def main():
     sys.stderr.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True)
+    parser.add_argument('--solo-video', action='store_true', help='Comprueba presentación en escritorio y celular sin consultar expedientes')
     parser.add_argument("--timeout-consulta", type=int, default=180, help="Espera base por lote, en segundos (más 3 s por fila)")
     args = parser.parse_args()
     report = Report()
     try:
         base = validate_arguments(args)
-        primary, all_cases = read_cases()
-        report.add(True, "Datos de aceptación", f"Ciudadano: {len(primary)}; Excel: {len(all_cases)} radicados únicos (unión del archivo local y catálogo)")
         with tempfile.TemporaryDirectory(prefix="atalaya-qa-") as directory, sync_playwright() as playwright:
-            files = [excel_file(Path(directory), all_cases, header) for header in (False, True)]
             browser = playwright.chromium.launch(headless=True)
             try:
-                run_sessions(browser, report, base, (primary, all_cases), files, args.timeout_consulta)
+                run_video_sessions(browser, report, base, args.timeout_consulta)
+                if not args.solo_video:
+                    primary, all_cases = read_cases()
+                    report.add(True, 'Datos de aceptación', f'Ciudadano: {len(primary)}; Excel: {len(all_cases)} radicados únicos')
+                    files = [excel_file(Path(directory), all_cases, header) for header in (False, True)]
+                    run_sessions(browser, report, base, (primary, all_cases), files, args.timeout_consulta)
             finally:
                 browser.close()
     except Exception as error:

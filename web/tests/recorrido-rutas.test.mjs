@@ -45,7 +45,7 @@ test('priorización identifica el despacho junto a cada radicado',()=>{
  const {EstadisticasVideo}=require('../components/video/ModulosVideo.tsx');
  const html=render(React.createElement(EstadisticasVideo));
  const {procesosVideo}=require('../lib/video.ts');
- for(const p of procesosVideo().slice(0,4)) assert.ok(html.includes(p.resultado.despacho),p.radicado);
+ for(const i of [2,4,1,0]) {const p=procesosVideo()[i];assert.ok(html.includes(p.resultado.despacho),p.radicado);}
 });
 test('juzgado ofrece nota de verificación sin apoderados publicados',()=>{
  const {RevisionSirna}=require('../components/RevisionSirna.tsx');

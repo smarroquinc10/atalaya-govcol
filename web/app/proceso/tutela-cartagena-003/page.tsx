@@ -1,4 +1,4 @@
-import {notFound} from 'next/navigation';
+import {FichaVideo} from '@/components/video/FichaVideo';
 
-// La ficha histórica se retiró: no corresponde a un radicado consultable.
-export default function Pagina(){notFound();}
+// Versión de presentación: la ficha se identifica íntegramente como ficticia.
+export default function Pagina(){return <FichaVideo/>;}

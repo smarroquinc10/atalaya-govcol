@@ -12,13 +12,13 @@ for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (module, filename) 
 const React = require('react');
 const { renderToStaticMarkup: render } = require('react-dom/server');
 
-test('las tarjetas del video usan expedientes ficticios y contadores calculados', () => {
+test('las tarjetas del video usan expedientes ficticios y cifras rotuladas del guion', () => {
   const { BandejaVideo } = require('../components/video/BandejaVideo.tsx');
   const html = render(React.createElement(BandejaVideo));
   assert.match(html, /Mi bandeja/);
-  assert.match(html, /11 para revisar/);
+  assert.match(html, /82 para revisar/);
   assert.match(html, /Ejemplo ilustrativo/);
-  assert.match(html, /Despacho ficticio 1/);
+  assert.match(html, /Despacho Ficticio de Ejemplo 1/);
   assert.doesNotMatch(html, /Marta Demo|EPS Ficticia/);
   for (const texto of ['No revisados', 'Especialidad', 'Fuente', '06:15', 'Cambió hoy']) assert.ok(html.includes(texto), texto);
 });
@@ -67,8 +67,24 @@ test('el relato renderiza las 17 escenas en orden y las cifras siempre incluyen 
   const { PresentacionVideo } = require('../components/video/PresentacionVideo.tsx');
   const html = render(React.createElement(PresentacionVideo));
   assert.deepEqual([...html.matchAll(/data-escena="(\d+)"/g)].map(m => Number(m[1])), Array.from({length:17},(_,i)=>i+1));
-  for (const texto of ['1.000 procesos','Revise sus fechas.','Proceso reservado','Ciudadano','Entidad','Juzgado','Público, sin cuenta']) assert.ok(html.includes(texto),texto);
+  for (const texto of ['1.000 procesos','Ningún plazo perdido.','Proceso reservado','Ciudadano','Entidad','Juzgado','Público, sin cuenta']) assert.ok(html.includes(texto),texto);
   assert.doesNotMatch(html, /\bIA\b|inteligencia artificial|[«»]/i);
+});
+
+test('la bandeja muestra cifras, títulos y especialidades del segundo video', () => {
+ const {BandejaVideo}=require('../components/video/BandejaVideo.tsx');
+ const html=render(React.createElement(BandejaVideo));
+ for(const texto of ['82 para revisar','Por revisar · 82','12 de 12 procesos consultados','2 actualizaciones','2026-12-12','Ejemplo · civil','familia','laboral','tutela'])assert.ok(html.includes(texto),texto);
+ const {procesosVideo,filtrarVideo}=require('../lib/video.ts');
+ const lista=procesosVideo();
+ assert.equal(lista[0].radicado,'00000310300020259000100'); // FICTICIO
+ assert.equal(filtrarVideo(lista,{buscar:'EJÉMPLO civil',hoy:false,noRevisados:false,especialidad:'',fuente:''}).length,6);
+});
+
+test('la ficha del guion conserva partes y metadatos con advertencia junto', () => {
+ const {FichaVideo}=require('../components/video/FichaVideo.tsx');
+ const html=render(React.createElement(FichaVideo));
+ for(const texto of ['Marta Demo Salas','EPS Ficticia del Caribe','Partes ficticias de demostración','Tutela en salud, Cartagena','Acción de tutela','Constitucional (tutela)'])assert.ok(html.includes(texto),texto);
 });
 test('la fase de un expediente ficticio es estable al filtrar', () => {
  const {FaseVideo,faseVideo}=require('../components/video/FaseVideo.tsx');
@@ -79,9 +95,12 @@ test('la fase de un expediente ficticio es estable al filtrar', () => {
  assert.match(a,/expediente ficticio/);assert.ok(!a.includes('caso real'));
 });
 
-test('seis fuentes y contactos sin marcadores', () => {
+test('cinco tarjetas de portales bajo seis plataformas y contactos sin marcadores', () => {
  const {ProblemaVideo}=require('../components/video/PresentacionVideo.tsx');
- assert.match(render(React.createElement(ProblemaVideo)), /<h3>Correo<\/h3>/);
+ const {load}=require('cheerio');
+ const $=load(render(React.createElement(ProblemaVideo)));
+ assert.equal($('.v-portales article').length,5);
+ assert.ok($.text().includes('6 plataformas'));
  const {Pie}=require('../components/Pie.tsx');
  assert.doesNotMatch(render(React.createElement(Pie)), /\[ENTIDAD|\[CORREO|\[TELÉFONO|\[DIRECCIÓN/);
 });
@@ -97,4 +116,66 @@ test('fuentes distingue propuestas de consultas registradas', () => {
  for(const nombre of ['SIUGJ','SGDE','Correo']) assert.ok(html.includes(nombre),nombre);
  assert.match(html,/Sin conexión/);
  assert.match(html,/Sin consultas registradas/);
+});
+
+test('el sello del video conserva fuente, hora y huella con aviso inmediato', () => {
+ const {SelloVideo}=require('../components/video/FichaVideo.tsx');
+ const html=render(React.createElement(SelloVideo));
+ for(const texto of ['Huella digital SHA-256','76fa1be14951ac2c247b64161820a8cb5ff0d3863576e7ba1deb4f6b25b427926','11 dic. 2026 · 06:15','Verificar en la fuente oficial','no certifica']) assert.ok(html.includes(texto),texto);
+});
+
+test('la presentación restituye las promesas con su aviso y el resultado visual de SIRNA', () => {
+ const {CierreVideo}=require('../components/video/PresentacionVideo.tsx');
+ const cierre=render(React.createElement(CierreVideo));
+ assert.match(cierre,/Ningún plazo perdido/);assert.match(cierre,/no garantiza/);
+ const {SirnaVideo}=require('../components/video/SirnaVideo.tsx');
+ const sirna=render(React.createElement(SirnaVideo,{verificado:true}));
+ assert.match(sirna,/Verificado por SIRNA/);assert.match(sirna,/Abogado inscrito y vigente · Resultado simulado/);assert.match(sirna,/Sin consulta a SIRNA/);
+});
+
+test('la vista completa muestra todas las tomas, incluso con movimiento reducido', () => {
+ const {ProblemaVideo,DoloresVideo}=require('../components/video/PresentacionVideo.tsx');
+ const {load}=require('cheerio');
+ const problema=load(render(React.createElement(ProblemaVideo,{completo:true})));
+ for(const texto of ['20 correos sin leer','1.000 páginas','Diciembre 2026']) assert.equal(problema('h2,h3').filter((_,e)=>problema(e).text().includes(texto)).parents('[hidden]').length,0,texto);
+ assert.equal(problema('[aria-label="Reloj de la presentación"]').length,1);
+ const dolores=load(render(React.createElement(DoloresVideo,{completo:true})));
+ assert.equal(dolores('[hidden]').length,0);
+});
+
+test('cada comprobación de producción corresponde a contenido renderizado de la presentación', () => {
+ const {PresentacionVideo}=require('../components/video/PresentacionVideo.tsx');
+ const {load}=require('cheerio');
+ const $=load(render(React.createElement(PresentacionVideo,{completa:true})));
+ const items=JSON.parse(fs.readFileSync(new URL('../../docs/implementacion/video-verificable.json',import.meta.url),'utf8'));
+ const errores=[];
+ for(const item of items){
+  const nodos=$(item.selector).filter((_,el)=>!$(el).closest('[hidden]').length);
+  if(nodos.length<item.minimo) errores.push(`${item.id}: ${item.elemento}: ${nodos.length} < ${item.minimo}`);
+  const coincidencias=nodos.filter((_,el)=>$(el).text().replace(/\s+/g,' ').includes(item.texto));
+  if(!coincidencias.length)errores.push(`${item.id}: texto ${item.texto}`);
+  if(item.aviso&&!coincidencias.find('.v-aviso').length)errores.push(`${item.id}: aviso`);
+ }
+ assert.deepEqual(errores,[]);
+ assert.equal(new Set(items.map(i=>i.id)).size,items.length);
+});
+
+test('ambos montajes de filtros conservan sus cuatro tarjetas y los estados del guion', () => {
+ const {MontajesVideo}=require('../components/video/MontajesVideo.tsx');
+ const {load}=require('cheerio');
+ const $=load(render(React.createElement(MontajesVideo)));
+ assert.equal($('[data-montaje="video1"] article').length,4);
+ assert.equal($('[data-montaje="video2"] article').length,4);
+ for(const texto of ['5 meses y 28 días','2026-06-10','10 meses y 25 días','Audiencia de pruebas','Sigue: Alegatos de conclusión','Vencido','Hoy'])assert.ok($.text().includes(texto),texto);
+});
+
+test('la versión uno conserva su bandeja y la dos usa sus propios tiempos', () => {
+ const {BandejaVideo}=require('../components/video/BandejaVideo.tsx');
+ const html=render(React.createElement(BandejaVideo,{version:1}));
+ for(const texto of ['00000 31 03 000 2025 90003 00','00000 31 03 000 2025 90005 00','5 meses y 28 días','10 meses y 25 días'])assert.ok(html.includes(texto),texto);
+ const {escenaEn}=require('../lib/video.ts');
+ assert.equal(escenaEn(53,2).id,'etapas');
+ assert.equal(escenaEn(53,1).id,'documento');
+ assert.equal(escenaEn(75,2).id,'sirna');
+ assert.equal(escenaEn(75,1).id,'perfiles');
 });
