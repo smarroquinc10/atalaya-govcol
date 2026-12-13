@@ -22,66 +22,69 @@ def logo(slug, size=18, color=None):
 def chip(slug, texto, size=15):
     return f'<span class="chip">{logo(slug, size)}{texto}</span>'
 
+LOGO = re.sub(r"<\?xml[^>]*>|<!--.*?-->", "", (pathlib.Path(r"C:/Users/FGN/02 Personal Claude Code Repositorio Sergio/12 Atalaya GovCol/docs/diseno/marca/atalaya-horizontal-negativo-govcol.svg").read_text(encoding="utf-8")), flags=re.S)
+LOGO = re.sub(r"<rect[^>]*/>", "", LOGO)
 html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Atalaya GovCol: arquitectura técnica</title>
-<style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=block" rel="stylesheet"><style>
 @page {{ size: A4 landscape; margin: 0; }}
 * {{ box-sizing: border-box; }}
 html, body {{ margin: 0; }}
-body {{ width: 297mm; height: 210mm; background: #0B1220; color: #E6EBF2; font-family: "Segoe UI", system-ui, sans-serif; font-size: 9pt; line-height: 1.36; padding: 8mm 9mm 6mm; position: relative; overflow: hidden; }}
-body:before {{ content: ""; position: absolute; inset: 0; background-image: radial-gradient(#1B2740 0.6pt, transparent 0.7pt); background-size: 5mm 5mm; opacity: .9; }}
+body {{ width: 297mm; height: 210mm; background: #0E192E; color: #F4F6FA; font-family: "IBM Plex Sans", "Segoe UI", sans-serif; font-size: 9pt; line-height: 1.36; padding: 8mm 9mm 6mm; position: relative; overflow: hidden; }}
+body:before {{ content: ""; position: absolute; inset: 0; background-image: radial-gradient(#1F2E4D 0.6pt, transparent 0.7pt); background-size: 5mm 5mm; opacity: .9; }}
 .capa {{ position: relative; }}
-.mono {{ font-family: Consolas, "Cascadia Mono", monospace; }}
-header {{ display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 0.6pt solid #24324F; padding-bottom: 2.4mm; margin-bottom: 3.4mm; }}
-h1 {{ margin: 0; font-size: 19pt; font-weight: 700; letter-spacing: -.2pt; }}
-h1 span {{ color: #F2C230; }}
-.lema {{ color: #9FB0C8; font-size: 9pt; margin-top: .8mm; }}
+.mono {{ font-family: "IBM Plex Mono", Consolas, monospace; }}
+header {{ display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 0.6pt solid #2E3D5C; padding-bottom: 2.4mm; margin-bottom: 3.4mm; }}
+h1 {{ margin: 0; font-family: "Source Serif 4", Georgia, serif; font-size: 18pt; font-weight: 700; }}
+.marca {{ display:flex; align-items:center; gap:4mm; }} .marca svg {{ height: 13mm; width:auto; }} .divisor {{ width:0.6pt; height:11mm; background:#374767; }}
+h1 span {{ color: #F2B704; }}
+.lema {{ color: #B4BAC7; font-size: 9pt; margin-top: .8mm; }}
 .estado {{ display: flex; gap: 2mm; }}
-.badge {{ border: 0.6pt solid #2C3D60; border-radius: 1.2mm; padding: 1mm 2.2mm; font-size: 8pt; color: #C9D4E5; background: #111B2E; }}
+.badge {{ white-space: nowrap; border: 0.6pt solid #374767; border-radius: 1.2mm; padding: 1mm 2.2mm; font-size: 8pt; color: #C9D4E5; background: #15233F; }}
 .badge b {{ color: #3DDC84; }}
 .ok:before {{ content: "● "; color: #3DDC84; }}
 .flujo {{ display: grid; grid-template-columns: 44mm 6mm 1fr 6mm 70mm; align-items: stretch; }}
-.panel {{ background: #101A2C; border: 0.7pt solid #26365A; border-radius: 2.2mm; padding: 2.6mm 3mm; }}
-.panel h2 {{ margin: 0 0 2mm; font-size: 8pt; letter-spacing: 1.2pt; text-transform: uppercase; color: #F2C230; display: flex; align-items: center; gap: 1.6mm; }}
-.panel h2 .num {{ background: #F2C230; color: #0B1220; border-radius: .8mm; padding: 0 1.3mm; font-weight: 800; }}
-.flecha {{ display: flex; flex-direction: column; justify-content: center; align-items: center; color: #F2C230; font-size: 13pt; }}
-.flecha small {{ font-size: 6.2pt; color: #8193AE; writing-mode: vertical-rl; transform: rotate(180deg); margin-top: 1mm; letter-spacing: .4pt; }}
-.perfil {{ border: 0.6pt solid #2A3B5E; border-left: 1.4mm solid #2F5FC4; border-radius: 1.4mm; padding: 1.4mm 2mm; margin-bottom: 1.6mm; background: #0E1728; }}
+.panel {{ background: #15233F; border: 0.7pt solid #374767; border-radius: 2.2mm; padding: 2.6mm 3mm; }}
+.panel h2 {{ margin: 0 0 2mm; font-size: 8pt; letter-spacing: 1.2pt; text-transform: uppercase; color: #F2B704; display: flex; align-items: center; gap: 1.6mm; }}
+.panel h2 .num {{ background: #F2B704; color: #0E192E; border-radius: .8mm; padding: 0 1.3mm; font-weight: 800; }}
+.flecha {{ display: flex; flex-direction: column; justify-content: center; align-items: center; color: #F2B704; font-size: 13pt; }}
+.flecha small {{ font-size: 6.2pt; color: #8796B2; writing-mode: vertical-rl; transform: rotate(180deg); margin-top: 1mm; letter-spacing: .4pt; }}
+.perfil {{ border: 0.6pt solid #2E3D5C; border-left: 1.4mm solid #2F5FC4; border-radius: 1.4mm; padding: 1.4mm 2mm; margin-bottom: 1.6mm; background: #111D35; }}
 .perfil b {{ display: block; font-size: 9.2pt; }}
-.perfil span {{ color: #9FB0C8; font-size: 7.6pt; }}
-.entrada {{ margin-top: 2mm; font-size: 7.4pt; color: #9FB0C8; }}
-.entrada .mono {{ color: #F2C230; }}
+.perfil span {{ color: #B4BAC7; font-size: 7.6pt; }}
+.entrada {{ margin-top: 2mm; font-size: 7.4pt; color: #B4BAC7; }}
+.entrada .mono {{ color: #F2B704; }}
 .app-top {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 2mm; }}
 .chips {{ display: flex; flex-wrap: wrap; gap: 1.4mm; }}
-.chip {{ display: inline-flex; align-items: center; gap: 1.2mm; background: #0B1424; border: 0.6pt solid #2A3B5E; border-radius: 1.2mm; padding: .7mm 1.8mm; font-size: 7.8pt; white-space: nowrap; }}
+.chip {{ display: inline-flex; align-items: center; gap: 1.2mm; background: #0F1A31; border: 0.6pt solid #2E3D5C; border-radius: 1.2mm; padding: .7mm 1.8mm; font-size: 7.8pt; white-space: nowrap; }}
 .lg {{ flex: none; }}
 .malla {{ display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }}
-.mod {{ border: 0.6pt solid #24344F; border-radius: 1.6mm; padding: 1.8mm 2.2mm; background: #0D1627; }}
+.mod {{ border: 0.6pt solid #2E3D5C; border-radius: 1.6mm; padding: 1.8mm 2.2mm; background: #111D35; }}
 .mod h3 {{ margin: 0 0 1mm; font-size: 8.6pt; color: #FFFFFF; }}
-.mod ul {{ margin: 0; padding-left: 3.6mm; color: #B8C4D6; font-size: 7.6pt; }}
+.mod ul {{ margin: 0; padding-left: 3.6mm; color: #C9CFDA; font-size: 7.6pt; }}
 .mod li {{ margin-bottom: .35mm; }}
-.mod li::marker {{ color: #F2C230; }}
-.ruta {{ font-family: Consolas, monospace; font-size: 7.4pt; color: #7FD1FF; }}
+.mod li::marker {{ color: #F2B704; }}
+.ruta {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 7.4pt; color: #A9C4F5; }}
 .verbo {{ color: #3DDC84; font-weight: 700; margin-right: 1mm; }}
-.fuente {{ display: flex; gap: 2mm; align-items: flex-start; border: 0.6pt solid #26365A; border-radius: 1.6mm; padding: 1.5mm 2mm; margin-bottom: 1.5mm; background: #0D1627; }}
-.sello {{ flex: none; width: 9mm; height: 9mm; border-radius: 1.4mm; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 6.4pt; color: #0B1220; }}
+.fuente {{ display: flex; gap: 2mm; align-items: flex-start; border: 0.6pt solid #374767; border-radius: 1.6mm; padding: 1.5mm 2mm; margin-bottom: 1.5mm; background: #111D35; }}
+.sello {{ flex: none; width: 9mm; height: 9mm; border-radius: 1.4mm; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 6.4pt; color: #0E192E; }}
 .fuente b {{ font-size: 8.6pt; }}
-.fuente .host {{ display: block; font-family: Consolas, monospace; font-size: 6.6pt; color: #7FD1FF; overflow-wrap: anywhere; }}
-.fuente .d {{ color: #9FB0C8; font-size: 7.2pt; }}
+.fuente .host {{ display: block; font-family: "IBM Plex Mono", Consolas, monospace; font-size: 6.6pt; color: #A9C4F5; overflow-wrap: anywhere; }}
+.fuente .d {{ color: #B4BAC7; font-size: 7.2pt; }}
 .abajo {{ display: grid; grid-template-columns: 1.05fr 1fr 1.35fr; gap: 3mm; margin-top: 3.2mm; }}
 .pend {{ border-style: dashed; }}
 .tag {{ font-size: 6.6pt; padding: .2mm 1.3mm; border-radius: .8mm; margin-left: 1mm; vertical-align: middle; }}
 .prod {{ background: #12351F; color: #3DDC84; }}
-.pil {{ background: #3A2F0B; color: #F2C230; }}
+.pil {{ background: #3A2F0B; color: #F2B704; }}
 .pipe {{ display: flex; align-items: center; gap: 1.2mm; flex-wrap: wrap; margin-top: 1mm; }}
-.paso {{ display: inline-flex; align-items: center; gap: 1.1mm; background: #0B1424; border: 0.6pt solid #2A3B5E; border-radius: 1.2mm; padding: .9mm 1.6mm; font-size: 7.4pt; }}
+.paso {{ display: inline-flex; align-items: center; gap: 1.1mm; background: #0F1A31; border: 0.6pt solid #2E3D5C; border-radius: 1.2mm; padding: .9mm 1.6mm; font-size: 7.4pt; }}
 .paso.ok2 {{ border-color: #2C6B45; }}
-.sep {{ color: #F2C230; }}
-p.t {{ margin: 1mm 0 0; color: #B8C4D6; font-size: 7.6pt; }}
-footer {{ margin-top: 2.6mm; display: flex; justify-content: space-between; color: #7F90AA; font-size: 7pt; border-top: 0.6pt solid #24324F; padding-top: 1.6mm; }}
+.sep {{ color: #F2B704; }}
+p.t {{ margin: 1mm 0 0; color: #C9CFDA; font-size: 7.6pt; }}
+footer {{ margin-top: 2.6mm; display: flex; gap: 6mm; justify-content: space-between; color: #8796B2; font-size: 7pt; border-top: 0.6pt solid #2E3D5C; padding-top: 1.6mm; }}
 </style></head><body><div class="capa">
 <header>
- <div><h1>Atalaya <span>GovCol</span> · arquitectura técnica</h1>
- <div class="lema">Bandeja única de novedades judiciales sobre fuentes públicas de la Rama Judicial y del Consejo de Estado.</div></div>
+ <div class="marca">{LOGO}<div class="divisor"></div><div><h1>Arquitectura técnica</h1>
+ <div class="lema">Bandeja única de novedades judiciales sobre fuentes públicas de la Rama Judicial.</div></div></div>
  <div class="estado"><span class="badge ok">En producción</span><span class="badge mono">atalayagovcol.tech</span><span class="badge">13 dic 2026</span></div>
 </header>
 
@@ -107,7 +110,7 @@ footer {{ margin-top: 2.6mm; display: flex; justify-content: space-between; colo
     <div class="ruta"><span class="verbo">GET</span>/api/publicaciones</div>
     <div class="ruta"><span class="verbo">GET</span>/api/audiencias</div>
     <div class="ruta"><span class="verbo">GET</span>/api/documentos-samai</div>
-    <div class="ruta"><span class="verbo">POST</span>/api/sellos <span style="color:#9FB0C8">· huella SHA-256</span></div></div>
+    <div class="ruta"><span class="verbo">POST</span>/api/sellos <span style="color:#B4BAC7">· huella SHA-256</span></div></div>
    <div class="mod"><h3>Motor de reglas</h3><ul>
     <li>Fase inferida de las actuaciones, por tipo de proceso</li><li>Semáforo en días hábiles con festivos de Colombia</li>
     <li>Estados que no se mezclan: sin cambios · no consultado · fuera de cobertura</li></ul></div>
@@ -119,12 +122,12 @@ footer {{ margin-top: 2.6mm; display: flex; justify-content: space-between; colo
  <div class="flecha">➜<small>fetch · caché · sello de hora</small></div>
 
  <div class="panel"><h2><span class="num">3</span>Fuentes públicas oficiales</h2>
-  <div class="fuente"><div class="sello" style="background:#F2C230">CPNU</div><div><b>Consulta de Procesos Nacional Unificada</b><span class="host">consultaprocesos.ramajudicial.gov.co</span><span class="d">Consulta directa de respaldo</span></div></div>
-  <div class="fuente"><div class="sello" style="background:#7FD1FF">API</div><div><b>Croma</b> <span class="d">· intermediario de datos del reto</span><span class="host">cases-by-radicado → CPNU · SAMAI</span></div></div>
+  <div class="fuente"><div class="sello" style="background:#F2B704">CPNU</div><div><b>Consulta de Procesos Nacional Unificada</b><span class="host">consultaprocesos.ramajudicial.gov.co</span><span class="d">Consulta directa de respaldo</span></div></div>
+  <div class="fuente"><div class="sello" style="background:#A9C4F5">API</div><div><b>Croma</b> <span class="d">· intermediario de datos del reto</span><span class="host">cases-by-radicado → CPNU · SAMAI</span></div></div>
   <div class="fuente"><div class="sello" style="background:#3DDC84">CE</div><div><b>SAMAI · Consejo de Estado</b><span class="host">samai.consejodeestado.gov.co</span></div></div>
   <div class="fuente"><div class="sello" style="background:#C9A7FF">PP</div><div><b>Publicaciones Procesales</b><span class="host">publicacionesprocesales.ramajudicial.gov.co</span></div></div>
   <div class="fuente"><div class="sello" style="background:#FF9F6B">AUD</div><div><b>Sistema de Audiencias</b><span class="host">audiencias.ramajudicial.gov.co</span></div></div>
-  <div class="fuente"><div class="sello" style="background:#E6EBF2">SIRNA</div><div><b>Registro de abogados</b> <span class="d">· verificación por enlace oficial</span></div></div>
+  <div class="fuente"><div class="sello" style="background:#F4F6FA">SIRNA</div><div><b>Registro de abogados</b> <span class="d">· verificación por enlace oficial</span></div></div>
  </div>
 </div>
 
@@ -153,7 +156,7 @@ footer {{ margin-top: 2.6mm; display: flex; justify-content: space-between; colo
  </div>
 </div>
 
-<footer><span>Recuadro continuo: en producción. Recuadro punteado: diseñado, pendiente de convenio o piloto. La fase y el semáforo son orientativos y no reemplazan el cómputo oficial de términos. Logotipos: Simple Icons (CC0); marcas de sus titulares.</span><span>Sergio Marroquín Cabrera · Dirección del proyecto</span></footer>
+<footer><span>Recuadro continuo: en producción. Recuadro punteado: diseñado, pendiente de convenio o piloto. La fase y el semáforo son orientativos y no reemplazan el cómputo oficial de términos. Logotipos: Simple Icons (CC0); marcas de sus titulares.</span><span style="white-space:nowrap">Sergio Marroquín Cabrera · Dirección del proyecto</span></footer>
 </div></body></html>"""
 OUT.write_text(html, encoding="utf-8")
 print("ok")
