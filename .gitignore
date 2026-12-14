@@ -41,3 +41,8 @@ qa_resultado*.txt
 *_temporales/
 web/output/
 output/
+
+# Salidas sueltas de pruebas
+*.out
+prueba-*.png
+*.local.txt
