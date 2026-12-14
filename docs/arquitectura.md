@@ -2,7 +2,7 @@
 
 ## Piloto en Supabase
 
-Decisión del operador, 12 de diciembre de 2026: proyecto `atalaya-govcol-piloto`, referencia `egtlpmamunroiclzwcrf`, región `sa-east-1` (São Paulo), plan gratuito. No se ha establecido conexión ni aplicado SQL durante este trabajo. El proyecto no debe recibir datos reales antes del convenio con el responsable del tratamiento.
+Decisión del operador, 12 de diciembre de 2026: proyecto `atalaya-govcol-piloto`, región `sa-east-1` (São Paulo), plan gratuito. No se ha establecido conexión ni aplicado SQL durante este trabajo. El proyecto no debe recibir datos reales antes del convenio con el responsable del tratamiento.
 
 `web/lib/cuentas.ts` define una interfaz de repositorio y adaptadores local y Supabase. El segundo se selecciona cuando existen `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Solicita acceso por enlace a cuentas previamente autorizadas. El cliente no lleva claves privilegiadas. Referencia técnica: [acceso sin contraseña de Supabase](https://supabase.com/docs/guides/auth/auth-email-passwordless).
 
